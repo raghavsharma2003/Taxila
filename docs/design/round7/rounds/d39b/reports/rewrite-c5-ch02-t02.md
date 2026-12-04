@@ -68,7 +68,7 @@ s3: e1 3/8; e2 4/5 > 4/8; e3 2/5 > 2/9; e4 2/4 = 4/8 < 5/8, so 2/4 first; step "
 5/6 (1/6 empty < 1/5); teach-back 7/12 < 7/10. No key, accept list or wrong-answer list changed.
 
 ## Tests (114 files naming the topic or reading `data/lesson-scripts`, four at a time)
-Run: 113 files, 2,200 subtests in the first pass. Fixed in the script from it (rules): 023 rule 6 frames (`r8-learning-director34.test.mjs:161`,
+Run: 113 files; first pass 1669 pass, 7 fail. Fixed in the script from it (rules): 023 rule 6 frames (`r8-learning-director34.test.mjs:161`,
 four six-word frames shared in a skill), the s1 c3 P line, and `r7-learning-d13.test.mjs:89` ("2 mein se 1 hissa rangeen", kept).
 Re-run after the fixes: the pins below fail, nothing else.
 
