@@ -1,101 +1,77 @@
 # Second read, round d39: c5-maths-ch02-t03 (live)
 
-My walk: `/tmp/claude-0/s/024893540977/scratchpad/d39/rr-c5-ch02-t03/dry`. The walk exits 0 and check-run exits 0, with every
-gated predicate at 0 and the same pending counts as before. The two regenerated files were put back. The checker exits 0 in
-plain, `--standard` and `--d36`. I heard the fixer's diff (`001ab72cd`, `ee70e8f7f`), which has 33 changed `hi` fields and
-two boards.
+Walk: `/tmp/claude-0/s/024893540977/scratchpad/d39/rr-c5-ch02-t03/dry`. Walk and check-run exit 0, gated predicates 0, and
+the regenerated files were put back. The checker exits 0 in plain, `--standard` and `--d36`. I heard the fixer's commits
+`001ab72cd` and `ee70e8f7f`.
 
 ## Findings
 
-**A1. `s2.explain[2].ask.simpler` gives away the answer (steady 36 to 37, steering 56 to 57).**
-- Steering's child says "2" three times. She then hears "2/4 yaani 4 mein se 2, theek aadha. Ab is line par aadha kahan
-  aata hai, woh mark 0 se gino."
-- She answers "aadhe par" and is told "Haan, sahi hai."
-- At steady 36 this is the first help after "Hindi mein bolo". That child answers "beech mein", which is also accepted.
-- The accept list takes "aadhe par", "jahan 1/2 hai" and "beech mein". So naming half hands her an accepted answer.
-- The fix cured a repeat (the reader's B) and created something worse.
-- The sentence must let her find where 2/4 falls on this 6-gap line without saying what 2/4 equals. It must be a different
-  way in from the `whyAlt` said just before it, and end on the mark.
+**A1. `s2.explain[2].ask.simpler` gives the answer away (steering 56 to 57, steady 36 to 37).**
+- After three "2"s she hears "2/4 yaani 4 mein se 2, theek aadha. Ab is line par aadha kahan aata hai…". She says
+  "aadhe par" and is told "Haan, sahi hai."
+- At steady 36 this is the first help after a Hindi request, and that child's "beech mein" is accepted too.
+- The accept list takes "aadhe par", "jahan 1/2 hai" and "beech mein". The fix cured a repeat with something worse.
+- It must not say what 2/4 equals. It must be a way in other than the `whyAlt` before it, and end on the mark.
 
-**B1. `s3.remediation[1].then.answerBoard` (steady 84, the child said "neeche 14").**
-- I solved the card cold: 2/7 = 4/?, so 2 × 2 = 4 and 7 × 2 = 14. The key is right.
-- The named wrong answers reach their own reasons:
-  - "9" or "4/9" reaches `whyAlt`: "jodkar bana 4/9 barabar nahi". It is true over the posing board of 7 parts with 2
-    coloured.
-  - "7" or "4/7" reaches `wrongAnswers[0].why`: "neeche wahi 7 raha".
-- The close "Upar 2 × 2 = 4 hua, toh neeche bhi 7 × 2 = 14" is arithmetic. It is true, and it claims nothing about the
-  board.
-- The board is the problem. It draws one strip of 7 parts with 2 coloured and writes "2/7 = 4/14" over it.
-  - The lesson teaches that the bottom number counts the equal parts of the strip in front of her, and that equal
-    fractions are the same colour cut finer.
-  - This title names 14 parts and 4 coloured that are not drawn, and it does not show the cutting in two that the reason
-    speaks of.
-  - It confuses in a small way and teaches nothing new. `answerViewCaption` has the same fault ("aur yahi 4/14 bhi hai").
-- The board must draw what its title names, as every other answer board in the lesson does. At 14 parts no template can,
-  because `wholes@1`, `fraction-bars@1` and `fraction-line@1` all stop at 12. Two ways out:
-  - numbers whose answer has at most 12 parts and are not already said in the lesson (almost every such pair is said:
-    main's call);
+**B1. `s3.remediation[1].then.answerBoard` (steady 84, after "neeche 14").**
+- Solved cold: 2 × 2 = 4, 7 × 2 = 14. "9" reaches its `whyAlt` and "7" its own reason. Both hear the child's mistake
+  and are true over the 7-part posing strip.
+- The close is arithmetic: true, and it claims nothing about the board.
+- The board draws seven parts with 2 coloured and is titled "2/7 = 4/14". The lesson teaches that the bottom number counts
+  the strip's equal parts, so the title names 14 parts that are not drawn. It never shows the cut in two that the reason
+  speaks of. It confuses a little and teaches nothing; `answerViewCaption` has the same fault.
+- It must draw what it names, as every other answer board does. Templates stop at 12 parts, so either:
+  - numbers whose answer fits in 12 parts and is not yet said (few such pairs are left, so this is main's call);
   - or a title that names only what is drawn.
 
-**B2. `s3.remediation[0].then.simpler` (not reached; said at the follow-up card after a miss, over the card's three strips).**
-- The line is "neeche teen se baarah chaar ke guna se bana, par upar ek se paanch nahi".
-- It is hard to follow in one breath, and it never says that 3 and 1 are 1/3's numbers.
-- It must name 1/3 and say the multiplying in the lesson's own words, as the new `then.why` does.
+**B2. `s3.remediation[0].then.simpler` (not reached; follow-up card, three strips up).**
+- "neeche teen se baarah chaar ke guna se bana, par upar ek se paanch nahi" is hard to follow in one breath.
+- It never says the 3 and 1 are 1/3's. It must name 1/3 and say the multiplying as `then.why` now does.
 
-**C1.** That card's `wrongAnswers[0].why` (for "3") still checks "neeche wala upar ka theek teen guna". A child who says "teen"
-hears that check, then the multiplier check in `simpler`. The reader's row is only partly cured.
+**C1.** That card's reason for "3" still checks "theek teen guna", and the `simpler` after it uses the multiplier check: two
+checks in a row.
 
-**C2.** `s1.remediation[0].sayAlt` (stuck 42) ends "Jagah ek hai, toh rang bhi ek jitna hai". A number line has no colour; the
-colour is on the strips under it. Otherwise this is a new way in, true of the 2-part and 4-part strips that are back on the
-screen.
+**C2.** `s1 rem[0].sayAlt` (stuck 42): "toh rang bhi ek jitna hai" ends a number-line image on colour. The line has none. It
+is otherwise new and true over the 2-part and 4-part strips.
 
-**C3.** `s3.remediation[1].sayAlt` calls 3/4 "lagbhag poori patti". That overstates it. "Teesri patti" holds only over the
-remediation's two strips, which the walk brings back (as at stuck 42).
+**C3.** `s3 rem[1].sayAlt` calls 3/4 "lagbhag poori patti", which overstates it.
 
-**C4.** In `s1.explain[1].pointAlt` (the rope), the first sentence is the point's two folds told with another object. The second
-sentence ("Hisse jitne chhote…") is the only new idea.
+**C4.** The rope `pointAlt` (`s1 e2`) is the point's two folds in another object. Only its last sentence is new.
 
-**Heard and sound:**
-- `s1 e1 pointAlt`, the apple (steady 8, stuck 6, steering 6).
-- `s1 rem[0].then.simpler`, which ends on the comparison (stuck 40), and `simpler`, laying one colour on the other (stuck 44).
-- `s2 e2 pointAlt`, the coins, which comes back to "rang utna hi" (steering 46).
-- `s2 rem[1].say` (steady 46, stuck 72, steering 50).
-- The worked `why` (steady 72), the `hindi` form (offtopic 36) and both captions (stuck 18, steering 14).
-- Not reached but true, each a new way in and true over its board:
-  - `s1 e2 ask.simpler`, which ends on a count the card takes;
-  - `s2 rem[0].simpler`;
-  - `s3 rem[0].simpler`, joining parts two by two;
-  - `s3 e1 pointAlt`;
-  - `s3 c3` `simpler`, `why` and 3/7 reason.
+**Sound:**
+- Heard: apple (steady 8, stuck 6), heaps (stuck 40), laying one colour on the other (stuck 44), coins (steering 46),
+  `s2 rem[1].say` (steady 46, stuck 72, steering 50), worked `why` (steady 72), `hindi` (offtopic 36), captions (stuck 18,
+  steering 14).
+- Unreached but true over their boards: `s1 e2 simpler`, `s2 rem[0].simpler`, joining two by two, `s3 e1 pointAlt`,
+  `s3 c3` help and reasons.
 
 **`asidePark[0]`:**
-- At a first park, "Cricket wali baat maine yaad rakh li hai, is kaam ke baad wahin lautenge." is true.
-- At a later park it is the walk's kept form (`KEPT_PARK` matches "yaad rakh") and is still true.
-- It is the only kept form. If it was said in her last four turns, the said-again line falls back to the walk's "likh li
-  hai". That is the walk's (R4).
+- True at a first park ("Cricket wali baat maine yaad rakh li hai…").
+- At a later park it is the kept form the walk picks (`KEPT_PARK` matches "yaad rakh").
+- It is the only kept form, so within four turns of being used the walk falls back to its own "likh li hai". That is the
+  walk's (R4).
 
-**`wrap.ack` (R1), by `ackFits`:**
-- "theek tha", "haan" and "bore ho gaya" can reach all three forms.
-- "maza aaya" reaches only "Achha, batane ke liye shukriya."
-- "thoda mushkil tha" reaches "Theek hai, maine sun liya." and "Hmm, theek hai, samajh gayi."
-- Each form is true of any reply, with no praise and no promise.
+**`wrap.ack` (R1, `ackFits`):**
+- "theek tha", "haan" and "bore ho gaya" reach all three forms.
+- "maza aaya" reaches only the thanks form.
+- "thoda mushkil tha" reaches the two forms without thanks.
+- Every form is true of any reply.
 
-## The first reader's rows
+## First reader's rows
 
 | Row | Now |
 |---|---|
-| s3 c3 help by doubling (B) | cured (half; taken and left), not reached |
-| s3 rem[0].then "teen guna" (B) | cured in `why` and `simpler`; left in the "3" reason (C1) |
-| s3 rem[1].then same numbers (B) | cured (2/7, key 14); new board fault B1 |
-| s1 rem[0] follow-up, one idea five times (B) | cured, stuck 40 to 44 |
-| s2 rem[1].say opens on a denial (B) | cured, steady 46, stuck 72, steering 50 |
-| help repeats (B): s1 e2, s2 e2, s2 rem[0], s3 rem[0] | cured |
-| help repeat (B): s2 e3 `ask.simpler` | cured by something worse (A1) |
-| roti images (B, 4.7) | cured (apple, rope, third strip, two strips); C3, C4 |
-| s3 c3 told reason (B) | cured |
-| worked `why` (B) | cured, steady 72 |
-| `wrap.ack` (B) | cured |
-| C rows: caption, rangin, `hindi`, `asidePark` | cured |
+| s3 c3 help by doubling | cured, not reached |
+| s3 rem[0].then "teen guna" | cured in `why` and `simpler`; left in the reason for "3" (C1) |
+| s3 rem[1].then same numbers | cured; new B1 |
+| s1 rem[0] one idea five times | cured, stuck 40 to 44 |
+| s2 rem[1].say denial | cured, steady 46 |
+| help repeats in s1 e2, s2 e2, s2 rem[0], s3 rem[0] | cured |
+| help repeat in s2 e3 `ask.simpler` | cured by worse (A1) |
+| roti images | cured (C3, C4) |
+| s3 c3 told reason | cured |
+| worked `why` | cured, steady 72 |
+| `wrap.ack` | cured |
+| C rows (caption, rangin, `hindi`, `asidePark`) | cured |
 
-**Ready for a judged run: no.** A1 (`s2.explain[2].ask.simpler`) stands in the way. B1 needs main's call on the numbers or
-the title.
+**Ready for a judged run: no.** A1 stands in the way, and B1 waits on main's call.
