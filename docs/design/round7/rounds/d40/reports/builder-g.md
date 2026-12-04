@@ -35,4 +35,5 @@ No harness fault was found. No drive threw: tbKhaali's T5 throw from d39 no long
 The 055gate test timed out once at 170 s when four files ran together under load 12. Alone it passes (164 s).
 
 ## Commits
-COMMITS
+- `bd7e4158a` G1 to G3: the harness, check-run, counts, KNOWN-RED, the moved lessons, the tests
+- `6e58a2edb` this report (the commit list was added later)
