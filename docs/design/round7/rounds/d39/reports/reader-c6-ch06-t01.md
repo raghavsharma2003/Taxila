@@ -1,22 +1,18 @@
 # Cold read: c6-maths-ch06-t01 (live, class 6 perimeter), round d39
 
-The script as it stands after two authors: the order's rows (6d1d374c7, 9c4283e17, 541c5fa89, 62c59e76c) and the whole-lesson
-rewrite for register (0a5be079b, cd2db40c9, 6651987fc, cb7699c2f). My walk: offline, four children, `check-run` exit 0 (every
-gated predicate 0; pending `pointNoFit` 7, `thenHelpOtherBoard` 4). Checker plain, `--standard`, `--d36` exit 0. Against
-ac2d83007, no key, accept list or `measured`/`shape`/`area-grid` board changed in the rewrite; the only board changes are the
-first author's (s1 step 1 `resultBoard`, the own step's `board`, s3 c1's name "taar 84 m"). Every card re-solved cold (below).
+Read after the order's rows (6d1d374c7, 9c4283e17, 541c5fa89, 62c59e76c) and the rewrite (0a5be079b, cd2db40c9, 6651987fc,
+cb7699c2f). Offline walk, four children: `check-run` exit 0 (pending `pointNoFit` 7, `thenHelpOtherBoard` 4); checker plain,
+`--standard`, `--d36` exit 0. The rewrite changed no key, accept list or board; the first author added s1 step 1's
+`resultBoard` and the own step's `board`, and renamed s3 c1's board "taar 84 m".
 
 ## Pass 6: every sentence against the screen as held
 
 1. **A. s1 `remediation[0].say`, `.simpler`, `.sayAlt` speak of the measures over the remediation's own board, an unlabelled
    pentagon (`shape@1`).** Steady 4, after "9 cm": "Ungli ek kone se chalao, har bhuja ka naap zor se bolo, aur wahin lautkar
    ruko." is said over the plain pentagon (pageParts from char 53); the labelled khet comes at the card. Stuck 44 / steering 22
-   (the cap): "Paanchon ungliyan kholo; har bhuja ka naap jodte hi ek ungli band karo…" over the same plain pentagon; stuck
-   42 / steering 18 `sayAlt` "…paanchon ke naap judne tak jod adhoora hai." The child is told to read out numbers that are not
-   on the screen. This is the kind order 026 section 1a blocked in c5-t01 (a wording naming what its own board does not show).
-   Before the rewrite the `say` asked to "jodo" the lengths over the same board; "zor se bolo" now asks her to read them aloud.
-   Fix: each wording does what the plain pentagon allows (trace and count sides, one finger per side), and leaves the numbers
-   to the card, or names them itself ("8, 5, 7, 6 aur 3").
+   (the cap): "Paanchon ungliyan kholo; har bhuja ka naap jodte hi ek ungli band karo…" over the same plain pentagon (also
+   `sayAlt`, stuck 42). She is told to read out numbers that are not on the screen. This is the kind order 026 section 1a blocked in c5-t01 (a wording naming what its own board does not show).
+   (The old `say` had the same fault; "zor se bolo" makes it plainer.) Fix: see "Fix first", 1.
 2. **B. s2 `remediation[1].say`, steady 50 / offtopic 54, after "36 cm" at the square:** "Card ke kinaare par pen se border
    kheencho: pen ka raasta chaaron bhujaon ka jod hai, guna andar ki jagah." over the 6 cm square. No card is on screen (also
    reached from the tile, c3). The old line began "Socho, card ke chaaron taraf…" (an imagined card); the rewrite made it an
@@ -26,22 +22,19 @@ first author's (s1 step 1 `resultBoard`, the own step's `board`, s3 c1's name "t
    to move one, and "ghar" is a new name for the start corner that nothing explains.
 4. **C.** s1 `remediation[1].say`, s1 e3 `whyAlt`, s2 e3 `whyAlt` speak of "andar ke chhote square/khaane" over `measured@1`
    rectangles with no grid (carried; stuck 20 and 26 hear it twice in three turns).
-5. **C.** s2 c2 `pictureCaption` still says "Golden border…", but the rewritten card no longer mentions a golden border.
-6. Held true: every other point, card, told step, close and caption on all four walks (hexagon label, split screens at steady
-   18, stuck 18, steering 14 and offtopic 26, result boards under the s1 step confirm and every close).
+5. **C.** s2 c2 `pictureCaption` says "Golden border…"; the rewritten card no longer has one.
+6. Every other sentence holds on all four walks, the split screens (steady 18, stuck 18, steering 14, offtopic 26) included.
 
 ## Pass 1: the lesson's own method and words
 - **B. s3 `remediation[0].then.whyAlt`** (steady 88) teaches "dono lambai hatao, phir aadha lo"; the `simpler` (steady 90), the
   close (steady 92) and s3 e2's reason teach halve-then-subtract. Two methods in consecutive turns (carried).
 - **B. A fixed frame:** 17 of the steady child's 52 turns now carry a reason opening "<number> mein …" ("15 cm mein teeno…",
   "₹380 mein sirf 38 m taar hai", "130 m mein aadha chakkar…"); before, 3. Judges named "repeated number frames".
-- parimap / kinaara / chakkar still all name the perimeter ("Plot ka kinaara 40 m", "Talaab ka poora chakkar 90 m").
 
 ## Pass 2 and Pass 4: every card solved cold
-All keys right: s1 15, 30, 20 cm; 31 then 4 m; 26 m; 28 cm; 29 m; 104 cm (150 − 46). s2 32 m, 34 m, 24 cm; 42 then 84 cm; 130 m;
-neela (52 against 50); 44 cm; 54 m; 30 cm. s3 15 m, 10 m, ₹380, 480 m, 21 m, ₹1500, 15 cm, 17 m, ₹600; teach-back 72 cm. Every
-named wrong answer and its reason recomputed (10, 14, 18, 22, 24, 27, 29, 36, 40, 46, 50, 62, 65, 127, 240, 300, 750, 1080,
-9000, 1000): each matches. Accept lists hold right answers only. Every short reason is true of every accepted answer.
+All 30 keys right (s1 15, 30, 20 cm, 4 m, 26 m, 28 cm, 29 m, 104 cm; s2 32 m, 34 m, 24 cm, 84 cm, 130 m, neela 52 to 50,
+44 cm, 54 m, 30 cm; s3 15 m, 10 m, ₹380, 480 m, 21 m, ₹1500, 15 cm, 17 m, ₹600; teach-back 72 cm). Every named wrong answer
+and its reason recomputed: each matches. Accept lists and short reasons hold for every accepted answer.
 
 ## Pass 3 and Pass 5
 - **B. s1 c2 `why` repeats the `whyAlt` said the turn before** (stuck 52→54, offtopic 34→36, steering 46→48): "10 × 4 andar ki
@@ -56,22 +49,19 @@ named wrong answer and its reason recomputed (10, 14, 18, 22, 24, 27, 29, 36, 40
 - **B (R3, carried).** s2 `remediation[0].then.simpler` ends on "baaki do bhujaon ke naap kya honge" (stuck 66, then "Aaram
   se socho, phir bolo"). s3 e2 `ask.simpler` ("pehle… aadha nikalo") and s3 c2 `simpler` lead to 30 and ₹750, which the cards
   refuse.
-- **C.** s1 e1 `explain[0].simpler` (stuck 12) is the point again: finger from a corner, back to it.
+- **C.** s1 e1 `explain[0].simpler` (stuck 12) is the point again.
 
 ## The new hunts
 1. **Help wordings over their screens:** done above. One more (C): s1 step 1 `simpler` lost the first author's tie back to the
    kyari ("Kyari wala sawaal bhi bilkul aisa hi hai"). Said before the re-ask (stuck 32) it holds. Said before "Ab tum batao."
    it ends on books.
-2. Whole answers after "Haan": the s1 step confirm now says "8 + 9 + 14 = 31 m" (cured). s3's step 2 told line never says 160
-   (carried, C).
-3. Changed sentences with the turn before: see s1 c2 `why` and `teachback.why` (above). Both are said and said once.
-4. Staged-only test: not applicable (live script).
+2. Whole answers after "Haan": s1's step confirm now says 31 m; s3's told step never says 160 (carried, C).
+3. Changed sentences with the turn before: s1 c2 `why` and `teachback.why` (above). 4. Staged-only test: not applicable.
 
 ## The rewrite
 
-**1. Solved cold, held against the screen:** above. The cards that now carry their numbers only on the board are s1 e1, s1 e3,
-s1 rem0's card and the s1 worked problem. Each is labelled on its `measured@1` board, so a child can answer by ear and eye, and
-each `reask` says the numbers. s2 e2's card leans on 12 and 5 said in the point the turn before (fine).
+**1. Solved cold, held against the screen:** above. Cards whose numbers are now on the board only (s1 e1, e3, rem0's card,
+the s1 worked problem) are labelled on `measured@1` and their `reask` says them: answerable by ear and eye.
 
 **2. What was lost by cutting.**
 - **B. s2 e2 asks for the formula before it is taught.** Before (steady 40): "…Ab tum saamne wale kone par ho: aadha chakkar.
@@ -83,17 +73,14 @@ each `reask` says the numbers. s2 e2's card leans on 12 and 5 said in the point 
 - **B. Clipped into notes:** s3 e3 point (steady 74) "Plot ka kinaara 40 m, taar ₹10 per metre; neeche ki bhuja ke 2 m gate par
   taar nahi." (three givens, no verb). s2 c2 prompt and reask "Laal card 16 cm aur 9 cm ka hai, neela 20 cm aur 6 cm ka" (which
   is the length?). s2 `remediation[1].say` "…guna andar ki jagah". `wrap.covered` "…aur parimap se ulta bhuja bhi".
-- **C.** The wrap lost the two formulas ("Rectangle aur square ke liye chhote tareeke bhi mile"). The s1 close's reason lost
-  "35 m mein se" (the board shows 35 − 31). s3's bridge now names only the backward problems; cost and laps arrive unannounced.
-- Kept: every idea the old points carried is in a reason, and every child who answers hears it (e1 "poora chakkar hi parimap",
-  e2 "bina label wali bhi", s2 e1 "do-do baar", s3 e1 "chaar baar judkar"). Nothing a later card needs is missing except s2 e2.
+- **C.** The wrap lost the two formulas ("…chhote tareeke bhi mile"); s3's bridge names only the backward problems.
+- Kept: every other idea the old points carried is now in a reason that every child who answers hears.
 
-**3. Register, turn by turn.** Steady child: 52 turns as before. By a plain whitespace count (signs counted), 2 are over 45
-words (47 and 46; before, 30) and none over 60 (before, 8); the mean is 37 (before, 46). Check-in endings are 5, as before.
-Stuck: 2 over 45 (before, 18). Offtopic: 5 (before, 22). Steering: 2 (before, 15). Verdict with reason, then one scene with its
-question: on the steady path she now sounds like a teacher with one child in most of skill 1 and skill 3's first two parts. In
-skill 2 she still tells the rule and hands over the formula, the old lesson shorter. On the stuck path, help is mostly new
-actions (fingers, PQ-QR-RS split, folding the thread, "Ulta socho"), but the area idea is said three ways in three turns.
+**3. Register, turn by turn.** Turns over 45 words (whitespace count, signs included), before → now: steady 30 → 2 (none
+over 60; mean 46 → 37; 52 turns, 5 check-ins, both unchanged), stuck 18 → 2, offtopic 22 → 5, steering 15 → 2. In skill 1 and
+skill 3's first two parts she sounds like a teacher with one child; in skill 2 she still tells the rule and hands over the
+formula (the old lesson, shorter). On the stuck path, help is mostly new actions (fingers, the PQ-QR-RS split, folding the
+thread), but the area idea comes three times in three turns.
 
 Best:
 - Steady 12: "Haan, bilkul theek, kyunki 15 cm mein teeno bhujayein judi hain, 4 + 5 + 6; ungli ka yeh poora chakkar hi
@@ -139,10 +126,8 @@ hai: aadha chakkar 27 + 9 = 36 cm, aur poora chakkar 2 × 36 = 72 cm." Now it op
 - 4.8 remediation wordings at the follow-up card: **not cured** (Pass 6, item 1).
 
 ## For the walk order (R4)
-`pointNoFit`: a point that ends on its check-in after a park, reply or "pata nahi" (steady 34, 40; stuck 4, 56; steering 4;
-offtopic 38, 46). `thenHelpOtherBoard`: the remediation's plain board comes back under its wording at the follow-up card
-(stuck 42, 44; steering 18, 22). "Ab tum batao." after help with the question unsaid (steady 8, stuck 26). "Toh poora jawab:"
-and the verdict openers.
+`pointNoFit` (steady 34, 40; stuck 4, 56; steering 4; offtopic 38, 46); `thenHelpOtherBoard`, the remediation's plain board
+back under its wording (stuck 42, 44; steering 18, 22); "Ab tum batao." with the question unsaid (steady 8, stuck 26).
 
 ## Fix first
 1. s1 `remediation[0]` `say`, `simpler`, `sayAlt`: make each true over the unlabelled pentagon (count or trace the sides), or
