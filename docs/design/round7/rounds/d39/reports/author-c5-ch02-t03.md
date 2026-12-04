@@ -41,7 +41,7 @@ Left: `workedExample.simpler` "Ek kaagaz lekar socho", which is a real-paper act
 - Walk exit 0, `check-run` exit 0. Pending, not gated: stuck 42 and 44 `thenHelpOtherBoard`.
 - Tests: 57 pass. 1 fails: `tests/r8-picture-turn.test.mjs:46` (P6), on the `measured@1` count, which is 22/23 where 21/22 is expected. My script has no `measured@1`, so another author moved that count.
 
-**Stray files.** Three checker outputs landed in `/` (an empty variable). Main moved them to `/tmp/claude-0/s/024893540977/scratchpad/d39/c5-ch02-t03/stray/`.
+**Stray files.** Three checker outputs landed in `/`; main moved them to `/tmp/claude-0/s/024893540977/scratchpad/d39/c5-ch02-t03/stray/`.
 
 **Commits.** `d1c5de479` (part 2), `70308b987` (part 3), `0b752c05d` (part 4), then the report commit.
 
