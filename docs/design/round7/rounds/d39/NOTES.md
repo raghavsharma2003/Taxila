@@ -145,3 +145,30 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   spentBeforeWorkedWhy, shortAskKind; and a follow-up card said over the remediation's board because the card's own
   board is never drawn: c4-maths-ch05-t01 `reports/reread-c4-ch05-t01.md`); a told own step followed by a check-in
   with the close's answer never said; the `--drive` option belongs in every reader's brief from now on.
+- 2026-12-04 08:50 UTC: eight scripts settled; the rewritten lesson is in its second fix pass.
+  - DONE after their last pass (main read each final wording in the fixer's report): c5-maths-ch02-t02 (b285974a0);
+    c4-maths-ch06-t01 (d3d852b66; third read: ready, nothing stops it going live); c5-maths-ch02-t01 (799419b93;
+    stuck 42 is now a small case said as "socho", its numbers in words because the checker's rule on numbers outside
+    a remediation's givens reads digits only: main lets it stand, the wording claims nothing of the board and does
+    not state the key; a row for the checker order); c6-maths-ch07-t01 (39e2a6c47; the own step's wrong option is
+    now 8, R7); c6-maths-ch07-t03 (56a84b69f; third read: no A, nothing stops it going live); c4-maths-ch05-t01
+    (62f6aa376; heard by its fixer on the second reader's driven paths); c5-maths-ch02-t03 (a606f9a07: the help at
+    the 2/4 card now pictures the lesson's strip under the line); c4-maths-ch01-t02 (524c6ffd9: the teach-back says
+    how the rumaal is laid).
+  - c6-maths-ch06-t01 (rewritten whole): fixed after its cold read (a64c73770); second read
+    (`reports/reread-c6-ch06-t01.md`): no A, the A and most B cured, "<number> mein" reasons 3 on the steady path
+    (17 after the rewrite, 3 before it); four B left (help at s2 e2 one idea three times; the s2 e2 card leans on a
+    point said before a side-topic; a reason that starts from 65 and not from her 130; one step said twice at steady
+    88 to 90) and two one-field B on driven paths; with signs counted as spoken words 2 to 4 turns a child are over
+    45 (46 to 51), none over 60. Second pass with its author ad0b98d86b660622a. Main's ruling: "9 cm" at s1 e1
+    stays routed to the shared pentagon remediation.
+  Next: a third read of the rewrite's second pass; then the closing builder (`BRIEF-closer.md`); then main's whole
+  read, the merge, CI, the leak check, int/r6, the context entries.
+  More rows for the next walk order: at the closing question no named wrong answer keeps its own reason
+  (`answerAt[TEACHBACK_PART]`), a picture request there is graded as a wrong answer, and a long closing question
+  leaves the second miss's turn with no help ("Abhi yeh sahi nahi hai. Yahan tak theek hai?"; the offline walk then
+  throws its "a request's turn with no help" gate on a give-up): c4-maths-ch01-t02 `reports/third-c4-ch01-t02.md`
+  and its fixer's third pass. Main's reading of "the question unsaid after help" (looked at c6-maths-ch07-t01 steady
+  2 to 8 in the before-walk): the walk says the question after the first help and an invitation after the second,
+  by design; the fault the readers hear is a help wording that ends on a sub-task ("hisse gino"), which the child
+  then answers: that is the script's (R3), and belongs in the checker (a help wording ends on what the card asks).
