@@ -33,10 +33,8 @@ Regenerated files put back. Rows below are the walk's `director` indices.
    only. s3 own step (steady 74 to 76): the card's turn drops the step board's "14 ÷ 7, 49 ÷ 7" and goes back to the problem
    board.
 
-Everything else checked true of its held screen: the three points' boards, every card's posing and answer board, the two
-picture turns (steady 18 strips view, stuck 18 and offtopic 26 round views), the sayAlt and simpler said as help at the 5/6
-card over the remediation's own board (stuck 40, 42; steering 18, 22: the walk swaps the board for them, so 4.8 holds), and
-the teach-back close over its new answer board (steady 82).
+Everything else is true of its held screen, including the picture turns (steady 18, stuck 18, offtopic 26) and the
+remediation wordings said at the 5/6 card over the remediation's own board (stuck 40, 42; steering 18, 22).
 
 ## Pass 1: method and words
 - B (not reached). `skills[2].remediation[0].sayAlt`: "Upar tab pahunchoge jab common factor sirf 1 bache." "Upar" is the
@@ -56,8 +54,7 @@ have no `answerBoard`; 4.13, open). None is untrue. `skills[2].remediation[1].th
 `answerViewCaption` (checker F line): C.
 
 ## Pass 4: numbers
-All recomputed: 30/66 = 5/11 (gcd 6), 20/36 = 5/9, 9/12 = 12/16 = 3/4, 28/98 = 2/7, 40/90 = 4/9, 14/35 = 2/5 < 9/21 = 3/7
-(14/35 against 15/35), 21/27 = 28/36 = 7/9, "ek-tihaai size". No error.
+Every comparison and number recomputed; no error.
 
 ## Pass 5: remediations against the answers that route to them
 - **B. `skills[0].remediation[0]` serves join misses with a cut.** Four answers route here: s1 e1 "3/12" and c1 "3" (cuts),
@@ -76,10 +73,8 @@ All recomputed: 30/66 = 5/11 (gcd 6), 20/36 = 5/9, 9/12 = 12/16 = 3/4, 28/98 = 2
    is said over a board with no factors unless a picture was asked (C). The asked-step `whyAlt` of s1 step 1 and s3 step 1 is
    dead text (checker F). Every other `hint`, `simpler`, `hindi`, `pointAlt` and caption I read is true of the screen the walk
    puts under it.
-2. No whole answer names a form the child did not say ("56 mein se 21" gets "21 page", which is the form asked). No method-word
-   step. No reason told alone without its thing.
-3. Changed sentences, heard with the turn before in all four children: each is said, once, true of its screen. Lost nothing,
-   except the s1 e1 `simpler`/`hindi` pair (below).
+2. None found.
+3. Changed sentences, heard with the turn before in all four children: each is said, once, true of its screen.
 4. `tests/r7-board-ref.test.mjs`: 17 of 17 pass, but its SC2 loop reads `data/lesson-scripts/` only, so it says nothing of this
    staged script. Running its predicate (`scriptBoardSpoken`) on this file: all six remediation says pass; at `ac2d83007`
    `skills[2].remediation[0]` failed, so the live rule's one refusal is cured. Read by ear (brief item 4): s1 rem[1] and s2
@@ -101,9 +96,8 @@ Section 1a: `skills[0].remediation[0].simpler` is now another way in and is said
 Section 2: liking returns (steering 26): cured (both told forms keep what was told). Stuck 72 simpler needing 14/35: cured
 (stuck 74). The Hindi form overlapping the hint (stuck 8/10, steering 8): **not cured**, reworded only: the `simpler` ("kul
 kitne bane … phir rangeen") and the `hindi` ("kitne hisse … unmein se kitnon mein rang") walk the same two steps, back to back
-in steering 8. Give the `simpler` another handle. pointAlt sharing the hook's image: cured (chocolate). Offtopic 26 caption and
-offtopic 58 whyAlt: cured. Stuck 62 whyAlt: cured. Frames "Kaatne …"/"Tumhari baari": cured. Park line ending on "kaam": cured.
-"jodna" and the loose s2 close: cured.
+in steering 8. Give the `simpler` another handle. All other section 2 rows (pointAlt image, offtopic 26 and 58, stuck 62, the
+frames, the park line, "jodna", the s2 close): cured.
 
 Section 4: 4.1 worked close with the next card: 70 to 72 words (was 73 to 75), barely moved. 4.4, 4.7, 4.8, 4.12: hold. 4.5
 (wrap ack by kind): open, no script field exists for it yet. 4.11: as section 2, not cured. 4.13: two of seven cured (s2 e1,
