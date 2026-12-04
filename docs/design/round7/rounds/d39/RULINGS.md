@@ -64,3 +64,14 @@ again, and no question) is the walk's row.
 ## R9. A value a short reason must name (added 08:20 UTC)
 Where the checker requires a short reason to name the card's value and the accept list is a range, the reason says why
 the child's own number works (the measure behind it), names the usual value as usual, and reads out no range.
+
+## R10. The numbers a child needs are said in the turn that asks (added 10:15 UTC, at the close)
+Found by a test, not by a reader: `tests/r7-learning-d10.test.mjs` holds director15's rule D10 (a worked problem says
+every number its givens use: it is the one line always said), and Learning 017 holds the same for a card ("cut the
+point, never the card's givens"). The whole-lesson rewrite of c6-maths-ch06-t01 moved the numbers of four askings onto
+the board only (the triangle's 4, 5 and 6 cm; the rectangle's 6 and 4 cm; the khet's five sides; the kyari's 8, 9 and
+14 m). Three reads and main passed it ("a child can answer by ear and eye"). Main's ruling, against its own earlier
+reading: the lesson is heard first; a figure's labels do not say its numbers. In every turn that asks, the numbers the
+answer needs are spoken in that turn (in the point, the card or the problem), in the shortest true form. Where a turn
+cannot hold both this and 45 words, the numbers win and the turn's length is reported. A reason need not recite a sum
+the board shows; an asking must say what is asked about.
