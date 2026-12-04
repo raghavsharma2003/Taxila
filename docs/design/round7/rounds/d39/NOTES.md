@@ -84,3 +84,32 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   Still running: the rewrite of c6-maths-ch06-t01 (ad0b98d86b660622a) and the cold reader of c6-maths-ch07-t03
   (ad5b31e426f8d9881). Each fixer's report ends "For the walk order": main collects those rows into the next walk
   order with the rows carried from d38.
+- 2026-12-04 08:25 UTC: the last cold read (c6-maths-ch07-t03: not ready, an A: the first remediation's say never
+  spoke its drawing) and all eight first-pass fixers are in. The whole rewrite of c6-maths-ch06-t01 is in (commits
+  0a5be079b, cd2db40c9, 6651987fc, cb7699c2f, 8db7f57f5): on the offline walk no turn of any child is over 45 words
+  (78 were), median words per turn 46 to 39 on the steady path, parts taught unchanged, no key or board changed; it
+  stopped at nothing; what the checker and walk made it keep is in its report.
+  Loop now: fixer report, then a second reader (`BRIEF-reread.md`, high effort, cold), then its A and B back to the
+  same fixer by message. State per script:
+  - c5-maths-ch02-t02: fixed, re-read (ready; no A), second pass done (b285974a0). Done.
+  - c5-maths-ch02-t01: fixed, re-read (not ready: the 1a row and one repeat), second pass done (586ad1173). Main
+    hears steering 22 and stuck 42 in the whole read.
+  - c4-maths-ch06-t01: fixed, re-read (ready; nothing stops it going live; two B), second pass with its fixer
+    a96d46885b0ee66b9.
+  - c6-maths-ch07-t01: fixed, re-read (not ready: five B), second pass with its fixer ac5a4bbb99d90686a.
+  - c6-maths-ch07-t03: fixed, re-read (NOT ready to go live: two help lines gave the answer away, three B), second
+    pass with its fixer a1b2e438a3a671292; needs a third read after it.
+  - c4-maths-ch05-t01: fixed (0e2dc371d; the pencil worked example's boards changed); second reader a60527838d4c563e6.
+  - c4-maths-ch01-t02: fixed (bb6cb5848; three cards now draw the wrong option, three answer boards removed, the
+    teach-back re-authored); second reader a9e1e4c5d3c4d98d7. Ruling R8: Sonu's step 1 keeps no picture.
+  - c5-maths-ch02-t03: fixed (001ab72cd..2d5108045; one follow-up card has new numbers); second reader ab19a262b84cd69f9.
+  - c6-maths-ch06-t01 (rewritten whole): cold reader a9e4c62b90d798c96 (`BRIEF-reader.md` plus four hunts on the
+    rewrite: what was lost by cutting, register turn by turn, anything made worse).
+  Rulings added: R8 (the checker's no-picture list holds a judged decision), R9 (a short reason over a range of
+  accepted answers says why the child's number works, reads out no range).
+  Rows for the next walk order, as the reports name them (collected at the end from each report's last section):
+  help at a follow-up card is said in the remediation's own wording over the remediation's board; a help turn ends
+  with the question unsaid; the goodbye reply by kind of reply, and the one fitting form said in both wrap turns; a
+  second help wording at an own step; the board-spoken check passes any sentence over unlabelled bars; the checker's
+  second view of a bar-drawn wholes board is "none" while the walk draws circles; a picture request at a no-picture
+  step leaves the question unsaid; an aside into a point ends on its check-in.
