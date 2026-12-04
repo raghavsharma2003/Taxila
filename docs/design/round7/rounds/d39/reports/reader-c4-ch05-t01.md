@@ -1,9 +1,9 @@
 # Cold read, round d39: c4-maths-ch05-t01 (live)
 
-Walk: `/tmp/claude-0/s/024893540977/scratchpad/d39/r-c4-ch05-t01/dry` (four children). The walk exits 0, check-run exits 0 and every gated predicate is 0. The paths match the before-walk turn for turn; only the changed sentences differ. Checker plain, `--standard` and `--d36` exit 0. Pending predicates: pointNoFit, cardNoFit, returnColdAfterVerdict and reasonTwiceAuthored (the walk's), and thenHelpOtherBoard at stuck 30 and 32 (see B2). Second views were checked against `altCall0` in `server/stagecraft/board-first.js`. The unequal pieces were checked against the wholes geometry (one half, the rest sharing the other half).
+Walk (four children): exit 0, check-run exit 0, every gated predicate 0. Paths match the before-walk turn for turn; only the changed sentences differ. Checker plain, `--standard` and `--d36` exit 0. Pending predicates are the walk's, except thenHelpOtherBoard at stuck 30 and 32 (see B8). Second views were checked against `altCall0` (`server/stagecraft/board-first.js`), unequal pieces against the wholes geometry.
 
 ## Pass 6: each sentence against the screen as held
-Points, cards, closes, answer boards and captions are true of the screen in every row walked. Examples: the "Pehli patti … Doosri patti" caption over the split screen (steady 18), "Is circle ke saare tukde" over the circle view, the roti sayAlt over its own 8-part board (stuck 30), and "jaise board par" over the 3×8 answer board (steady 64). Faults:
+Points, cards, closes, answer boards and captions are true of the screen in every walked row (e.g. the split-screen caption at steady 18, the roti sayAlt over its own board at stuck 30). Faults:
 
 - **A1. `skills[1].workedExample.yourStep.pictureBoard` and `pictureCaption`** (no child reaches it; any picture request at "ek group mein kitni pencil?" does). The picture is `shade-grid` 3 rows × 5, shade 3. The grid shades row by row, so the three coloured cells are cells 1 to 3 of row 1, and row 1 has 5 cells. The caption says "Pehli qatar ki teen pencil rang di: teeno group ko ek-ek mili." This is false under either reading. If rows are groups (the lesson's own rule: "har qatar ek group", "Har qatar ko ek plate samjho"), all three coloured pencils sit in one group. If columns are groups, there are five groups. Under the lesson's rule, 3 rows of 5 also draws the key (3 groups of 5). What it must do: draw the first round of dealing without drawing 3 × 5, with a caption that is true of it.
 - **B1. `skills[1].workedExample.board` and `yourStep.board`** (`shade-grid` 5 rows × 3; steady 68, 70). Read by the lesson's "qatar = group", the grid shows 5 groups of 3. That is the wrong method step 1 offers ("3-3 pencil ke group") and the own step's `wrongIfMis` (3). "15 pencil ke 3 barabar group banane hain" (steady 70) is said over five rows. Order 4.14 lists this row as K1. The fault is worse than an undrawn value: the board leans toward the wrong answer. What it must do: say which way the groups run (the 3 columns), or use a board whose rows are not read as groups.
@@ -13,7 +13,7 @@ Points, cards, closes, answer boards and captions are true of the screen in ever
 Method and words hold across the lesson: barabar tukde, neeche wala number, group, patti. Minor items (C): the s2 cooking hook "khaane wale tum do" speaks to one child as two; "kat-ti" in `skills[2].checks[1].simpler` will be read oddly; the frame "neeche wala number saare … ginta hai, bache … nahi" runs through s1 and s2.
 
 ## Pass 2
-I solved every card from its words and board, and every key is the one right answer. The accept lists hold only right answers. "galat" and "sahi nahi" are right for e2's yes/no. "pehla" and "3 group" are right for the s2 step. The short reasons are true of every accepted form, with one exception, B3:
+Every card solved: each key is the one right answer, each accept list holds only right answers. One short reason is not true of every accepted form:
 
 - **B3. `skills[2].explain[1].ask.whyShort`** (steady 86 to 88). The child says "4 wale pizza ka" (accepted). She says "Bilkul sahi. 4 wala kam tukdon mein kata, toh uska tukda bada." The card asks *which fraction*, and 1/4 is never said or drawn (the answer board's titles are "Pizza", "Pizza"). What it must do: the short reason names 1/4.
 
@@ -22,7 +22,7 @@ Verdicts, told answers and closes are true over their boards. Worked closes that
 - **B4.** Steady 96: "Toh poora jawab: 3 wali ke 2 tukdon par 6 wali ke 4 tukde aate hain." No reason is said: `skills[2].workedExample.why` shares its words with the step's `right` line and is dropped. Stuck 50: "Toh poora jawab: bache hue tukde barfi ka 2/5 hain." Again no reason: `skills[0].workedExample.why` is dropped after the told step. What it must do: a `why` in other words (for s3, e.g. "2 × 2 = 4").
 
 ## Pass 4
-I recomputed every number: 2×6, 3×8, 4×5, 3×5, 3×6, the 16/4 comparison against 7, 4×7 = 28, 3×9 = 27, 5×5 = 25, 2.5 fifths in a half, the 1/2 big piece of the unequal laddoo, pizza and cake, and the roti's 2/3. All correct.
+Every number and comparison recomputed (products, 16/4 against 7, 28, 27, 25, dhai, the unequal halves): all correct.
 
 ## Pass 5
 - **B5. Help that is the same thing again.** At steady 82, 84 and 86 the rule "zyada tukde → patla tukda" is said three turns running: the remediation `say`, the then-card close, then `skills[2].explain[1].ask.whyAlt` ("jo pizza zyada tukdon mein kata, uska har tukda patla"). At steady 48 to 50 the then-close ("do tukde barabar hon tabhi har ek aadha hota") repeats `skills[0].remediation[0].then.whyAlt` from the turn before. What it must do: the whyAlt sends the child to the board ("4 wale ka ek tukda aur 6 wale ka ek tukda aamne-saamne dekho"), not the rule a third time.
@@ -31,8 +31,8 @@ I recomputed every number: 2×6, 3×8, 4×5, 3×5, 3×6, the 16/4 comparison aga
 ## New hunts
 1. **Help wordings against the screen.** All of them are true of the screen the walk puts under them, except A1 and B2. A remediation's own `simpler` is drawn over its own board (stuck 32 pages: 0 → 25 → 163). Further items:
    - **B6. `skills[1].remediation[0].sayAlt`** (no board; unreached). It is said as help at the then-card after a "1/5", as s1's sayAlt is at stuck 30. Then "shuru ke 5 thailon mein se ek tha; bache 4" is heard straight before "1/5 hai ya 1/6?" and sounds like the child's wrong answer. Its opening ("neeche wala number 0 ho jaata, aur aisa kabhi nahi hota") rests on a rule the lesson never teaches.
-   - C: the e1 `pictureCaption` names two same-colour cells as two different children's. `skills[0].remediation[0].viewCaption` turns a rope into a circle (true of the view, odd).
-2. **The listed forms.** The Pinky close now names Pinky for a child who said "2/4" (steady 12, offtopic, steering): cured, and not noise. The method-word accepts ("saare tukde", "pehla") get a confirm that says the result ("Haan, 5: …", "Sahi: 15 pencil ke 3 barabar group…"). B3 is the reverse case: an accepted non-fraction answer whose fraction is never said.
+   - C: s2 e1 `pictureCaption` names two same-colour cells as two children's; s1 `remediation[0].viewCaption` makes a rope a circle.
+2. **The listed forms.** The Pinky close names Pinky (cured, not noise). Method-word accepts ("saare tukde", "pehla") get a confirm that says the result. B3 is the reverse case.
 3. **Changed sentences in the walk.**
    - Pinky `why`: said once per path and true of the answer board ("2/4" label).
    - c1 `hindi` (steady 106): true and Hindi.
