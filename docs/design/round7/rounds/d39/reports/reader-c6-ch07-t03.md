@@ -29,9 +29,7 @@ Regenerated files put back. Rows below are the walk's `director` indices.
 5. **C. `skills[1].explain[0].ask.answerBoard`** (steady 38, stuck 68, offtopic 44): "15/20" written on a 4-part strip. True as
    an amount, but every other answer board of this kind writes "a = b" ("4/7 = 8/14", "3/7 = 6/14"); "3/4 = 15/20" says the
    same without naming twentieths over quarters.
-6. C. s1 worked step 1 (steady 24): "dono pattiyan 4 barabar bade hisson mein mil jaati hain" over a board of the first strip
-   only. s3 own step (steady 74 to 76): the card's turn drops the step board's "14 ÷ 7, 49 ÷ 7" and goes back to the problem
-   board.
+6. C. s3 own step (steady 76): the card's turn drops the step board's "14 ÷ 7, 49 ÷ 7" for the problem board.
 
 Everything else is true of its held screen, including the picture turns (steady 18, stuck 18, offtopic 26) and the
 remediation wordings said at the 5/6 card over the remediation's own board (stuck 40, 42; steering 18, 22).
@@ -49,9 +47,8 @@ only count that joins both strips with whole coloured parts). Accept lists hold 
 of everything accepted.
 
 ## Pass 3: boards under after-answer sentences
-s3 verdicts still state values over their posing boards (`skills[2].explain[0..2].ask`, `checks[0]`, `remediation[0].then`
-have no `answerBoard`; 4.13, open). None is untrue. `skills[2].remediation[1].then` has an answer board but no
-`answerViewCaption` (checker F line): C.
+s3 verdicts still state values over their posing boards (five s3 cards have no `answerBoard`; 4.13, open). None is
+untrue.
 
 ## Pass 4: numbers
 Every comparison and number recomputed; no error.
@@ -99,9 +96,8 @@ kitne bane … phir rangeen") and the `hindi` ("kitne hisse … unmein se kitnon
 in steering 8. Give the `simpler` another handle. All other section 2 rows (pointAlt image, offtopic 26 and 58, stuck 62, the
 frames, the park line, "jodna", the s2 close): cured.
 
-Section 4: 4.1 worked close with the next card: 70 to 72 words (was 73 to 75), barely moved. 4.4, 4.7, 4.8, 4.12: hold. 4.5
-(wrap ack by kind): open, no script field exists for it yet. 4.11: as section 2, not cured. 4.13: two of seven cured (s2 e1,
-teach-back), five s3 cards open. 4.14 "15/20": cured into finding 5.
+Section 4: 4.1 worked close plus next card: 70 to 72 words (was 73 to 75), barely moved. 4.4, 4.7, 4.8, 4.12 hold. 4.5
+open (no script field yet). 4.11 as section 2. 4.13: two of seven cured, five s3 cards open.
 
 **Anything else that would stop it going live?** Not by the code: the checker passes in every mode, `check-run` gates are 0, and
 the SC2 predicate passes for every remediation. By ear, finding 1 is the order's own section 1 fault, heard by every child, and
