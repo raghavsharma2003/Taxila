@@ -63,7 +63,7 @@ close is said over its answer board. All comparisons and multiples recomputed: c
 
 1. **Help said more often.** I read every help wording reached in the four walks against its `held` screen: all are true, and
    the faults are the ones above. On the 135 that no child reaches, I agree with the author's check, except the pictures in
-   Pass 6. Three help turns end on "Ab tumhari baari, apna jawab bolo." / "Jo socha hai, woh bol do." with the question unsaid
+   Pass 6. Five help turns end on "Ab tumhari baari, apna jawab bolo." / "Jo socha hai, woh bol do." with the question unsaid
    (steering 22, stuck 38 and 74, offtopic 34 and 56). That is the walk's.
 2. **Whole answers and method words.** All three asked steps' confirms say their result. **B (old): s3 e4 accepts "aadha"
    (steady 95).** The close says "2/4 ko 1/8 ke gap mein badlo toh 4/8 banta hai, …", and nothing ties the child's "aadha" to
