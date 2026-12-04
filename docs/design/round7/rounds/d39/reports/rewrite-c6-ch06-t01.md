@@ -192,6 +192,106 @@ Driven e2-29, rows 20 to 30:
 - e2-29 29 child: 34 m
 - e2-29 30 (38): Haan, sahi hai. 34 m do aadhe chakkar hain, har ek 12 + 5; yahi 2 × (lambai + chaudai). Yeh square hai: chaaron bhujayein barabar, har ek 6 cm. 4 × bhuja se iska parimap kitna hai?
 
+## After the closing test set (R10, 016 C)
+
+Script commit 2dac0ac95. Results, each run here:
+- `CI=1 DATABASE_URL= TEST_DATABASE_URL= node --test tests/r7-learning-d10.test.mjs`: 4 pass, 0 fail (D10, /8 m, 9 m aur 14 m/ as written).
+- `tests/r8-learning-director27.test.mjs` (holds "016 C"): 8 pass, 0 fail.
+- The four tests of the author brief: 58 pass, 0 fail.
+- Checker plain, `--standard`, `--d36`, `--all`: exit 0. Walk exit 0; `check-run` exit 0, gated all 0.
+- The ten driven lessons (`--drive`): exit 0, longest driven turn 45 words.
+No key, accept list or board changed; no test edited.
+
+Measures (signs and "₹" counted): steady 52 turns, median 38, longest 45; stuck 41, 38, 45; offtopic 44, 38, 45; steering 26,
+39, 45. No turn over 45 on any child's path or driven path, so no turn had to pass 45 for its numbers. "<n> mein": 2 / 1 / 1 / 1;
+same clause: 0 on every path.
+
+R10 fixes (numbers spoken in the turn that asks), each with the words cut to keep 45:
+- s1 e1: card → "Is triangle ki bhujayein 4, 5 aur 6 cm hain; ungli wapas aane tak kul kitne cm chali?" (steady 2, 45 words; the
+  point lost "is triangle"; `hindi` carries 4, 5, 6; e1 `why` no longer recites 4 + 5 + 6, `whyAlt` shortened).
+- s1 e2: point → "Is hexagon ki chhah bhujayein hain, har bhuja barabar, par label sirf ek par hai: 5 cm." (steady 12).
+- s1 e3: card → "6 cm lambe, 4 cm chaude is rectangle par kitna dhaaga lagega?" (steady 14, 43); reask reworded; the view caption
+  no longer reads the four numbers; e3 `why` "20 cm sirf kinaara hai".
+- s1 `remediation[0].then`: card → "Khet PQRST ki bhujayein 8, 5, 7, 6 aur 3 m hain; iska parimap kitne metre hai?" (steady 4, 45).
+- s1 worked `problem` → "Maali ki 35 m baad kyari ke kinaare par lagegi; kyari ki bhujayein 8 m, 9 m aur 14 m hain." (steady 22,
+  43; step prompt "Kitni baad bachegi, isse pehle kya nikaalna hoga?").
+- s1 own step → "Toh maali ki 35 m baad mein se kitni bachegi?" (steady 24: 31 m in the confirm, 35 m in the question).
+- s2 e1: card → "10 m aur 6 m wale is rectangle ka ek poora chakkar kitne metre ka hua?" (it is said alone after the reply-point
+  turn and as the Hindi form, steady 36); `hindi` and reask carry 10 and 6.
+016 C: `skills[2].remediation[0].say` → "Socho, kone se saamne wale kone tak chalo: wahan tak aadha chakkar hai, ek lambai aur ek
+chaudai." (no board of its own: an imagined telling; steady 86).
+
+Every changed asking solved again: 4 + 5 + 6 = 15 cm; 6 × 5 = 30 cm; 2 × (6 + 4) = 20 cm; 8 + 5 + 7 + 6 + 3 = 29 m;
+8 + 9 + 14 = 31, 35 − 31 = 4 m; 2 × (10 + 6) = 32 m.
+
+Every asking of the lesson, and where the numbers its answer needs are said (from the script; on every walked and driven path the
+point and its card are one turn, or the card carries its numbers itself). Words, not digits, carry: s1 e2's six sides ("chhah"),
+s3's three rounds ("teen chakkar"), s2 e3's four sides ("4 × bhuja", "chaaron"); s1's own step hears 31 m in the confirm before it.
+Five cards carry no number of their own and lean on their point in the same turn: s1 e2, s2 e3, s3 e1, s3 e2, s3 e3. No walked or
+driven path splits them; if a side-topic reply split one from its point (the walk's reply-point turn), its card would be said
+without them: main to rule whether those cards take their numbers too.
+
+| Asking | Numbers said where (in the turn that asks) |
+|---|---|
+| s1 e1 (point + card) | card: 4, 5, 6; re-ask: 4, 5, 6 |
+| s1 e2 (point + card) | point/problem/told: 5; re-ask: 5 |
+| s1 e3 (point + card) | card: 6, 4; re-ask: 6, 4 |
+| s1 worked problem + step | point/problem/told: 35, 8, 9, 14 |
+| s1 own step (after the told step) | card: 35; re-ask: 8, 9, 14, 35 |
+| s1 c1 | card: 9, 6, 7, 4; re-ask: 9, 6, 7, 4 |
+| s1 c2 | card: 10, 4, 10, 4, 40; re-ask: 10, 4 |
+| s1 rem0 then-card | card: 8, 5, 7, 6, 3; re-ask: 8, 5, 7, 6, 3 |
+| s1 rem1 then-card | card: 14, 9, 150; re-ask: 14, 9, 150 |
+| s2 e1 (point + card) | point/problem/told: 10, 6; card: 10, 6; re-ask: 10, 6 |
+| s2 e2 (point + card) | card: 12, 5; re-ask: 12, 5 |
+| s2 e3 (point + card) | point/problem/told: 6; card: 4; re-ask: 6 |
+| s2 worked problem + step | point/problem/told: 24, 18; card: 24, 18 |
+| s2 own step (after the told step) | point/problem/told: 24, 18, 42; re-ask: 42 |
+| s2 c1 | card: 40, 25, 65; re-ask: 40, 25, 65 |
+| s2 c2 | card: 16, 9, 20, 6; re-ask: 16, 9, 20, 6 |
+| s2 c3 | card: 11; re-ask: 11 |
+| s2 rem0 then-card | card: 19, 8; re-ask: 19, 8 |
+| s2 rem1 then-card | card: 12, 3; re-ask: 12, 3 |
+| s3 e1 (point + card) | point/problem/told: 60; re-ask: 60 |
+| s3 e2 (point + card) | point/problem/told: 60, 20; re-ask: 60, 20 |
+| s3 e3 (point + card) | point/problem/told: 40, ₹10, 2; re-ask: 12, 8, 2, ₹10 |
+| s3 worked problem + step | point/problem/told: 50, 30 |
+| s3 own step (after the told step) | point/problem/told: 50, 30, 50, 30; re-ask: 50, 30 |
+| s3 c1 | card: 84; re-ask: 84 |
+| s3 c2 | card: 30, 20, ₹15; re-ask: ₹15, 30, 20 |
+| s3 c3 | card: 70, 20; re-ask: 70, 20 |
+| s3 rem0 then-card | card: 90, 28; re-ask: 28, 90 |
+| s3 rem1 then-card | card: 9, 6, ₹20, ₹1080; re-ask: 9, 6, ₹20 |
+| teach-back | card: 27, 9; re-ask: 27, 9 |
+
+The steady child, rows 2 to 26 as now heard:
+
+- steady 2 (45): Cricket ground ke kinaare-kinaare chalkar wahin lauto jahan se chale. Parimap ke liye ek kone se ungli har bhuja par chalao aur wapas usi kone par lao. Is triangle ki bhujayein 4, 5 aur 6 cm hain; ungli wapas aane tak kul kitne cm chali?
+- steady 3 child: 9 cm
+- steady 4 (45): 9 cm sahi nahi hai. Ise alag tareeke se dekhte hain. Is khet ke kone se ungli chalao: paanch bhujayein paar karke ungli usi kone par lautti hai. Khet PQRST ki bhujayein 8, 5, 7, 6 aur 3 m hain; iska parimap kitne metre hai?
+- steady 5 child: 26 m
+- steady 6 (43): Nahi, 26 m theek nahi. Tumhare jod mein ek bhuja chhoot gayi; P se chalkar woh bhuja dhoondo jo jod mein nahi aayi. 8 m, 5 m, 7 m, 6 m aur 3 m bhujaon wale khet PQRST ka parimap kitne metre hai?
+- steady 7 child: pata nahi
+- steady 8 (21): Pehle PQ, QR aur RS jodo, phir ST aur TP alag se jodo; aakhir mein dono jod milao. Ab tum batao.
+- steady 9 child: untees metre
+- steady 10 (38): Bilkul sahi: P se chalkar wapas P tak ka poora kinaara 29 m ka hai. Ab wapas usi sawaal par chalte hain. Is triangle ki bhujayein 4 cm, 5 cm aur 6 cm hain; iska parimap kitna hai?
+- steady 11 child: fifteen
+- steady 12 (39): Haan, bilkul theek, kyunki 15 cm mein teeno bhujayein judi hain; yahi poora chakkar parimap hai. Is hexagon ki chhah bhujayein hain, har bhuja barabar, par label sirf ek par hai: 5 cm. Poore hexagon ka parimap kitna hua?
+- steady 13 child: thirty centimetres
+- steady 14 (43): Sahi jawab. Bina label wali paanch bhujayein bhi aati hain, 6 × 5 = 30 cm. Is rectangle ke andar ki jagah area hai; dhaaga sirf uske kinaare par lapetna hai. 6 cm lambe, 4 cm chaude is rectangle par kitna dhaaga lagega?
+- steady 15 child: 24 cm
+- steady 16 (45): 24 cm sahi nahi hai. Ek doosri tarah se samajhte hain. Kinaare par ungli chalao, chaar bhujayein milengi; guna toh andar ke chhote square ginta hai. 14 cm lambe, 9 cm chaude sticker ke kinaare par ribbon lagana hai; 150 cm mein se kitna bachega?
+- steady 17 child: picture dikhao
+- steady 18 (36): Sticker ka kinaara ek seedhi line mein khul gaya hai; ribbon isi line ke barabar lagega. 14 cm lambe, 9 cm chaude sticker ke kinaare par lagane ke baad 150 cm ribbon mein se kitna bachega?
+- steady 19 child: 104 cm hai na
+- steady 20 (41): Bilkul sahi: kinaare par 46 cm lagega, toh 150 − 46 = 104 cm bachega. Chalo, pichhle sawaal par lautte hain. Jis rectangle ki lambai 6 cm aur chaudai 4 cm hai, uske kinaare par ek chakkar dhaaga kitna lamba hoga?
+- steady 21 child: 20 centimetres
+- steady 22 (43): Haan, bilkul theek, kyunki 20 cm sirf kinaara hai. Agla sawaal hum milkar karenge. Maali ki 35 m baad kyari ke kinaare par lagegi; kyari ki bhujayein 8 m, 9 m aur 14 m hain. Kitni baad bachegi, isse pehle kya nikaalna hoga?
+- steady 23 child: 31 metre
+- steady 24 (37): Haan, kyari ka parimap chahiye, teeno bhujaon ka jod: 8 + 9 + 14 = 31 m. Yeh parimap ab maali ki baad mein se ghatana hai. Toh maali ki 35 m baad mein se kitni bachegi?
+- steady 25 child: four metres
+- steady 26 (43): Sahi jawab. Kyari ne 31 m baad le li. Toh poora jawab: maali ke paas 4 m baad bachegi. Ab agla sawaal tumhare liye. 9 m, 6 m, 7 m aur 4 m bhujaon wale park ka ek chakkar kitne metre ka hai?
+
 ## Appendix: steady child, skill 1, before | after (rows 2 to 32; words in brackets)
 
 | Row | Before (HEAD b3092a6ca) | After |
