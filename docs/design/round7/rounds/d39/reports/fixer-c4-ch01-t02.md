@@ -28,3 +28,17 @@ Walk `--staged` (`dry2`). Rows are from that walk.
 - Stuck 30 to 32: the remediation's wordings are said over the door board.
 - K1 (4.14) is left.
 - R1: the `wrap.ack` forms comply as they are. A reply that hears "mushkil" needs forms by kind.
+
+## Second pass (reread-c4-ch01-t02.md; R8 holds: step 1 keeps no picture)
+Walk `dry3`.
+
+| # | old → new | rows |
+|---|---|---|
+| B1 | window "ek kinaara bilkul khada… isliye right angle" → "Ek postcard ka kona square ke kone par rakh kar socho: woh kone mein poora baith jaata hai, koi khaali jagah nahi bachti…" (a fit test; it does not depend on which way the corner faces) | stuck 12, steering 6 |
+| B2 | "frame hila nahi, toh…" → "Square photo frame deewar par tircha latak gaya. Poora frame ek saath ghooma, toh kone bhi saath ghoome, par na zyada khule na kam: ab bhi right angle." Board label "sir jhuka kar" → "tircha latka"; viewCaption and `move` rewritten. This also cures the C: the glue sayAlt is now said over a turned square | steady 22, stuck 22 and 30, offtopic 30 |
+| B3 | Teach-back re-authored: a big square chaadar lies slanting on the floor and a small square rumaal's corner is laid on its corner: "bilkul fit hoga, kona khaali bachega, ya rumaal bahar niklega?" The prompt names neither lure's reason. Key "bilkul fit" (solved cold: both are squares; neither the tilt nor the long sides change a corner). "Kona khaali" is the arm-length lure (`wrongIfMis`, with a `whyAlt` marked as help). "Bahar niklega" is the tilt lure (`wrongAnswers`, with its own reason). `why`, `simpler`, `reask`, `did` and accept list are rewritten. Boards: chaadar / tirchi bichhi; the answerBoard is chaadar / rumaal fit, with the turned tester standing in for the rumaal | steady 100 to 104 |
+| B4 | "aur teeno alag lambai ke hain" → "Ab Meena ki shape mein centre se kinaare tak teen alag jagah teer kheenche hain." (only what is drawn; no `uneven` name seed gives three lengths that plainly differ) | not reached |
+
+**C fixed:** "6 cm right angle se zyada, 12 cm kam" → "6 cm wala right angle se zyada; doosra kam" (9 words; offtopic 64, steady 60, steering 56). The hand fan → "Rasoi ka chimta…". "Ek jitna kholo" → "ek jaisa V bana kar kholo". **C left:** the egg's "3 cm / 2 cm", because `oval` refuses fewer than two numeric radii (`oval_radii`).
+
+**Checks:** plain, `--standard` and `--d36` pass, unchanged except info lines. `--all` exits 0. The walk and `check-run` exit 0 with every gated predicate 0 (pending as in the first pass). Test pin unchanged: `r8-picture-turn.test.mjs:381` (tester view 10 → 11, "shape@1 → none" 9 → 8). The teach-back still has 2 boards, both shape@1. **Commit:** a0aa15dc0 (script).
