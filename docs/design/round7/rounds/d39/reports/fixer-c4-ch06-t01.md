@@ -40,3 +40,21 @@ All six A/B findings are fixed and none is left. Rows are from my `--staged` wal
 - stuck 24 / steering 30: the help ends "Apna jawab bolo, jaisa bhi lage." and the question is never said. Writing the question into the `simpler` would make offtopic 24 say it twice.
 - steady 100: the first wrap turn picks its form by seed. To hear "mushkil" by name, the walk needs forms by kind.
 - offtopic 36: ownStepWorkedHelp, followed by a bare "Toh tehni kitni lambi hai?".
+
+## Second pass (second reader's B1, B2, C1, C3; RULINGS R9)
+| Finding | Old → new (walk row) |
+|---|---|
+| B1 room reason (R9) | "kamre mein Papa ke 2 se 12 lambe kadam aate hain, zyaadatar 3 se 6; …" → "ek lamba kadam lagbhag ek metre, toh jitne kadam, lagbhag utne metre; chhota kamra bhi 3 se 6 kadam ka hota hai" (steady 94). Tried by hand after "lagbhag 10 metre", "3 metre", "12 metre": true each time, no range read out, no upper bound, no correction; fits the told key too. |
+| B2 the cut 40 cm | "kati (hui) rassi" → "kaati gayi lambai" (the length cut off), in problemAlt, givens, step 1's Hindi form, `told`, the caption and the 3 board titles (`board`, both `resultBoard`s: "Kaati gayi lambai"). "piece" was tried first; the checker refuses English in a Hindi form. Board under steady 58-60: "Rassi 3 metre" beside "Kaati gayi lambai 40 cm". |
+| C1 s1 e3 `simpler` | "Socho, pencil 0 ke nishaan…" → "Socho, poore scale par pencil 0 ke nishaan…" (stuck 24, steering 30, offtopic 24) |
+| C3 `wrap.covered` | "Phir dekha ki ungli aur lambe kadam se andaaza kaise lagate hain." → "Phir dekha ki ungli lagbhag ek centimetre hai, aur lamba kadam lagbhag ek metre." (steady 100) |
+
+C2 left (unreached lines), C4 the walk's (goodbye forms by kind, already under "For the walk order").
+
+Checks after the second pass:
+- Checker (staged prefix) plain, `--standard` and `--d36` all exit 0; the output is as after the first pass except the P line, which now lists "3", "6".
+- `--all` exits 0.
+- Walk exits 0; check-run exits 0 with every gated predicate 0; pending counts unchanged.
+- The board-ref loops on the staged file are unchanged: SC2 4/4, director5 13/13, 0 misses.
+
+Commit: 34c769750 (script), plus this section.
