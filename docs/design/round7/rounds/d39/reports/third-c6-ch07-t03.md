@@ -28,8 +28,6 @@ At stuck 8 and steering 8 it is fine: it is true of the uncut bar, it leaves 4 �
 
 **s3 `rem[1]` board** (8 parts with 2 coloured, 4 parts with 1 coloured; unreached): its say, simpler, sayAlt and viewCaption are each true of it, and it draws no key. The cards that route to it are e2 (9/12 vs 12/16), chk1 (14/35 vs 9/21) and its then-card (6/8 vs 15/20), and 2/8 = 1/4 answers none of them. Lookup is per skill (`compile.js:248`).
 
-The worked close (steady 26, stuck 52) is said whole, with its reason.
-
 ## Second reader's rows
 
 | Row | Verdict | Walk row |
@@ -43,6 +41,6 @@ The worked close (steady 26, stuck 52) is said whole, with its reason.
 ## For the walk order
 Help ending "Ab tum batao…" or "Jo bhi socha hai…" with the question unsaid (steady 8, stuck 38, steering 22).
 
-Would anything stop it going live: no. There is no A.
+Would anything stop it going live: no (no A).
 
 **Ready for a judged run: no.** B1 and B2.
