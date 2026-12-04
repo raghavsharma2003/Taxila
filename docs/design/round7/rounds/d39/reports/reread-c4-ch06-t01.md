@@ -1,13 +1,13 @@
 # Second read: c4-maths-ch06-t01 (staged, to go live), round d39
 
-Fixer commit 322137b4b, read against my own `--staged` walk. check-run exits 0 and every gated predicate is 0. Pending counts match the cold reader's. The checker (staged prefix) passes plain, `--standard` and `--d36`, and `--all` exits 0. No live test pins the old words.
+Fixer commit 322137b4b, read against my own `--staged` walk. check-run exits 0 and every gated predicate is 0. The checker (staged prefix) passes plain, `--standard` and `--d36`, and `--all` exits 0. No live test pins the old words.
 
 ## B
 - **B1, room card (s3 c3), steady 94, after "lagbhag 10 metre":** "Bilkul sahi: kamre mein Papa ke 2 se 12 lambe kadam aate hain, zyaadatar 3 se 6; jitne kadam, lagbhag utne metre."
   - **Truth:** it is true after 10, after 3 and after 12.
   - **Why it is still B:** "2 se 12" is the accept list's range, read out as a fact about rooms. After "10" (and more so after "12"), "zyaadatar 3 se 6" says her room is unusual, right after "Bilkul sahi".
   - **What it must do:** say why her count works: one stride is about a metre. Name 3 to 6 as a usual small room, with no upper bound.
-  - **The checker's demand:** it needs 3 and 6 named. Dropping them fails with "S …checks[2].why: names its value 3, 6". A scratch form with no bound passes all three modes.
+  - **The checker's demand:** it needs 3 and 6 named. Dropping them fails with "S …checks[2].why: names its value 3, 6". A form with no upper bound passes.
 - **B2, "kati rassi" (s2 worked example):** seen on the board titles at steady 58 and 60 and offtopic 74. It is also spoken in `told` and `ask.hindi`, which no child reaches.
   - "Kati rassi" first means the rope that was cut (as in "kati patang"), which is the 3 m rope: the very thing asked about ("bachi rassi").
   - "Rassi 3 metre" beside "Kati rassi 40 cm" reads as two ropes.
@@ -24,8 +24,6 @@ Fixer commit 322137b4b, read against my own `--staged` walk. check-run exits 0 a
   - "theek tha", "haan" and "bore ho gaya" each fit all three forms.
   - "maza aaya" fits only "…shukriya.", so it is said twice when the seed picked it in turn one.
   - "thoda mushkil tha" fits forms 1 and 2. Both carry "theek hai", so she can say it in both turns.
-  - None grades, praises or promises.
-- **C5, `skills[2].covered`:** "…dekha, aur har cheez ki sahi unit": "dekha" does not agree with "unit" (feminine). It is said only when a skill is skipped.
 
 ## First reader's rows
 | Row | Now |
