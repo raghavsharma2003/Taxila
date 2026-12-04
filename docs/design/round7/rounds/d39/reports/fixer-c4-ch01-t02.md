@@ -42,3 +42,22 @@ Walk `dry3`.
 **C fixed:** "6 cm right angle se zyada, 12 cm kam" → "6 cm wala right angle se zyada; doosra kam" (9 words; offtopic 64, steady 60, steering 56). The hand fan → "Rasoi ka chimta…". "Ek jitna kholo" → "ek jaisa V bana kar kholo". **C left:** the egg's "3 cm / 2 cm", because `oval` refuses fewer than two numeric radii (`oval_radii`).
 
 **Checks:** plain, `--standard` and `--d36` pass, unchanged except info lines. `--all` exits 0. The walk and `check-run` exit 0 with every gated predicate 0 (pending as in the first pass). Test pin unchanged: `r8-picture-turn.test.mjs:381` (tester view 10 → 11, "shape@1 → none" 9 → 8). The teach-back still has 2 boards, both shape@1. **Commit:** a0aa15dc0 (script).
+
+## Third pass (third-c4-ch01-t02.md)
+Walk `dry4`; driven: `drv/tb.json` (tbBahar, tbKhaali, tbFit, chimta3), the third reader's paths.
+
+| # | old → new | rows |
+|---|---|---|
+| B1 | prompt "Ek chhote square rumaal ka kona uske kone par rakho. Rumaal ka kona bilkul fit hoga, …?" → "Badi square chaadar zameen par tirchi bichhi hai. Chhote square rumaal ka kona uske kone par rakho, ek kinaara chaadar ke kinaare ke saath. Rumaal bilkul fit hoga, kona khaali bachega, ya rumaal bahar niklega?" The laying is said the way the tester is laid: corner on corner, one edge along an edge. The prompt does not say "ghuma kar" and does not say it fits. reask → "Rumaal ka kona tirchi chaadar ke kone par, ek kinaara uske kinaare ke saath: bilkul fit, kona khaali, ya rumaal bahar?" The `simpler` is cut to 17 words: with the longer prompt, the help turn at a second miss came out empty (driven tbKhaali: "Abhi yeh sahi nahi hai. Yahan tak theek hai?", then a T5 throw on "pata nahi"). | steady 100 to 104; dr tbKhaali 54 to 60, tbBahar 54 to 58, tbFit 56 |
+
+**Solved again, cold:**
+- **Key:** with one edge laid along the sheet's edge and both corners right angles, the rumaal's other edge falls on the sheet's other edge, so "bilkul fit" is the one right answer.
+- **"kona khaali" is still a real mistake:** it believes the big sheet's corner is more open. It hears its own `whyAlt` (dr tbKhaali 56).
+- **"bahar niklega" is still a real mistake:** it believes the slanting corner is narrower, as at the kite. Its own reason is not said, because the walk keeps no named answer at the closing question (dr tbBahar 56 hears the `simpler`). That is the walk's.
+- Laid this way, Sonu's straight-tester reasoning no longer applies.
+
+**C:** the answerBoard's label "rumaal fit" → "kone mein rumaal" (steady 104). The s2 e3 `simpler` (the checker requires one) chimta → "Angle ko ghumaav samjho: darwaza apne kabze par jitna ghoomta hai, kabze ke paas deewar aur darwaze ke beech utna hi angle banta hai." This is an angle as an amount of turn, not "thoda… chhota, zyada… bada" (dr chimta3 30). A clock-hands version was refused by the checker (numbers not in the card). The egg's labels are left (`oval_radii`).
+
+**Checks:** plain, `--standard` and `--d36` give the same output as the second pass. `--all` exits 0. The walk and `check-run` exit 0, gated 0. The test pin is unchanged (`r8-picture-turn.test.mjs:381`). Boards: only the teach-back answerBoard's label changed. **Commit:** 524c6ffd9 (script).
+
+**For the walk order:** dr tbBahar 56: no named reason at the closing question. dr tbKhaali 58: "Ab tum batao." with the question unsaid. A long closing question can empty the second-miss help turn and then throw T5 on a give-up (seen before this pass's cut).
