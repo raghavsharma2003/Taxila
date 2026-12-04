@@ -11,10 +11,9 @@ I computed the second view of all 78 boards with the walk's own `viewBoardOf` an
 `answerViewCaption` and `pictureCaption` against it. All are true of what they draw: bars become a line with the right gaps
 and marks, `wholes` become circles, a line becomes a strip. Two `noView` cards (s1 c2, s1 yourStep) draw their
 `pictureBoard`, and both captions are true. In the four walks every pointing sentence has its board up when it is said.
-That covers each point, each remediation `say` over its own board (all five speak their own drawing), each close over its
-answer board, the split screens (stuck 18, steering 16) and the picture turns (steady 18, steering 14, offtopic 26). The
-remediation wordings at follow-up cards (stuck 42, 44) are said over the remediation's own board, which comes back under
-them, so they are true.
+That covers each point, each remediation `say` over its own board (all five speak their drawing), each close, the split
+screens (stuck 18, steering 16) and the picture turns (steady 18, steering 14, offtopic 26). At follow-up cards (stuck 42,
+44) the remediation's own board comes back under its wordings, so they are true.
 
 - C: `s1.explain[2].viewCaption`, "pehle aadhe hisson mein rang". Say "pehle 4 hisson mein rang".
 
@@ -30,8 +29,7 @@ them, so they are true.
 
 ## Pass 2 and Pass 4: cards, keys, numbers
 
-I solved every card and re-computed every comparison, multiplier and named wrong answer. All are right, including
-7/8 = 3+4 over 4+4, 10/12 = 1+9 over 3+9, 5/6 = 2+3 over 3+3, 4/7 > 1/2 > 2/5, and 3/9 = 4/12 = 1/3 ≠ 5/12.
+I solved every card and re-computed every comparison, multiplier and named wrong answer. All are right.
 
 - **B.** `s3.remediation[1].then`: 2/5 = ?/10, key 10. The lesson has already said this with the same numbers:
   `s2.explain[1].point` gives "Is patti mein rang 4/10 hai, aur yahi 2/5 bhi hai" (steady 32). At steady 82 to 83 the child
@@ -73,8 +71,6 @@ I solved every card and re-computed every comparison, multiplier and named wrong
    caption is true of the board the walk puts under it (Pass 6). The repeats are listed under Pass 5.
    - C: `s2.explain[0].ask.hindi` says "Jo 2 hisse rangin hain" straight after "Doosri patti". This can be heard as the
      second strip's parts, and that strip has none coloured. Say "pehli patti ke 2 rangin hisse".
-   - C: `s2.explain[2].ask` has no `hindi`. At steady 36 a request for Hindi gets "seedhe shabdon" (the walk's joint)
-     and then the `simpler`.
 2. **Whole answers, method-word steps, reasons said alone.**
    - The confirms of the method-word steps (s2 and s3 `steps[0]`) say the multiplier, and the told step that follows says
      the top number. They hold.
