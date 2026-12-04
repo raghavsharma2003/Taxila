@@ -56,3 +56,17 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   only ever on the old machine's disk. The owner must enter them in that environment's settings (names:
   `docs/handoff/ENV-KEYS.md`); a resumed session then sees them and `node scripts/handoff/write-env-local.mjs` writes
   `.env.local`. Until then: no paid run, no deploy, no release. Told the owner on 2026-12-04.
+- 2026-12-04 07:40 UTC: `register/DIGEST.md` in (the judges' own words; 131 quotations checked). Main wrote
+  `register/WHAT-A-4-SOUNDS-LIKE.md`: she asks before she tells; two things a turn at most; the reason starts from the
+  child's answer; help is something else to do. The lesson to rewrite whole: c6-maths-ch06-t01 (brief `BRIEF-rewrite.md`).
+- 2026-12-04 07:50 UTC: eight of nine authors reported (reports and changes lists in this folder), each with the checker
+  and its topic's offline walk clean; c6-maths-ch07-t03's author still at work. One author stalled once on a permission
+  prompt (an empty shell variable had put three files in `/`; main moved them and resumed it). Known and left for the
+  closing builder: `tests/r8-picture-turn.test.mjs` pins the count of `measured@1` boards (now 22/23, from
+  c6-maths-ch06-t01's new own-step board); `tests/r8-d37-054d.test.mjs:88` pins a return that c6-maths-ch07-t01's new
+  back-to form changes.
+  Launched: the whole rewrite of c6-maths-ch06-t01 (ad0b98d86b660622a, opus/high) and seven cold readers (opus/high):
+  c4-maths-ch05-t01 a85bb2170463002ff; c4-maths-ch01-t02 a8015f5853da8eafb; c4-maths-ch06-t01 a9650c6efa53a9b57;
+  c5-maths-ch02-t01 a4013a1189d2e908a; c5-maths-ch02-t02 a481be3e0f4d0b7e9; c5-maths-ch02-t03 a9b2b0866254946fd;
+  c6-maths-ch07-t01 a379bd490480a6f75. Still to launch: readers for c6-maths-ch07-t03 (when its author is done) and for
+  c6-maths-ch06-t01 (when its rewrite is done). Then a fixer per script (`BRIEF-fixer.md`) for every A and B.
