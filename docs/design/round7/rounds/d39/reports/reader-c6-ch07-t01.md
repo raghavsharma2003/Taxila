@@ -7,7 +7,7 @@ Offline walk, four children: exit 0, every gated predicate 0. Pending: `pointNoF
 
 - **A (not walked, but a child can reach it).** `skills[1].explain[1].viewCaption` says "Yahan dono pattiyan 0 se 1 ki do lines ban gayi hain: ek par 1/2 ka nishaan, doosri par 1/4 ka." The second view of fraction-bars with two named denominators is `fraction-line@1` with `dens [2,4]` (board-first.js `altCall`). That draws ONE line: halves ticked above it, quarters below it (templates.js `fractionLine2`). "do lines" and "ek par … doosri par" are both false. It is said when a picture is asked for at this point's check-in, and stuck 60 shows that check-in. `skills[1].workedExample.viewCaption` says the same thing over the 1/3 and 1/6 line. Both must say one line, with 1/2 (or 1/3) above it and 1/4 (or 1/6) below.
 - **B, steady 12 and steering 26.** The child says "middle wala". She answers: "Haan, bilkul theek: patti ke teen barabar hisse 5-5 cm ke hote." This is said over an answer board whose new strip is three EQUAL 5 cm parts, not the 7, 5, 3 strip. Nothing spoken or drawn says the middle piece is the 5 cm one. The reason said alone never names what was asked about (hunt 2). The close has to tie 5 cm to the piece the child named, for example by drawing the 7/5/3 strip with its 5 cm piece shaded, or by having the short reason say "5 cm wala hissa".
-- **C.** `skills[0].explain[1].viewCaption` ("pattiyan ek ke neeche ek") describes the strips. This board's second view is circles side by side. I could find no path to it (the card's own picture comes first), but it is untrue. At s3 e1 (steady 62) the point says "3 roti … Har roti ke 4 barabar hisse karo" over three strips.
+- **C.** `skills[0].explain[1].viewCaption` ("pattiyan ek ke neeche ek") describes strips, but this board's second view is circles; I found no path to it. At steady 62 the point says "3 roti" over three strips.
 - Every other walked sentence is true of its held page, including the remediation `say`s, the drawn `pictureCaption`s and the `viewCaption`s I checked against `altCall`.
 
 ## Pass 1: the lesson's own method
@@ -16,7 +16,7 @@ Offline walk, four children: exit 0, every gated predicate 0. Pending: `pointNoF
 - Sharers are called dost, log and bachche from one card to the next (C).
 
 ## Pass 2: each board against its card
-Keys and accept lists are right. Two help wordings invite answers that the accept lists refuse; see the new hunts.
+Keys and accept lists are right; two help wordings invite answers the lists refuse (new hunts).
 
 ## Pass 3: each board under every sentence said while it is up
 s1 e3 is K1 again: "P ka 1/4 5 cm, Q ka sirf 3 cm" (steady 14) over a P/Q board that has no answer board. The order leaves this (4.13).
@@ -43,8 +43,6 @@ Every key, reason and wrong-answer reason works out again. The unequal bar is dr
    - **B, stuck 53→54.** The point's other wording carries the card's question, so it is asked twice in a row. The first time it is about pizzas that are not drawn: "Ab gino: 3 doston wale ek hisse ki jagah mein 6 doston wale kitne hisse aate hain. Doosri patti ke kitne 1/6 hisse…" This is `skills[1].explain[0].pointAlt`, not changed this round, and is now heard at check-ins.
    - Every other changed sentence heard in the walk is said once and is true of its screen.
 4. Staged-only; does not apply.
-
-Walk faults (section 5, not cured in the script): "Nahi, kuch aur hai" to "33 ko 6 se bhaag" (stuck 32, offtopic 16).
 
 ## Order 026 rows for this topic
 
