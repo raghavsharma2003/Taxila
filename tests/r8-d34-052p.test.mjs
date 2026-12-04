@@ -31,7 +31,9 @@ test("A5: c6-ch06 s2 e2 with the old short reason and point is an error, with it
   s2.explain.find((b) => b.id === "e2").point = OLD_E2_POINT;
   const e = vpcErrors(old);
   assert.equal(e.length, 1, e.join("\n"));
-  assert.match(e[0], /^c6-maths-ch06-t01-s2\/e2: .*short reason 12 \+ lead-in 1 \+ point 46 \+ card 12 = 74 words .*> 70/);
+  // (d39 close, re-pinned: c6-ch06-t01 rewritten for register; e1's own why is now 8 words, shorter than the old short reason, so the walk
+  // says it, and e2's card is now 18 words: was "short reason 12 + lead-in 1 + point 46 + card 12 = 74". The old point still errs)
+  assert.match(e[0], /^c6-maths-ch06-t01-s2\/e2: .*full reason 8 \+ lead-in 1 \+ point 46 \+ card 18 = 76 words .*> 70/);
   const t = vpcTurns(today).find((p) => p.at === "c6-maths-ch06-t01-s2/e2");
   assert.ok(t.total <= VPC_MAX, String(t.total));
 });

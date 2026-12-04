@@ -108,12 +108,12 @@ const PIN = {
   // c5-t02 P 2 → 3 (s1 c3's reason now places 1/5 before the 1/3 mark, a value its board does not draw); c5-t03 P 2 → 3 (the fixer
   // removed s3 remediation[1].then's answerBoard, so its reason's "4/14" is a P line); c6-ch06-t01 rewritten for register: first turn
   // 60 → 44, P 16 → 15 (s2 c1.why no longer states 65; s3 remediation[1].then states 20 and 2 beside 600, one line as before). P is
-  // never an error)
+  // never an error. Second pass, after 2dac0ac95 (R10: the first card says the triangle's 4, 5 and 6 cm again): first turn 44 → 51)
   "c4-maths-ch05-t01": [0, 0, 59, 7],
   "c5-maths-ch02-t01": [0, 0, 60, 4],
   "c5-maths-ch02-t02": [0, 0, 60, 3],
   "c5-maths-ch02-t03": [0, 0, 60, 3],
-  "c6-maths-ch06-t01": [0, 0, 44, 15],
+  "c6-maths-ch06-t01": [0, 0, 51, 15],
   "c6-maths-ch07-t01": [0, 0, 60, 15],
   "c4-maths-ch01-t02": [0, 0, 58, 4],
   "c4-maths-ch06-t01": [0, 0, 60, 11],
