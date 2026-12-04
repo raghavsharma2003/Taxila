@@ -1,6 +1,6 @@
 # Third read, round d39: c6-maths-ch07-t03 (staged)
 
-Diff `b49c1dafe..c242c6bf4`. Checker (all three modes, staged): exit 0. Walk `--staged`: `check-run` exit 0, gated 0. Files put back.
+Diff `b49c1dafe..c242c6bf4`. Checker (all three modes, staged): exit 0. Walk `--staged`: `check-run` exit 0, gated 0. An uncommitted edit of this script appeared after my read. It is not mine and I did not hear it.
 
 ## Findings
 
@@ -26,7 +26,7 @@ At stuck 8 and steering 8 it is fine: it is true of the uncut bar, it leaves 4 Ã
 
 **C4.** The join (steady 4) uses e2's strips without numbers. e2's "Ulta bhi hota hai" (steady 12) is still half-told.
 
-**s3 `rem[1]` board** (8 parts with 2 coloured, 4 parts with 1 coloured; unreached): its say, simpler, sayAlt and viewCaption are each true of it, and it draws no key. The cards that route to it are e2 (9/12 vs 12/16), chk1 (14/35 vs 9/21) and its then-card (6/8 vs 15/20), and 2/8 = 1/4 answers none of them. Lookup is per skill (`compile.js:248`).
+**s3 `rem[1]` board** (8 parts with 2 coloured, 4 parts with 1 coloured; unreached): its say, simpler, sayAlt and viewCaption are each true of it, and it draws no key. 2/8 = 1/4 answers none of the cards that route to it: e2 (9/12 vs 12/16), chk1 (14/35 vs 9/21) and its then-card (6/8 vs 15/20).
 
 ## Second reader's rows
 
