@@ -48,3 +48,20 @@ C1 and C4 left. Board changed: `s3.remediation[1].then.answerBoard` removed (`wh
 Checks: plain, `--standard`, `--d36` exit 0; `--all` 0. Walk 0. check-run 0, with the same pending counts. Tests: the same 2 failures (c4/c6), none from this script.
 
 Commits: e2aec790f (script), plus this report section.
+
+## Third pass (after the third read)
+
+| Finding | Old → new | Heard |
+|---|---|---|
+| A1 `skills[1].explain[2].ask.simpler` | "Is line ko 0 se 1 tak chaar barabar hisson mein baanto, aur 0 se do hisse aage chalo. Jahan pahuncho, woh mark 0 se ginkar dhoondo." → "Socho, chaar hisson wali ek patti, jiske do hisson mein rang hai, is line ke neeche 0 se 1 tak bichhi hai. Rang jahan khatam hota hai, line par uske theek upar wala mark dhoondo." | steady 36, steering 56 |
+| C1 `skills[2].remediation[0].then.simpler` | "…neeche baarah banta hai, par upar paanch nahi…" → "…neeche baarah banta hai aur upar chaar, paanch nahi; toh 5/12 barabar nahi…" | not reached |
+
+A1:
+- The help is the lesson's own strip (2/4 as four parts with two coloured), pictured along the line held: 0 to 1 in six gaps, with 1/3 at tick 2.
+- The last step, the mark above the colour's end (tick 3), is hers.
+- It has no "aadha" and no "beech", is not the `whyAlt`, does not count gaps, and ends on finding the mark.
+- At steady 36 the re-ask follows with "0 se ginkar" said once. At steering 56 it follows her third "2"; nothing in it now points to mark 2.
+
+No board changed. Checks: plain, `--standard`, `--d36` and `--all` exit 0; walk 0; check-run 0, every gated predicate 0, same pending counts. Tests: the same 2 failures (r8-picture-turn 22, 34; c4/c6 counts).
+
+Commits: a606f9a07 (script), plus this section.
