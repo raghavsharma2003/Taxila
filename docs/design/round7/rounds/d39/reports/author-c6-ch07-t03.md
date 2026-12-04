@@ -11,16 +11,12 @@ Full old → new list: `docs/design/round7/rounds/d39/changes/c6-ch07-t03.md`.
 | s1 `remediation[0].simpler` → "Rangeen hisse bhi patti ke hi hisse hain. Jab har hissa kata, toh rangeen hisse bhi kate." | s1a; now said (stuck 42, steering 22) |
 
 ## Part 2
-- The told returns now keep what the child told (`asideReturn[1]`, `[2]`; `[2]` opens on a back-to word).
-- stuck 72's simpler now names 14 and 35 itself.
-- The Hindi form no longer repeats the hint.
-- `pointAlt` uses a chocolate instead of the strip.
-- The offtopic 26 caption no longer recites the givens.
-- The offtopic 58 and stuck 62 `whyAlt` lines are rewritten.
-- The frames "Kaatne par" and "Tumhari baari:" are gone.
-- The park line no longer says "kaam", and `afterAside[0]` is rewritten.
-- "jud" for joining parts is now "mil".
-- s2's worked reason is rewritten. Two longer versions were dropped by the walk; the one kept is said.
+- Told returns keep what the child told (`asideReturn[1]`, `[2]`).
+- stuck 72's simpler names 14 and 35 itself.
+- The Hindi form no longer repeats the hint; `pointAlt` uses a chocolate.
+- Rewritten: offtopic 26 caption, the offtopic 58 and stuck 62 `whyAlt`, the park line, `afterAside[0]`.
+- Gone: the frames "Kaatne par" and "Tumhari baari:"; "jud" for joining parts (now "mil").
+- s2's worked reason is rewritten; the walk dropped two longer versions, and this one is said.
 
 ## Part 3
 - s2 e1 has an answer board (the 3/4 strip labelled 15/20).
@@ -36,15 +32,14 @@ Full old → new list: `docs/design/round7/rounds/d39/changes/c6-ch07-t03.md`.
 Re-solved: s1 c1 (6). The s3 remediation card (8/11) and the teachback (7/9) keep their keys.
 
 ## Live-only rules
-I copied nothing into `data/lesson-scripts`. In my scratch folder I made two folders of symlinks: one with the six live scripts plus this staged script, one with the six alone. I ran the 40 tests that read `data/lesson-scripts` from the working folder against each.
+Nothing copied into `data/lesson-scripts`. I ran the 40 tests that read that folder against two symlink folders in my scratch folder: the six live scripts with this one, and without it.
 - Before the fix, SC2 refused this script.
 - After it: 560 pass and 2 fail. The same 2 fail without this script: `tests/r8-d37-054c.test.mjs:482` (pins c5-maths-ch02-t02's words) and `tests/r8-picture-turn.test.mjs` P6 (the `measured@1` count).
 - Could not be checked without moving the file: code that finds the live folder by its own module path, and `tests/r7-dry-matrix.test.mjs`.
 
 ## Gates
-- Checker plain, `--standard` and `--d36`: ok. `--all`: exit 0.
-- Offline walk: exit 0, every gated predicate 0.
-- Done-means tests: 57 pass, 1 fail. The failure is P6 (`measured@1`). It is not from this script, which has no measured board.
+- Checker plain, `--standard`, `--d36` ok; `--all` exit 0. Offline walk exit 0, gated predicates 0.
+- Done-means tests: 57 pass, 1 fail (P6, `measured@1`; this script has no measured board).
 
 ## Commits
 6bcc8e2ac, 153853fc1, 5ebe3daf4, 34d1d7af6, plus the report commit.
