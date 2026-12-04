@@ -266,7 +266,9 @@ describe("item 9: a key's value said as a Hindi number word (C2 whyNamesKey and 
     const why = c1.why.hi;
     const row = (text) => ({ who: "teacher", text, cell: { part, column: "misconception" }, seams: [{ left: "start", right: "missVerdict" }, { left: "missVerdict", right: "key" }, { left: "key", right: "checkin" }] });
     const fl = (r) => lessonFlags({ rows: [{ who: "child", text: "5" }, r], script: st }).filter((f) => f.predicate === "keyValueTwice").map((f) => f.row);
-    assert.deepEqual(fl(row(`Nahi, yeh theek nahi hai. Is sawaal ka sahi jawab: baarah mein se das, kyunki ${why}. Yahan tak saaf hai?`)), [1]);
+    // (d39 close, re-pinned: c6-ch07-t03 s1 c1 given new numbers (R7), 3/5 of a cake in 10 parts, key "6 hisse": the key in its words is
+    // "das mein se chhah", was "baarah mein se das")
+    assert.deepEqual(fl(row(`Nahi, yeh theek nahi hai. Is sawaal ka sahi jawab: das mein se chhah, kyunki ${why}. Yahan tak saaf hai?`)), [1]);
     assert.deepEqual(fl(row(`Nahi, yeh theek nahi hai. ${why.charAt(0).toUpperCase()}${why.slice(1)}. Yahan tak saaf hai?`)), []);
   });
 });
