@@ -91,6 +91,43 @@ s2 rem0 card 54 m; s1 c1 reask 26 m; teach-back 72 cm.
 - A goodbye reply that hears "mushkil" by name (forms by kind).
 - The remediation's plain board back under its help at the follow-up card (thenHelpOtherBoard: stuck 42, 44; steering 18, 22).
 
+## After the second read (reread-c6-ch06-t01.md)
+
+Script commits 3fb8941ab, f736dc178. Checker plain, `--standard`, `--d36`, `--all` exit 0; walk exit 0; `check-run` exit 0, gated all
+0 (pending unchanged). Tests: the same two board counts, not mine. The reader's ten driven lessons walked again with `--drive`
+(its `d1.json`) at 3fb8941ab: every driven turn 45 words or fewer. No key, accept list or board changed. Main ruled "9 cm" stays with the pentagon
+remediation.
+
+Words now count signs ("+", "−", "=", "×" are said). "Same clause": two neighbouring reason turns (verdict, miss or step confirm)
+sharing a two-word run after the verdict form.
+
+| Child | Turns | Median | Longest | >45 | >60 | "<n> mein" | Same clause | | before rewrite: median / longest / >45 / same clause | first fix (a64c73770): >45 / same clause |
+|---|---|---|---|---|---|---|---|---|---|---|
+| steady | 52 | 38 | 45 | 0 | 0 | 2 | 0 | | 48 / 66 / 31 / 5 | 2 / 1 |
+| stuck | 41 | 39 | 45 | 0 | 0 | 1 | 0 | | 45 / 66 / 18 / 0 | 4 / 1 |
+| offtopic | 44 | 38 | 45 | 0 | 0 | 1 | 0 | | 46.5 / 65 / 23 / 1 | 4 / 2 |
+| steering | 26 | 39 | 45 | 0 | 0 | 1 | 0 | | 48.5 / 66 / 16 / 1 | 2 / 2 |
+
+| B | Old → new (row) |
+|---|---|
+| B1 s2 e2 help | `simpler` "Saamne wale kone se shuru wale kone tak lautte hue bhi ek lambai aur ek chaudai aati hai." → "Board ke rectangle par ungli chalao aur chaaron bhujaon ke naap bolte jao: 12, 5, 12, 5; inka jod hi poora chakkar hai." (drv e2-nahi 22, e2-29 24); `pointAlt` "Chaar bhujaon ko do jodiyon mein baanto, … doosri baaki aadha." → "Socho, kinaare ki rassi beech se mod di: dono tukde barabar, har ek mein ek lambai aur ek chaudai." (drv e2-nahi 24, e2-29 26: 45 words) |
+| B2 card alone | point → "Is rectangle mein kone se saamne wale kone tak chalo."; card "Baaki aadha bhi utna hi; poora chakkar kitne metre?" → "12 m lambai aur 5 m chaudai aadha chakkar hain; baaki aadha bhi utna hi, toh poora chakkar kitne metre?" (offtopic 50, steady 42; with the point, stuck 70: 44 words); `hindi` rewritten for its numbers |
+| B3 to "130 m" | "65 m sirf aadha chakkar tha; poora uska do guna, 130 m" → "130 m chaaron bhujaon ka jod hai: 40 + 25 + 40 + 25" (steady 64); the c1 `whyAlt` before it → "65 m sirf ek lambai aur ek chaudai hai, yaani chakkar ka aadha hi." (62) |
+| B4 62 m | `whyAlt` "…pehle 90 ka aadha lo, phir usmein se lambai hatao." → "62 m abhi ek lambai aur dono chaudai hai, yaani chaudai do baar aa gayi." (steady 88; the method stays in 90 and 92) |
+| B5 s3 e2 | `ask.simpler` → "Ulta jaanch kar socho: 20 + chaudai + 20 + chaudai milkar 60 hona chahiye; wahi chaudai jawab hai." (drv s3e2-pn 40, s3e2-30 42; then the rope 42/44, the half 44/46) |
+| B6 s2 c2 picture | caption "Yeh laal card hai: 16 cm lamba, 9 cm chauda. …" → "Yeh laal card hai; border iske chaaron kinaaron par ghoomti hai, do lambi aur do chhoti bhujaon par." (drv s2c2-pic 32); reask with its verbs "Laal card 16 cm lamba aur 9 cm chauda hai, neela 20 cm lamba aur 6 cm chauda: kiski border lambi hogi, ya dono barabar?" (offtopic 76) |
+
+Main's additions:
+- Same clause at steady 10, 12, 14: 10 → "P se chalkar P par lautne tak paanchon naap judkar 29 m hote hain"; 14 → "Likhi hui bhuja ke saath bina label wali paanch bhi aati hain: 6 × 5 = 30 cm"; offtopic 8 / steering 26 (`whyAlt`) → "9 cm sirf do bhujaon ka jod hai…". Also steady 78-80 (the s3 worked `why` → "park ka parimap 160 m hai, toh 3 × 160"), offtopic 76-78 (c2 `simpler` → "Har card ke kinaare ka raasta alag se jodo…"), steering 18-22 (s1 rem0 `simpler` → "Har bhuja ke liye ek ungli kholo…").
+- Over 45 with signs: s1 rem1 `then.why` → "kinaare par 46 cm lagega, toh 150 − 46 = 104 cm bachega" (steady 20: 38); s1 e3 `why` → "20 cm sirf kinaare ki chaar bhujayein hain" (steady 22: 43); s1 rem0 `then.why` as above (stuck 52: 45); s2 e3 `why` → "24 cm kinaare ki lambai hai, square cm nahi; 4 × 6" (offtopic 62: 44); s2 e1 `why` → "10 aur 6 dono do-do baar aate hain, toh 32 m"; s3 c2's ₹750 reason shortened (drv s3c2-750 50: 45).
+- C: `wrap.ack[0]` → "Achha, sun liya; ab paath samette hain." (noting word, no thanks, true of any reply).
+
+Keys solved again: s2 e2 12 + 5 = 17, twice 34 m; s2 c1 40 + 25 + 40 + 25 = 130 m; s2 c2 neela (52 against 50); s3 e2
+20 + 10 + 20 + 10 = 60, so 10 m; s1 rem0 card 29 m; s3 c2 ₹1500 (₹750 is half the round).
+
+For the walk order (unchanged): pointNoFit (steady 34, 40); thenHelpOtherBoard (steering 18, 22); ownStepWorkedHelp (stuck 40);
+the `mustSay` points (s2 e1, s2 e3, s3 e2); check-in endings; verdict openers; a goodbye that hears "mushkil".
+
 ## Appendix: steady child, skill 1, before | after (rows 2 to 32; words in brackets)
 
 | Row | Before (HEAD b3092a6ca) | After |
