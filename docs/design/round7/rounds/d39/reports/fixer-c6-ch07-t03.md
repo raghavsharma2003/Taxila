@@ -35,6 +35,34 @@ I read every remediation say against its board. The two that did not name their 
 
 **A second reader should hear first:** steady 4, stuck 34–42, steering 8, steady 26.
 
+## Second pass (after reread-c6-ch07-t03.md), commit `c242c6bf4`
+
+| Finding | Old → new | Heard |
+|---|---|---|
+| A1 s1 e[0].ask.simpler | "…4 baar 3 hisse … rangeen 3 baar 3: yahi naya bhinn hai." → "Sirf ek rangeen hisse ko dekho: kaatne par woh 3 chhote rangeen hisse ban jaata hai. Har hisse ke saath yahi hota hai, rangeen ho ya nahi." (one part only; both counts and the `hindi` form's question left to her) | stuck 8, steering 8 |
+| A2 + B3 then.simpler | "…har hissa dugna hua … upar bhi dugna." → "Doosri patti mein pehli ka har hissa do chhote hisson mein kata hai, isliye hisse zyada hain. Pehli ka rang seedha doosri par utaar do: rang utni hi jagah lega, bas chhote hisson mein." | steady 8, stuck 38, steering 16 (split, bars held) |
+| B3 rem[0].simpler | "Rangeen hisse bhi patti ke hi hisse hain…" → "Dono pattiyan ek jitni lambi hain, aur rang dono mein ek hi jagah tak pahunchta hai; bas doosri patti mein woh rang zyada, chhote hisson mein bata hai." | stuck 42, steering 22 (over the rem's 2/3-over-4/6 board) |
+| B1 rem[0].say, last sentence | "Do-do hisse milao toh 4/6 phir 2/3 ho jaata hai." → "Hisse phir mila do toh pehli patti ban jaati hai." (no numbers, not e2's frame) | steady 4, stuck 34, offtopic 4, steering 10 |
+| B2 s3 rem[1] | board 12/9 + 4/3 → 8/2 + 4/1 bars. say → "Pehli patti mein 8 mein se 2 rangeen, doosri mein 4 mein se 1. Numbers alag, par rang dono mein ek hi jagah tak hai. Isliye numbers nahi, rang ki tulna karo."; sayAlt → 2/8 ÷ 2 = 1/4; viewCaption "baarah" → "aath"; `move` to match | not reached |
+| C2 worked close | → "6/8 aur 9/12 dono 4 mein se 3 hain: dono mein rang barabar hai."; why → "ginti ki tulna ek size ke hisson mein hi hoti hai". Words now 66/68/67/67 | steady 26, stuck 52, offtopic 20, steering 38 |
+| C3 s2 e[1].viewCaption | "10/15 ke" dropped | not reached |
+
+At the 5/6 card, two of the four help wordings are now other ways in: then.simpler (carry the colour down) and rem.simpler (same length, same reach). whyAlt and sayAlt stay "the coloured parts are cut too".
+
+**Routing check.** I checked every card that routes to every remediation, and the follow-up cards. s3 rem[1] (from e3 9/12 and 12/16, and c2) was the only remediation that drew or named a routed card's fraction or its then-card's 3/4. 2/8 and 1/4 appear on no card in s3.
+
+**Board changed:** `skills[2].remediation[1].board`, still fraction-bars@1, now with parts 8/4 and shade 2/1. The template and the board count are unchanged.
+
+**Left:** C1 for s3 rem[0].simpler (any rewording repeats then.simpler's "table"). Close plus card is still about 67 words.
+
+**Keys re-solved:** 10/12, 9/12, 6/8 vs 15/20 (same), and 3. All unchanged.
+
+**Checks.**
+- The checker exits 0 in all three modes. Its output differs from HEAD only in remediation word counts.
+- The walk exits 0. `check-run` exits 0 with gated 0 and 13 pending, the same as before.
+- `r7-board-ref` from the mirror passes 17/17. `d32Errors` gives [].
+- Of the four test files, 2 fail, both on scripts other than this one (the P6 and Studio-014 tests read the live pilots).
+
 ## For the walk order
 - A help turn that ends "Ab tum batao, main sun rahi hoon." with the question not said: steady 8, stuck 38, steering 22.
 - An ack that names "mushkil", chosen by the kind of reply (R1).
