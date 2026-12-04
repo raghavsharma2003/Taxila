@@ -1,6 +1,6 @@
 # Third read, round d39: c5-maths-ch02-t03 (live)
 
-I heard the diff `2d5108045..e2aec790f`. The walk is at `/tmp/claude-0/s/024893540977/scratchpad/d39/r3-c5-ch02-t03/dry`:
+Diff `2d5108045..e2aec790f`. Walk `/tmp/claude-0/s/024893540977/scratchpad/d39/r3-c5-ch02-t03/dry`:
 walk and check-run exit 0, and the files were put back. The checker exits 0 in plain, `--standard` and `--d36`. Unreached
 paths were driven (`.../r3-c5-ch02-t03/drive/`).
 
@@ -12,7 +12,7 @@ paths were driven (`.../r3-c5-ch02-t03/drive/`).
   child who already knows that two quarters make a half reaches the middle.
 - The parts she can see are the six gaps. Read on them, "0 se do hisse aage chalo" lands on mark 2, the named wrong answer.
   Steering 56 says it right after a third "2".
-- It no longer says the key. "ginkar dhoondo" counts to "teesra", which the accept list takes (R3 not tripped).
+- It no longer says the key; "ginkar dhoondo" counts to "teesra", which is accepted (R3 not tripped).
 - At steady 36 the re-ask follows at once: the line has "chaar hisse" and then "6 gap", and "0 se ginkar" is said twice.
 - What it must do: give an action she can do on the six drawn gaps (or on the 6-part picture strip), end on the mark,
   not say what 2/4 equals, and not be the `whyAlt` again.
@@ -28,7 +28,6 @@ paths were driven (`.../r3-c5-ch02-t03/drive/`).
 - The told turn (`c3nine` 64) says the doubling and 14.
 - The "7" child's next helps (60, 62) are about the add-1 gap, not her mistake. That is the walk's help rotation
   (`thenHelpOtherBoard`, pending).
-- The changed `sayAlt` at 60 is true of 3/4.
 
 **`s1.remediation[0].sayAlt`** (stuck 42): "Do naam, par mark ek hi hai." is true.
 
