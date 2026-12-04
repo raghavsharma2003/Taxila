@@ -1,49 +1,35 @@
 # Third read, round d39: c6-maths-ch07-t01 (live)
 
-This read covers the fixer's second pass, `444ccd262` (diff `66a8fa054..444ccd262`, six fields). I walked the topic offline with four children and `check-run` exits 0 (`pointNoFit` 9 and `vpcWhole` 1 are pending). The checker passes in plain, `--standard` and `--d36` modes. Row numbers are 0-based in my walk.
+Fixer's second pass `444ccd262` (diff from `66a8fa054`). Offline walk, four children: `check-run` exits 0. Checker plain, `--standard`, `--d36`: 0. Rows 0-based.
 
 ## Findings
 
-**B1. Steady 40 and offtopic 58: the "7 dost" reason tells the next card.** The child says "7 dost" and hears: "6 se zyada doston mein baanto, toh har hissa 1/6 se bhi chhota ho jaata hai; ab apna option phir se dekho." Three things are right:
-- The line no longer restates row 38's condition.
-- She hears why 7 fails.
-- It does not give away 4, because she must still rule out 2.
+**B1. Steady 40, offtopic 58 ("7 dost").** "6 se zyada doston mein baanto, toh har hissa 1/6 se bhi chhota ho jaata hai; ab apna option phir se dekho." She hears why 7 fails and it does not give 4 away. But this is c1's whole rule. Two turns later c1 asks for the fewest parts smaller than 1/6 (key 7; steady 42, offtopic 60), and steady answers "7". Then c1's close says "6 se zyada hisson par" again (steady 44, offtopic 62). Also, "phir se dekho" is said over the 3-part and 6-part strips, where the option list no longer shows. It must show her, on those strips, that a 7-way share is less than one 6-strip piece. It must not state the general rule.
 
-But the line states c1's whole rule. Two turns later c1 asks: "har hissa 1/6 cake se chhota chahiye. Kam se kam kitne hisse?" (key 7; steady 42, offtopic 60). Steady answers "7" at 43. Then c1's close says "chhota hissa 6 se zyada hisson par milta hai" (steady 44, offtopic 62), so the same reason is heard twice in four turns. There is a second fault: "apna option phir se dekho" is said over the two strips, 3 and 6 parts (`held`: `wholes@1`, not split). The option list on the compare board is gone by then.
+**C1. Stuck 54.** "Pehli patti ke ek hisse ke neeche doosri patti ki lakeeren dekho" is true of `fraction-bars@1`, which stacks the strips. But the card counts parts, and one line falls under a third. Use "hisse" instead of "lakeeren".
 
-What the sentence must do: show her that a 7-way share is smaller than one piece of the 6-part strip now on screen. It must not state the general "more than 6 gives less than 1/6" rule, and it must not send her to look at a list that is no longer up.
+**C2. Steady 12, steering 26.** "Aise" now says three of that length, which is true of the third strip. The first piece is coloured: that is the template's.
 
-**C1. Stuck 54: the new `pointAlt` ending.** "Ab board par pehli patti ke ek hisse ke neeche doosri patti ki lakeeren dekho." This is true of the screen: `fraction-bars@1` draws the 3-part bar above the 6-part bar, the same width. It gives her a way to look without giving the count. But the card counts parts, and under one third there is one cut line. One word fixes it: "hisse" for "lakeeren". Row 56's `simpler` ("1/3 wala ek hissa kaat kar kitne 1/6 banenge") then asks for the same count again, in words about cutting.
+**C3. `skills[2].explain[2].simpler` (not walked).** It now leads to 40, but it repeats `ask.simpler`'s two steps in general words.
 
-**C2. Steady 12, steering 26, stuck 16, offtopic 12.** "Beech wala 5 cm, teen aise milkar 15 cm." "Aise" now says three of that length. This is true of the answer board's third strip ("15 cm: teen 5 cm hisse"). The coloured piece is still the first one. `wholes@1` shades only the first `shade` pieces, so this is not the script's to cure.
+**C4. `skills[0].explain[1].simpler` (not walked).** "jo hissa" should be "jis hisse ko".
 
-**C3. `skills[2].explain[2].simpler`, not walked.** This is rung three of the card ladder, after `ask.simpler` and the tailor's-tape `pointAlt`, over the 0–100 scale. It now ends on adding the parts together, so it leads to 40. But it is the same two steps as `ask.simpler`, in general words.
+**C5. `wrap.ack` (R1).** I checked with `ackFits`:
+- "theek tha", "haan", "bore ho gaya": all three forms.
+- "maza aaya": [1] only.
+- "thoda mushkil tha": [0] and [2].
 
-**C4. `skills[0].explain[1].simpler`, not walked.** "jo hissa teen baar jodne par poori patti ban jaaye" should be "jis hisse ko". It is true of the A/B board and leads to 5 cm.
-
-**C5. `wrap.ack` against R1.** `ackFits` gives:
-
-| reply | [0] samajh gayi | [1] shukriya | [2] sun liya |
-|---|---|---|---|
-| theek tha | Y | Y | Y |
-| haan | Y | Y | Y |
-| bore ho gaya | Y | Y | Y |
-| maza aaya | – | Y | – |
-| thoda mushkil tha | Y | – | Y |
-
-Every form is true of every reply it can reach. None grades, praises, promises or says hard or glad. There is one thanks form and two noting forms, so it complies. The one doubt is "Achha, theek hai, sun liya.": after "bore ho gaya" or "mushkil tha", two fillers in a row can sound like brushing her off. In the walk, steady 88 takes [0] and steady 90 takes [1].
+Every reachable form is true of the reply. None grades or promises, and there is one thanks form. It complies. One doubt: "Achha, theek hai, sun liya" can sound brusque after "bore ho gaya".
 
 ## Second reader's rows
 
-| Row | Now |
-|---|---|
-| B1: "7 dost" restates the condition | Cured by something worse (new B1: it tells c1's rule; "dekho" over a list that is gone). |
-| B2: "teen milkar", three of what | Cured ("aise"). |
-| B3: stuck 54 repeats the point's reason | Cured: it ends on a look (C1). |
-| B4: metre help ends on one part | Cured: it ends on the parts together (C3). |
-| B5: `wrap.ack[2]` reassurance | Cured: R1 holds (C5). |
-| C1: board colours the first piece | Left; this is the template's. I agree. |
-| C2: "jis hisse jaise" | Cured, with a smaller slip (C4). |
-| C3: "Ab tum batao." / "Chalo, ab tumhari baari." | The walk's (R4). |
+- B1: cured by something worse (new B1).
+- B2: cured.
+- B3: cured (C1).
+- B4: cured (C3).
+- B5: cured (C5).
+- C1: the template's, as the fixer says.
+- C2: cured (C4).
+- C3: the walk's.
 
-**Ready for a judged run: no.** B1 is in the way (steady 40, offtopic 58: the `yourStep.whyAlt`).
+**Ready for a judged run: no.** In the way: B1 (steady 40, offtopic 58, `yourStep.whyAlt`).
