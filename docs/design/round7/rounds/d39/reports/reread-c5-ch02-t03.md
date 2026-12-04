@@ -38,12 +38,8 @@ is otherwise new and true over the 2-part and 4-part strips.
 
 **C4.** The rope `pointAlt` (`s1 e2`) is the point's two folds in another object. Only its last sentence is new.
 
-**Sound:**
-- Heard: apple (steady 8, stuck 6), heaps (stuck 40), laying one colour on the other (stuck 44), coins (steering 46),
-  `s2 rem[1].say` (steady 46, stuck 72, steering 50), worked `why` (steady 72), `hindi` (offtopic 36), captions (stuck 18,
-  steering 14).
-- Unreached but true over their boards: `s1 e2 simpler`, `s2 rem[0].simpler`, joining two by two, `s3 e1 pointAlt`,
-  `s3 c3` help and reasons.
+**Sound:** the apple, heaps, laying one colour on the other, coins and the rest, heard or not (steady 8, stuck 40 to 44,
+steering 46, offtopic 36).
 
 **`asidePark[0]`:**
 - True at a first park ("Cricket wali baat maine yaad rakh li hai…").
@@ -59,19 +55,9 @@ is otherwise new and true over the 2-part and 4-part strips.
 
 ## First reader's rows
 
-| Row | Now |
-|---|---|
-| s3 c3 help by doubling | cured, not reached |
-| s3 rem[0].then "teen guna" | cured in `why` and `simpler`; left in the reason for "3" (C1) |
-| s3 rem[1].then same numbers | cured; new B1 |
-| s1 rem[0] one idea five times | cured, stuck 40 to 44 |
-| s2 rem[1].say denial | cured, steady 46 |
-| help repeats in s1 e2, s2 e2, s2 rem[0], s3 rem[0] | cured |
-| help repeat in s2 e3 `ask.simpler` | cured by worse (A1) |
-| roti images | cured (C3, C4) |
-| s3 c3 told reason | cured |
-| worked `why` | cured, steady 72 |
-| `wrap.ack` | cured |
-| C rows (caption, rangin, `hindi`, `asidePark`) | cured |
+- Cured: s3 c3 help and told reason (not reached); s1 rem[0] follow-up (stuck 40 to 44); s2 rem[1].say (steady 46); help
+  repeats in s1 e2, s2 e2, s2 rem[0] and s3 rem[0]; roti images (C3, C4); worked `why` (steady 72); `wrap.ack`; every C row.
+- Cured in part: s3 rem[0].then "teen guna" (C1); s3 rem[1].then numbers (B1).
+- Cured by something worse: s2 e3 `ask.simpler` (A1).
 
 **Ready for a judged run: no.** A1 stands in the way, and B1 waits on main's call.
