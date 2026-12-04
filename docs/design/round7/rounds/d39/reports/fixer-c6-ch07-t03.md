@@ -63,6 +63,24 @@ At the 5/6 card, two of the four help wordings are now other ways in: then.simpl
 - `r7-board-ref` from the mirror passes 17/17. `d32Errors` gives [].
 - Of the four test files, 2 fail, both on scripts other than this one (the P6 and Studio-014 tests read the live pilots).
 
+## Third pass (after third-c6-ch07-t03.md), commit `56a84b69f`
+
+| Finding | Old → new | Heard |
+|---|---|---|
+| B1 + C1 `skills[0].remediation[0].simpler` | "Dono pattiyan ek jitni lambi … chhote hisson mein bata hai." → "Pehli patti ka ek hissa doosri ke do hisson jitna hai. Isliye pehli ke har hisse ke badle doosri mein do hisse aate hain, rangeen ke badle rangeen." I chose a third way in (an exchange: one big part for two small ones, read on its own 2/3-over-4/6 board) over no field, because the walk's help ladder would then repeat another wording in its place. | stuck 42, steering 22 |
+| B2 `skills[0].explain[0].ask.simpler` | "Sirf ek rangeen hisse ko dekho…" → "Har purana hissa ek dabba socho, jismein 3 chhote hisse hain. Patti mein 4 dabbe hain aur 3 dabbe rangeen; naya bhinn chhote hisson mein batana hai, dabbon mein nahi." This uses groups, not cutting. Both counts are left to her, and the `hindi` form beside it still asks them. | stuck 8, steering 8; driven path below |
+| C3 `then.simpler` | the tail "rang utni hi jagah lega, bas chhote hisson mein" → "jitne chhote hisse rangeen hon, wahi naye bhinn ka upar hai." (ends on the fraction, not the key) | steady 8, stuck 38, steering 16 |
+| C2 s3 `rem[1].say` and `simpler` | the say's end "rang ki tulna karo" → "Isliye dono ko lowest terms mein likh kar aamne-saamne rakho." The simpler → "Bade numbers ka matlab bada bhinn nahi hota. Har bhinn ke upar aur neeche ko ek hi number se bhaag dete raho, jab tak ho sake; phir dekho dono kya bane." The say no longer echoes the s3 e3 point's "laakar dekho" (steady 70). | not reached |
+
+- **Driven path** (`--drive`, first card: "3/12", follow-up right, "3/12", "pata nahi"): row 8 is the `whyAlt` (cutting) and row 10 the boxes. The two are distinct. After the next "pata nahi" (row 12) the walk gave the pointAlt, not the `hindi` form.
+- **Help at the 5/6 card** now runs: whyAlt (cut too), then.simpler (carry the colour down), sayAlt (lakeer: cut too), rem.simpler (exchange). That is three ideas; "cut too" is still heard twice (whyAlt and the lakeer sayAlt), which this pass left as they were.
+- **Left:** C4. e2's "Ulta bhi hota hai" is still half-told by the remediation's join clause, which the second pass already made numberless.
+
+**Checks.**
+- The checker exits 0 in all three modes. The only difference from the second pass is s3 rem[1]'s say word count (35).
+- The walk exits 0. `check-run` exits 0 with gated 0 and 13 pending, the same as before.
+- No board changed, so I did not rerun the live board rules.
+
 ## For the walk order
 - A help turn that ends "Ab tum batao, main sun rahi hoon." with the question not said: steady 8, stuck 38, steering 22.
 - An ack that names "mushkil", chosen by the kind of reply (R1).
