@@ -30,3 +30,19 @@ All the fixes are in commit `0e2dc371d`. Walk rows are from my walk after the fi
 - A goodbye reply that hears "mushkil" by name (R1). The first wrap turn picks its form by the seed.
 - The thenHelpOtherBoard predicate is pending at stuck 30 and 32 and at steering 18. This is the walk's help at a then-card in the remediation's wording, said over the remediation's own board.
 - K1 values (order 026, 4.14), as left by the author.
+
+## Second pass (after the second reader, reread-c4-ch05-t01.md)
+I heard each fix in a driven walk, using the reader's own drive file (drive + drive3).
+| # | Field | Old → new | Heard |
+|---|---|---|---|
+| B1 | s3 `we.why` | "har ek par 2, yaani 4" → "do bade tukdon par 2-2, yaani 4" | s3-own-told 58, said alone: "Do bade tukdon par 2-2, yaani 4." Steady 96 is now 73 of 75 words and the reason is said. |
+| B2 | s2 `yourStep.simpler` | "Pencil ek-ek karke 3 group mein rakho… ek group gin lo." → "Pehle chhoti ginti se socho: chhe pencil teen barabar group mein jaayein, toh har group mein do, kyunki teen dooni chhe. Ab 15 pencil ke liye bhi aise hi socho." | pw-own-give 34, pw-own-clar 34, pw-step-wrong 38 and pw-own-3 38. It is said over the compare board and asks for no count over the screen. |
+| B3 | s2 `we.simpler` | "…Pehle yeh tay karenge ki pencil ke group kaise banenge." → "…1/3 matlab teen barabar group mein se ek; ab dhoondhna hai ki ek group mein kitni pencil aayengi." It does not say 5. | pw-own-give 36, pw-own-clar 36 and pw-step-wrong 40; it is heard only at the own step. |
+| C1 | s2 `remediation[0].sayAlt` | "Uske laddoo 4 mein se ek dost ke the, 1/4" → "Laddoo 4 doston mein barabar bate the, toh usko saare laddoo ka 1/4 mila" | s2-rem-sayalt 44 |
+| C3 | s2 `we.viewCaption` | "Board ke ek taraf kul pencil likhi hain, 15; doosri taraf…" → "Board ke baayein khaane mein likha hai 15 pencil, aur daayein khaane mein likha hai ki unmein se kitni chahiye." | A view request; no walk row reaches it. |
+
+C2 is left for the walk order: step 1 names no wrong answer for "3-3 group".
+
+**Checks:** the checker passes plain, `--standard` and `--d36` with 0/0/0, and `--all` exits 0. The walk exits 0, and `check-run` exits 0 with every gated predicate 0. The pending list is unchanged. Path lengths are unchanged. The driven lessons also have the same lengths as the reader's runs. Keys are unchanged.
+
+**Second reader, hear first:** s3-own-told 58, pw-own-give 34 and 36, and steady 96.
