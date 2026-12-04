@@ -6,6 +6,7 @@ import { FALLBACK } from "../../server/brain/say.js";
 import { stepToldAfterSimpler } from "./d30-predicates.mjs";
 import { toAap } from "../../server/director/register.js";
 import { sentencesOf, normSentence } from "../../server/director/help.js";
+import { wrapAckForms } from "../../server/director/state.js";
 
 const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
 const formsOf = (fs) => (fs ?? []).flatMap((f) => [f?.hi, f?.en, typeof f === "string" ? f : null]).filter(Boolean);
@@ -184,7 +185,8 @@ D26_PREDICATES.closingWhy = function closingWhy(L, r, i, ctx) {
 D26_PREDICATES.wrapAckFirst = function wrapAckFirst(L, r, i, ctx) {
   if (String(r.move?.kind ?? r.move ?? "") !== "wrap" || String(ctx.prevT?.move?.kind ?? ctx.prevT?.move ?? "") !== "teachback") return null;
   if (!/(?:Yahan tak (?:theek|saaf) hai|Ab tak samajh aaya|Yeh hissa saaf hua)\?\s*$/.test(norm(ctx.prevT.text)) || !String(ctx.prevChild ?? "").trim()) return null;
-  const acks = new Set(formsOf(ctx.script?.wrap?.ack).map((x) => normSentence(x)));
+  // (to-brain 056 B2: turn one's forms are `wrap.ack` only, read through the walk's own state.js wrapAckForms)
+  const acks = new Set(formsOf(wrapAckForms(ctx.script?.wrap, { first: true })).map((x) => normSentence(x)));
   const first = sentencesOf(norm(r.text))[0] ?? "";
   if (!acks.size) return null;
   return [...acks].some((a) => normSentence(first).startsWith(a.slice(0, 20))) ? null : `"${String(ctx.prevChild).slice(0, 40)}" after the closing key, and the wrap opens on "${first.slice(0, 40)}"`;

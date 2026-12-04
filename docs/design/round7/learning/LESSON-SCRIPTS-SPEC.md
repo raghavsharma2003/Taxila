@@ -145,6 +145,16 @@ From director23 (dc-r8-director23 C and T2), required by `d24Errors`:
   any card after it. The code's quiet line ("isi cheez ki ek aur tasveer") stays only as the fallback.
 - **`wrap.ack`**: three forms `[{ hi, en }]`, one sentence of at most 8 words. The wrap opens with one when the child said something
   after the closing key's check-in. It neither grades nor praises.
+- **`wrap.ackLiked`** and **`wrap.ackHard`** (optional; to-brain 056 B1, checked by `ackByKindErrors`): one to three forms
+  `[{ hi, en }]` each, under every rule of `wrap.ack` (one sentence of at most 8 words, asking nothing, no grade, no praise, no
+  "achha laga", no "yaad rakh…", the spoken-text rules), none the same as a `wrap.ack` form. The wrap's second turn, after her answer
+  to the closing question, opens on one: an `ackLiked` form when the walk reads her answer as liking ("maza aaya", "aasaan laga",
+  "sawaal achhe the"), an `ackHard` form when it reads it as hard ("thoda mushkil tha", "samajh nahi aaya"); any other answer, and
+  a script without the field, gets a `wrap.ack` form as before (`server/director/state.js` `wrapAckForms`). The wrap's first turn
+  always takes a `wrap.ack` form (B2). No form is said in both wrap turns: where the only one left is the one turn one said, turn
+  two opens on no reply form (B3). An `ackLiked` form is glad or thanks, and never only notes what she said ("samajh gayi",
+  "sun liya") or opens on "Hmm". An `ackHard` form hears that it was hard. It does not thank her, does not say it should not have
+  been hard ("aasaan", "mushkil nahi"), does not brush it off ("koi baat nahi") and promises nothing ("agli baar", "ho jayega").
 
 From director24 (dc-r8-director24 clause 4), required by `d25Errors`:
 - **`did`** `{ hi, en }` on every check card and on the teach-back. It is a short second-person clause that follows "Aaj tumne"

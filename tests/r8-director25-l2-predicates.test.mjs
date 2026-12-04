@@ -81,7 +81,10 @@ test("wrapTwoTurns: turn one ends on a wrap.ask form; her answer gets turn two, 
   const one = (end) => ({ who: "teacher", move: "wrap", text: `${covered} ${end}` });
   const two = (text) => ({ who: "teacher", move: "wrap", text });
   assert.deepEqual(flags([one(ask), { who: "child", text: "pata nahi" }, two(`${ack} Aaj tumne parimap joda. ${bye}`)]), []);
-  assert.deepEqual(flags([one(ask), { who: "child", text: "samajh nahi aaya" }, two(`${ack} ${bye}`)]), []);
+  // (re-pinned by to-brain 056 B1, round d40: this script now has `wrap.ackHard`, and "samajh nahi aaya" is read as hard, so turn two opens
+  // on an ackHard form; a wrap.ack form there is flagged. Still pinned: her answer gets turn two opening on a reply form, never a re-teach)
+  assert.deepEqual(flags([one(ask), { who: "child", text: "samajh nahi aaya" }, two(`${script.wrap.ackHard[0].hi} ${bye}`)]), []);
+  assert.equal(flags([one(ask), { who: "child", text: "samajh nahi aaya" }, two(`${ack} ${bye}`)]).length, 1, "a wrap.ack form where ackHard is written");
   // (code's fallback when a script has none)
   assert.deepEqual(flags([one("Aaj ka paath kaisa laga?"), { who: "child", text: "achha" }, two(`${ack} ${bye}`)]), []);
   assert.equal(flags([one("Yahan tak theek hai?"), { who: "child", text: "haan" }, two(`${ack} ${bye}`)]).length, 1, "a check-in ends turn one");

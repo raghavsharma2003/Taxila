@@ -39,6 +39,7 @@ import { otherFigureOf, sharesThing } from "../../server/brain/seams.js";
 import { ownHelpLast } from "./d31-predicates.mjs";
 import { newPointBeforeCheckin, lastReplyAt, REPLY_SEAMS } from "./d37a-predicates.mjs";
 import { capReachedAt } from "./d38a-predicates.mjs";
+import { wrapAckForms, sameAck } from "../../server/director/state.js";
 import { POINT_WHOLE, FIRST_TEACH_MAX } from "../../scripts/lesson-scripts/check.mjs";
 const low = (t) => String(t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 const said = (x) => (x && typeof x === "object" ? x.hi ?? x.en : x) ?? "";
@@ -240,15 +241,19 @@ export const D30_PREDICATES = {
     return parts.has(qKey(q)) ? `a re-ask on a part of the card's question: "${q.slice(0, 60)}"` : null;
   },
   /** d31 046 follow-up 3b: the wrap's two turns never open on the same `wrap.ack` form (dry d31f steady c6-ch07-t01 88, 90: "Achha, tumne
-   *  dil se bataya." twice). Gated. */
+   *  dil se bataya." twice). Gated. (to-brain 056 B3: no form twice in the wrap — the forms are every one a wrap turn may open on, read through
+   *  the walk's own state.js wrapAckForms (`wrap.ack`, and `wrap.ackLiked` / `wrap.ackHard` by her reply), and a form said without its
+   *  opening "Hmm" is the same form: state.js sameAck) */
   wrapAckTwice(L, r, i, ctx) {
     if (r.who !== "teacher" || String(r.move ?? "") !== "wrap") return null;
-    const forms = (ctx?.script?.wrap?.ack ?? []).flatMap((f) => [f?.hi ?? f, f?.en]).filter((x) => typeof x === "string" && x.trim()).map((x) => low(x));
+    const w = ctx?.script?.wrap;
+    const forms = [...wrapAckForms(w, { first: true }), ...wrapAckForms(w, { said: ctx?.prevChild ?? "" })].flatMap((f) => [f?.hi ?? f, f?.en])
+      .filter((x) => typeof x === "string" && x.trim()).flatMap((x) => [low(x), low(x).replace(/^hmm+\b[\s,.]*/, "")]).filter(Boolean);
     const t = low(r.text);
     const f = forms.filter((x) => t.startsWith(x)).sort((a, b) => b.length - a.length)[0] ?? null;
     const p = ctx.wrapAck ?? null;
     ctx.wrapAck = f;
-    return f && p === f ? `both wrap turns open on "${f.slice(0, 40)}"` : null;
+    return f && p && sameAck(p, f) ? `both wrap turns open on "${f.slice(0, 40)}"` : null;
   },
   /** d31 046 follow-up rule 2: a request to hear the question ("sawaal kya hai?", "phir se bolo") at a live card is answered with its reask,
    *  its whole question or its Hindi form; at an asked worked step, with the step's question (dry d31f steady c4-ch01-t02 14,

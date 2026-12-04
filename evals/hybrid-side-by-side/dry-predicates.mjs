@@ -7,7 +7,7 @@
 
 import { readFileSync } from "node:fs";
 import { asideReplyForms, phraseOf, saidPhrase } from "../../server/brain/asideReplies.js";
-import { asideTopic } from "../../server/director/state.js";
+import { asideTopic, wrapAckForms, wrapAckPool, wrapAckAfter } from "../../server/director/state.js";
 import { seamJoint, joinProblem } from "../../server/brain/seams.js";
 import { FALLBACK, RETURN_TOLD_RE } from "../../server/brain/say.js";
 import { FALLBACK_JOINTS } from "../../server/director/help.js";
@@ -1310,9 +1310,25 @@ PREDICATES.wrapTwoTurns = (L, r, i, ctx) => {
     if (String(r.move ?? "") === "safeguard") return null;
     if (String(r.move ?? "") !== "wrap") return `her answer to the wrap's closing question was answered with ${String(r.move ?? "a turn")}, not the wrap's second turn`;
     // (to-brain 053 C3: a form that opens on "Hmm" is said without it to a child who liked the lesson — state.js ackFitting)
-    const acks = (sc?.wrap?.ack ?? []).flatMap((f) => [f?.hi, f?.en]).filter(Boolean).map(key).flatMap((a) => [a, a.replace(/^hmm+ /, "")]);
-    if (acks.length && String(ctx.prevChild ?? "").trim() && !acks.some((a) => key(r.text).startsWith(a))) return "the wrap's second turn does not open on a wrap.ack form after her reply";
-    return null;
+    // (to-brain 056 B1, B3: the forms of her reply's kind — `wrap.ackLiked`, `wrap.ackHard` where the script has them, else `wrap.ack` — read
+    // through the walk's own state.js wrapAckForms, wrapAckPool and wrapAckAfter: turn two opens on one the walk can choose, or on no reply
+    // form where the only one left is the form turn one said)
+    const said = String(ctx.prevChild ?? "").trim();
+    if (!said) return null;
+    const t = key(r.text);
+    const opensOn = (x) => !!x && !!key(x) && t.startsWith(key(x));
+    let any = false;
+    for (const l of ["hi", "en"]) {
+      const forms = wrapAckForms(sc?.wrap, { said }).map((f) => f?.[l]).filter((x) => typeof x === "string" && x.trim());
+      if (!forms.length) continue;
+      any = true;
+      const pool = wrapAckPool(forms, said);
+      const can = pool.map((p) => wrapAckAfter(pool, p, one.ack?.[l] ?? null));
+      if (can.some((x) => x && opensOn(x))) return null;
+      const every = [...wrapAckForms(sc?.wrap, { first: true }), ...wrapAckForms(sc?.wrap, { said })].map((f) => f?.[l]).flatMap((x) => [x, String(x ?? "").replace(/^\s*hmm+\b[\s,.]*/i, "")]);
+      if (can.includes(null) && !every.some(opensOn)) return null;
+    }
+    return any ? "the wrap's second turn does not open on a reply form of her answer's kind after her reply" : null;
   }
   if (String(r.move ?? "") !== "wrap") return null;
   const covered = [...(sc?.skills ?? []).map((k) => k.covered), sc?.wrap?.covered].filter(Boolean).flatMap((c) => [c.hi, c.en]).filter(Boolean).map((x) => key3(x).slice(0, 40));
@@ -1321,7 +1337,9 @@ PREDICATES.wrapTwoTurns = (L, r, i, ctx) => {
   if (!covered.some((c) => c && t.includes(c))) return null;
   // (turn one, what was covered, ends on the wrap's closing question)
   if (!bye.some((b) => b && t.includes(b))) {
-    ctx.o.wrapOne = true;
+    // (the `wrap.ack` form turn one opened on, if any: to-brain 056 B3 reads turn two against it)
+    const k1 = key(r.text);
+    ctx.o.wrapOne = { ack: wrapAckForms(sc?.wrap, { first: true }).find((f) => [f?.hi, f?.en].some((x) => x && key(x) && k1.startsWith(key(x)))) ?? null };
     const asks = [...(sc?.wrap?.ask ?? []).flatMap((f) => [f?.hi, f?.en]), ...WRAP_ASK_FALLBACK].filter(Boolean).map(key);
     const last = sentencesOf(r.text).at(-1) ?? "";
     if (!/[?？]\s*$/.test(String(r.text ?? "").trim())) return "the wrap's first turn ends with nothing for the child to answer";
