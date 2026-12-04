@@ -46,3 +46,13 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
 ## Log
 - 2026-12-04 07:05 UTC: workspace rebuilt (worktrees from `origin int/r6`, `npm ci`); the before-walk started; rules and
   briefs rewritten into this folder.
+- 2026-12-04 07:22 UTC: the before-walk is clean (matrix exit 0, check-run exit 0, every gated predicate 0, 36 lessons).
+  Nine authors launched (one script each, `BRIEF-author.md`), and a research reader for `register/DIGEST.md`.
+  Agent ids, for a resume by message after a stop: c4-maths-ch05-t01 a233365bfefd2185b; c4-maths-ch01-t02 aaf4eb9b1c22db564;
+  c4-maths-ch06-t01 aee4fcd3e312e06dc; c5-maths-ch02-t01 a8ae91233bfebeb70; c5-maths-ch02-t02 a7fdf68ac60861399;
+  c5-maths-ch02-t03 a87bba71fa3596b56; c6-maths-ch06-t01 a72f73eb89ba12b7c; c6-maths-ch07-t01 ac0d23fc2fb5984c5;
+  c6-maths-ch07-t03 a1b4dba6c6f78b7c1; register digest a091bd79847b72c56.
+- 2026-12-04 07:25 UTC: the cloud environment "Taxila" holds no environment variables at all, so the project's keys were
+  only ever on the old machine's disk. The owner must enter them in that environment's settings (names:
+  `docs/handoff/ENV-KEYS.md`); a resumed session then sees them and `node scripts/handoff/write-env-local.mjs` writes
+  `.env.local`. Until then: no paid run, no deploy, no release. Told the owner on 2026-12-04.
