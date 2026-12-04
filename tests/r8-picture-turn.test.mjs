@@ -96,7 +96,7 @@ test("P6: pictureTurn — every pilot card and worked board gets its view, with 
     // (d33 rewrites, 2026-11-23: cards moved between bars, lines and wholes boards — wholes 25 → 28, line 61 → 62, bars 34 → 33 — every
     // one with its view but c5-t01 s2's worked board, one unshaded whole bar with its ends (bars 33 views of 34 → 32 of 33): no view, no
     // line; for Studio to say whether it should get one)
-    "fraction-parts@1": "12/12", "wholes@1": "28/28", "shade-grid@1": "1/6", "equal-groups@1": "10/10", "compare@1": "0/1",
+    "fraction-parts@1": "12/12", "wholes@1": "28/28", "shade-grid@1": "1/4", "equal-groups@1": "10/10", "compare@1": "0/2",
     // (round 8 board grammar, C1: 16 → 17 and 42 → 47 — with fractions stacked, five more
     // two-scale line views and one bars view now lay out in the split's panel; every one passes the per-view checks above)
     // (Learning director22, 2026-11-15: the teachbacks' own boards and the reworked cards add boards: bars 22 → 24 (c5-t02's
@@ -123,7 +123,10 @@ test("P6: pictureTurn — every pilot card and worked board gets its view, with 
     //  62/63 → 63/64, every new board with a view)
     // (d36 close, Learning 024 rule 1's own-step boards: ee9789ae2 gave c5-t01's own step a line board (line 63/64 → 64/65) and
     //  4a484cd68 c6-ch06-t01's a measured board (measured 20/21 → 21/22), each with its view and passing the per-board checks above)
-    "fraction-bars@1": "31/31", "fraction-line@1": "64/65", "measured@1": "21/22", "shape@1": "1/8" }, JSON.stringify(got));
+    // (d39 close, re-pinned from the settled scripts: c6-ch06-t01's own step got a second measured board with its view (measured
+    //  21/22 → 22/23); c4-ch05-t01's fixer (R5) moved its s1 worked board from shade-grid to compare and removed its own step's
+    //  shade-grid board (compare 0/1 → 0/2, shade-grid 1/6 → 1/4), neither template with a view there, as before)
+    "fraction-bars@1": "31/31", "fraction-line@1": "64/65", "measured@1": "22/23", "shape@1": "1/8" }, JSON.stringify(got));
   void none;
 });
 
@@ -365,8 +368,11 @@ test("Studio 014: the seven scripts' card boards — the view each gets, and wha
   // per-board checks; rule 7 now lists 1 on c6-ch06-t01 (s1 worked step, `noView`: its view totalled the sides as "?") and 1 on
   // c4-ch01-t02 (s1 worked step, `noView`: a turned tester is the answer), each on PICTURE_NONE with its reason; c4-ch01-t02's shape
   // boards with radii 8 → 9, none 9 → 8; c5-t01 gains a bars card with no view, carrying its authored pictureBoard)
+  // (d39 close: c4-ch05-t01's fixer (R5) moved the s1 worked board from shade-grid to compare and removed
+  //  the own step's shade-grid board: "compare@1 \u2192 none" 0 \u2192 2, "shade-grid@1 \u2192 none" 4 \u2192 2; c4-ch01-t02's fixer drew s1 c1 on the
+  //  angle tester (samosa 55\u00b0 / pizza 40\u00b0) in place of a shape outline: tester 10 \u2192 11, "shape@1 \u2192 none" 9 \u2192 8. Rule 7 unchanged)
   assert.deepEqual(got, {
-    "c4-maths-ch05-t01": { "equal-groups@1 \u2192 equal-groups@1 rows": 2, "equal-groups@1 \u2192 shade-grid@1 grid": 3, "fraction-bars@1 \u2192 fraction-line@1 line": 1, "fraction-bars@1 \u2192 fraction-parts@1 round": 1, "fraction-parts@1 \u2192 fraction-parts@1 parts": 2, "fraction-parts@1 \u2192 fraction-parts@1 round": 2, "shade-grid@1 \u2192 fraction-parts@1 round": 1, "shade-grid@1 \u2192 none": 4, "wholes@1 \u2192 wholes@1 strips": 9, "wholes@1 \u2192 wholes@1 wholes": 4, "rule 7": 1 },
+    "c4-maths-ch05-t01": { "compare@1 \u2192 none": 2, "equal-groups@1 \u2192 equal-groups@1 rows": 2, "equal-groups@1 \u2192 shade-grid@1 grid": 3, "fraction-bars@1 \u2192 fraction-line@1 line": 1, "fraction-bars@1 \u2192 fraction-parts@1 round": 1, "fraction-parts@1 \u2192 fraction-parts@1 parts": 2, "fraction-parts@1 \u2192 fraction-parts@1 round": 2, "shade-grid@1 \u2192 fraction-parts@1 round": 1, "shade-grid@1 \u2192 none": 2, "wholes@1 \u2192 wholes@1 strips": 9, "wholes@1 \u2192 wholes@1 wholes": 4, "rule 7": 1 },
   // (2026-11-23, main: c5-t01 s2's worked board is the bare line, fraction-line@1 { den 1 }, no longer the uncut strip: the one
   //  card board with no view there is now "fraction-line@1 → none", carrying its authored pictureBoard as before)
   // (re-pinned, to-brain 052: 1995ce88e, Learning 022 Part 2 A/D, posed c6-ch07-t01 s2 e2 over a compare@1 text board in place of its bars:
@@ -378,7 +384,7 @@ test("Studio 014: the seven scripts' card boards — the view each gets, and wha
     "c6-maths-ch06-t01": { "compare@1 \u2192 none": 1, "measured@1 \u2192 none": 1, "measured@1 \u2192 unrolled@1 unrolled": 21, "shape@1 \u2192 none": 5, "shape@1 \u2192 unrolled@1 unrolled": 1, "rule 7": 0 },
     // (d36 close: cdb2de1c2 gave c4-ch01-t02 s3's own step its own board, which has no view (radii 9 → 8, none 8 → 9); b36072f37 removed
     //  that step's picture and listed it in PICTURE_NONE with its reason (rule 7 1 → 2, both entries on PICTURE_NONE))
-    "c4-maths-ch01-t02": { "angle@1 \u2192 angle@1 tester": 10, "shape@1 \u2192 none": 9, "shape@1 \u2192 shape@1 radii": 8, "rule 7": 2 },
+    "c4-maths-ch01-t02": { "angle@1 \u2192 angle@1 tester": 11, "shape@1 \u2192 none": 8, "shape@1 \u2192 shape@1 radii": 8, "rule 7": 2 },
     // (d36 close: f25fd5c51 posed c6-ch07-t01 s2 c3 over the friend's 1/8 strip, a wholes board with its view, in place of a compare
     //  board with none: compare none 8 → 7, wholes 2 → 3)
     "c6-maths-ch07-t01": { "compare@1 \u2192 compare@1 scale": 6, "compare@1 \u2192 fraction-bars@1 parts": 1, "compare@1 \u2192 none": 7, "equal-groups@1 \u2192 shade-grid@1 grid": 1, "fraction-bars@1 \u2192 fraction-line@1 line": 1, "fraction-bars@1 \u2192 wholes@1 wholes": 1, "fraction-parts@1 \u2192 fraction-parts@1 parts": 2, "number-line-scale@1 \u2192 none": 1, "wholes@1 \u2192 none": 1, "wholes@1 \u2192 wholes@1 strips": 2, "wholes@1 \u2192 wholes@1 wholes": 3, "rule 7": 0 },

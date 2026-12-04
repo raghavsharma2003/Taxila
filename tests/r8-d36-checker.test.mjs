@@ -104,11 +104,16 @@ const PIN = {
   // (director36, 2026-11-25: c4-maths-ch05-t01 failed one gate line on a rewritten sentence and kept its release-61 script for
   // release 62: clauses 65 and 70. Round d37, decision item 2 of director36: the rewritten script is back with that one sentence,
   // s1 remediation 2's easier wording, returned to its director35 text; the pin is the rewritten script's again)
+  // (d39 close, re-pinned from the settled scripts; rules 1 and 2 still 0 everywhere, every first turn still at 60 or under:
+  // c5-t02 P 2 → 3 (s1 c3's reason now places 1/5 before the 1/3 mark, a value its board does not draw); c5-t03 P 2 → 3 (the fixer
+  // removed s3 remediation[1].then's answerBoard, so its reason's "4/14" is a P line); c6-ch06-t01 rewritten for register: first turn
+  // 60 → 44, P 16 → 15 (s2 c1.why no longer states 65; s3 remediation[1].then states 20 and 2 beside 600, one line as before). P is
+  // never an error)
   "c4-maths-ch05-t01": [0, 0, 59, 7],
   "c5-maths-ch02-t01": [0, 0, 60, 4],
-  "c5-maths-ch02-t02": [0, 0, 60, 2],
-  "c5-maths-ch02-t03": [0, 0, 60, 2],
-  "c6-maths-ch06-t01": [0, 0, 60, 16],
+  "c5-maths-ch02-t02": [0, 0, 60, 3],
+  "c5-maths-ch02-t03": [0, 0, 60, 3],
+  "c6-maths-ch06-t01": [0, 0, 44, 15],
   "c6-maths-ch07-t01": [0, 0, 60, 15],
   "c4-maths-ch01-t02": [0, 0, 58, 4],
   "c4-maths-ch06-t01": [0, 0, 60, 11],

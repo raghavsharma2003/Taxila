@@ -477,9 +477,9 @@ describe("RULING-C5 correction 2: a key with no number whose why says its words,
   const { lessonFlags } = await import("../evals/hybrid-side-by-side/dry-predicates.mjs");
   const t02 = scriptOf("c5-maths-ch02-t02");
   const ys = t02.skills[0].workedExample.yourStep;
-  test("whyNamesKey reads a word key by its words, in order: \"Sana\" and \"Sana ka hissa\" in the step's why; a yes-or-no key, or words the why does not say, as built", () => {
+  test("whyNamesKey reads a word key by its words, in order: \"Sana\" and \"Sana ko mila\" in the step's why (d39 close: re-pinned from \"Sana ka hissa\", which the c5-t02 own step's why no longer says: \"…isliye bada hissa Sana ko mila\"); a yes-or-no key, or words the why does not say, as built", () => {
     assert.equal(whyNamesKey(ys.key, ys.why.hi), true);
-    assert.equal(whyNamesKey("Sana ka hissa", ys.why.hi), true);
+    assert.equal(whyNamesKey("Sana ko mila", ys.why.hi), true);
     assert.equal(whyNamesKey("Rahul ka hissa", ys.why.hi), false);
     assert.equal(whyNamesKey("nahi", "nahi, kyunki dono barabar nahi hain"), false);
     assert.equal(whyNamesKey("square", "iske chaaron kone barabar hain"), false);

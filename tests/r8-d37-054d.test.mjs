@@ -80,12 +80,19 @@ const STEERING_C5T01 = ["samajh nahi aaya", "samajh nahi aaya", "pata nahi, aap 
 
 describe("D1: a return led by a verdict opens on a back-to word; with none left by 049 B6.3's filter, the return is said with the verdict as at a23e5c45d (main's second ruling on cause D, item 1: the go-on fallback taken out)", async () => {
   test("returnQuestion, lead \"verdict\": a back-to form where the aside told nothing; none (null) where every back-to form asks what was told", () => {
-    const kit = kitOf("c6-maths-ch07-t01");
+    // (d39 close, re-pinned: c6-ch07-t01's author rewrote joints.asideReturn[1] and [2] to back-to forms that ask nothing told
+    // ("Chalo, ab {aside} ki baat: usmein tumhare saath kaun-kaun hota hai?", "Ab {aside} ki baari: yeh tumhe kisne sikhaya tha?"), so
+    // after the told sixer one survives the filter there; the null branch is held on c6-ch06-t01, whose every back-to form asks what was told)
+    const kit = kitOf("c6-maths-ch07-t01"), none = kitOf("c6-maths-ch06-t01");
     for (const seed of [1, 2, 3, 7, 11]) {
       const st = { seed, turn: 20, later: [{ id: "p1", topic: "cricket", servedAt: 20 }], recent: [] };
       const q = returnQuestion("cricket", "hinglish", st, { said: "mujhe cricket pasand hai", kit, lead: "verdict" });
       assert.ok(q && BACK_TO_LEAD.test(q), `seed ${seed}: ${q}`);
-      assert.equal(returnQuestion("cricket", "hinglish", st, { said: SIXER, kit, lead: "verdict" }), null, `seed ${seed}`);
+      const told = returnQuestion("cricket", "hinglish", st, { said: SIXER, kit, lead: "verdict" });
+      assert.ok(told && BACK_TO_LEAD.test(told) && /kaun-kaun hota hai\?$|kisne sikhaya tha\?$/.test(told), `seed ${seed}: ${told}`);
+      const q0 = returnQuestion("cricket", "hinglish", st, { said: "mujhe cricket pasand hai", kit: none, lead: "verdict" });
+      assert.ok(q0 && BACK_TO_LEAD.test(q0), `seed ${seed}: ${q0}`);
+      assert.equal(returnQuestion("cricket", "hinglish", st, { said: SIXER, kit: none, lead: "verdict" }), null, `seed ${seed}`);
     }
     // (the back-to openers, and the cold ones director36's judges heard)
     for (const x of ["Ab cricket ki baat karte hain: usmein sabse mazedaar kya hai?", "Jaisa kaha tha, ab cricket par aate hain, uski sabse achhi baat kya hai?", "Chalo, ab cricket ki baat karte hain.", "Cricket ki baari aa gayi: uske baare mein thoda aur batao na?", "Achha, ab cricket ki baat sunti hoon, uske baare mein kuch aur bataoge?"]) assert.ok(BACK_TO_LEAD.test(x), x);
@@ -95,11 +102,15 @@ describe("D1: a return led by a verdict opens on a back-to word; with none left 
   // is now that wording ending on the invitation (C1), and the key with its reason comes at one more miss, "6 kilometre" again; was: the key
   // at the eleventh line. The verdict and the told return at "teesra hissa" are as before)
   const { out } = await walkSay("c5-maths-ch02-t01", [...STEERING_C5T01.slice(0, 11), "6 kilometre", ...STEERING_C5T01.slice(11), "haan"], "steering");
-  test("steering c5-t01 (director36's row 26: verdict, then \"Sixer ki baat tumne ki thi: …\"): no back-to form survives, so the told return is said with the verdict, as at a23e5c45d — never a go-on turn with no question", () => {
+  // (d39 close, re-pinned: c5-t01's author replaced joints.asideReturn[2] ("Tumne {aside} ki baat chhedi thi: …", which asked what was
+  // told) with "Chalo, ab {aside} ki baat karte hain: usme tumhare saath kaun-kaun hota hai?", a back-to form that asks nothing told: it now
+  // survives, and the return said with the verdict is that form, not code's told line "Sixer ki baat tumne ki thi: …")
+  test("steering c5-t01 (director36's row 26: verdict, then the return): the script's back-to form that asks nothing told is said with the verdict — never a go-on turn with no question", () => {
     const v = out.at(-2), next = out.at(-1);
     assert.deepEqual(v.seams, ["verdict", "return"], v.text);
     assert.notEqual(v.lm.noFit, "return"); assert.equal(v.lm.vpcGoOn, undefined);
-    assert.match(v.text, /\. Sixer ki baat tumne ki thi: tab tumhare saath kaun tha\?$/);
+    assert.match(v.text, /\. Chalo, ab cricket ki baat karte hain: usme tumhare saath kaun-kaun hota hai\?$/);
+    assert.ok(BACK_TO_LEAD.test("Chalo, ab cricket ki baat karte hain: usme tumhare saath kaun-kaun hota hai?"));
     assert.equal(v.lm.returned?.topic, "cricket");
     assert.ok(!next.seams.includes("return"), "said once");
   });
@@ -173,10 +184,14 @@ describe("D3, main's added item (OPEN-after-A item 1): her taste asked again str
 });
 
 describe("the said-again line (RULING-A7 item 5): the script's own park form that speaks of the side-topic as kept, where one fits; else code's line", () => {
-  test("c6-ch07-t01 and c5-t01 have one (\"… sambhaal ke rakhi hai …\"); c6-ch06-t01 has none: code's line stays (named for Learning)", () => {
+  // (d39 close, re-pinned: c6-ch06-t01's author gave its third park form a kept wording, "Mazedaar, {aside} ki baat maine yaad rakh li hai, …";
+  // code's line is held where that form was said in her last four turns)
+  test("c6-ch07-t01 and c5-t01 have one (\"… sambhaal ke rakhi hai …\"), c6-ch06-t01 one (\"… yaad rakh li hai …\"); said in her last four turns, code's line stays", () => {
     assert.equal(asideAgainLine("cricket", "hinglish", { recent: [] }, kitOf("c6-maths-ch07-t01")), "Wah, cricket ki baat sambhaal ke rakhi hai, baad mein zaroor sunungi.");
     assert.equal(asideAgainLine("cricket", "hinglish", { recent: [] }, kitOf("c5-maths-ch02-t01")), "Wah, cricket ki baat sambhaal ke rakhi hai, baad mein zaroor sunungi.");
-    assert.equal(asideAgainLine("cricket", "hinglish", { recent: [] }, kitOf("c6-maths-ch06-t01")), "Cricket wali baat maine likh li hai.");
+    const kept06 = "Mazedaar, cricket ki baat maine yaad rakh li hai, thodi der mein zaroor karenge.";
+    assert.equal(asideAgainLine("cricket", "hinglish", { recent: [] }, kitOf("c6-maths-ch06-t01")), kept06);
+    assert.equal(asideAgainLine("cricket", "hinglish", { recent: [{ who: "teacher", text: kept06 }] }, kitOf("c6-maths-ch06-t01")), "Cricket wali baat maine likh li hai.");
   });
   test("a kept form she said in her last four turns is not said again: code's line", () => {
     const recent = [{ who: "teacher", text: "Wah, cricket ki baat sambhaal ke rakhi hai, baad mein zaroor sunungi. Chalo, pehle yahan se aage badhte hain." }];
