@@ -175,18 +175,18 @@ where main made them.
 
 | Kind | How often | Main's count |
 |---|---|---|
-| "Dekho," / "Suno," after a verdict | named in 31 reports, d30 to d35; 0 in d36 and d37 (code stopped adding them in d35) | "Dekho," 8 to 10 a steady lesson, all seven judges (M/d32:85, item 8 under "What is left"); 0 in d35 (M/d35:47) |
-| "Toh poora jawab:" | named in 26 reports, every run | "three to six times a lesson" (M/d36:73); "three times a lesson" (M/d37:60) |
+| "Dekho," / "Suno," after a verdict | named in 31 reports, d30 to d35; 0 in d36 and d37 (code stopped adding them in d35) | "Dekho," 8 to 10 a steady lesson, all seven judges (M/d32:70); 0 in d35 (M/d35:52) |
+| "Toh poora jawab:" | named in 26 reports, every run | "three to six times a lesson" (M/d36:69); "three times a lesson" (M/d37:60) |
 | "Tumhari baari:" | named in 14 reports, 5 of them in d37 | M/d37:60 |
 | One aside reply for every child ("Achha, toh tumhe … sabse achha lagta hai.") | named in 25 reports d30 to d33, then gone | M/d33:74 (a fixed form); replaced by forms per kind in d34 |
 | Turn length, "one breath", "monologue" | "one breath" in 43 report-mentions, "monologue" in 33 (both include "none is …") | (d) 65 and 66 rows of 180 (M/d35:60, M/d36:62); 56 of 160 (M/d37:56) |
 | Stacked or stitched joining lines | named in 32 reports, every run | M/d37:81 (one go-on line where a park follows a let-go line) |
 | Help that says the same again | every report counts "help turns with nothing new" (mostly 0 to 2); the rows under (e) are the measure | "Help turns with nothing new are 0 to 2 in every topic" and two topics still hear help "as the same again" (M/d36:53) |
-| Goodbye reply deaf to "thoda mushkil tha" | named in 17 reports, 7 in d37 | six reports (M/d35:76), nine (M/d36:72), "every report" (M/d37:57) |
+| Goodbye reply deaf to "thoda mushkil tha" | named in 17 reports, 7 in d37 | six reports (M/d35:63), nine (M/d36:68), "every report" (M/d37:57) |
 | Reply to a name heard as addressing the child | d37 only | "four judges" (M/d37:57) |
 | "Haan, yeh pehle bhi suna." / "Yeh baat toh do baar aa gayi." | 4 reports | "two" (M/d37:57) |
-| Return said cold after a verdict | | six reports (M/d36:72); 17 rows (M/d37:58) |
-| "Nothing easier" said cold | | five reports (M/d35:72), four (M/d36:68) |
+| Return said cold after a verdict | | six reports (M/d36:68); 17 rows (M/d37:58) |
+| "Nothing easier" said cold | | five reports (M/d35:61), four (M/d36:67) |
 | Check-ins found tedious | most judges write "not tedious"; the check-in after a bridge is called tedious by c6ch07t01's judge in every run d31 to d37 ("mildly tedious" in d37, J/d37/c6ch07t01.md:75), by c6ch07t03's in d33 and d34, and the remediation-alone check-in by c5t02's in d33 (J/d33/c5t02.md:72) | — |
 | Notes, recitals, syllabus | 16 reports d30 to d34, 0 after | the wrap recital went in d34 (`wrap.covered`) |
 
@@ -279,7 +279,7 @@ where main made them.
    - d32 steady-c5-ch02-t02 row 102: "Achha, sun liya maine. Aaj dekha ki ek hi poore ke jitne zyada barabar hisse hon, har hissa utna chhota hota hai. Phir dekha: neeche wala number same ho toh hisse ek size ke, aur hisson ki ginti faisla karti hai. Aakhir mein dekha: hisson ki ginti same ho, toh jiske hisse bade, wahi fraction zyada hota hai. Aaj ka kaam aasaan laga ya thoda mushkil?"
 4. The return said cold after a verdict: "| (b) | The return is said cold after the verdict | stuck 66, offtopic 8 | carried |" (J/d37/c4ch06t01.md, section C)
    - d37 offtopic-c4-ch06-t01 row 8 (to "6"): "Bilkul sahi: 3 se 9 tak 1-1 centimetre ke 6 khaane hain, yaani 9 − 3 = 6 centimetre. Cricket mein kya kuch aisa hai jise tum naap sakte ho?"
-5. The stop menu after a plain stop: named in about 41 reports (search count); the owner's form, frozen (M/d36:43, ruling 5).
+5. The stop menu after a plain stop: named in about 41 reports (search count); the owner's form, frozen (M/d36:46, ruling 5).
 
 ---
 
@@ -366,3 +366,199 @@ a kind, (iv) a worked example as a whole, (v) the close of a lesson, (vi) the st
 ### 4c. The d38 pair
 
 Neither pair judge praises a turn for how it sounds (P38/judge-c4-maths-ch01-t02.md, P38/judge-c6-maths-ch06-t01.md).
+
+---
+
+## 5. Which kinds moved when something was changed
+
+Before this window (one line, for the record): register was 2.5 to 3 from director8 to director25 (`context/measurements.md`,
+`ms-r7-director15-hand`, `ms-r8-director22` to `ms-r8-director25`) while code-written frames were replaced by authored
+lines (`context/decisions.md` lines 9071-9075, 9268-9275, 9294-9311, 9587-9592, 9745-9750: R4 "code-side register", F1
+"every code-written sentence is listed … then authored per topic … or removed", D10 Learning's register rewrite of the
+pilots). It first reached 3.5 at director26, in the run where "Help no longer repeats: 1 help turn in 16 lessons left
+the child with nothing new (director25: 14)" (`docs/design/round7/judgements/director26-2026-11-17.md:8`), and in all
+four topics at director27 (director27 judgement line 32). It has not moved since.
+
+The rows column uses section 3a's sums. Because the judges list exactly five rows a lesson, "fell" for one cause always
+means "rose" for another; no row has ever left the lists in total.
+
+| Round (built for) | What was changed | What the judges then said | Rows |
+|---|---|---|---|
+| dc-r8-director30 (d31) | The verdict, point and card turn held to 65 words by the walk (the short reason said in its place; the bridge kept out); an aside reply gets a joint into the card; no re-ask said twice running (M/d30:96-98) | "The 65 is not met … The length is the point's" (M/d31:48); ""Dekho," is still 8 to 10 times in a steady lesson … the rotation is not heard" (M/d31:52); "No: 3.5 in all seven; most rows under help and turn length" (M/d31:87) | (e) 35% → 31%, (d) 24% → 21% of rows |
+| dc-r8-director31 (d32) | The 65 words met in the script (a point cut to one example); "Dekho," at most three a lesson (item 9); a re-ask per asked step (M/d31:112, 117) | "Met: 0 turns over 75 (director31: 6). Seven turns sit at 66" (M/d32:50); ""Dekho," eight or nine times in a steady lesson (all seven judges)" under "Carried and not built" (M/d32:70); "what holds the lessons at the floor is named by all seven judges in nearly the same words" (M/d32:33) | (d) 21% → 25%, (e) 31% → 33% |
+| dc-r8-director32 (d33) | Carried from to-brain 047 "and built this time": "Dekho," at most 3, the return that uses what the child said, the start line only at the greeting, "the split of a turn at 66 words or more" (M/d32:118 item 12); the split was taken out before release (`rj-r8-split-vpc-at-66`: 39 right answers followed by "samajh aaya?") | ""Dekho," at most 3 a lesson (8 to 9) … the 66-to-70-word turns are heard as dense in places and as a monologue nowhere" (M/d33:60); "**Fixed forms**: one aside reply for every child ("Achha, toh tumhe … sabse achha lagta hai."), "Hmm, … samajh gayi." twice at the goodbye, "Suno," after "Haan, sahi hai". Register is 3.5 in all nine for the seventh run." (M/d33:74) | (a) 8% → 15%: "Suno," stood where "Dekho," had been |
+| dc-r8-director33 (d34) | Not aimed at register: the cap, returns that never ask what the aside said, the own reason (M/d33:86-96) | "Register's largest cause in seven of nine reports is turn length or shape." (M/d34:64) | (d) 24% → 28% |
+| dc-r8-director34 item 7 (d35) | "Suno," and "Dekho," not said between a verdict and its reason; replies written per kind of thing said; "Yeh baat toh do baar aa gayi." goes; the goodbye's reply chosen from what the child said; the first teaching turn 60 words or fewer; one explanation frame once a skill. "*Reverses if* register still does not move in two runs; then the next round rebuilds how a turn is put together from its parts" (M/d34:92) | ""Suno," and "Dekho," after a verdict: 0 in the run (3 to 9 a lesson before). Replies to a side-topic carry the child's word and fit its kind in most reports … No turn is over 75 words (one was); 256 are over 60 (291). The goodbye's reply still does not hear the child." (M/d35:52) | (a) 28 → 18; (d) 51 → 65: the rows left fixed forms and went to length and shape |
+| dc-r8-director35 item 6 (d36, scripts only) | One cause at a time, each pair-measured: the first teaching turn to 60 words with its start line; script sentences and reasons; the wordings help draws on (M/d35:94). Pair runs: register 3.5 → 3.5 on each (`ms-r8-d36-cause1-first-turn`: "What they still fault in that turn is its shape, not its length."; `ms-r8-d36-cause3-help`: "on c4-ch06 register rows under script sentence 4 → 1 and under the verdict's why 2 → 0") | "The first teaching turn … is 51 to 60 words in all 36 lessons … In five topics it is still among a lesson's five worst register rows, each time for its shape" (M/d36:51); "Rows under "a sentence of the script" and "the verdict and its why" fell from 35 to 27." (M/d36:52); "Help rows fell from 34 to 31." (M/d36:53); "(68) fires … register is the walk's, and d37 is the walk only." (M/d36:80). Rejected as a method: `rj-r8-a-further-script-round-by-cause` | (b)+(c) 35 → 27, (e) 34 → 31; (f) 28 → 36, (d) 65 → 66: moved to "other" |
+| dc-r8-director36 item 3 (d37, walk only) | (a) a reply or park never run into a new point and its card: reply, point and check-in, the card next turn (M1); the first teaching turn after two give-ups split (M2); (b) a wait says the question; (c) keys and reasons as said; (d) a return after a verdict has its joint, every park returned to, the goodbye's reply by what the child said (M/d36:91). Pair runs: `ms-r8-d37-pair-a` (D1, a go-on turn after the reply: "heard as dead in 8 of 8", rejected `rj-r8-go-on-turn-after-a-reply`); `ms-r8-d37-pair-a2` (D2: "judged better than both earlier shapes … fixed-form rows from 2 to 9"); `ms-r8-d37-pair-c` ("register unchanged at 3.5") | "**The reply's turn (M1) is better than director36's in every one of the 36 rows the judges located** … 44 to 66 words against 59 to 73" (M/d37:46); "Length and shape, still the largest register cause (56 of the 160 register rows that eight reports list by cause)" (M/d37:56); "Replies and closes that do not hear the child: the goodbye's reply to "thoda mushkil tha" and its like (every report)" (M/d37:57); "Returns: said cold after a verdict where the script has no back-to form (17 rows)" (M/d37:58); register "3.5 in nine of nine, as in director36" (M/d37:30) | (d) 37% → 35%, (c) 9% → 6%, (a) 11% → 8%, (b) 6% → 11%, (f) 20% → 21%: the shares barely moved |
+| d38 pair (the cap; the step read after help) | Not aimed at register | c6: "Register | 3.5 → 3.5" with (d) 10 of 20 (director37's judge: 6); c4ch01t02: (a) 1 → 4, (c) 0 → 3, (d) 8 → 4 (P38 reports, section C) | a second judge on the same lessons gives other rows |
+
+What the record shows across the window:
+- The kinds that a change reached did leave: "Dekho,"/"Suno," (0 from d35), the single aside reply (gone from d34),
+  the wrap recital (gone from d34), "Yeh baat toh do baar aa gayi." (gone d35), the 66-to-73-word reply turns (gone
+  d37), the 75-plus-word turns (0 from d32). Each time the row went to another cause and the score stayed.
+- The kinds no round has removed, named in every run: "Toh poora jawab:"; the goodbye that does not hear the child;
+  returns said straight after a verdict; a turn that carries a close, a reason, a point and the next card.
+- Main's own reading of this, already recorded: `rj-r8-rows-by-cause-as-a-measure` and the reversal of
+  `dc-r8-register-is-the-turns-shape` ("then the score is not made of the rows the judges name, and the judges are
+  asked what a 4 would need before another round is spent", `context/decisions.md` line 10242).
+
+Already tried against this score and rejected (one line each; `context/rejected.md`):
+- `rj-r8-break-at-45`: every turn of parts broken at 45 words; steady lessons 185 to 203 rows and 54 to 58 check-ins a lesson.
+- `rj-r8-drop-the-break-for-checkins`: dropping the 75-word break; 15 turns over 75 words came back, check-ins did not fall.
+- `rj-r8-invitation-before-worked-example`: "Agla sawaal hum dono saath mein karein?" in place of a check-in; "Two judges: a check-in in disguise."
+- `rj-r8-reask-last-clause-alone`: the last clause of a card as a third re-ask form; 11 of 21 dangled.
+- `rj-r8-split-vpc-at-66`: splitting verdict, reason, point and card at the point; 39 right answers followed by "samajh aaya?".
+- `rj-r8-a-further-script-round-by-cause`: round d36; rows under the script causes fell 69 to 58, register stayed 3.5, shape 65 to 66.
+- `rj-r8-rows-by-cause-as-a-measure`: "register rows under length or shape halve" as a measure; rows only move between causes.
+- `rj-r8-go-on-turn-after-a-reply`: the reply's turn ending on a back-to-work line; a dead turn in 8 of 8.
+- `rj-r8-return-fallback-go-on-turn`: the return split from its verdict as a go-on turn; dead on 16 of 23 returns.
+- `rj-r8-kept-on-judges-who-never-heard-it`: the worked close split from its card; a turn with no question in every lesson of two topics.
+- `rj-r8-short-reason-after-a-told-answer`: `whyShort` after a told answer; it was the answer again (3 of 3).
+- `rj-r8-fewer-help-rungs-at-a-follow-up-card`: dropping a remediation's wordings at a follow-up card; took away 22 help turns, undone.
+- `rj-r8-joints-added-by-each-code-path`, `rj-r8-joints-as-rules`: joints added per code path; stacked, doubled and missing joints (49 joint faults in 16 lessons).
+- `rj-r7-question-drop-on-authored-text`: dropping every "?" sentence outside the card; it removed "authored rhetorical questions in points, added by Learning's register rewrite".
+
+---
+
+## 6. Whose it is
+
+The judges tag defects by layer ((a) script data, (b) runtime walk, (c) reply rendering and frames, (d) harness or
+child); they tag register rows by cause, not by layer. The table puts the two together for each kind of section 3.
+
+| Kind | What the judges attribute | What main attributes | Where they disagree |
+|---|---|---|---|
+| Fixed forms | Code frames: "Dekho,"/"Suno," were code-added (director37 PROMPT.md line 31, K5: "Code no longer adds "Suno," or "Dekho,""); "Frames | stuck 30/38/40; offtopic 16/22/30 | c" (J/d36/c6.md, section C); "Repeated frame inside one turn | steady 14, stuck 64 | a" (J/d37/c5t01.md, section C); "Tumhari baari:" opens the card's own text in the script (d37 steady-c4-ch05-t01 row 94, its `card`) | Walk forms (M/d34:92 item 7; M/d36:69); "Toh poora jawab:" is a walk form in M/d37:60 | "Toh poora jawab:" is called an abrupt seam (rendering) by some (J/d36/c6ch07t03.md:117) and a frame of the script by others ("replace the stitched "Toh poora jawab:" and "Iska jawab hai" frames", J/d35/c6ch07t03.md:152) |
+| The verdict and its reason as written | Script: the short reasons and repeated number frames (J/d37/c5t03.md:117; J/d34/c4ch06t01.md:33; "Elliptical c3 reason … | a", J/d37/c5t02.md); the confirmation that drops the child's number is "a/c" (J/d36/c6.md, J/d37/c6.md, section C) | Script (M/d35:94 round d36's cause (c)); the confirmation carrying the child's value is the walk's (M/d35:94, d37's (f)) | Whether the child's own number in a confirmation is the script's or the walk's: judges say "a/c", main put it in the walk round |
+| Turn length and several things in one breath | Mixed: "(b) walk: the end of a worked problem and the next card are said in 72–73 words (4 rows). Taken out by design; for the next script round." (J/d37/c5t03.md); "Worked close plus next card at 73 to 75 words | the same 4 rows | a/b" (J/d37/c6ch07t03.md); "Roti, then ribbon in 67 words | stuck 72, offtopic 56 | b" and "70-word remediation turn (strips, then walls) | steady 86 | b" (J/d37/c5t02.md); "Aside turns of 66–71 words | … | b" (J/d36/c6.md) | First the script's: "The length is the point's" (M/d31:48), "The three judges name the point's density each time … not the joining" (M/d31:105). Then the walk's: "register is the walk's, and d37 is the walk only" (M/d36:80), `dc-r8-register-is-the-turns-shape`. After d37, back to the script for worked closes: "worked closes that make a 72 to 75 word turn with the next card" in Learning 025 (M/d37:82) | Main has put it in both places in turn; judges split between (b) and (a/b) for the same turn kind; the d36 pair judges said of the 60-word first turn "What they still fault in that turn is its shape, not its length" (`ms-r8-d36-cause1-first-turn`) |
+| Stacked joining lines | Rendering, (c): "a let-go line, the park and a back-to-work line in one turn. It costs register, not content. | steady 40 | (c)" (J/d37/c4ch01t02.md:102); "Park line and joint double the go-on … | c" (J/d37/c6ch07t03.md); "Stacked "nothing easier" lines | steering 20 | c" (J/d36/c5t02.md); "go-on lines stacked in stuck 44" under "(c) Reply rendering and frames" (J/d35/c4ch06t01.md:101) | Walk: "one go-on line where a park follows a let-go line (c4 ch01-t02 steady 40)" in the next walk change (M/d37:81) | None found |
+| Help that repeats | Script, (a): "Help repeats the idea of the turn before | k32 | a" (J/d37/c4.md); "Help with the same idea in the same order | … | a" (J/d37/c6.md); "Help repeats the told step or the card's own reason | … | a" (J/d36/c6.md) | Both: "Which help is picked, and over which board" (walk, M/d36:66 mechanism 5); "a point's two wordings that do not share an image" (script, Learning 025, M/d37:82) | Which help is picked (walk) against what the wordings say (script) |
+| Replies that do not use the child's words | Rendering, (c): "Goodbye reply deaf | s108 | c" (J/d37/c4.md); "Goodbye reply does not hear the child | steady 120 | c" and "Reply sounds like addressing "Virat" … | c" (J/d37/c5t02.md); "Wrap and close do not hear the child | steady 96, 26 | c" (J/d37/c5t01.md); "The flat goodbye reply | steady 86 | c" (J/d37/c6ch07t01.md). The return that asks a liking question: "a/b" (J/d37/c6ch07t01.md), "a" (J/d37/c6ch07t03.md). The return straight after a verdict: "a" (J/d37/c5t01.md), "(b) walk" (J/d37/c5t03.md), "(b)" (J/d37/c4ch06t01.md), "Rendering (c)" (J/d36/c5t03.md) | Walk in d37 ("the goodbye's reply is chosen from what the child said", M/d36:91); after d37 the script: "reply forms for a name; return forms that open on a back-to word and that keep what the child told; a goodbye reply by kind" (Learning 025, M/d37:82) | The cold return is put in three layers by four judges |
+| Check-ins | The lesson's structure: the check-in after a bridge (c6ch07t01's judges d31 to d37) and after a lone remediation (J/d33/c5t02.md:72); the check-ins M1 and M2 added ("Two check-ins running (M1's cost) | … | b", J/d37/c6.md) | Walk (check-in endings rose from 84 to 132 on the offline matrix in d37, `ms-r8-d37-dry-counts-close`) | Whether the lone remediation ending on a check-in reads as a teacher (six reports) or as tedious (one): section 8 |
+| The "nothing easier" line, the stop menu | "The "nothing easier" line is cold | steering 20 | c" (J/d36/c6.md); the stop menu "(c) rendering … Frozen; carried." (J/d37/c5t03.md) and "b (by decision)" (J/d37/c6.md) | The stop menu is "the owner's form" (M/d36:46) | — |
+| The harness children's lines | No judge attributes a register row to a child's line. Searched for "stilted", "scripted child", "harness" and "child's line" near register words; the only "stilted" is her own "Isko ek naye dhang se dekhein" (J/d36/c6ch07t01.md:90). The judges do name what the scripted children cause elsewhere: lessons cut short ("the scripted child says bye", J/d31/c6.md:113), a request read as an answer ("sounds like a request (layer d)", J/d30/c5t02.md:105) | Main: lessons "get less far" because "those rule-based children stop after a fixed number of turns or say bye at a fixed point" (M/d37:38); "Not measured: Real children." (M/d37:97) | — (see section 8: what the children's fixed lines do to the counts) |
+
+---
+
+## 7. Three lessons to choose between
+
+Evidence only; main chooses. All three are live, pass every gate line in director37, and have every other axis at 4 or
+above. The other six are set beside them at the end.
+
+**c6-maths-ch06-t01 (perimeter, class 6)**
+- Director37 scores: listening 4, worked example 4, class level 4, screen and speech 4.5, register 3.5, promises 4.5
+  (J/d37/c6.md, section D). Passing runs: director36 and director37 (M/d37:17), and the d38 pair judge passes it
+  ("PASS, by my hand count", P38/judge-c6-maths-ch06-t01.md line 1).
+- Two independent judges on the same steady lesson give the same account: director37's clause-83 answer (packing into
+  65 to 69 words; replies that build on what the child said; one back-to-work line, not two stacked; confirmations that
+  use the child's own number, J/d37/c6.md:151-155), and the d38 judge, whose steady lesson is "word for word
+  director37's (103 of 103 rows the same)", lists the same things unprompted ("It names the same things", P38 section C)
+  with (d) 10 of 20 rows.
+- Earlier judges of this topic say the same in each run: "the same "Achha, toh tumhe chauka…" reply, the formulaic
+  "Suno, …" … and a wrap that reads like a syllabus" (J/d33/c6.md:153); "the same aside reply in every lesson, and long
+  first turns" (J/d34/c6.md:161); "60-to-67-word turns after a child says "pata nahi"" (J/d35/c6.md:200); "66-to-71-word
+  turns" (J/d36/c6.md:220); "65-to-69-word turns, "Haan, yeh pehle bhi suna."" (J/d37/c6.md:202).
+- Faults of other kinds still open (J/d37/c6.md, section C): steering covers only skill 1 (b/d); a key by the cap with a
+  wording unsaid (steering 22; the cap is d38's change); two check-ins running (M1's cost); help with the same idea in
+  the same order (4 rows, script); the stop menu; harness flags. The d38 run added "Cricket wali baat maine likh li hai."
+  (promises 4.5 → 4, P38 section B).
+- No clause-83 answer from its judge was the only one to give a list with four separate, sayable-shaped targets
+  (length, replies, stacking, the child's own number) that a second judge then repeated.
+
+**c5-maths-ch02-t02 (comparing fractions, class 5)**
+- Director37 scores: listening 4, worked example 4, class level 4, screen and speech 4.5, register 3.5, promises 4
+  (J/d37/c5t02.md, section D). "four passing runs running" (M/d37:80).
+- Clause-83 answer: "turns of at most two ideas; help aimed at the child's actual wrong answer; a reply that answers what
+  the child said ("thoda mushkil tha" gets reassurance); and one name kept for one object (roti stays roti)."
+  (J/d37/c5t02.md:214)
+- The most consistent run-to-run account of any topic: "three or four fixed openers" (d30, :169); "70-word turns"
+  (d31, :162); "a 66-word wrap recital" (d32, :155); "a 66-word recital at goodbye" (d33, :131); "the same "bada number"
+  sentence four times, and "Yeh baat toh do baar aa gayi."" (d34, :144); "dense 60–66-word turns, one fixed phrase heard
+  5 times in a lesson" (d35, :175); "dense 60-to-67-word turns, "Yeh jawab sahi nahi hai" five times in one lesson"
+  (d36, :195); "dense turns of 65 to 70 words … and a goodbye that ignores "thoda mushkil tha"" (d37, :233).
+- Faults of other kinds still open (J/d37/c5t02.md, section C): help that misses the mistake at "12/7" (steady 114,
+  116; script); a hint that nearly gives its answer (stuck 76; script); an elliptical c3 reason; roti then "patti" in one
+  breath; two go-on clauses after "nothing easier" (stuck 50).
+
+**c5-maths-ch02-t03 (equivalent fractions, class 5)**
+- Director37 scores: listening 4, class level 4, screen and speech 4.5, register 3.5, promises 4 (worked example 4 in
+  director36, unchanged per M/d37:28) (J/d37/c5t03.md, section D). Passing runs: director36 and director37 (M/d37:16).
+- Clause-83 answer, the most specific of the nine: "She would say one idea per breath. A verdict's why would land before
+  anything new starts, and a worked close would end the turn. Repeated number frames ("Neeche 6 × 2 = 12, toh upar
+  bhi…") would become a spoken "dono ko 2 se guna karo", and the closes would sound glad to hear the child."
+  (J/d37/c5t03.md:117)
+- Earlier judges: "a parent would hear "upar aur neeche… ek hi number se guna" in nearly every turn of skills 2 and 3"
+  (d31, :109); "the close-plus-card turns still run to 73 words" (d34, :121); "Shorten the worked-close turns (Toh poora
+  jawab, then the card), which run to 72–73 words." (d35, :128); "split the long breaths" (d36, :130); "a 73-word turn
+  after a right answer" (d37, :119). Its (d) share is the highest of any topic (45 of 140 rows, d31 to d37).
+- Faults of other kinds still open (J/d37/c5t03.md, section C): the s2 e1 own reason all but states 4; a Hindi form said
+  cold; two unnatural script sentences (steady 72, 36); the stop menu (frozen); "a stuck child still hears four helps on
+  one follow-up card" (:119).
+
+**The other six, and why they are weaker for this test**
+- c4-maths-ch05-t01: rewritten script, one of two passes (M/d37:13); "a parent would hear the stuck child pushed through
+  five help turns on a Pinky-or-Golu question" (J/d37/c4.md:219); its clause-83 answer does not name length.
+- c4-maths-ch01-t02: staged, one of two; one step heard eight times (M/d37:37); the d38 judge counts a contradiction
+  (the cake row) and screen and speech 4 → 3.5 (P38 section B).
+- c4-maths-ch06-t01: staged; "a short reason untrue for the child it was said to" and a misrouted remediation, both the
+  script's (M/d37:40).
+- c5-maths-ch02-t01: worked example 3.5; listening 3.5 with "wrap and the Hindi-at-point request still deaf"
+  (J/d37/c5t01.md, section D).
+- c6-maths-ch07-t01: help that repeats the roti image is a listening fault as much as a register one (M/d37:59); the
+  told sixer answered with a liking question in three rows.
+- c6-maths-ch07-t03: staged on a remediation drawing (M/d37:21); a told answer re-asked as a cake story (J/d37/c6ch07t03.md:200).
+
+---
+
+## 8. What I could not find, and what contradicts
+
+**Not found**
+- Before director37 no judge wrote what a 4 would need: no sentence of the form "a 4 would …", "to reach 4", "for a 4"
+  about register in the 54 reports of director30 to director36 (searched). The PROMPT did not ask until clause 83.
+- No judge praises a teaching sentence of a script (a hook, a point, a reason, a card) for sounding like a person. The
+  praised turns are short reply, return and close forms, a lone remediation or a miss-remediation-card turn as a kind,
+  and worked examples as a whole (section 4). "Ab ek sawaal tum akele karo." is a joint, not a script sentence.
+- No judge attributes a register row to the harness children's lines. One effect is visible in the counts instead: the
+  steady child says "thoda mushkil tha" (or "sawaal achhe the", "aasaan laga") at every goodbye and the off-topic child
+  says "kal maine cricket khela, sixer maara" twice, so the goodbye and the said-again reply are met in every topic in
+  every run; how often a real child would meet them is not known.
+- Director37's c6 report lists no register rows by cause; director30 c5t01's and several others give counts without
+  rows. The pair-run judges' reports of rounds d36 and d37 are not in the repository (only their lines in
+  `context/measurements.md`); I read the d38 pair's.
+- No judge reads the lessons aloud: they read text ("Speech as heard: the lessons are read as text.", M/d37:97). What a
+  4 sounds like spoken (pace, pauses, Hindi words in Devanagari voice) is not in any report.
+
+**Judges who say opposite things about the same turn or form**
+1. "Haan, cricket, yeh tumne bataya tha na!" (the said-again reply): "sounds like listening" (J/d34/c6ch07t03.md:33,
+   offtopic 48); "(natural, authored)" (J/d37/c4ch06t01.md:53, offtopic 60); "is slightly off: the child never said she
+   likes it." (J/d37/c4.md:109, o54). All three answer the same child line, "mujhe cricket pasand hai".
+2. "Achha, maine sun liya." at the goodbye: "The ending reads as a person closing a lesson." (J/d35/c6.md:117; d35
+   steady-c6-ch06-t01 row 102 opens "Achha, maine sun liya.", to "sawaal achhe the"); ""Maine sun liya" said to
+   "thoda mushkil tha"." as something a parent would notice (J/d35/c4.md:130), and "(deaf)" (J/d37/c4.md:118). The child's
+   line differs, so this may be the line's fit and not the line.
+3. The one aside reply of d30 to d33 ("Achha, toh tumhe … sabse achha lagta hai."): "natural" in about twenty reports
+   (section 4b), and in the same run a fixed form: "a child would still hear the same "Achha, toh tumhe chauka…" reply"
+   (J/d33/c6.md:153), "a parent would still hear the same aside reply in every lesson" (J/d34/c6.md:161), main's
+   "one aside reply for every child" (M/d33:74). One lesson's ear hears it as natural; across lessons it is a template.
+   The same with "Wah, sixer! Toh yeh tumhe achha lagta hai.": "Natural, with no taste claim." (J/d34/c6ch07t01.md:67)
+   and, a run later, "This is odd … This is the D34 fixed form surviving." (J/d35/c6ch07t03.md:64).
+4. "Wah, X! Toh tumhara favourite yahi hai.": "natural" (J/d37/c5t01.md:77, J/d37/c6.md:97, J/d37/c4ch06t01.md:55);
+   "(stuck 54, slight overclaim)" (J/d37/c5t03.md:49); "(stuck 60) is flat." (J/d37/c6ch07t01.md:90).
+5. "Arre wah, X! Achha kiya jo bataya.": "natural" for "Arre wah, Rohit!" (J/d36/c5t01.md:51, steady 40); a run later
+   the same form "sounds as if she calls the child Rohit" (J/d37/c5t01.md:74) and "reads as addressing the child"
+   (J/d37/c5t02.md:144), "ambiguous" (J/d37/c6.md:126), "risks sounding like a name call" (J/d37/c4.md:144).
+6. The lone remediation that ends on a check-in: "It reads as a teacher talking." (J/d30/c4.md:108), "all said like a
+   teacher" (J/d30/c5t02.md:155), "reads as a teacher" (J/d37/c5t01.md:165) and three more (section 4b); against "I find
+   the remediation-alone check-ins tedious" (J/d33/c5t02.md:72) and, in the same report as one of the praises, "a
+   remediation followed by "Yahan tak saaf hai?" that leaves a child who was just wrong with nothing to try"
+   (J/d30/c5t02.md:170).
+7. The check-in after a bridge: "The two bridge check-ins read as a natural pause." (J/d31/c4ch01t02.md:54; main: "read
+   as a teacher's pause to five judges", M/d31:48) against "reads as a stop rather than a pause" (J/d31/c6ch07t01.md:65)
+   and that judge's successors through d37.
+8. One turn, two hearings by one judge: d32 steering-c5-ch02-t02 row 20 is "cold" in its first sentence
+   (J/d32/c5t02.md:43) and "sounds like a person" in its second (J/d32/c5t02.md:92).
+9. Two judges on the same lessons give different rows: c4-maths-ch01-t02 director37 (a) 1, (c) 0, (d) 8 against d38
+   (a) 4, (c) 3, (d) 4; c6-maths-ch06-t01 director37 (d) 6 against d38 (d) 10, with the steady lesson word for word the
+   same (section 3a, P38 reports). The rows under a cause depend on the judge as much as on the lesson.
+10. Where a cause lives: main has put turn length in the script (M/d31:48, :105), in the walk (M/d36:80) and back in the
+    script for worked closes (M/d37:82); the judges split the same turn kind between (b) and (a/b) (section 6).
