@@ -12,7 +12,7 @@ Walk: `/tmp/claude-0/s/024893540977/scratchpad/d39/fx-c5-ch02-t01/dry`. Rows bel
 | stuck 68 to 72, `s[1].e2.ask.simpler` | fixed with a new handle: "Socho: 1/2 wale gap hon toh 0 se 1 tak 2 gap…, 1/4 wale hon toh 4. Isi tarah socho, 1/5 wale…" (stuck 70) |
 | stuck 62, `s[0].bridgeToNext.simpler` | fixed per R2. The first sentence is now a present-tense fact ("Neeche wala number batata hai … pehla mark ek gap par hota hai."). The second: "Iske baad 0 se do-teen gap aage wale marks ke naam dekhenge." (stuck 62) |
 | `wrap.ack` | fixed per R1: [0] "Achha, batane ke liye shukriya.", [1] "Achha, tumhari baat sun li.", [2] "Theek hai, samajh gayi." No form says "mushkil", gladness or a promise. Steady 96 still answers "thoda mushkil tha" with [2] (see the walk order below). |
-| steady 86, `s[2].rem[2]` too long to say in one turn | **left.** I cut the `say` to 24 words, which brought it to 49/49. The checker then fails because this remediation is listed in `data/lesson-rem-whole.json` (a shared file) and must stay over the limit. I put the old `say` back. Main decides whether to take it off that list. |
+| steady 86, `s[2].rem[2]` too long to say in one turn | **fixed (main's ruling).** The remediation stays on the list in `data/lesson-rem-whole.json`; the `say` was trimmed so that it and its card fit the listed limit of 65 words. Old: "Yeh stations 0 se 2 tak hain, aur har do stations… upar wala number 0 se gine gaps, aur neeche wala number 5." New: "Stations 0 se 2 tak hain, har do stations… upar wala number 0 se gine gaps, neeche wala 5." Both sentences are whole, and the card is unchanged. Count: say 43 + card 25 = 68 before, say 39 + card 25 = 64 after. Steady 86 is now one turn ending on the card's question: "2/5 sahi nahi hai. Ise alag tareeke se dekhte hain. Stations 0 se 2 tak hain … Woh kis fraction par khadi hai?" |
 
 **C findings fixed:** s1 c2 `whyAlt` "dono taraf" → "pattiyon" (steering 46, stuck 56); "Line ke upar 3 marks" → "Upar wali patti mein" (steady 58); s3 e2 `whyShort` "1/2 wale 2 gap ek poora; 4 gap do poore" (steady 74); "Agle hisse" removed with the bridge.
 
@@ -27,9 +27,9 @@ Walk: `/tmp/claude-0/s/024893540977/scratchpad/d39/fx-c5-ch02-t01/dry`. Rows bel
 - The walk exits 0 and `check-run` exits 0, with every gated predicate at 0. Pending: pointNoFit 6, thenHelpOtherBoard 4, vpcWhole 1, the same as the reader's.
 - Tests: 57 pass, 1 fails. The failure is `tests/r8-picture-turn.test.mjs:46` P6, where the `measured@1` count is 22/23 against 21/22. It is not from this script, which has no `measured@1` board; it comes from another script's board change.
 
-**Commits:** a8f0447a2 (script). The report goes in its own commit.
+**Commits:** a8f0447a2 (script), 2e4a945e5 (report), and a third commit for the steady 86 trim. After that trim the checker passes in every mode, and the walk and `check-run` exit 0 with the same pending counts as above.
 
-**A second reader should hear these rows first:** steering 22, stuck 40 and 42, stuck 62, stuck 70, steady 72 and 92, steady 26.
+**A second reader should hear these rows first:** steering 22, stuck 40 and 42, stuck 62, stuck 70, steady 72 and 92, steady 26 and 86.
 
 ## For the walk order
 - steady 96: "thoda mushkil tha" → "Theek hai, samajh gayi." A reply that names "mushkil" is the walk's to build (R1).
