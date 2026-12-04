@@ -58,3 +58,15 @@ Checks after the second pass:
 - The board-ref loops on the staged file are unchanged: SC2 4/4, director5 13/13, 0 misses.
 
 Commit: 34c769750 (script), plus this section.
+
+## Third pass (third reader)
+| Finding | Old → new (walk row) |
+|---|---|
+| B room reason, last clause | The first clause is kept exactly. The last clause changes from "chhota kamra bhi 3 se 6 kadam ka hota hai" to "aksar kamre 3 se 6 kadam ke hote hain" (en "rooms are often 3 to 6 strides"). Heard at steady 94, after "lagbhag 10 metre" at 93; 95 is the teach-back answer. I tried it by hand after "2", "3 metre", "lagbhag 10 metre" and "12 metre". Each time it is true, it sets no floor, it does not call the room small, and it does not correct her after "Bilkul sahi". It also fits the told key, "lagbhag 3 se 6 metre". |
+| C worked caption says "lambai" twice | "Board par poori rassi ki lambai aur usmein se kaati gayi lambai likhi hai." → "Board par poori rassi aur usmein se kaati gayi lambai likhi hai." (en to match) |
+
+Checks:
+- The checker (staged prefix) exits 0 plain, `--standard` and `--d36`. Its output is unchanged except the P line's quoted reason.
+- The `--staged` walk exits 0, and check-run exits 0 with every gated predicate 0. Pending counts are unchanged.
+
+Commit: d3d852b66 (script), plus this section.
