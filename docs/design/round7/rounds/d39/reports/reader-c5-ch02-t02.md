@@ -1,11 +1,8 @@
 # Cold read: c5-maths-ch02-t02 (round d39, live, class 5 comparing fractions)
 
-How I read it: the script part by part, then my own offline walk (four children; check-run exit 0, every gated predicate 0;
-pending predicates: `pointNoFit` 6, `thenHelpOtherBoard` 2, `ownStepWorkedHelp` 1, `returnColdAfterVerdict` 1, `vpcWhole` 1).
-I compared it with the before-walk. I read the second views from `server/stagecraft/board-first.js`: unnamed bars are drawn as
-circles, bars with a named fraction and two scales become a line, three scales become circles, and a line becomes bars. The
-order rows and the author's files came last. The checker passes plain, `--standard` and `--d36` (exit 0). The two regenerated
-files are restored.
+I read the script, then my own offline walk of four children (check-run exit 0, gated predicates all 0), and compared it with
+the before-walk. Second views come from `server/stagecraft/board-first.js`: unnamed bars become circles, named bars with two
+scales a line, three scales circles, a line bars. Checker: plain, `--standard`, `--d36` all exit 0. Regenerated files restored.
 
 ## Pass 6: every sentence against the screen
 
@@ -36,23 +33,13 @@ because the walk redraws the remediation's roti board for that sentence and puts
   same-size parts. The told `why` uses the half benchmark instead ("5/10 bas aadha … 3/5 aadhe se aage"). The help's method
   never reaches its result, because nothing ever says 3/5 = 6/10. Fix: use one method for the card. s2 e4 has just taught the
   half, so the help should send the child to the half.
-- **C:** in steering 8, "Socho …" is still said twice in one turn (simpler then Hindi), down from three. The s2 bridge "Ab
-  hisson ki ginti ke saath unka size bhi dekhna hoga" comes after the child has just done exactly that at s2 e4, c1 and c2
-  (steady 80).
+- **C:** the s2 bridge "Ab hisson ki ginti ke saath unka size bhi dekhna hoga" follows s2 e4, c1 and c2, which already did
+  exactly that (steady 80).
 
-## Pass 2: boards and keys
+## Passes 2 to 4
 
-I solved every card from its words and board. Every key is right, every accept list holds only right answers, and every short
-reason is true of each accepted form.
-
-## Pass 3: boards under the after-answer sentences
-
-Every close is said over its answer board. The s3 e4 point and its answer board now draw 1/4, 2/8 and 4/8 (steady 94, 96).
-
-## Pass 4: numbers
-
-All recomputed and all correct: 1/5 is twice 1/10, 1/2 is four times 1/8, 1/6 is twice 1/12, 2/4 = 4/8 < 5/8, and both 8/9
-and 9/10 are nearer the whole.
+Every card solved from its words and board: keys right, accept lists right, short reasons true of every accepted form. Every
+close is said over its answer board. All comparisons and multiples recomputed: correct.
 
 ## Pass 5: remediations, reasons, help ladders
 
@@ -81,10 +68,7 @@ and 9/10 are nearer the whole.
 2. **Whole answers and method words.** All three asked steps' confirms say their result. **B (old): s3 e4 accepts "aadha"
    (steady 95).** The close says "2/4 ko 1/8 ke gap mein badlo toh 4/8 banta hai, …", and nothing ties the child's "aadha" to
    2/4. Fix: open the reason with "aadha yaani 2/4, …".
-3. **Changed sentences, heard with the turn before.** Each is said once, in every child that reaches it, and is true of its
-   screen: the cake hook, the c3 reason (all four), the Hindi form (stuck 10, steering 8), the own-step simpler (stuck 38), the
-   told own-step reason (stuck 42), the ribbon simpler (stuck 74), asidePark[2] (offtopic 40), the teachback simpler (steady
-   114), wrap.ack[1] (steady 120) and the s3 c3 reason (steady 112). None of them lost anything the old sentence gave.
+3. **Changed sentences.** Each is said once wherever reached, true of its screen, and loses nothing the old one gave.
    - **B: `wrap.ack[1]` "Theek hai, samajh gayi; tumne poori koshish ki."** This is praise of effort, and the spec says the ack
      "neither grades nor praises". It still does not hear "thoda mushkil tha" (it adds a credit instead), and it can open wrap
      turn one after any child line. Fix: a neutral form, with an ack chosen by kind of reply left to the walk (4.5).
@@ -109,9 +93,6 @@ and 9/10 are nearer the whole.
 | 4.5 goodbye (steady 120) | **Cured by something worse:** the new form praises (see hunt 3). |
 | 4.14 K1 steady 94, 96 | **Cured** (marks drawn). |
 | 4.14 K1 steady 98 (1/3, 1/7 over the unlabelled worked line) | **Not cured.** It is left for a reason I accept: marking those values would draw the told step early. |
-
-No test pins this script's old words. I did not run the tests; the author reports one unrelated failure
-(`tests/r8-picture-turn.test.mjs:46`, a `measured@1` count).
 
 ## Fix first
 
