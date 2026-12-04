@@ -6,6 +6,10 @@
 //   node --env-file=.env.local evals/hybrid-side-by-side.mjs [--matrix] [--topic <id>] [--class 6] [--scenario steady,offtopic,stuck] [--cap 150] [--usd 2] [--out <dir>]
 //   node evals/hybrid-side-by-side.mjs --dry      plumbing check: no network, stubbed model lines, nothing to judge
 //   --drive <file.json>                           (dry, d38 P7) driven lessons: driver() below; tests/r8-d38-055gate
+//                                                 (d40 G1: with --matrix --dry, each topic's drive files evals/hybrid-side-by-side/drives/<topicId>/*.json
+//                                                 are walked after every child's walk, written as drive--<topicId>--<file>--<name>.json; not with
+//                                                 --scenario, --learners or --no-drives; hybrid-side-by-side/drives.mjs)
+//   --drives-dir <dir>                            (tests) the drive files from <dir>/<topicId>/*.json instead
 //   --staged                                      (eval only) a topic with no pilot script walks its staged script
 //                                                 (data/lesson-scripts-staged), snapshot in <out>/scripts; the server never serves one
 //   --learners meera,meeraForgot,kabir,player     round 8 (integration 26, "taught this child"): each lesson starts from a seeded
@@ -63,6 +67,7 @@ import { entryFor } from "../server/play/levels.js";
 import { askTruth, VISUAL_NOT_YET, VISUAL_DRAWING } from "../server/director/shapes.js";
 import { seedLearner } from "./knows-her/seed.mjs";
 import { draftsFor, scriptSentenceKeys, authoredSentencesOf, authoredLost } from "./hybrid-side-by-side/adversarial.mjs";
+import { drivesFor, drivenName } from "./hybrid-side-by-side/drives.mjs";
 
 const { planTurn } = __test;
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
@@ -215,17 +220,22 @@ async function classOf(state, kit, text, classLevel) {
 const DRIVE_MAX = 300;
 function driver({ seek, skip = 0, then = [], tail = 0 }) {
   let sk = Number(skip), at = -1;
+  // (d40 G1: where the `then` lines began — the child's row, the live item and asked step — and how many of them were said, for the report
+  // that says whether a drive still reaches what its name says)
+  const info = { reachedRow: null, reachedItem: null, reachedStep: null, said: 0, of: then.length };
   // (what is live: the item on the table, else the asked step's own key — an asked step whose quick item is off the table is still asked)
   const stepKey = (s, kit) => { const sa = s.lastMove?.stepAsk; const k = sa?.prompt && !s.lastMove.splitClose ? scriptFor(kit)?.script?.skills?.find((x) => x.skillId === sa.skillId)?.workedExample?.steps?.[sa.step]?.ask?.key : null; return k == null ? null : String(k); };
   const key = (s, kit) => { const it = s.activeItemId ? findItem(s, kit, s.activeItemId) : null; return it ? String(it.answer) : stepKey(s, kit) ?? "haan"; };
-  return { then, next(s, kit) {
+  return { then, info, next(s, kit, row = null) {
     if (at < 0) {
       const isStep = !!(s.lastMove?.stepAsk?.prompt && !s.lastMove.splitClose);
       const isCard = String(s.lastUi?.ask?.itemId ?? "").startsWith("script:") && !isStep;
       if ((seek === "card" && isCard) || (seek === "step" && isStep)) { if (sk-- <= 0) at = 0; }
       if (at < 0) return key(s, kit);
+      const sa = isStep ? s.lastMove.stepAsk : null;
+      Object.assign(info, { reachedRow: row, reachedItem: isCard ? String(s.lastUi.ask.itemId) : s.activeItemId ?? null, reachedStep: sa ? `${sa.skillId}:step${sa.step + 1}` : null });
     }
-    if (at < then.length) { const t = then[at++]; return t === "@key" ? key(s, kit) : t; }
+    if (at < then.length) { const t = then[at++]; info.said = at; return t === "@key" ? key(s, kit) : t; }
     return at++ < then.length + Number(tail) ? key(s, kit) : null;
   } };
 }
@@ -249,6 +259,8 @@ async function lesson(lane, kit, classLevel, lines, persona = null, learner = nu
     memoryCallbacks: [], vibe: { pace: "medium", verbosity: "brief", humour: "medium" }, relationshipStage: "first_meeting (0 sessions together)" };
   let s = { ...r.state, brief, mode: "text", kitVerified: kit.verified, kitHash: kit.hash };
   const rows = [];
+  // (d40 G1: a driven lesson that throws in the matrix is written with the rows it reached)
+  if (drive) drive.rows = rows;
   let lastClassify = null;
   const agentLine = async (st, event, extra = {}) => {
     try {
@@ -285,7 +297,7 @@ async function lesson(lane, kit, classLevel, lines, persona = null, learner = nu
   let shownKind = null;
   let leaveWait = 0;
   for (let i = 0; i < MAX; i++) {
-    let text = drive ? drive.next(s, kit) : lines?.[i];
+    let text = drive ? drive.next(s, kit, rows.length) : lines?.[i];
     let leaving = false;
     let childIntent = null;
     if (child) {
@@ -741,6 +753,13 @@ const runs = DRIVE ? DRIVE.map((d) => ({ topicId: d.topicId, classLevel: d.class
   : MATRIX
   ? (arg("topics", "") ? arg("topics", "").split(",").map((t) => [t.trim(), Number(/^c(\d+)-/.exec(t.trim())?.[1] ?? 6)]) : MATRIX_TOPICS).flatMap(([topicId, classLevel]) => (arg("scenario", "") ? arg("scenario", "").split(",").map((x) => x.trim()) : ["steady", "offtopic", "stuck", "steering"]).map((name) => ({ topicId, classLevel, name })))
   : arg("scenario", "steady,offtopic,stuck").split(",").filter((n) => SCENARIOS[n]).map((name) => ({ topicId: arg("topic", "c6-maths-ch06-t01"), classLevel: Number(arg("class", "6")), name }));
+// (d40 G1, to-brain 056 G: the dry matrix walks each topic's driven lessons after every child's walk of the run — after, so that nothing a
+// walk leaves in this process (a cache, a counter) can move a child's walk; never with --scenario (it chooses children), --learners, a paid
+// run or --no-drives)
+const MATRIX_DRIVES = MATRIX && DRY && !DRIVE && !LEARNERS.length && !arg("scenario", "") && !process.argv.includes("--no-drives")
+  ? drivesFor([...new Set(runs.map((r) => r.topicId))], arg("drives-dir", undefined)).map(({ topicId, file, rel, d }) => ({ topicId, classLevel: d.classLevel ?? runs.find((r) => r.topicId === topicId).classLevel, name: d.name, drive: d, driveFile: file, driveRel: rel }))
+  : [];
+runs.push(...MATRIX_DRIVES);
 // (a run finished in parts: --skip leaves out lessons already written, by output name)
 const SKIP = new Set(arg("skip", "").split(",").map((x) => x.trim()).filter(Boolean));
 // (d31: --staged walks a topic whose script is staged — data/lesson-scripts-staged, no pilot script — in this process only; the server
@@ -756,22 +775,29 @@ if (process.env.TAXILA_R7_SCRIPT && scriptOn()) {
 const dir = OUT;
 mkdirSync(dir, { recursive: true });
 snapshotStaged(dir, STAGED_TOPICS);
-for (const { topicId, classLevel, name: scenario, learner = null, drive = null } of runs) {
+for (const { topicId, classLevel, name: scenario, learner = null, drive = null, driveFile = null, driveRel = null } of runs) {
   const kit = kitFromFile(getTopic(topicId));
   // (two topics of one class in one run, director5's c5 t01 and t02: named by topic)
-  const name = drive ? scenario : learner ? `${learner}-${scenario}-${topicId.replace(/-maths-/, "-")}` : MATRIX ? (arg("topics", "") ? `${scenario}-${topicId.replace(/-maths-/, "-")}` : `${scenario}-c${classLevel}`) : scenario;
+  // (d40 G1: a driven lesson of the matrix is drive--<topicId>--<file>--<name>; no child's walk starts with "drive--")
+  const name = driveFile ? drivenName(topicId, driveFile, scenario) : drive ? scenario : learner ? `${learner}-${scenario}-${topicId.replace(/-maths-/, "-")}` : MATRIX ? (arg("topics", "") ? `${scenario}-${topicId.replace(/-maths-/, "-")}` : `${scenario}-c${classLevel}`) : scenario;
   if (SKIP.has(name)) continue;
   // one lane after the other, so neither lane's latency is measured while the other is calling
   // --agent-only: the agent lane alone (main 2026-11-04: the agent half rerun with its production invariants)
   const AGENT_ONLY = process.argv.includes("--agent-only");
-  const A = AGENT_ONLY ? [] : await lesson("director", kit, classLevel, drive ? drive.then : SCENARIOS[scenario], drive ? null : REACTIVE ? scenario : null, learner, drive ? driver(drive) : null);
+  // (d40 G1: a matrix's driven lesson that throws — a dry-harness gate such as "a request's turn with no help" — is written with the rows it
+  // reached and its throw, which check-run reads as a gated failure; the children's walks after which it runs are already written)
+  const drv = drive ? driver(drive) : null;
+  let threw = null;
+  const A = AGENT_ONLY ? [] : driveFile ? await lesson("director", kit, classLevel, drive.then, null, null, drv).catch((e) => { threw = String(e?.stack ?? e).split("\n").slice(0, 4).join(" | "); return drv.rows ?? []; })
+    : await lesson("director", kit, classLevel, drive ? drive.then : SCENARIOS[scenario], drive ? null : REACTIVE ? scenario : null, learner, drv);
   // --director-only: the Director lane alone (main 2026-11-04: the Director-half rerun after block 2; the agent lane is frozen)
   const DIRECTOR_ONLY = process.argv.includes("--director-only");
   const B = DIRECTOR_ONLY ? [] : await lesson("agent", kit, classLevel, drive ? drive.then : SCENARIOS[scenario], drive ? null : REACTIVE ? scenario : null, learner, drive ? driver(drive) : null);
   const deployments = { reply: DEPLOY.reply, classify: DEPLOY.classify, agent: teacherDeployment() };
-  writeFileSync(`${dir}/${name}.json`, JSON.stringify({ topicId, classLevel, scenario, ...(learner ? { learner, knows: seedLearner(topicId, learner).plan } : {}), dry: DRY, deployments, director: A, agent: B }, null, 1) + "\n");
+  const drivenRec = driveFile ? { driven: { file: driveFile, name: scenario, from: driveRel, seek: drive.seek, skip: drive.skip ?? 0, then: drive.then, tail: drive.tail ?? 0, ...drv.info, ...(threw ? { threw } : {}) } } : {};
+  writeFileSync(`${dir}/${name}.json`, JSON.stringify({ topicId, classLevel, scenario, ...drivenRec, ...(learner ? { learner, knows: seedLearner(topicId, learner).plan } : {}), dry: DRY, deployments, director: A, agent: B }, null, 1) + "\n");
   // (a script run whose lesson walked no script beat is a broken run, never a result: it stops loudly)
-  if (process.env.TAXILA_R7_SCRIPT && scriptOn() && A?.length && !A.some((r) => r.beat)) {
+  if (process.env.TAXILA_R7_SCRIPT && scriptOn() && A?.length && !A.some((r) => r.beat) && !threw) {
     console.error(`NO SCRIPT BEATS: ${name} walked no script beat (${topicId}); stopping`); stopWith(6, "no script beats");
   }
   writeFileSync(`${dir}/${name}.md`, md(name, topicId, A, B));

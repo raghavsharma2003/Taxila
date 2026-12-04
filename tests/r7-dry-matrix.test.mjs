@@ -24,7 +24,8 @@ test("G2: the dry matrix (24 lessons) reads 0 on every predicate", { timeout: 30
     // (a child process: the harness sets its own module state and env; nothing of it leaks into this test file's process)
     const env = { ...process.env, DATABASE_URL: "", DATABASE_URL_DIRECT: "", TAXILA_DB: "", NODE_TEST_CONTEXT: "" };
     delete env.NODE_TEST_CONTEXT;
-    execFileSync(process.execPath, [join(ROOT, "evals/hybrid-side-by-side.mjs"), "--matrix", "--director-only", "--reactive", "--topics", TOPICS.join(","), "--dry", "--out", out],
+    // (d40 G3: --no-drives — this test pins the four children's walks; the topic's driven lessons, walked by the matrix since order 056 G1, are not its sample)
+    execFileSync(process.execPath, [join(ROOT, "evals/hybrid-side-by-side.mjs"), "--matrix", "--director-only", "--reactive", "--topics", TOPICS.join(","), "--dry", "--no-drives", "--out", out],
       { cwd: ROOT, env, stdio: ["ignore", "ignore", "pipe"], timeout: 280_000, maxBuffer: 64 * 1024 * 1024 });
     const files = readdirSync(out).filter((f) => f.endsWith(".json") && f !== "meter.json");
     assert.equal(files.length, TOPICS.length * 4, `${TOPICS.length * 4} lessons written (${files.join(", ")})`);

@@ -19,7 +19,8 @@ test("034: a point and its card in one turn — the c4 dry lessons read 0 on eve
   try {
     const env = { ...process.env, DATABASE_URL: "", DATABASE_URL_DIRECT: "", TAXILA_DB: "", TAXILA_R7_SCRIPT_DIR: FX };
     delete env.NODE_TEST_CONTEXT;
-    execFileSync(process.execPath, [join(ROOT, "evals/hybrid-side-by-side.mjs"), "--matrix", "--director-only", "--reactive", "--topics", "c4-maths-ch05-t01", "--dry", "--out", out],
+    // (d40 G3: --no-drives — this test pins the four children's walks; the topic's driven lessons, walked by the matrix since order 056 G1, are not its sample)
+    execFileSync(process.execPath, [join(ROOT, "evals/hybrid-side-by-side.mjs"), "--matrix", "--director-only", "--reactive", "--topics", "c4-maths-ch05-t01", "--dry", "--no-drives", "--out", out],
       { cwd: ROOT, env, stdio: ["ignore", "ignore", "pipe"], timeout: 110_000, maxBuffer: 64 * 1024 * 1024 });
     const script = JSON.parse(readFileSync(join(FX, "c4-maths-ch05-t01.json"), "utf8"));
     // (the fixture is the path: e1's point and its card share a turn)
