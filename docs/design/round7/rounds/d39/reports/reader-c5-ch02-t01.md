@@ -6,10 +6,9 @@ files were put back. Rows below are of this walk.
 
 ## Pass 6: every sentence against the screen as held
 
-Every walked sentence that names a line, strip, mark or number is true of the held screen: the two-strip card boards
-(`dens`) come up at the card's first word, worked-step result boards draw what the told step names, the split pictures
-(steady 18, stuck 18, steering 14) carry captions true of the held line, and steering 18 and 22 say the remediation's
-wordings over its own one-road board (`den` 7), which they now describe truly. No A of the screen.
+Every walked sentence that names a line, strip, mark or number is true of the held screen (two-strip card boards up at the
+card's first word; split pictures steady 18, stuck 18, steering 14 with true captions; steering 18 and 22 over the
+remediation's own one-road board, now described truly). No A of the screen.
 
 - **B, steering 22** (`skills[0].remediation[2].simpler`, the order's 1a row). Child: "6 kilometre" (third time). She: "Nahi,
   yeh jawab nahi hai. Is sadak par 7 barabar gaps hain. Ek lambi chocolate ke 7 barabar hisse karo toh ek hissa 1/7 hai;
@@ -18,10 +17,8 @@ wordings over its own one-road board (`den` 7), which they now describe truly. N
   child that the toy's one gap is 1/7 km, ends on the chocolate's word ("hisse"), and hands over with the question unsaid. The
   last number heard is 1/7, a listed wrong answer of this card (`then.wrongAnswers[0]`). It must close on the asked road
   without drawing it, e.g. "…ek hissa 1/7. Ab wahi baat 6 gaps wali sadak ke liye socho: wahan ek gap kitne kilometre ka?"
-- **C, steady 78** (`skills[2].workedExample.steps[0].resultBoard`): the confirm "Haan, 4: 4/4 = 1" is said over a board that
-  already labels 7/4 between 1 and 2, which the next told step says. Harmless (told), but step 0's board could stop at 4/4 = 1.
-- **C, steady 58** (`skills[1].remediation[0].then.whyAlt`): "Line ke upar 3 marks se 4 gap bane" over two strips: "upar wali
-  patti mein" says which.
+- C: steady 78, step 0's `resultBoard` already labels 7/4, which the next told step says; steady 58 "Line ke upar 3 marks"
+  over two strips ("upar wali patti mein").
 
 ## Pass 1: method, words, register
 
@@ -52,8 +49,8 @@ par" at s2 rem[1].then is right: 3/6 is the middle, before 2/3). The teach-back 
 
 ## Pass 4: numbers and comparisons
 
-All recomputed: 3 poles → 4 gaps → 1/4 km; 10 marks → 1/11; 3/5 = 6/10; 1/6 × 3 = 1/2 < 2/3; 11/6 = 1 5/6 > 11/12; 9/5 > 1 >
-9/10; 5 + 3 = 8 → 8/5; 7/3 → 2 groups, 1 left; 12/5; 9/7 = 1 2/7; paune do = 1 3/4. Every reason fits the wrong answer it names.
+Every comparison and value recomputed (1/4 km, 1/11, 6/10, 3/6 < 2/3, 11/6 > 11/12, 9/5, 8/5, 12/5, 9/7, paune do): all right;
+every reason fits the wrong answer it names.
 
 ## Pass 5: remediations, help ladders, bridges, joints
 
@@ -76,26 +73,23 @@ All recomputed: 3 poles → 4 gaps → 1/4 km; 10 marks → 1/11; 3/5 = 6/10; 1/
   khushi hui") reaches anything else, e.g. "bore ho gaya". Unwalked.
 - **B, steady 86** (`skills[2].remediation[2]`, checker info "left whole 68/49"): said alone, ending "Yahan tak theek hai?",
   with its card a turn later. LESSONS: cut it until it fits one turn with the card.
-- C: `skills[1].workedExample.steps[0].ask.pictureBoard` is one uncut bar under a board that is already an uncut line:
-  nothing new to look at. `joints.asideReturn[2]` ("usme tumhare saath kaun-kaun hota hai?") fits only an activity.
+- C: `skills[1].workedExample.steps[0].ask.pictureBoard` (an uncut bar under an uncut line) gives nothing new to look at;
+  `joints.asideReturn[2]` ("usme tumhare saath kaun-kaun hota hai?") fits only an activity.
 
 ## New hunts
 
-1. Help wordings, said far more often: the rows above (steering 22, stuck 36 to 42, stuck 68 to 72, the worked `simpler`).
-   Said before "Ab tum batao." / "Chalo, ab tumhari baari." with the question unsaid: stuck 26 (`skills[0].explain[2].ask.whyAlt`
-   talks of "kiska ek gap chhota", the asked thing "0 ke paas" unsaid; same answer, C); stuck 38 (`then.simpler`: "wahi baat
-   naye ribbon ke liye socho", but the card said "wahi ribbon", C); steering 22 (B, above). Every other help wording I read
-   against its own board is true of it.
-2. Whole answers after a confirm: steady 72 (B, above); the worked close for metres (B, above); steady 80 "7/4 = 1 aur 3/4,
-   yaani paune do" ties all forms (fine). Step confirms that take method words say the result ("Haan, 5: neeche wala 5…").
-3. Changed sentences, heard with the turn before, in all four children: each is said once and is true of its screen. Lost:
-   the chocolate wording lost its pointer to the asked road; the bridge wording lost what was learnt; the worked reason gained
-   a phrase that ties nothing. Steering 8: the new `hindi` follows `simpler` with two "Ab…" sentences about the 3-gap line (C).
-4. Not staged: `r7-board-ref` not run. Each remediation `say` speaks its own board (ticks and marks counted).
+1. Help wordings: the rows above. Before "Ab tum batao." with the question unsaid: steering 22 (B); stuck 26
+   (`skills[0].explain[2].ask.whyAlt`, "0 ke paas" unsaid, same answer, C); stuck 38 (`then.simpler` says "naye ribbon", the
+   card "wahi ribbon", C). Every other help wording I read against its own board is true of it.
+2. Whole answers after a confirm: steady 72 and the metres close (B, above); steady 80 "…yaani paune do" ties all forms.
+   Method-word confirms say the result.
+3. Changed sentences, heard with the turn before: each said once, true of its screen. Lost: the chocolate wording's pointer to
+   the asked road; the bridge wording's "what was learnt". Steering 8: new `hindi` after `simpler` gives two "Ab…" 3-gap
+   sentences (C).
+4. Live script: `r7-board-ref` not run. Each remediation `say` speaks its own board.
 
-Walk's, named and left: the picture turns ending "Ab tum batao." (steering 14, offtopic 26); the blank page under each
-`beforeRemediation` joint; "Yahan tak theek hai?" after a bridge (steady 34, stuck 60); pointNoFit (6) and vpcWhole (steady
-74); "Toh poora jawab:".
+Walk's, left: picture turns ending "Ab tum batao." (steering 14, offtopic 26); the blank page under `beforeRemediation`;
+"Yahan tak theek hai?" after a bridge; pointNoFit, vpcWhole; "Toh poora jawab:".
 
 ## The order's rows for this topic
 
@@ -111,9 +105,7 @@ Walk's, named and left: the picture turns ending "Ab tum batao." (steering 14, o
 - 4.5 goodbye reply by kind (steady 96): **cured** for "thoda mushkil tha"; the forms now misfit "theek tha" (B above).
 - 4.14 K1 (steady 94 "1 aur 2/7"): **cured** (label on the answer board). Left and still heard: steady 52 "1/5 par", steady 82
   "3/3 = 1 aur 6/3 = 2", steady 84 "1 aur 5/6", stuck 68 "3/3".
-- 4.8 (help true of the follow-up card's board): the four pending rows (steering 18, 22; stuck 40, 42) are true of the board
-  held; steering 22 fails the card, not the board.
-- 4.2 name replies, 4.12 frames: shared file and walk; not this script's.
+- 4.8: the four pending rows (steering 18, 22; stuck 40, 42) are true of the board held; steering 22 fails the card.
 
 ## Fix first
 
