@@ -46,6 +46,51 @@ No key, accept list or board changed. Every rewritten card re-solved from its ne
 
 The steady child's skill 1, before and after side by side, is the appendix of this file (not in the 700 words).
 
+## After the cold read (fixer of my own rewrite; reader-c6-ch06-t01.md, RULINGS R1, R3, R4, R6)
+
+Script commit a64c73770. Checker plain, `--standard`, `--d36`, `--all` exit 0; walk exit 0; `check-run` exit 0, gated all 0
+(pending pointNoFit 7, thenHelpOtherBoard 4). Tests: the same two board-count failures as above, not mine. No key, accept list
+or board changed; one `mustSay` changed (s2 e2, see row 4) and one routing field removed (row 9).
+
+| Child | Turns | Median | Longest | >45 | >60 | >2 things | Check-ins | Beats / cards | "<n> mein" before / rewrite / now |
+|---|---|---|---|---|---|---|---|---|---|
+| steady | 52 | 38.5 | 45 | 0 | 0 | 1 | 5 | 25/25 | 3 / 15 / 3 |
+| stuck | 41 | 38 | 45 | 0 | 0 | 0 | 3 | 12/12 (was 9/10) | 2 / 7 / 2 |
+| offtopic | 44 | 37.5 | 45 | 0 | 0 | 0 | 4 | 14/17 | 3 / 13 / 3 |
+| steering | 26 | 39 | 45 | 0 | 0 | 1 | 2 | 7/8 | 1 / 5 / 2 |
+
+Steady's one turn with three things is 74: main's two-sentence gate point (21 words) plus its reason. No two reasons running on
+the steady path now open the same way.
+
+| # | Finding | Fixed: old → new (walk row) |
+|---|---|---|
+| 1 A | s1 rem0 over the plain pentagon | `say` "…har bhuja ka naap zor se bolo…" → "Is khet ke kone se ungli chalao: paanch bhujayein paar karke ungli usi kone par lautti hai." (steady 4); `simpler` → "Paanch bhujayein, paanch ungliyan: sawaal ka har naap jodte hi ek ungli band karo…" (steering 22); `sayAlt` → "Khet ke paanch kone hain, toh paanch bhujayein bhi; sawaal ke paanchon naap…" (steering 18) |
+| 2 B | s2 rem1 "card" not on screen | → "Is square ke kinaare par pen chalao: uska raasta chaaron bhujaon ka jod hai; guna andar ki jagah naapta." (steady 50) |
+| 3 B | s2 rem0 ant moved, "ghar" | → "Socho, cheenti kone se ek lambai aur ek chaudai chali: yeh aadha chakkar hai, shuru wala kona do bhujayein door." (steady 44) |
+| 4 B | s2 e2 formula in the card | card → "Baaki aadha bhi utna hi; poora chakkar kitne metre?" (steady 42); `mustSay[1]` "2 × (lambai + chaudai)" → "baaki aadha" (the card must carry a mustSay); reason → "34 m do aadhe chakkar hain, har ek 12 + 5; yahi 2 × (lambai + chaudai)" (steady 48); reask, hindi, simpler, pointAlt, the 29 m reason lose the formula |
+| 5 B | s3 rem0 then `whyAlt`, two methods | → "62 m abhi ek lambai aur dono chaudai hai; pehle 90 ka aadha lo, phir usmein se lambai hatao." (steady 88); its `why` → "90 ka aadha 45 m hai, usmein se lambai 28 m hatao…" (steady 92) |
+| 6 B | the "<n> mein" frame | 15 reasons rewritten as the thing counted, then the sum ("P se P tak paanchon bhujayein judti hain, … = 29 m", steady 10), what it is made of ("26 m chaaron bhujaon se bana hai", 30), what it rules out ("65 m sirf aadha chakkar tha…", 64); steady 20 back to the plain "kinaare par 14 + 9 + 14 + 9 = 46 cm lagega, toh 150 − 46 = 104 cm bachega" |
+| 7 B | s1 c2 `why` = its `whyAlt` | → "card ke kinaare par chalne mein 10, 4, 10 aur 4 aate hain, kul 28 cm" (steady 32, stuck 58) |
+| 8 B | `teachback.why` told | → "Aadha chakkar 27 + 9 = 36 cm hai, toh poori taar 2 × 36 = 72 cm ki chahiye." (steady 98) |
+| 9 B | "18 m" routed to the pentagon (R6) | yourStep `targets` removed; walked: stuck 35 "18 m" → stuck 36 "18 m sahi nahi hai. Sirf 8 aur 9 ghatane se 18 m aata hai; 14 m wali bhuja par bhi baad lagti hai. …" The B's other half, "9 cm" at s1 e1 reaching a `say` that does not name 9: **left**. That remediation is the shared one of four misconception answers; 9 is named by the miss verdict and, at a second miss, by e1's `whyAlt` (offtopic 8). Main's direction named 18 m only: main to rule. |
+| 10 B | R3 help to refused answers | s2 rem0 then `simpler` → "…chaaron jodo, wahi uski poori doori hai." (stuck 66); s3 e2 `ask.simpler` → "…usmein se lambai hatao, jo bache wahi chaudai hai."; s3 c2 `simpler` → "…phir har metre ke ₹15 lagao; wahi poora kharcha hai." (statements: the checker refuses a question in help) |
+| 11 B | clipped notes | s3 e3 point → "Plot ka kinaara 40 m hai, taar ₹10 per metre. Neeche ki bhuja ke 2 m gate par taar nahi lagegi." (steady 74); s2 c2 prompt → "Laal card 16 cm lamba aur 9 cm chauda hai, neela 20 cm lamba aur 6 cm chauda. …" (steady 64), reask likewise (offtopic 76); `wrap.covered` → "Parimap kinaare ki saari bhujaon ka jod hota hai. Rectangle aur square ke iske chhote tareeke hain, aur parimap se ulta bhuja bhi nikalti hai." (steady 100) |
+| 12 B | `wrap.ack[0]` (R1) | "Achha, sun liya; mushkil lagna bhi theek hai." → "Achha, sun liya; jaisa bhi laga, theek hai." (noting word, no thanks; [1] both, [2] thanks) |
+
+C fixed: s2 c2 `pictureCaption` "Golden border" → "Border"; `workedExample.simpler` (s1) shortened to the lace on every side.
+C left: "andar ke chhote square" over ungridded rectangles; s1 step 1 `simpler`'s tie back to the kyari (no words to spare at stuck 32);
+s3's told step without 160; the wrap's two formulas by name; s1 e1 `simpler` near the point.
+
+Keys solved again for every changed card: s2 e2 2 × 17 = 34 m; s2 c2 neela (52 against 50); s3 e3 (40 − 2) × 10 = ₹380;
+s2 rem0 card 54 m; s1 c1 reask 26 m; teach-back 72 cm.
+
+### For the walk order (R4)
+- The points that tell before they ask because `mustSay` must be in the point's turn: s2 e1 (steady 34), s2 e3 (48), s3 e2 (72).
+- Check-in endings (reply-point turns: steady 34, 40; the split after "pata nahi" at the greeting: stuck 4, steering 4).
+- Verdict openers and "Toh poora jawab:"; "Ab tum batao." with the question unsaid (steady 8, stuck 26).
+- A goodbye reply that hears "mushkil" by name (forms by kind).
+- The remediation's plain board back under its help at the follow-up card (thenHelpOtherBoard: stuck 42, 44; steering 18, 22).
+
 ## Appendix: steady child, skill 1, before | after (rows 2 to 32; words in brackets)
 
 | Row | Before (HEAD b3092a6ca) | After |
