@@ -32,3 +32,19 @@ Walk: `/tmp/claude-0/s/024893540977/scratchpad/d39/fx-c5-ch02-t03/dry`. Every A/
 - thenHelpOtherBoard stuck 42/44 (true); pointNoFit 7; vpcWhole 2; cardNoFit steady 72; returnColdAfterVerdict offtopic 44.
 - `asidePark` rotated into a first park.
 - 4.14 K1 values.
+
+## Second pass (after the reread)
+
+| Finding | Old → new | Heard |
+|---|---|---|
+| A1 s2 e3 `ask.simpler` | "2/4 yaani 4 mein se 2, theek aadha. Ab is line par aadha kahan aata hai…" → "Is line ko 0 se 1 tak chaar barabar hisson mein baanto, aur 0 se do hisse aage chalo. Jahan pahuncho, woh mark 0 se ginkar dhoondo." Does not say what 2/4 equals; it gives something to do on the held line (fraction-line, 6 gaps). | steady 36, steering 56 |
+| B1 s3 rem[1].then board | The answer board (one whole titled "2/7 = 4/14") and its `answerViewCaption` are removed, which the checker allows. The close "Upar 2 × 2 = 4 hua, toh neeche bhi 7 × 2 = 14" is now said over the posing 7-part strip and claims nothing about it. | steady 84 |
+| B2 s3 rem[0].then.simpler | "5/12 jaancho: neeche teen se baarah chaar ke guna se bana, par upar ek se paanch nahi…" → "1/3 ke upar-neeche ko chaar se guna karo: neeche baarah banta hai, par upar paanch nahi, toh 5/12 barabar nahi. Baaki dono ko bhi aise hi jaancho, aur batao kitne barabar hain." | not reached |
+| C2 s1 rem[0].sayAlt | "…Jagah ek hai, toh rang bhi ek jitna hai." → "…Do naam, par mark ek hi hai." | stuck 42 |
+| C3 s3 rem[1].sayAlt | "rang lagbhag poori patti par hai" → "rang patti ke aadhe se kaafi aage tak hai" | not reached |
+
+C1 and C4 left. Board changed: `s3.remediation[1].then.answerBoard` removed (`wholes@1`); a test may count one answer board fewer for this topic. r8-picture-turn's counts did not move for this topic.
+
+Checks: plain, `--standard`, `--d36` exit 0; `--all` 0. Walk 0. check-run 0, with the same pending counts. Tests: the same 2 failures (c4/c6), none from this script.
+
+Commits: e2aec790f (script), plus this report section.
