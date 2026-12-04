@@ -113,3 +113,35 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   second help wording at an own step; the board-spoken check passes any sentence over unlabelled bars; the checker's
   second view of a bar-drawn wholes board is "none" while the walk draws circles; a picture request at a no-picture
   step leaves the question unsaid; an aside into a point ends on its check-in.
+- 2026-12-04 08:30 UTC: state per script (fixer agent ids as above; each pass's report is in `reports/`):
+  - c5-maths-ch02-t02: DONE (two passes, re-read ready).
+  - c4-maths-ch06-t01 (to go live): third read says ready, nothing stops it going live; one clause of the room
+    card's reason with its fixer (third pass).
+  - c5-maths-ch02-t01: third read: the 1a row (steering 22) is cured; one row left (stuck 42, the same reason in
+    three of four helps), third pass with its fixer.
+  - c6-maths-ch07-t01: third read: one row left, "7 dost". Main's ruling: the wrong option of the own step is the
+    next card's key, so any true reason for it hands that card its answer: the option's number changes (R7), third
+    pass with its fixer ac5a4bbb99d90686a.
+  - c6-maths-ch07-t03 (to go live): third read: no A, nothing stops it going live; two B (a help wording that repeats
+    another; one that repeats the card's own reason), third pass with its fixer a1b2e438a3a671292.
+  - c4-maths-ch05-t01: second read: A cured; three B on driven paths (the reader used the harness's `--drive`),
+    second pass with its fixer a425e7a7edcad6d6a.
+  - c4-maths-ch01-t02: second read: no A, four B (two new help images taught the wrong reason; the teach-back was
+    an earlier card again); second pass done (a0aa15dc0: postcard fit test, a frame that really turns, a new
+    teach-back with a chaadar and a rumaal). Needs a third read.
+  - c5-maths-ch02-t03: second read: one A (a help line gave the answer), two B; second pass done (e2aec790f; the
+    follow-up card's answer board removed: it named 14 parts it could not draw). Needs a third read.
+  - c6-maths-ch06-t01 (rewritten whole): cold read in (`reports/reader-c6-ch06-t01.md`): not ready. Kept: 2 turns
+    over 45 words on the steady path (30 before), none over 60 (8 before), every key right, every idea of the old
+    points now in a reason. Faulted: an A (the first remediation's wordings ask her to read out measures its plain
+    pentagon does not show; older than the rewrite, made plainer by it); the rectangle formula now asked in a card
+    before the half-to-whole step is said; a new fixed frame (17 of 52 steady turns open their reason on
+    "<number> mein", 3 before; main saw the same in the rewrite's own appendix); four sentences clipped into notes.
+    Sent back to the rewrite's author ad0b98d86b660622a as fixer with main's direction (no two verdicts running open
+    the same way; at most four "<number> mein" reasons on the steady path).
+  One third reader published its report as a private page on claude.ai by mistake
+  (https://claude.ai/artifact/JEVqFwcWs9EeymfpG1VU9m); only the owner can ask for it to be deleted; told the owner.
+  New rows for the walk order: gated checks fire on driven paths no harness child reaches (jointRotation,
+  spentBeforeWorkedWhy, shortAskKind; and a follow-up card said over the remediation's board because the card's own
+  board is never drawn: c4-maths-ch05-t01 `reports/reread-c4-ch05-t01.md`); a told own step followed by a check-in
+  with the close's answer never said; the `--drive` option belongs in every reader's brief from now on.
