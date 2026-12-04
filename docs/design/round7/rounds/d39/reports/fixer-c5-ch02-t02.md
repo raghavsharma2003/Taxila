@@ -36,3 +36,19 @@ Rows refer to my own offline walk after the fix (scratch `fx-c5-ch02-t02/dry`).
 - K1 at steady 98 is left as the reader accepted.
 
 **Hear first:** offtopic 26, stuck 12, stuck 40, steering 22, steady 76, steady 96, steady 120.
+
+## Second pass (after `reread-c5-ch02-t02.md`)
+
+| Finding | Old → new |
+|---|---|
+| B1 s1 c2 picture strips in the key's order (offtopic 26) | `pictureBoard` wholes 12, 6, 3 → 3, 12, 6 (the card's spoken order). The caption ("Yeh teen ek jaisi patti hain, har ek wahi poora, alag-alag ginti ke barabar hisson mein kati. Teeno ka ek-ek hissa dekho.") names no order or count, so it is still true. offtopic 26, pageParts `[3, 12, 6]`. |
+| B2 s2 c1 `simpler` (R3) | "…5 hisson wale mein dhai hisson par. Dekho, wahan liye hue hisse aadhe se aage jaate hain ya nahi." → "…5 hisson wale mein dhai par. Jiske liye hue hisse aadhe se aage jaate hain, zyada cake usi ke paas hai." Not reached. |
+| B2 s2 c1 `viewCaption` (R3) | "…dekho har patti mein beech tak kitne hisse aate hain." → "…jiske liye hue hisse beech se aage jaayein, zyada cake usi ke paas hai." Not reached. |
+| C4 `wrap.ack[1]` | "Theek hai, jo tumne kaha, samajh gayi." → "Theek hai, samajh gayi." (noting word, no thanks; true of any reply). steady 120, after "thoda mushkil tha". |
+| C3 s3 c3 pizza `pictureCaption` | "…rangeen hissa woh ek hissa hai jo kam hai." → "…jo ab bacha nahi." Not reached. |
+
+C1, C2 and C5 are left, as the coordinator directed. Every `en` was changed to match. The key and accept list are unchanged. I solved s1 c2 again on the reordered picture: 1/12, 1/6, 1/3, and the board leaves the order to the child.
+
+Checks: the checker passes in plain, `--standard` and `--d36` (exit 0, the same findings as before). `--all` exits 0. The offline walk exits 0 and `check-run` exits 0 with every gated predicate 0.
+
+The boards for the closing builder are still the three `wholes@1` pictureBoards, and only the s1 c2 strip order changed.
