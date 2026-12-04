@@ -34,3 +34,18 @@ Walk: `/tmp/claude-0/s/024893540977/scratchpad/d39/fx-c5-ch02-t01/dry`. Rows bel
 ## For the walk order
 - steady 96: "thoda mushkil tha" → "Theek hai, samajh gayi." A reply that names "mushkil" is the walk's to build (R1).
 - "Ab tak samajh aaya?" after the child's "nahi" (stuck 62); "Chalo, ab tumhari baari." with the question unsaid (steering 22); "Toh poora jawab:" (steady 26).
+
+## Second pass (after `reread-c5-ch02-t01.md` and main's ruling)
+
+| Row | Old → new | Heard |
+|---|---|---|
+| B steering 22, `skills[0].remediation[2].simpler` (order 1a) | "7 hisson wali chocolate ka ek hissa 1/7, toh is sadak ka ek gap 1/7 kilometre. Sadak jitne barabar gaps mein kate, uske ek gap ka naam: 1 ke neeche gaps ki ginti." → "Chocolate ke 7 hisson ki tarah, is sadak ka ek gap 1/7 kilometre. Sawaal wali sadak mein gaps kam hain, toh har gap thoda lamba; uska naam uske gaps ginkar aise hi banta hai." | Steering 22, chars 26 to 195. It is said over the one-road `den` 7 board (`pageParts` "simpler"). It uses no notation and no "neeche". It does not say 6 or 1/6. The last thing heard is about the asked road. At 23 the child answers "1/6 kilometre par". |
+| B stuck 40 and 42, `skills[0].remediation[0].simpler` (the `sayAlt` at 40 is kept) | "Board ke ribbon par 5 gaps hain, … kul 4. Gaps jitne hon, marks unse ek kam." → "Board par ribbon ke dono sire dekho: 0 aur 1 ke mark wahan pehle se lage hain, chalk lagane se pehle hi. Chalk ke marks sirf andar ke kinaaron par aate hain." | Stuck 42, over the kept `den` 5 ribbon. This is a new thing to look at (the two end marks) with no rule and no counting instruction. I first wrote "nishaan"; the checker refuses it (the chapter's word is "mark"). |
+| C steady 94, `skills[2].checks[2].whyShort` | "2 tak 10 gaps, do aage 12/5 = 2 aur 2/5" → "2 ke baad 2 gap, toh 12/5 = 2 aur 2/5" | Steady 94: "Haan, sahi hai: 2 ke baad 2 gap, toh 12/5 = 2 aur 2/5." |
+
+Steady 72 is left, as ruled. Keys re-solved (1/6, 11, 12/5): unchanged.
+
+Checks:
+- The checker passes plain, `--standard` and `--d36` (exit 0); the F lines are as at the first pass. `--all` exits 0.
+- The walk exits 0 and `check-run` exits 0. Pending is unchanged: pointNoFit 6, thenHelpOtherBoard 4, vpcWhole 1.
+- I read each changed row with the turn before and after it: steering 21 to 23, stuck 41 to 43, steady 93 to 95.
