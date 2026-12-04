@@ -68,3 +68,44 @@ Each is an old word or count of a script changed this round. Every assertion is 
 
 ## Commits
 1322ab308 (test re-pins), 596d79326 (baseline), then the d37-close and director29 re-pins with this report.
+
+## Second pass
+
+After 2dac0ac95, the author's fix of c6-maths-ch06-t01 for both findings. Nothing else changed since 596d79326.
+At the start, the only uncommitted file was the 052p re-pin. The others and this report were already in c1bad237f.
+
+### Matrix
+- Live six (as for the baseline): rc 0.
+- Nine topics with check-run: `matrix rc=0`, `check rc=0`, every gated predicate 0.
+- Pending totals are as in the first pass. Every other topic's pending lines are identical, and c6-ch06-t01 still has 10.
+
+### What moved
+- **Counts baseline (ceed16de8):** only c6-maths-ch06-t01 moved. turnsOver45Words went 0→1 for steady and for offtopic. Both come from the s1 e1 point and card, now with "Is triangle ki bhujayein 4, 5 aur 6 cm hain". That turn is 46 by counts.mjs, which splits "kinaare-kinaare", and 45 by my count.
+- **`r8-d36-checker:117`:** c6-ch06-t01's first turn 44→51; P stays 15.
+- **`r8-d34-052p:34`:** checked against the fixed script and unchanged (full reason 8, card 18, 76 words). Committed in 9fcf7749e.
+- **`r8-picture-turn`:** no count moved.
+- `r7-learning-d10` and `r8-learning-director27` pass, unedited.
+
+### Words per teacher turn, c6-maths-ch06-t01
+Signs and ₹ are counted as words.
+
+| child | >45 | >60 | longest |
+|---|---|---|---|
+| steady | 0 | 0 | 45 |
+| stuck | 0 | 0 | 45 |
+| offtopic | 0 | 0 | 45 |
+| steering | 0 | 0 | 45 |
+
+### Tests this pass
+I ran 132 files, four at a time: every file naming c6-maths-ch06-t01, `lesson-scripts` or `counts-baseline`, plus the five that failed in the first pass. Result: 1845 tests, 0 failed.
+
+### Final state
+- Every file of the whole set that failed in the first pass now passes.
+- The one timed-out batch was `r8-games-kon-layout`, which takes 607 s alone. It is not from this round, and its four files pass when run one by one.
+- The scripts stay staged where they were; nothing was moved live.
+
+### Commits
+- 1322ab308, 596d79326 and c1bad237f (first pass)
+- ceed16de8: the counts baseline, second rewrite
+- 9fcf7749e: the 052p and d36-checker re-pins
+- this section, in the commit after 9fcf7749e
