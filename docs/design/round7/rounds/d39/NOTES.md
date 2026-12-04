@@ -65,7 +65,7 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   closing builder: `tests/r8-picture-turn.test.mjs` pins the count of `measured@1` boards (now 22/23, from
   c6-maths-ch06-t01's new own-step board); `tests/r8-d37-054d.test.mjs:88` pins a return that c6-maths-ch07-t01's new
   back-to form changes.
-  Launched: the whole rewrite of c6-maths-ch06-t01 (ad0b98d86b660622a, opus/high) and seven cold readers (opus/high):
+  Launched: the whole rewrite of c6-maths-ch06-t01 (ad0b98d86b660622a, high effort) and seven cold readers (high effort):
   c4-maths-ch05-t01 a85bb2170463002ff; c4-maths-ch01-t02 a8015f5853da8eafb; c4-maths-ch06-t01 a9650c6efa53a9b57;
   c5-maths-ch02-t01 a4013a1189d2e908a; c5-maths-ch02-t02 a481be3e0f4d0b7e9; c5-maths-ch02-t03 a9b2b0866254946fd;
   c6-maths-ch07-t01 a379bd490480a6f75. Still to launch: readers for c6-maths-ch07-t03 (when its author is done) and for
@@ -78,7 +78,7 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   for the fixers are in `RULINGS.md` (R1 goodbye forms true of any reply; R2 the bridge's easier wording against the
   checker's recap rule; R3 help that leads to a refused answer; R4 what is the walk's is listed, not written around;
   R5 boards; R6 routing fields; R7 new numbers).
-  Fixers launched (opus/medium, `BRIEF-fixer.md` + `RULINGS.md`): c5-maths-ch02-t01 aaf80ad891935b410;
+  Fixers launched (medium effort, `BRIEF-fixer.md` + `RULINGS.md`): c5-maths-ch02-t01 aaf80ad891935b410;
   c5-maths-ch02-t02 a27bbc6dbf2062eea; c4-maths-ch05-t01 a425e7a7edcad6d6a; c4-maths-ch01-t02 a05dbaf66af432c97;
   c4-maths-ch06-t01 a96d46885b0ee66b9; c5-maths-ch02-t03 aaaa5c80bf09738dd; c6-maths-ch07-t01 ac5a4bbb99d90686a.
   Still running: the rewrite of c6-maths-ch06-t01 (ad0b98d86b660622a) and the cold reader of c6-maths-ch07-t03

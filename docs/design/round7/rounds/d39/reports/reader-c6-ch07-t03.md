@@ -1,6 +1,6 @@
 # Cold read, round d39: c6-maths-ch07-t03 (staged, to go live)
 
-Reader: cold, Opus 5.5. Script at `34d1d7af6`. Checker plain, `--standard`, `--d36` (staged prefix): all exit 0. Offline walk
+Reader: cold. Script at `34d1d7af6`. Checker plain, `--standard`, `--d36` (staged prefix): all exit 0. Offline walk
 (`--staged`, four children): `check-run` exit 0, every gated predicate 0; pending `pointNoFit` 9, `thenHelpOtherBoard` 4.
 Regenerated files put back. Rows below are the walk's `director` indices.
 
