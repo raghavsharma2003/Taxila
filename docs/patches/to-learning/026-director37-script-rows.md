@@ -385,3 +385,79 @@ from its words and its board. A reader who has not seen the script reads it cold
 of all four children row by row for every changed script, the lesson as heard, each sentence against the board the walk put under
 it. A finding that a sentence is said over a board it is untrue of is the script's to cure. c4-ch06-t01 and c6-ch07-t03 are also
 put through the live-only rules before their next judged run (director36 decision item 2).
+
+## As built (round d39, added 2026-12-04 at the round's close)
+
+Built on round d38's walk (`ac2d83007`), scripts and documents only; no walk, checker or template code changed. Everything
+of the round is in `docs/design/round7/rounds/d39/` (rules, rulings R1 to R9, briefs, notes, every report). Not released and
+not judged: the project's keys were not on the machine (rebuilt between 2026-11-26 and 2026-12-04), so no paid run was
+possible; the pair run on the rewritten lesson and the full run director38 are the first things to do when the keys return.
+
+### How it was done
+Nine authors (one script each) worked sections 1, 1a, 2, 3 and 4. Then every script went through a loop until a reader
+found nothing in the way: a cold read (six passes, each sentence against the screen as held), a fixer for every A and B,
+a second cold reader on the fixer's changes, the same fixer again, a third reader on the second pass, the fixer a last
+time; main read each last pass. From the second read on, readers drove the paths no harness child reaches with the
+harness's `--drive` option. A closing builder then ran the matrix of all nine topics, re-pinned the tests that held old
+words and counts by name, rewrote the counts baseline once, and ran the whole test set.
+
+### What the reads found (n = 9 scripts; 9 cold reads, 9 second reads, 7 third reads; 2026-12-04)
+- Ready for a judged run as first read: 4 of 9; as second read: 2 of 9; as third read: 1 of 7. A findings: 4 at the first
+  reads (c4-maths-ch05-t01, c6-maths-ch07-t01, c6-maths-ch07-t03, the rewritten c6-maths-ch06-t01), 3 at the second reads
+  and 1 at the third, and those last four were all MADE BY A FIX (a help line that handed over the answer less one step;
+  a wording that could not be done on the line on screen).
+- Fourteen report rows read "cured by something worse". Its kinds: help reworded into the answer less one step; a new
+  image that taught the wrong reason (a right angle known by standing upright; a frame that "did not move"); a repeat
+  cured by repeating another field; a board titled with parts it could not draw; the goodbye forms (below).
+- Sections 1 and 1a: every blocking row is cured as read. c4-maths-ch06-t01: third read "ready, nothing stops it going
+  live". c6-maths-ch07-t03: third read "no A, nothing stops it going live" (two B fixed after it). Both stay staged until
+  judged.
+
+### Where the order was wrong, and main's rulings (`rounds/d39/RULINGS.md`)
+- **4.5 (the goodbye reply by kind) cannot be done in a script** (R1). Four authors wrote forms by kind of reply; the walk
+  keeps a form to its kind only for a child who liked the lesson or found it hard, sends every form to any other reply,
+  and picks the first wrap turn's form by the lesson's seed. So "mushkil laga toh koi baat nahi" reached "theek tha".
+  All nine scripts now carry three forms true of any reply (one with thanks, one that notes without thanks). The reply
+  that hears "mushkil" by name is the walk's to build.
+- **4.8 (a remediation's wordings true at its follow-up card) is the walk's at root.** The walk says the remediation's
+  `sayAlt` and `simpler` as help at the follow-up card, over the remediation's board. One such wording
+  (c5-maths-ch02-t01 `skills[0].remediation[2].simpler`, section 1a's row) took three writes to be true of its board,
+  leave the child on the asked road and not hand over the key. Cured in every script as read; the cause goes to the
+  next walk order.
+- R2: a bridge's easier wording says what was learnt as a present-tense fact, never as the lesson's history (the
+  checker's rule holds). R3: help never ends on a sub-task whose answer the card refuses. R5 and R6: boards and routing
+  fields were changed where a reader showed a board drew the key or a child was routed to help that did not hear her
+  mistake. R7: new numbers where a card's answer had been said (c5-maths-ch02-t03) and where a step's wrong option was
+  the next card's key (c6-maths-ch07-t01: 7 became 8). R8: the checker's no-picture list holds. R9: a short reason over
+  a range of accepted answers says why the child's number works.
+
+### One lesson rewritten whole for register
+c6-maths-ch06-t01, to `rounds/d39/register/WHAT-A-4-SOUNDS-LIKE.md` (six shapes drawn from the judges' own words in
+`register/DIGEST.md`): she asks before she tells; two things a turn at most; the reason starts from the child's answer;
+help is something else to do; one name for one thing; side-topic and goodbye forms true and warm. Measured on the
+offline walk (signs counted as spoken words), before the rewrite → at close: steady median 48 → 38 words a turn, longest
+66 → 45, turns over 45 words 31 → 0, over 60: 8 → 0; stuck 18 → 0 over 45; offtopic 23 → 0; steering 16 → 0; turns,
+parts taught and keys unchanged (the stuck child now reaches 12 of 12 cards, 9 of 10 before). Two things the rewrite got
+wrong and the reads caught: "the reason starts from her answer" became one frame ("<number> mein …": 17 of 52 steady
+turns, 3 before; now 2, and no two neighbouring reasons on one clause); and cutting moved the rectangle's formula into
+a card before the half-to-whole step was said (now: the point one fact, the card the half's numbers and the whole, the
+formula in the reason built from her number). A third thing no read caught and a test did (R10): four askings had left their numbers to the labelled board; director15's
+rule D10 and Learning 017 say the numbers are said; they were put back within 45 words. What the script could not change, for
+the walk order: points that tell
+before they ask because `mustSay` must be said in the point's turn; check-in endings; verdict openers; "Toh poora
+jawab:".
+
+### What a script could not cure (the next walk order)
+Collected from every report's last section: help at a follow-up card in the remediation's wording over the
+remediation's board (`thenHelpOtherBoard`, pending in every topic); the goodbye reply by kind, and one fitting form
+said in both wrap turns; at the closing question no named wrong answer keeps its own reason, a picture request is
+answered "Yeh jawab sahi nahi hai", and a long question leaves the second miss with no help; a second help wording of
+the worked problem at an own step (`ownStepWorkedHelp`); a side-topic or "pata nahi" into a point ends it on its
+check-in (`pointNoFit`); gated checks that fire only on driven paths (`jointRotation`, `spentBeforeWorkedWhy`,
+`shortAskKind`); a follow-up card said over the remediation's board because its own was never drawn; a told own step
+followed by a check-in with the close never said. For the checker: the board-spoken check passes any sentence over
+unlabelled bars; the second view of a bar-drawn wholes board reads "none" where the walk draws circles; the rule on
+numbers outside a remediation's givens reads digits only; and three rules this round's reads applied by hand (a
+remediation never draws or names a fraction of a card that routes to it; a step's wrong option is never the next
+card's key; an answer board's title names only what it draws). For Studio: N things in one heap without groups; a
+chosen piece of a strip coloured; an oval without written radii; a span label on a scale.

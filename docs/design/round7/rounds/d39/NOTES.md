@@ -172,3 +172,19 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   2 to 8 in the before-walk): the walk says the question after the first help and an invitation after the second,
   by design; the fault the readers hear is a help wording that ends on a sub-task ("hisse gino"), which the child
   then answers: that is the script's (R3), and belongs in the checker (a help wording ends on what the card asks).
+- 2026-12-04 11:20 UTC: THE ROUND IS CLOSED OFFLINE. The closing builder (`reports/closer.md`, two passes): matrix of
+  nine topics exit 0, `check-run` exit 0, every gated check 0; 837 test files, 8487 tests, none failing at the end
+  (one games batch, `r8-games-kon-layout`, 607 s, ran past the builder's own 600 s limit and passes alone); pins moved
+  by name (picture-turn counts, d36-checker, 054c, 054d, 052p, d37-close, director29); counts baseline rewritten
+  (596d79326, and ceed16de8 for c6-maths-ch06-t01 after its last fix). The closing test set found two RULE findings
+  the 25 reads and main had passed, both in the rewritten lesson: four askings had left their numbers to the board
+  (director15 D10, Learning 017; ruling R10; the builder had first re-pinned the test as an old word and main stopped
+  it), and a remediation with no board told the child to trace on one (016 C). Fixed by the lesson's author
+  (2dac0ac95), still no turn over 45 words.
+  Records filed: order 026 "As built"; `drives/` (46 driven lessons the readers made); order
+  `docs/patches/to-brain/056-d39-closing-question-goodbye-driven-lessons.md`; context `r8-main-67` (16 nodes, 19
+  edges: `dc-r8-d39-read-fix-loop`, `dc-r8-d39-goodbye-forms-true-of-any-reply`,
+  `dc-r8-d39-lesson-rewritten-for-register`, `dc-r8-d39-script-rulings`, `dc-r8-d39-askings-say-their-numbers`,
+  three measurements, six rejections, two findings); OWNER.md; HANDOFF.md.
+  Next: merge into /home/user/taxila-int, candidate push, CI, leak check, int/r6. Then round d40 (order 056) and a
+  second whole-lesson rewrite on its own branch. NEEDS KEYS: the pair run on c6-maths-ch06-t01, director38, release 64.

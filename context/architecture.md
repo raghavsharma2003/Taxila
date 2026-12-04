@@ -768,3 +768,8 @@ taxila-cin-pg over 30 days: ~11 connections, CPU average ~8% (peak 62%), memory 
 - `fd-r8-first-turn-still-among-worst-by-shape` (2026-11-25): The first teaching turn at 51 to 60 words is still among a lesson's five worst register rows in five topics, for its shape after two give-ups, not its length
 - `fd-r8-cold-read-and-second-read-yield` (2026-11-25): Nine six-pass cold reads found five faults that would have failed a lesson; a second independent read of the fixes found four more; the closing tests found three; one flagged fix was left by main and failed its lesson
 - `fd-r8-closeoffboard-flag-wrong` (2026-11-25): The run's closeOffBoard predicate flags a miss verdict that names the child's answer over the answered card's own posing board: five rows, 0 by the gate's text in four judges' hand counts
+
+
+## Merged inbox entries (write-up from the entry text)
+- `fd-r8-closing-question-walk-faults` (2026-12-04): At the closing question the walk keeps no named wrong answer's reason, answers a picture request 'Yeh jawab sahi nahi hai', and leaves a second miss with no help when the question is long (driven paths, c4-maths-ch01-t02, 2026-12-04)
+- `fd-r8-gated-checks-fire-on-driven-paths` (2026-12-04): Gated walk checks (jointRotation, spentBeforeWorkedWhy, shortAskKind, boardChange) fire on paths driven by hand that the four harness children never reach (c4-maths-ch05-t01, 2026-12-04)
