@@ -59,3 +59,28 @@ Steady 40, 72, 74; stuck 12, 36, 54; steady 12.
 Checks: the checker passes plain, `--standard` and `--d36`, the same as before. The walk exits 0, and `check-run` exits 0 with `pointNoFit` 9 and `vpcWhole` 1 pending. The tests show the same 5 failures as in the first pass, none from this script. Commits: `444ccd262` script, plus this report.
 
 For the walk order (R1): a reply that hears "mushkil" by name is a kind-specific form the walk would have to build.
+
+## Third pass (third-c6-ch07-t01.md; main's R7 ruling)
+
+| Finding | Old → new | Walk row |
+|---|---|---|
+| B1: any true reason for "7 dost" gives away c1's key 7 | The worked example's wrong option changes from 7 to 8 everywhere it is named: `problem`, `problemAlt`, `givens`, step 1's `reask`, `accept` ("1/2, 1/4 aur 1/8"), `right`, `whyAlt`, `told` ("aur 8 mein 1/8"), `result`, both `resultBoard`s ("8 dost: 1/8"), `yourStep.prompt`/`reask`/`simpler` ("2, 4 ya 8"), `wrongIfMis` (8 dost, aath dost, 8 …), the worked `why` ("aath bahut zyada"). Key and accept are unchanged (4 dost). New `yourStep.whyAlt`: "Tumhare chune doston mein patti neeche wali patti se bhi zyada hisson mein bategi, toh har dost ka hissa uske ek hisse se bhi chhota hoga, jabki usse bada chahiye." It names no number: the checker's rule 9 refuses "8" without "4", and "tukda" breaks one word per idea. | steady 38→40, offtopic 56→58 (held: the worked board `wholes@1`, kept, strips of 3 over 6 parts) |
+| C1: stuck 54 "lakeeren" | → "…doosri patti ke hisse dekho." | stuck 54 |
+| C4: "jo hissa" | → "jis hisse ko teen baar jodne par poori patti ban jaaye" | not walked |
+
+**Solved again, cold.**
+- Own step: 2 → 1/2, more than 1/3; 8 → 1/8, not more than 1/6; 4 → 1/4, between them. Key 4 dost.
+- c1: fewest parts each smaller than 1/6 is 7. The reason never names it.
+
+**"8 dost" walked.**
+- It reads as the listed wrong answer with no remediation (no `targets`), and the own reason is said (steady 40).
+- The two turns after: steady 41 "4 doston mein" → 42 right, with the worked `why` "do dost bahut kam hain aur aath bahut zyada", then c1 is posed. At 43 "7" → 44 right.
+- c1 asks for a number the lesson has not said.
+
+**Checks and tests.**
+- Checker plain, `--standard`, `--d36`: 0, same as before.
+- Walk 0; `check-run` 0, with `pointNoFit` 9 and `vpcWhole` 1 pending.
+- Tests: the same 5 failures, none from this script.
+- No test pins "7 dost". The only mention is a comment in `evals/hybrid-side-by-side/d30-predicates.mjs:74`. The frozen run fixtures (director31, director35) carry the old option.
+
+Commits: the third-pass script commit (hash in the commit list of the final message), plus this report.
