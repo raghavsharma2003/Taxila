@@ -1,15 +1,14 @@
 # Cold read, round d39: c6-maths-ch07-t01 (live)
 
-I read the script part by part, walked it offline with four children (exit 0; `check-run` 0 on every gated predicate; pending
-`pointNoFit` 8 and `vpcWhole` 1, down from 10 before, since `returnColdAfterVerdict` is now 0), set it against the before-walk,
-then read order 026 and the author's list. Row numbers are 0-based under `director` in my walk. I put the two regenerated files back.
+Offline walk, four children: exit 0, every gated predicate 0. Pending: `pointNoFit` 8 and `vpcWhole` 1, against 10 before
+(`returnColdAfterVerdict` is now 0). Rows are 0-based under `director` in my walk. I put the two regenerated files back.
 
 ## Pass 6: each sentence against the screen it is said over
 
 - **A (not walked, but a child can reach it).** `skills[1].explain[1].viewCaption` says "Yahan dono pattiyan 0 se 1 ki do lines ban gayi hain: ek par 1/2 ka nishaan, doosri par 1/4 ka." The second view of fraction-bars with two named denominators is `fraction-line@1` with `dens [2,4]` (board-first.js `altCall`). That draws ONE line: halves ticked above it, quarters below it (templates.js `fractionLine2`). "do lines" and "ek par … doosri par" are both false. It is said when a picture is asked for at this point's check-in, and stuck 60 shows that check-in. `skills[1].workedExample.viewCaption` says the same thing over the 1/3 and 1/6 line. Both must say one line, with 1/2 (or 1/3) above it and 1/4 (or 1/6) below.
 - **B, steady 12 and steering 26.** The child says "middle wala". She answers: "Haan, bilkul theek: patti ke teen barabar hisse 5-5 cm ke hote." This is said over an answer board whose new strip is three EQUAL 5 cm parts, not the 7, 5, 3 strip. Nothing spoken or drawn says the middle piece is the 5 cm one. The reason said alone never names what was asked about (hunt 2). The close has to tie 5 cm to the piece the child named, for example by drawing the 7/5/3 strip with its 5 cm piece shaded, or by having the short reason say "5 cm wala hissa".
 - **C.** `skills[0].explain[1].viewCaption` ("pattiyan ek ke neeche ek") describes the strips. This board's second view is circles side by side. I could find no path to it (the card's own picture comes first), but it is untrue. At s3 e1 (steady 62) the point says "3 roti … Har roti ke 4 barabar hisse karo" over three strips.
-- Every other walked sentence is true of its held page. That includes all four remediation `say`s over their own boards, every `pictureCaption` the walk drew (steady 18, stuck 18, offtopic 26, steering 14), and the `viewCaption`s I checked against `altCall` (circle↔strip, fraction-parts circle↔bar, roti→bar, equal-groups→grid).
+- Every other walked sentence is true of its held page, including the remediation `say`s, the drawn `pictureCaption`s and the `viewCaption`s I checked against `altCall`.
 
 ## Pass 1: the lesson's own method
 
@@ -23,7 +22,7 @@ Keys and accept lists are right. Two help wordings invite answers that the accep
 s1 e3 is K1 again: "P ka 1/4 5 cm, Q ka sirf 3 cm" (steady 14) over a P/Q board that has no answer board. The order leaves this (4.13).
 
 ## Pass 4: every number worked again
-Every key, reason and wrong-answer reason works out again: 5, 0, 5 cm, 1, 12 = 12, 2 cm, 1/4, 7, cycle, 1/5, 1/9, 2/4, 6/5, 40 cm, 5/3, 3, 125 cm, 3/8, 4/7, 2/3. "80 cm = 4/5 metre" is true. The unequal bar is drawn as 1/2, 1/4, 1/4, so the remediation's "koi hissa teen baar mein patti nahi banata" is true of it.
+Every key, reason and wrong-answer reason works out again. The unequal bar is drawn as 1/2, 1/4, 1/4, so the remediation's "koi hissa teen baar mein patti nahi banata" is true of it.
 
 ## Pass 5: each remediation against the wrong answers that reach it
 
@@ -42,8 +41,8 @@ Every key, reason and wrong-answer reason works out again: 5, 0, 5 cm, 1, 12 = 1
    - **B.** The s1 e1 `pointAlt` is said once in each child and is true of the roti board. In steady 8, though, the child has said "1/4" twice and "pata nahi" once, and the help is "Isliye yeh hissa roti ka 1/4 hai; yahi ek fractional unit hai." That affirms their own answer and gives no way in to the 8-part roti.
    - **B, stuck 6, 8, 12.** The child hears three wordings about 1/4: the pointAlt, "1/4 mein neeche wala 4", and "1/4 ko ek-chauthai bhi kehte hain". This is the same idea a third time. Linking "ek-aathvaan" is left to the child.
    - **B, stuck 53→54.** The point's other wording carries the card's question, so it is asked twice in a row. The first time it is about pizzas that are not drawn: "Ab gino: 3 doston wale ek hisse ki jagah mein 6 doston wale kitne hisse aate hain. Doosri patti ke kitne 1/6 hisse…" This is `skills[1].explain[0].pointAlt`, not changed this round, and is now heard at check-ins.
-   - Every other changed sentence is said once and is true of its screen: steering 24, the remediation `say` in three children, stuck 58, steady 20, 38, 68 and 78.
-4. Staged-only. Does not apply to this live script.
+   - Every other changed sentence heard in the walk is said once and is true of its screen.
+4. Staged-only; does not apply.
 
 Walk faults (section 5, not cured in the script): "Nahi, kuch aur hai" to "33 ko 6 se bhaag" (stuck 32, offtopic 16).
 
