@@ -43,3 +43,19 @@ Steady 40, 72, 74; stuck 12, 36, 54; steady 12.
 - `pointNoFit`: an aside into a point ends on its check-in (steady 56, 62).
 - K1 (4.14): steady 14.
 - The checker's second view of `wholes@1 as:bar` is "none", while `altCall` draws circles.
+
+## Second pass (reread-c6-ch07-t01.md)
+
+| Finding | Old → new | Walk row |
+|---|---|---|
+| B1: "7 dost" restates the condition | `yourStep.whyAlt` "Tumne sirf yeh dekha ki hissa 1/3 se chhota ho; woh 1/6 se bada bhi chahiye…" → "6 se zyada doston mein baanto, toh har hissa 1/6 se bhi chhota ho jaata hai; ab apna option phir se dekho." The checker refuses a "7" in this help without a "4" (Learning 020 rule 9), so the wording says "more than 6" instead. | steady 40, offtopic 58 |
+| B2: three of what | whyShort → "beech wala 5 cm, teen aise milkar 15 cm" | steady 12, steering 26, offtopic 12, stuck 16 |
+| C1: board colours the first piece | Left: `wholes@1` shades only the first `shade` pieces, and no parameter picks the middle one | |
+| B3: pointAlt repeats the point's reason | "…kyunki pizza wahi hai, bas zyada hisson mein bata." → "…6 doston wala har hissa chhota hoga. Ab board par pehli patti ke ek hisse ke neeche doosri patti ki lakeeren dekho." Held: fraction-bars, both strips. | stuck 54 (56 now says the reason a second time, not a third) |
+| B4: metre help ends on one part | `skills[2].explain[2].simpler` → "…ek hissa 100 cm ko hisson ki ginti se bhaag dekar milta hai; phir jitne hisse poochhe hain, utne hisson ki lambai jodo." | not walked |
+| B5: `wrap.ack[2]` (R1) | "Achha, sun liya; aisa lagna bilkul theek hai." → "Achha, theek hai, sun liya." The forms now: [0] noting, no thanks; [1] thanks; [2] noting, no thanks. None grades, praises or promises. | not reached; first wrap turn is steady 88 [0], second is steady 90 [1] |
+| C2: clumsy wording | `skills[0].explain[1].simpler` "jis hisse jaise teen milkar…" → "jo hissa teen baar jodne par poori patti ban jaaye, woh 1/3 hai." | not walked |
+
+Checks: the checker passes plain, `--standard` and `--d36`, the same as before. The walk exits 0, and `check-run` exits 0 with `pointNoFit` 9 and `vpcWhole` 1 pending. The tests show the same 5 failures as in the first pass, none from this script. Commits: `444ccd262` script, plus this report.
+
+For the walk order (R1): a reply that hears "mushkil" by name is a kind-specific form the walk would have to build.
