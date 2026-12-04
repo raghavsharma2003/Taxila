@@ -128,6 +128,70 @@ Keys solved again: s2 e2 12 + 5 = 17, twice 34 m; s2 c1 40 + 25 + 40 + 25 = 130 
 For the walk order (unchanged): pointNoFit (steady 34, 40); thenHelpOtherBoard (steering 18, 22); ownStepWorkedHelp (stuck 40);
 the `mustSay` points (s2 e1, s2 e3, s3 e2); check-in endings; verdict openers; a goodbye that hears "mushkil".
 
+## After the third read (third-c6-ch06-t01.md; s2 e2 by main's shape)
+
+Script commit 4912d7421. Checker plain, `--standard`, `--d36`, `--all` exit 0; walk exit 0; `check-run` exit 0, gated all 0.
+Tests: the same two board counts, not mine. The ten driven lessons walked again with `--drive`: longest driven turn 45. No key,
+accept list or board changed.
+
+Words count signs and "₹" ("₹10" is two words).
+
+| Child | Turns | Median | Longest | >45 | >60 | "<n> mein" | Same clause |
+|---|---|---|---|---|---|---|---|
+| steady | 52 | 38 | 45 | 0 | 0 | 2 | 0 |
+| stuck | 41 | 38 | 45 | 0 | 0 | 1 | 0 |
+| offtopic | 44 | 38 | 45 | 0 | 0 | 1 | 0 |
+| steering | 26 | 39 | 45 | 0 | 0 | 1 | 0 |
+
+| B | Old → new (row) |
+|---|---|
+| B1 `simpler` gave the sum | "Board ke rectangle par ungli chalao aur chaaron bhujaon ke naap bolte jao: 12, 5, 12, 5; inka jod hi poora chakkar hai." → "Ungli ko aage chalao, jab tak woh pehle kone par na laut aaye; board par dekho, raaste mein kaun si bhujayein aayin." No number: the sides and the adding are hers (drv e2-29 24, e2-nahi 22, e2-hindi 24, e2-pic 24; stuck 74) |
+| B2 help says the card's half again | `whyAlt` → "17 m par tum saamne wala kona chhookar ruk gaye; ghoomkar shuru tak lautna abhi baaki hai." (stuck 72); the ant → "Socho, cheenti saamne wale kone par ruki hai; shuru wala kona abhi do bhujayein door hai, woh raasta bhi chalna hai." (steady 44); the rope (`pointAlt`) kept, ending on its own words (drv e2-29 26) |
+| B3 bare instruction | point → "Kone se ek lambai aur ek chaudai chalkar saamne wala kona aata hai: aadha chakkar." (one fact, no numbers; steady 40, offtopic 46); card → "Is rectangle ka aadha chakkar 12 m aur 5 m hai; baaki aadha utna hi, poora kitne metre?" (alone at steady 42, offtopic 50; with the point, drv 20 and stuck 70: 45 words) |
+| B4 c2 one rule twice | `simpler` → "Pehle sirf laal card ke kinaare par ungli ghumao aur uski chaaron bhujayein jodo; phir neele ke saath yahi karo." (offtopic 78) |
+
+C fixed: steady 62 says "65 m" once in the script's part (`whyAlt` → "Yeh sirf ek lambai aur ek chaudai hai, yaani chakkar ka aadha
+hi."); steering 18 to 24 and stuck 52 (`sayAlt` → "…ek bhi chhooti toh jod adhoora rahega."; then `why` → "P se chalkar wapas P
+tak ka poora kinaara 29 m ka hai"); steady 24 (`ask.right` → "Haan, kyari ka parimap chahiye, teeno bhujaon ka jod: 8 + 9 + 14 =
+31 m."); steady 74 and 76 to 45 (s3 e2 `why` without "toh"; s3 step prompt "Teen chakkar se pehle kaunsi doori chahiye?").
+
+Solved again cold: s2 e2, a 12 m by 5 m rectangle, half round 12 + 5 = 17 m, whole 2 × 17 = 34 m (key 34 m; "17 m" is the half,
+a real miss); s2 c2, red 2 × (16 + 9) = 50 cm, blue 2 × (20 + 6) = 52 cm, so neela (key "neela card"; "laal" the area answer,
+16 × 9 = 144 against 120).
+
+The driven help at e2-29: 22 the 29 m reason, 24 the finger (no number), 26 the rope, 28 the two ways round; none is the key or
+gives the sum, each is true of the 12 by 5 board.
+
+Steady, rows 38 to 50 (walk at 4912d7421):
+
+- steady 38 (21): Sahi jawab. 10 aur 6 do-do baar, toh 32 m. Ab cricket ki baat karte hain: usmein sabse mazedaar kya hai?
+- steady 39 child: chauka
+- steady 40 (33): Achha, toh tumhe chauka pasand hai! Ab wahin wapas aate hain jahan hum the. Kone se ek lambai aur ek chaudai chalkar saamne wala kona aata hai: aadha chakkar. Yahan tak saaf hai?
+- steady 41 child: haan, samajh aaya
+- steady 42 (18): Is rectangle ka aadha chakkar 12 m aur 5 m hai; baaki aadha utna hi, poora kitne metre?
+- steady 43 child: 17 m
+- steady 44 (45): 17 m sahi nahi hai. Isko ek naye dhang se dekhein. Socho, cheenti saamne wale kone par ruki hai; shuru wala kona abhi do bhujayein door hai, woh raasta bhi chalna hai. 19 m lambe, 8 m chaude khet ka poora chakkar cheenti kitna chali?
+- steady 45 child: mujhe lagta hai 54 m
+- steady 46 (38): Bilkul sahi: do lambai aur do chaudai judi, 19 + 8 + 19 + 8 = 54 m. Ab pehle wala sawaal phir dekhte hain. 12 m lambe, 5 m chaude rectangle ka poora chakkar kitne metre hai?
+- steady 47 child: 34 m hai na
+- steady 48 (39): Haan, bilkul theek, kyunki 34 m do aadhe chakkar hain, har ek 12 + 5; yahi 2 × (lambai + chaudai). Yeh square hai: chaaron bhujayein barabar, har ek 6 cm. 4 × bhuja se iska parimap kitna hai?
+- steady 49 child: 36 cm
+- steady 50 (44): Nahi, 36 cm theek nahi. Ise alag tareeke se dekhte hain. Is square ke kinaare par pen chalao: uska raasta chaaron bhujaon ka jod hai; guna andar ki jagah naapta. Ek bookmark 12 cm lamba, 3 cm chauda hai. Uska parimap kitne centimetre hai?
+
+Driven e2-29, rows 20 to 30:
+
+- e2-29 20 (45): Haan, bilkul theek, kyunki 10 aur 6 do-do baar, toh 32 m. Kone se ek lambai aur ek chaudai chalkar saamne wala kona aata hai: aadha chakkar. Is rectangle ka aadha chakkar 12 m aur 5 m hai; baaki aadha utna hi, poora kitne metre?
+- e2-29 21 child: 29 m
+- e2-29 22 (39): 29 m sahi nahi hai. Lautte hue 12 m ke saath 5 m wali bhuja bhi aati hai; 29 m mein 5 sirf ek baar juda. 12 m lambe, 5 m chaude rectangle ka poora chakkar kitne metre hai?
+- e2-29 23 child: 29 m
+- e2-29 24 (30): Nahi, 29 m theek nahi. Ungli ko aage chalao, jab tak woh pehle kone par na laut aaye; board par dekho, raaste mein kaun si bhujayein aayin. Ab tum batao.
+- e2-29 25 child: 29 m
+- e2-29 26 (43): 29 m se baat nahi bani. Socho, kinaare ki rassi beech se mod di: dono tukde barabar, har ek mein ek lambai aur ek chaudai. Is rectangle ka aadha chakkar 12 m aur 5 m hai; baaki aadha utna hi, poora kitne metre?
+- e2-29 27 child: 29 m
+- e2-29 28 (40): 29 m sahi nahi hai. Kone se saamne wale kone tak do raaste hain, upar se aur neeche se; dono mein ek lambai aur ek chaudai hai. 12 m lambe, 5 m chaude rectangle ka poora chakkar kitne metre hai?
+- e2-29 29 child: 34 m
+- e2-29 30 (38): Haan, sahi hai. 34 m do aadhe chakkar hain, har ek 12 + 5; yahi 2 × (lambai + chaudai). Yeh square hai: chaaron bhujayein barabar, har ek 6 cm. 4 × bhuja se iska parimap kitna hai?
+
 ## Appendix: steady child, skill 1, before | after (rows 2 to 32; words in brackets)
 
 | Row | Before (HEAD b3092a6ca) | After |
