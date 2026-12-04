@@ -1,12 +1,11 @@
 # Third read: c6-maths-ch06-t01 (live, class 6 perimeter), round d39
 
-Heard: 3fb8941ab, f736dc178 (account d703ceaf0). Walk and `check-run` 0; checker plain, `--standard`, `--d36` 0. "drv" means
-the second reader's driven lessons, walked again. No A.
+Heard: 3fb8941ab, f736dc178 (account d703ceaf0). Walk and `check-run` 0; checker plain, `--standard`, `--d36` 0. "drv": the second reader's
+driven lessons, walked again. No A.
 
 ## B
 1. **s2 e2 `simpler` gives her the sum.** After "29 m" (drv e2-29 24) she hears "…chaaron bhujaon ke naap bolte jao: 12, 5,
-   12, 5; inka jod hi poora chakkar hai." It is true of the board. But all four addends are read to her, so only the
-   addition is left. It is the first help on every path (drv e2-nahi 22, e2-hindi 24, e2-pic 24; stuck 74), so she never
+   12, 5; inka jod hi poora chakkar hai." True of the board, but all four addends are read to her: only the addition is left. It is the first help on every path (drv e2-nahi 22, e2-hindi 24, e2-pic 24; stuck 74), so she never
    takes the step from half to whole herself. It must leave her the last move.
 2. **Help after the card says the card's half again.** Steady 42→44: "…aadha chakkar hain…", then "…cheenti kone se ek lambai
    aur ek chaudai chali: yeh aadha chakkar hai". drv e2-nahi 24 has both in one turn: "…dono tukde barabar, har ek mein ek
