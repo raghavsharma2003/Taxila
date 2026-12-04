@@ -70,3 +70,17 @@ at four hearings where `skillRemediation` wants the remediation; three turns no 
   c5-maths-ch02-t01 a4013a1189d2e908a; c5-maths-ch02-t02 a481be3e0f4d0b7e9; c5-maths-ch02-t03 a9b2b0866254946fd;
   c6-maths-ch07-t01 a379bd490480a6f75. Still to launch: readers for c6-maths-ch07-t03 (when its author is done) and for
   c6-maths-ch06-t01 (when its rewrite is done). Then a fixer per script (`BRIEF-fixer.md`) for every A and B.
+- 2026-12-04 08:00 UTC: seven cold reads in (reports in this folder). Ready for a judged run as read: yes for
+  c4-maths-ch01-t02, c4-maths-ch06-t01 (after its room card's reason), c5-maths-ch02-t02, c5-maths-ch02-t03; no for
+  c4-maths-ch05-t01 (an A: the pencil worked example's picture and grid), c5-maths-ch02-t01 (the 1a chocolate row cured
+  by something worse) and c6-maths-ch07-t01 (an A: two captions say "do lines" over one line). One fault in four
+  scripts: the goodbye reply forms written by kind of reply cannot be kept to their kind by the walk. Main's rulings
+  for the fixers are in `RULINGS.md` (R1 goodbye forms true of any reply; R2 the bridge's easier wording against the
+  checker's recap rule; R3 help that leads to a refused answer; R4 what is the walk's is listed, not written around;
+  R5 boards; R6 routing fields; R7 new numbers).
+  Fixers launched (opus/medium, `BRIEF-fixer.md` + `RULINGS.md`): c5-maths-ch02-t01 aaf80ad891935b410;
+  c5-maths-ch02-t02 a27bbc6dbf2062eea; c4-maths-ch05-t01 a425e7a7edcad6d6a; c4-maths-ch01-t02 a05dbaf66af432c97;
+  c4-maths-ch06-t01 a96d46885b0ee66b9; c5-maths-ch02-t03 aaaa5c80bf09738dd; c6-maths-ch07-t01 ac5a4bbb99d90686a.
+  Still running: the rewrite of c6-maths-ch06-t01 (ad0b98d86b660622a) and the cold reader of c6-maths-ch07-t03
+  (ad5b31e426f8d9881). Each fixer's report ends "For the walk order": main collects those rows into the next walk
+  order with the rows carried from d38.
