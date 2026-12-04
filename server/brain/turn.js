@@ -5,7 +5,7 @@
 // The HTTP route (server/routes/lesson.js) stays a thin adapter; lessonTurn(req, body) is the exported turn handler,
 // the seam W2-G's /api/lesson/turn-audio calls. Auth, dedupe/replay, the late-turn and outbox semantics are unchanged.
 import { alignParts } from "./lineParts.js";
-import { requeueMissedReturn, cardUnsaidNow, teachbackReading, GO_ON, STOP_WORD } from "../director/state.js";
+import { requeueMissedReturn, cardUnsaidNow, teachbackReading, GO_ON, STOP_WORD, closingOpen } from "../director/state.js";
 import { responseShape } from "../director/requestTable.js";
 import { rotationDone } from "../director/help.js";
 import { q, one, guardStmt, GUARD_FAILED } from "../db.js";
@@ -2168,7 +2168,9 @@ export function readByAsked(state, cls, text, kit = null) {
   // nothing on the table to answer: never graded)
   // (d34 wrap reply: and a reply to the wrap's own question — its second turn due — is the wrap's reply, never graded)
   if ((state?.phase === "teachback" && state?.teachbackKeyed) || state?.phase === "done" || state?.wrapTwo) cls = { ...cls, outcome: "no_evidence", confidence: 1, misconceptionId: undefined };
-  if (state?.phase === "teachback" && cls.request && !["stop", "goodbye", "end", "break"].includes(cls.request.type)) { const { request: _r, ...rest } = cls; cls = rest; }
+  // (to-brain 056 A1: while the closing question is open it is a question like any other — a request there is a request, as at a card
+  // (state.js closingOpen); after its key, or in the wrap, a line asks for nothing)
+  if (state?.phase === "teachback" && cls.request && !["stop", "goodbye", "end", "break"].includes(cls.request.type) && !closingOpen(state)) { const { request: _r, ...rest } = cls; cls = rest; }
   return cls;
 }
 

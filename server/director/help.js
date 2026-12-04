@@ -322,13 +322,21 @@ export function rotationDone(len, n, done, ix) {
  *  consolation ("koi baat nahi", "mushkil"); at a give-up a consolation is fine. No such form: null (the walk does not split / says no joint). */
 const GO_ON_NAMES = /\b(?:sawaal|jawab|dobara|phir\s+(?:aaye?n?ge?|aayegi|mile(?:ga|gi|nge)|dekhenge|milte)|aage\s+phir|baad\s+mein|yahin\s+rakh\w*|question|answer|again|come\s+back|later|see\s+this)\b/i;
 const GO_ON_CONSOLES = /\b(?:koi\s+baat\s+nahi?n?|mushkil|that'?s\s+(?:okay|fine)|no\s+problem|don'?t\s+worry)\b/i;
-export function goOnPlain(script, { lang = "hinglish", lessonKey = null, n = 0, consolation = false } = {}) {
+// (to-brain 056, c4-maths-ch05-t01's driven pw-own-give 40, pw-step-wrong 44, s3-own-told 60, s3-step-told 58 — jointRotation: a right
+// answer's plain go-on line rotated over its own shorter list and was counted with no record of which form it said, so helpJoint's rotation
+// read the count as forms it had not said and said form 2 again before form 1. One rotation for every go-on line: helpJoint's own
+// rotationPick over the joint's forms, the forms that are no plain statement passed over, and the form said recorded — `ix`, `len`, kept by
+// the caller as countHelpJoint keeps it)
+export function goOnPlain(script, { lang = "hinglish", lessonKey = null, n = 0, consolation = false, done = null } = {}) {
   const { forms, by } = helpJointForms(script, "afterKeyGoOn");
-  const texts = forms.map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim())
-    .filter((t) => !GO_ON_NAMES.test(t) && (consolation || !GO_ON_CONSOLES.test(t)));
-  if (!texts.length) return null;
-  const t = String(texts[(startOf(lessonKey, "afterKeyGoOn") + n) % texts.length]).trim();
-  return { kind: "afterKeyGoOn", text: t.charAt(0).toUpperCase() + t.slice(1), by, plain: true };
+  const texts = forms.map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim());
+  const ok = (t) => !!t && !GO_ON_NAMES.test(t) && (consolation || !GO_ON_CONSOLES.test(t));
+  if (!texts.some(ok)) return null;
+  const start = startOf(lessonKey, "afterKeyGoOn");
+  let k = rotationPick(texts.length, start, n, done, (i) => !ok(texts[i]));
+  if (!ok(texts[k])) k = [...Array(texts.length).keys()].map((d) => (start + n + d) % texts.length).find((i) => ok(texts[i]));
+  const t = String(texts[k]).trim();
+  return { kind: "afterKeyGoOn", text: t.charAt(0).toUpperCase() + t.slice(1), by, plain: true, ix: k, len: texts.length };
 }
 
 /** A card's key said as the worked answer:the key and its why as one statement (a yes-or-no key: its why alone, never a verdict word). */
@@ -637,7 +645,7 @@ export function pickHelp({ script, part: partId, keyed = false, closed = false, 
     const w = own ?? why;
     if (w?.text) return { ...base, rung: { ...w, text: w.text.charAt(0).toUpperCase() + w.text.slice(1), board: null }, board: null, card: "wait", key: null, joint: null, bridgeHelp: true };
   }
-  if (part.kind === "bridge" && (request === "give_up" || request === "clarify")) return { ...base, rung: null, board: null, card: "goOn", key: null, joint: goOnPlain(script, { lang: L, lessonKey, n: jointN.afterKeyGoOn ?? 0, consolation: true }), bridgeOn: true };
+  if (part.kind === "bridge" && (request === "give_up" || request === "clarify")) return { ...base, rung: null, board: null, card: "goOn", key: null, joint: goOnPlain(script, { lang: L, lessonKey, n: jointN.afterKeyGoOn ?? 0, consolation: true, done: jointN["afterKeyGoOn~done"] }), bridgeOn: true };
   // (Brain 049 B2: a picture request with nothing left to draw — the card's pictureBoard and second view spent, or neither — is never a key
   // and never closes the card: the noPicture line, the card's unsaid help if one is left, then the card's question. It does not advance the
   // miss ladder. director32 steering 16 in c5-t01, c5-t02, c6 gave the key)
@@ -649,7 +657,7 @@ export function pickHelp({ script, part: partId, keyed = false, closed = false, 
   // on that card's ladder — its pictureBoard, then its board's second view, drawn by the walk (state.js pictureKindOf). With nothing left: the
   // no-other-drawing line, and the lesson goes on as the check-in would have — never the key's reason again over the board already up)
   if (request === "picture" && keyed) {
-    const pl = noPictureLine(script, { lang: L, first: true }), go = goOnPlain(script, { lang: L, lessonKey, n: jointN.afterKeyGoOn ?? 0 });
+    const pl = noPictureLine(script, { lang: L, first: true }), go = goOnPlain(script, { lang: L, lessonKey, n: jointN.afterKeyGoOn ?? 0, done: jointN["afterKeyGoOn~done"] });
     return { ...base, rung: null, board: null, card: "goOn", key: null, joint: pl ?? go, ...(pl && go ? { then: go } : {}), pictureLine: pl, pictureSpent: true };
   }
   if (request === "picture") {
