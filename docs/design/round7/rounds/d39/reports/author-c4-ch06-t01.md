@@ -28,7 +28,7 @@ I checked 152 wordings: 29 against the held screen in the walk (all four childre
 - The s2 step confirm now says "300 centimetre".
 - The s3 worked answer adds "yaani 750 centimetre", because the step accepts that form.
 
-I also tried removing the ranges from the s3 e2 and s3 c3 `why`s and put them back: the checker requires a `why` to name the key's value, and both ranges are qualified. Every wording had a screen I could check. I re-solved six cards and the three own steps; no key or accept list changed.
+I tried removing the ranges from the s3 e2 and s3 c3 `why`s and put them back: the checker requires a `why` to name the key's value. I re-solved six cards and the three own steps; no key or accept list changed.
 
 ## Gates
 - **Checker:** plain, `--standard` and `--d36` all exit 0, with the same counts as before. The one exception is "W6 left to turn time", which went from 23 to 24 (informational, cause not traced).
