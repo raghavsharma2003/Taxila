@@ -1,30 +1,30 @@
-# Fixer, round d39: c4-maths-ch01-t02 (staged)
+# Fixer d39: c4-maths-ch01-t02 (staged)
 
-Walk `--staged`, four children (`dry2`); rows below are mine.
+Walk `--staged` (`dry2`). Rows are from that walk.
 
-| # | Fixed / left |
+| # | Result |
 |---|---|
-| B5 | Fixed. `help.js` `ownReasonFits`: "koi nahi" is in `wrongIfMis`, outcome misconception, so a marked whyAlt fits. Set `whyAltAsHelp: true` on s1 c1. Steady 38 now says "Teeno mein se ek kona seedha rakhne par tester mein bilkul fit hota…" (it used to give the key); the child answers "kitaab wala kona" at 41. |
-| B1 | Half. yourStep `pictureBoard`: the tester is now unturned (`turned:false`, corner 2), with caption "Yahan tile ke doosre kone par tester Sonu ki tarah seedha rakha hai…" (not reached in the walks). **Step 1 is left**: the checker's `PICTURE_NONE` (check.mjs line 1760) lists `s1/workedExample.steps[0].ask`, so a `pictureBoard` there fails all three modes ("take it off the list"). It is ready once main drops that line: shape@1 tile/tirchi lagi, `tester {on:1, corner:0, turned:false}`, caption "Yahan tester waise rakha hai jaise Sonu ne rakha: tirchi tile par seedha, toh uske kinaare tile ki bhujaon se hat kar pade hain." Offtopic 26 is still `problemAlt`. |
-| B2 | Fixed. s1 c1: angle@1 samose ki nok 55° / pizza ki nok 40° (the view is the tester; viewCaption rewritten). s3 c1: `uneven` "Meena ka". s3 c3: `oval` "anda" (3 cm, 2 cm). The checker's answer-figure rule refuses an answerBoard that draws another figure, so these three `answerBoard`s are **removed**: each close is now said over its posing board (steady 42, 94, 100; true there). |
-| B3 | Fixed. The say is now a square photo frame seen with the head tilted (board: frame / sir jhuka kar). Its `simpler` is now "Angootha aur pehli ungli L ki tarah kholo…" (stuck 32). Heard at steady 22, stuck 22, offtopic 30. |
-| B4 | Fixed. "6 cm wala zyada khula, chahe bhujayein chhoti hon" → "6 cm right angle se zyada, 12 cm kam" (9 words: a 10-word form set off `vpcWhole` at offtopic 64). Heard at steady 60, offtopic 64, steering 56. |
-| B6 | Fixed. pointAlts: s1 e1 is now a window corner (stuck 12, steering 6), s3 e2 a cycle wheel's spokes, s3 e3 a pond ripple. simplers: s2 e3 is now a hand fan, s3 e3 "stand anywhere on the circle and measure", s2 remediation big and small scissors. |
-| B7 | Fixed. The teach-back now asks about a square chessboard, 30 cm sides: "bilkul fit, ya lambi bhujaon ki wajah se kona zyada khula?" (tilt plus arm length). I changed its why, simpler, reask, did and both boards to match. Heard at steady 100 to 104. |
+| B5 | Fixed. "koi nahi" is in `wrongIfMis`, so `ownReasonFits` holds. `whyAltAsHelp: true` is set on s1 c1. Steady 38 now says the own reason, not the key; the child is right at 41. |
+| B1 | Half. yourStep `pictureBoard` now draws the tester unturned (`turned:false`), with a caption naming Sonu's way. **Step 1 is left:** the checker's `PICTURE_NONE` (check.mjs:1760) lists it, so a picture there fails all three modes. Once main drops that line it is ready: tester `{on:1,corner:0,turned:false}`, caption "Yahan tester waise rakha hai jaise Sonu ne rakha…". |
+| B2 | Fixed. s1 c1 now draws angle@1 samosa 55° / pizza 40° (tester view, new viewCaption). s3 c1 draws `uneven` "Meena ka" and s3 c3 `oval` "anda". The answer-figure rule refuses an answerBoard of another figure, so those three **answerBoards are removed**: each close is said over its posing board and is true there (steady 42, 94, 100). |
+| B3 | Fixed. The say is now a photo frame seen with the head tilted (steady 22, offtopic 30). Its `simpler` is now a thumb and finger L, turned (stuck 32). |
+| B4 | Fixed. The reason is now "6 cm right angle se zyada, 12 cm kam" (offtopic 64, steady 60, steering 56). It is 9 words: 10 set off `vpcWhole`. |
+| B6 | Fixed. pointAlts: s1 e1 is a window corner (stuck 12, steering 6), s3 e2 cycle spokes, s3 e3 a pond ripple. simplers: s2 e3 is a hand fan, s3 e3 is "measure from anywhere on the circle", s2 remediation is two pairs of scissors. |
+| B7 | Fixed. The teach-back asks about a tilted square chessboard: "bilkul fit, ya … kona zyada khula?" (tilt plus arm length). Its why, simpler, reask, did and boards were changed to match (steady 100 to 104). |
 
-**C fixed:** chaukor → square (stuck 10); "tedhe" → "tirchhe" in c2's hindi; the c3 prompt now has "tester bilkul fit hoga". New: the s3 c3 reask repeated its prompt after help (steady 98, `repeatedAuthored`), so it is now "Gol toh dono hain; chudi aur anda, inmein se circle kaunsa hai?". **C left:** "tedhi" in c1's and step 1's hindi (the checker's 50% shared-word rule refuses "tirchi"); "mez ke kone"; e1 answer 3; K1; the box pointAlt; the balloon; the dead viewCaptions.
+**C fixed:** "chaukor" is now "square"; c2's "tedhe" is now "tirchhe"; the c3 prompt now has "tester bilkul fit". The s3 c3 reask repeated its prompt (steady 98) and was reworded. **C left:** "tedhi" in c1's and step 1's hindi (the checker refuses the shared word); "mez ke kone"; e1 answer 3; K1; the box pointAlt; the balloon; the dead viewCaptions.
 
-**Keys:** I solved each card again on its new board, and every key stands (book, Pooja, bangle, fit, 6 cm, No). No accept list was changed.
+**Keys:** I solved each card again on its new board, and none changes. No accept list was changed.
 
-**Checks:** the checker passes in plain, `--standard` and `--d36` (only info lines differ). `--all` exits 0. The walk exits 0. `check-run` exits 0 with every gated predicate 0 (pending: pointNoFit 9, which is +2 aside returns from steady's shifted path; thenHelpOtherBoard 2; returnColdAfterVerdict 3). Tests: `r8-picture-turn.test.mjs:381` pins this script's counts ("angle@1 → angle@1 tester" 10 → 11, "shape@1 → none" 9 → 8). Its P6 diff (compare, measured, shade-grid) is not from this script. For the closing builder: three answerBoards are gone (s1 c1, s3 c1, s3 c3).
+**Checks:** plain, `--standard` and `--d36` pass, as before. `--all` exits 0. The walk and `check-run` exit 0, with every gated predicate 0. `r8-picture-turn.test.mjs:381` pins this script (tester view 10 → 11, "shape@1 → none" 9 → 8). That file's P6 failure is not from this script. For the builder: three answerBoards are gone.
 
-**Commits:** bb6cb5848 (script), then this report.
+**Commits:** bb6cb5848 (the script), 0d880e95c (this report).
 
-**Second reader first:** steady 36 to 42, stuck 22 to 32, offtopic 30, offtopic 64, steady 98 to 104.
+**Hear first:** steady 36 to 42, stuck 22 to 32, offtopic 30 and 64, steady 98 to 104.
 
 ## For the walk order
-- Steady 38: the own-reason turn ends "Aaram se socho, phir apna jawab batao." and the question is not said (R4).
-- Offtopic 26: the no-picture line plus problemAlt, then "Chalo, ab tumhari baari." with the step's question unsaid (R4). The script fix waits on the `PICTURE_NONE` line.
-- Stuck 30 to 32: the remediation's sayAlt and simpler are said over the door board (`thenHelpOtherBoard`).
-- 4.14 K1 (steady 70 in the old walk) is left.
-- R1: the three `wrap.ack` forms meet the ruling and are unchanged. A reply that hears "mushkil" needs forms by kind (the walk's).
+- Steady 38: the turn ends "Aaram se socho, phir apna jawab batao." and the question is not said.
+- Offtopic 26: the step's question is not said after the no-picture line.
+- Stuck 30 to 32: the remediation's wordings are said over the door board.
+- K1 (4.14) is left.
+- R1: the `wrap.ack` forms comply as they are. A reply that hears "mushkil" needs forms by kind.
