@@ -52,3 +52,15 @@ answer by hand through the script to the turn it now reaches, and say that row i
 Allowed where the reader shows the lesson already gave the card's answer in the same numbers. The new card is solved
 again from its words and its board; the key, the accept list, each named wrong answer and its reason are written for
 the new numbers, and the checker passes in every mode.
+
+## R8. A step on the checker's no-picture list keeps no picture (added 08:20 UTC)
+`PICTURE_NONE` in `scripts/lesson-scripts/check.mjs` lists the cards and steps where any honest drawing draws the
+answer, each with main's reason from an earlier cold read. A reader's wish for a picture at a listed step does not
+take the step off the list: the list holds a judged decision. For c4-maths-ch01-t02 (Sonu's step 1, "seedha ya ghuma
+kar"): the unturned tester drawn on the slanting tile shows that it does not fit, which is the step's answer; the step
+stays without a picture. What the child hears after a picture request there (the no-picture line, the problem said
+again, and no question) is the walk's row.
+
+## R9. A value a short reason must name (added 08:20 UTC)
+Where the checker requires a short reason to name the card's value and the accept list is a range, the reason says why
+the child's own number works (the measure behind it), names the usual value as usual, and reads out no range.
