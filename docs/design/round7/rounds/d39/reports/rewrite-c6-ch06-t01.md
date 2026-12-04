@@ -1,0 +1,83 @@
+# Rewrite c6-maths-ch06-t01 (class 6 perimeter) to "what a 4 sounds like": report
+
+Commits: 0a5be079b (skill 1), cd2db40c9 (skill 2), 6651987fc (skill 3, teach-back, wrap), cb7699c2f (reason joins), plus this
+report and `changes/rewrite-c6-ch06-t01.md` (budget, what moved, 134 fields old → new).
+
+## Measures (offline walk; BEFORE = my walk of HEAD b3092a6ca)
+
+| Child | Turns | Median words | Longest | >45 | >60 | >2 things | Check-in endings | Parts taught (beats / cards) |
+|---|---|---|---|---|---|---|---|---|
+| steady | 52 → 52 | 46 → 39 | 66 → 45 | 27 → 0 | 5 → 0 | 7 → 0 | 5 → 5 | 25/25 → 25/25 |
+| stuck | 37 → 37 | 45 → 39 | 65 → 45 | 17 → 0 | 5 → 0 | 2 → 0 | 3 → 3 | 9/10 → 9/10 |
+| offtopic | 44 → 44 | 44.5 → 37.5 | 65 → 45 | 21 → 0 | 6 → 0 | 4 → 0 | 4 → 4 | 14/17 → 14/17 |
+| steering | 26 → 26 | 46.5 → 39 | 64 → 45 | 13 → 0 | 4 → 0 | 3 → 1 | 2 → 2 | 7/8 → 7/8 |
+
+Things: verdict with reason 1; a point or told step of 20 words or fewer with its card 1; problem with first step 1;
+remediation, help, reply, park, caption, bridge 1 each (script `measure.mjs` in my scratch). Steering's one: the walk's
+"no picture" line, help, card.
+
+Gates: checker plain, `--standard`, `--d36`, `--all` exit 0; walk exit 0; `check-run` exit 0, gated predicates all 0;
+pending pointNoFit 7 → 7, thenHelpOtherBoard 4 → 4, repeatedAuthored 2 → 0. Tests: 56 pass, 2 fail on board counts I did not
+move (no board changed): `tests/r8-picture-turn.test.mjs:126` (`"measured@1": "21/22"`, the previous author's own-step board;
+compare@1, shade-grid@1 from other scripts) and its Studio 014 test (`:344`, angle@1/shape@1/compare@1).
+
+## Keys
+No key, accept list or board changed. Every rewritten card re-solved from its new words and board: s1 15, 30, 20 cm, 4 m,
+26 m, 28 cm, 29 m, 104 cm; s2 32 m, 34 m, 24 cm, 84 cm, 130 m, neela (52 against 50), 44 cm, 54 m, 30 cm; s3 15 m, 10 m,
+₹380, 480 m, 21 m, ₹1500, 15 cm, 17 m, ₹600; teach-back 72 cm.
+
+## What the checker or the walk made me keep against the description
+1. Cards must speak their givens (checker: "numbers 9, 6, 7, 4 are not in its givens"), so cards stay 13 to 21 words.
+2. A told step may not state a number the worked board does not draw (Learning 023 rule 1): s1's told step says no number.
+3. `why` ≤ 22 words, `whyShort` ≤ 10: the reasons that now carry each idea are capped.
+4. `mustSay` must be said in the point's turn (state.js `walkBeatTurn`): s2 e1 and s3 e2 still state a fact before asking.
+5. The walk: a reply or park turn ends on the point's check-in with the card next (`replyPoint`), and a point after "pata
+   nahi" at the greeting is split from its card (state.js 6105). So check-in endings did not fall.
+6. The step confirm, told step and own step stay one turn (30 to 33 words; every step is told).
+7. Verdict openers, "Toh poora jawab:", joint stacking, check-in forms.
+
+## Turns to hear first
+- s1 first turn: "Parimap ke liye, …" names the word before the child traces; the card no longer says the sides.
+- s1 rem0 card "Board par khet PQRST hai: …": its numbers are on the board only (the re-ask says them).
+- s2 e2 card said alone after the reply-point turn: "Poora chakkar, yaani 2 × (lambai + chaudai), kitne metre hai?" asks the formula before it is explained.
+- Reasons opening on the child's number after "kyunki" ("kyunki 15 cm mein teeno bhujayein judi hain").
+- s3 e3 point "neeche ki bhuja ke 2 m gate par taar nahi." (no verb); s2 c2 "16 cm aur 9 cm ka".
+- s1 rem1 "guna toh andar ke chhote square ginta hai" over a board with no squares (carried claim).
+
+The steady child's skill 1, before and after side by side, is the appendix of this file (not in the 700 words).
+
+## Appendix: steady child, skill 1, before | after (rows 2 to 32; words in brackets)
+
+| Row | Before (HEAD b3092a6ca) | After |
+|---|---|---|
+| 2 | (54) Cricket ground ke kinaare-kinaare chalkar wahin lauto jahan se chale. Is triangle ki bhujayein 4 cm, 5 cm aur 6 cm hain. Ungli ek kone se har bhuja par chalakar wapas usi kone par lao. Ungli jitna chali, wahi parimap hai. Ungli kone se chal ke wapas usi kone tak kul kitne cm chali? | (38) Cricket ground ke kinaare-kinaare chalkar wahin lauto jahan se chale. Parimap ke liye, is triangle ke ek kone se ungli har bhuja par chalao aur wapas usi kone par lao. Ungli wapas aane tak kul kitne cm chali? |
+| 3 | child: 9 cm | child: 9 cm |
+| 4 | (60) 9 cm sahi nahi hai. Ise alag tareeke se dekhte hain. Khet ke kisi ek kone par ungli rakho, aur har bhuja par rukkar uska naap jodo. Jod tab poora, jab ungli wapas usi kone par ho. Khet PQRST: PQ 8 m, QR 5 m, RS 7 m, ST 6 m, TP 3 m. Khet ka parimap kitne metre hai? | (43) 9 cm sahi nahi hai. Ise alag tareeke se dekhte hain. Ungli ek kone se chalao, har bhuja ka naap zor se bolo, aur wahin lautkar ruko. Board par khet PQRST hai: P se chalkar wapas P tak, iska parimap kitne metre hai? |
+| 5 | child: 26 m | child: 26 m |
+| 6 | (49) Nahi, 26 m theek nahi. Tumhare jod mein khet ki ek bhuja chhoot gayi hai; P se chalkar board par woh bhuja dhoondo jiska number jod mein nahi aaya. 8 m, 5 m, 7 m, 6 m aur 3 m bhujaon wale khet PQRST ka parimap kitne metre hai? | (43) Nahi, 26 m theek nahi. Tumhare jod mein ek bhuja chhoot gayi; P se chalkar woh bhuja dhoondo jo jod mein nahi aayi. 8 m, 5 m, 7 m, 6 m aur 3 m bhujaon wale khet PQRST ka parimap kitne metre hai? |
+| 7 | child: pata nahi | child: pata nahi |
+| 8 | (21) Pehle PQ, QR aur RS jodo, phir ST aur TP alag se jodo; aakhir mein dono jod milao. Ab tum batao. | (21) the same |
+| 9 | child: untees metre | child: untees metre |
+| 10 | (41) Bilkul sahi: P se wapas P tak paanchon bhujayein: 8 + 5 + 7 + 6 + 3 = 29 m. Theek hai, ab wapas usi sawaal par chalte hain. Is triangle ki bhujayein 4 cm, 5 cm aur 6 cm hain; iska parimap kitna hai? | (41) Bilkul sahi: 29 m mein P se wapas P tak paanchon bhujayein judi, 8 + 5 + 7 + 6 + 3. Ab wapas usi sawaal par chalte hain. Is triangle ki bhujayein 4 cm, 5 cm aur 6 cm hain; iska parimap kitna hai? |
+| 11 | child: fifteen | child: fifteen |
+| 12 | (62) Haan, bilkul theek, kyunki 4 + 5 + 6 = 15 cm, teeno bhujayein judi, koi nahi chhooti. Yeh hexagon hai, chhah bhujaon wala. Sab bhujayein barabar hain, par label sirf ek par hai: 5 cm. Baaki par kuch likha nahi, phir bhi woh kinaare mein aati hain. Parimap mein har bhuja aati hai, likhi ho ya na ho. Poore hexagon ka parimap kitna hua? | (43) Haan, bilkul theek, kyunki 15 cm mein teeno bhujayein judi hain, 4 + 5 + 6; ungli ka yeh poora chakkar hi parimap hai. Is hexagon ki har bhuja barabar hai, par label sirf ek par hai: 5 cm. Poore hexagon ka parimap kitna hua? |
+| 13 | child: thirty centimetres | child: thirty centimetres |
+| 14 | (63) Sahi jawab. 6 bhujayein, har ek 5 cm: 6 × 5 = 30 cm. Ab yeh rectangle dekho, 6 cm lamba aur 4 cm chauda. Parimap ek dhaaga hai jo kinaare par chalta hai: pehle 6, phir bagal ki bhuja 4, phir 6, phir 4. Andar ki jagah area hai, woh bilkul alag cheez hai. Kinaare par ek baar dhaaga lapetna hai. Kitna dhaaga lagega? | (41) Sahi jawab. 30 cm mein chhahon bhujayein aayin, likhi hui bhi aur bina label wali bhi: 6 × 5. Is rectangle ke andar ki jagah area hai; dhaaga sirf uske kinaare par lapetna hai. Ek baar poora lapetne mein kitna dhaaga lagega? |
+| 15 | child: 24 cm | child: 24 cm |
+| 16 | (58) 24 cm sahi nahi hai. Ek doosri tarah se samajhte hain. Kinaare par chaar bhujayein hain, aur parimap chaaron ka jod hai. Lambai guna chaudai mein sirf do bhujayein aati hain; usse andar bichhe chhote square milte hain. 14 cm lambe, 9 cm chaude sticker ke kinaare-kinaare ribbon lagana hai. Tumhare 150 cm ribbon mein se kitna bachega? | (45) 24 cm sahi nahi hai. Ek doosri tarah se samajhte hain. Kinaare par ungli chalao, chaar bhujayein milengi; guna toh andar ke chhote square ginta hai. 14 cm lambe, 9 cm chaude sticker ke kinaare par ribbon lagana hai; 150 cm mein se kitna bachega? |
+| 17 | child: picture dikhao | child: picture dikhao |
+| 18 | (43) Sticker ka kinaara line par khula hai: 14 cm, 9 cm, 14 cm, 9 cm. Ribbon isi line ke barabar lagega. 150 cm ribbon mein se 14 cm lambe, 9 cm chaude sticker ke kinaare-kinaare ek baar lagaane ke baad kitna ribbon bachega? | (36) Sticker ka kinaara ek seedhi line mein khul gaya hai; ribbon isi line ke barabar lagega. 14 cm lambe, 9 cm chaude sticker ke kinaare par lagane ke baad 150 cm ribbon mein se kitna bachega? |
+| 19 | child: 104 cm hai na | child: 104 cm hai na |
+| 20 | (35) Bilkul sahi: kinaare par 14 + 9 + 14 + 9 = 46 cm lagega, toh 150 − 46 = 104 cm bachega. Chalo, ab pichhle sawaal par wapas chalte hain. Kinaare par ek baar dhaaga lapetna hai. Kitna dhaaga lagega? | (41) Bilkul sahi: 104 cm tab bachta hai jab 150 mein se kinaare ke 46 cm ghat jaate hain. Chalo, pichhle sawaal par lautte hain. 6 cm lambe, 4 cm chaude rectangle ke kinaare par ek baar lapetne mein kitna dhaaga lagega? |
+| 21 | child: 20 centimetres | child: 20 centimetres |
+| 22 | (61) Haan, bilkul theek, kyunki dhaaga sirf kinaare par chalta hai: 6 + 4 + 6 + 4 = 20 cm. Ab ek sawaal milkar, kadam-kadam hal karte hain. Maali ke paas 35 m baad hai. Phoolon ki kyari triangle jaisi hai, bhujayein 8 m, 9 m aur 14 m. Kinaare-kinaare ek baar baad lagani hai. Kitni baad bachegi, yeh jaanne se pehle kya nikaalna hoga? | (44) Haan, bilkul theek, kyunki 20 cm sirf kinaara hai, 6 + 4 + 6 + 4. Agla sawaal hum milkar karenge. Maali ke paas 35 m baad hai, jo phoolon ki is kyari ke kinaare par lagegi. Kitni baad bachegi, yeh jaanne se pehle kya nikaalna hoga? |
+| 23 | child: 31 metre | child: 31 metre |
+| 24 | (43) Haan, kyari ka parimap, yaani teeno bhujaon ka jod: 8 + 9 + 14 = 31 m. Parimap mil jaaye, toh use maali ke paas wali baad mein se ghatayenge; jo bache, wahi jawab hai. Tumhari baari: maali ki 35 m baad mein se kitni bachegi? | (31) Haan, kyari ka parimap, yaani teeno bhujaon ka jod: 8 + 9 + 14 = 31 m. Yeh parimap ab maali ki baad mein se ghatana hai. Toh maali ke paas kitni baad bachegi? |
+| 25 | child: four metres | child: four metres |
+| 26 | (60) Sahi jawab. 35 m mein se 31 m baad kyari ke kinaare par lag gayi. Toh poora jawab: maali ke paas 4 m baad bachegi. Ab agla sawaal tumhare liye. Ek park ki chaar bhujayein alag-alag naap ki hain: 9 m, 6 m, 7 m aur 4 m. Park ke chaaron taraf ek baar ghoomne mein kitne metre chalne padenge? | (43) Sahi jawab. 31 m baad kyari par lag gayi. Toh poora jawab: maali ke paas 4 m baad bachegi. Ab agla sawaal tumhare liye. 9 m, 6 m, 7 m aur 4 m bhujaon wale park ka ek chakkar kitne metre ka hai? |
+| 27 | child: pehle main try karun? | child: pehle main try karun? |
+| 28 | (5) Haan, pehle tum try karo. | (5) the same |
+| 29 | child: chhabbees | child: chhabbees |
+| 30 | (33) Bilkul sahi: chaaron bhujayein judti hain: 9 + 6 + 7 + 4 = 26 m. Zoya ne 10 cm lambe, 4 cm chaude card ka parimap 10 × 4 = 40 cm nikala. Sahi parimap kitne centimetre hai? | (33) Bilkul sahi: 26 m mein park ki chaaron bhujayein judi, 9 + 6 + 7 + 4. Zoya ne 10 cm lambe, 4 cm chaude card ka parimap 10 × 4 = 40 cm nikala. Sahi kitna hai? |
+| 31 | child: 28 cm | child: 28 cm |
+| 32 | (52) Haan, bilkul theek, kyunki kinaare mein do lambai aur do chaudai: 10 + 4 + 10 + 4 = 28 cm. Seedhi bhujaon wali har shape mein har bhuja jodna chalta hai. Ab ek rectangle socho: iski bhujayein jodiyon mein aati hain, aur isse jodne ka ek jaldi wala tareeka milta hai. Yeh hissa saaf hua? | (40) Haan, bilkul theek, kyunki 28 cm poora kinaara hai, 10 + 4 + 10 + 4; 10 × 4 toh andar ki jagah naapta hai. Ab rectangle ki bhujaon ko dhyaan se dekhenge: unmein jodiyon wali ek baat chhupi hai. Yeh hissa saaf hua? |
