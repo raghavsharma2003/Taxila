@@ -42,3 +42,10 @@ the answer, or cannot answer), B (will be marked down by a judge: a repeat, a no
 screen in a small way, an unnatural line), C (small); each with the walk row, the child's line, her line quoted, what
 is wrong, and what the sentence must do (not your wording of it, unless one word). Then the table of the first
 reader's rows. Then one line: **Ready for a judged run: yes / no**, and if no, exactly which rows stand in the way.
+
+## A third read (when your task line says "third read")
+A second reader already heard the fixer's first pass; the fixer then made a SECOND PASS, whose commits your task line
+names. You hear only those commits' changes (the diff across them), by everything above, and you check each of the
+second reader's A and B rows in `reports/reread-<short topic>.md`: cured / not cured / cured by something worse. Your
+report file is `reports/third-<short topic>.md`, under 500 words, ending on the same one line. Scratch:
+`/tmp/claude-0/s/024893540977/scratchpad/d39/r3-<short topic>/`.
