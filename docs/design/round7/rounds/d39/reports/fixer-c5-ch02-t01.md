@@ -49,3 +49,18 @@ Checks:
 - The checker passes plain, `--standard` and `--d36` (exit 0); the F lines are as at the first pass. `--all` exits 0.
 - The walk exits 0 and `check-run` exits 0. Pending is unchanged: pointNoFit 6, thenHelpOtherBoard 4, vpcWhole 1.
 - I read each changed row with the turn before and after it: steering 21 to 23, stuck 41 to 43, steady 93 to 95.
+
+## Third pass (after `third-c5-ch02-t01.md`)
+
+| Row | Old → new | Heard |
+|---|---|---|
+| B stuck 42, `skills[0].remediation[0].simpler` | Old: "Board par ribbon ke dono sire dekho: 0 aur 1 ke mark wahan pehle se lage hain, … sirf andar ke kinaaron par aate hain." New: "Chhota sa socho: ribbon ko do gaps mein kaatna ho toh beech mein ek chalk ka mark lagta hai; teen gaps mein kaatna ho toh do marks. Ab yahi apne ribbon ke liye socho." | Stuck 42, chars 26 to 192, said over the kept `den` 5 ribbon. It is a case the child can do in her head, said as "socho", with no claim about the board, no counting instruction, no 11 and no "ends" reason. The card's re-ask comes straight after it ("…12 barabar gaps… kitne chalk ke marks?"). The child answers "12" again at 43. **I kept the field; I did not remove it.** The small numbers are words ("do", "teen"); the checker's givens rule reads digits only, and refused this case as "2, 3" at the first pass. |
+| C steady 94, `skills[2].checks[2].whyShort` | Old: "2 ke baad 2 gap, toh 12/5 = 2 aur 2/5". New: "10 gaps se 2, 12 se 12/5 = 2 aur 2/5" (10 words, the cap). | Steady 94: "Haan, sahi hai: 10 gaps se 2, 12 se 12/5 = 2 aur 2/5." |
+| C steering 22, `skills[0].remediation[2].simpler` | Old: "Chocolate ke 7 hisson ki tarah … uska naam uske gaps ginkar aise hi banta hai." New: "Chocolate ke 7 hisson mein ek ki tarah, is sadak ka ek gap 1/7 kilometre. Sawaal wali sadak mein gaps kam, toh har gap thoda lamba; uske gap ka naam bhi gaps ginkar banta hai." (35 words, the cap) | Steering 22. It is said over the one-road `den` 7 board. It does not say 6 or 1/6, and its last words are about the asked road. At 23 the child answers "1/6 kilometre par". |
+
+Keys re-solved (11, 12/5, 1/6): unchanged.
+
+Checks:
+- The checker passes plain, `--standard` and `--d36` (exit 0); `--all` exits 0.
+- The walk exits 0 and `check-run` exits 0. Pending is unchanged: pointNoFit 6, thenHelpOtherBoard 4, vpcWhole 1.
+- I read each changed row with the turn before and after it: stuck 41 to 43, steady 93 to 95, steering 21 to 23.
