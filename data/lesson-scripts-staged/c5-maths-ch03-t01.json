@@ -182,7 +182,10 @@
        "en": "To show a half turn on this same circle, how many parts must be filled?"
       },
       "key": "2",
-      "why": {"hi": "aadha chakkar poore chakkar ka 2/4 hai, yaani 4 mein se 2 hisse", "en": "a half turn is 2/4 of a full turn, 2 of the 4 parts"},
+      "why": {
+       "hi": "aadha chakkar 2 quarter turn hai, aur har quarter turn gol ka ek hissa",
+       "en": "a half turn is 2 quarter turns, and each quarter turn is one part of the circle"
+      },
       "accept": ["2 hisse", "2 parts", "do", "do hisse", "two"],
       "targets": "c5-maths-ch03-t01-m-half-is-quarter",
       "wrongIfMis": "1",
@@ -193,8 +196,8 @@
        "en": "On a circle of 4 equal parts, how many parts will you fill to show a half turn?"
       },
       "whyAlt": {
-       "hi": "do quarter turn milkar aadha chakkar banate hain, aur har quarter turn gol ka ek hissa hai",
-       "en": "two quarter turns together make a half turn, and each quarter turn is one part of the circle"
+       "hi": "aadha chakkar ghoomkar tum ulti taraf dekhte ho, aur wahan tak gol ke aadhe hisse ghoomne padte hain",
+       "en": "after a half turn you face the opposite way, and getting there turns half of the circle's parts"
       },
       "simpler": {
        "hi": "Gol ka ek hissa ek quarter turn hai. Aadha chakkar mein aise kitne quarter turn aate hain, yeh socho.",
@@ -319,7 +322,10 @@
       "hi": "Bhujaon ko mat dekho, unke beech ka khulaav dekho. Jiska khulaav zyada, wahi angle bada.",
       "en": "Don't look at the arms; look at the opening between them. The one that opens wider is the bigger angle."
      },
-     "viewCaption": {"hi": "Yahan dono angle, A aur B, ke kone par ek tester rakha hai.", "en": "Here a tester sits in the corner of both angles, A and B."},
+     "viewCaption": {
+      "hi": "Yahan dono angle, A aur B, ke kone par ek tester rakha hai: kaagaz ka ek seedha kona, quarter turn jitna.",
+      "en": "Here a tester, a paper corner as wide as a quarter turn, sits in the corner of both angles, A and B."
+     },
      "pointAlt": {
       "hi": "Ek pencil ko kaagaz par kone se ghumao: pencil chhoti ho ya lambi, jitna ghumaoge utna hi angle banega. Board par A aur B, dono ko unke khulaav se dekho.",
       "en": "Turn a pencil on paper about one end: short or long, the angle is just as much as you turn it. On the board, look at both A and B by how far they open."
@@ -404,8 +410,8 @@
      "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 2, "whole": "circle"}},
      "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 3, "whole": "circle"}},
      "hindi": {
-      "hi": "Aadha chakkar gol ke 4 hisson mein se 2 hai, aur uske baad ek quarter turn aur hua. Kavya kul milakar kitna ghoom gayi?",
-      "en": "A half turn is 2 of the circle's 4 pieces, and after it came one more quarter turn. How far did Kavya turn altogether?"
+      "hi": "Pehle gol ke 4 mein se 2 hisse ghoome, phir ek hissa aur. Kavya kul milakar kitna ghoom gayi?",
+      "en": "First 2 of the circle's 4 pieces were turned, then one piece more. How far did Kavya turn altogether?"
      },
      "reask": {
       "hi": "Aadha chakkar aur phir ek quarter turn milakar Kavya kul kitna chakkar ghoomi?",
@@ -487,18 +493,18 @@
      },
      "key": "both are equal",
      "why": {
-      "hi": "dono darwaze theek quarter turn khule hain, aur darwaze ka size angle nahi badalta",
-      "en": "both doors are open exactly a quarter turn, and a door's size does not change its angle"
+      "hi": "chhota aur bada, do darwaze, dono theek quarter turn khule hain; darwaze ka size angle nahi badalta",
+      "en": "small and big, the two doors are both open exactly a quarter turn; a door's size does not change its angle"
      },
      "accept": ["dono barabar", "barabar", "both equal", "equal", "same", "both the same"],
      "targets": "c5-maths-ch03-t01-m-angle-is-length",
      "wrongIfMis": "the big one",
-     "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 0, "whole": "circle"}},
+     "board": {"template": "angle@1", "params": {"angles": [{"deg": 90, "name": "chhota", "len": "short"}, {"deg": 90, "name": "bada", "len": "long"}]}},
      "simpler": {
-      "hi": "Darwaze ka angle uske size se nahi, uske khulne se banta hai. Dono darwaze kitna khule hain, wahi unka angle hai.",
-      "en": "A door's angle comes from how far it opens, not from its size. How far each door is open is its angle."
+      "hi": "Darwaze ka angle uske size se nahi, uske khulne se banta hai. Do darwaze hain, aur dono kitna khule hain, wahi unka angle hai.",
+      "en": "A door's angle comes from how far it opens, not from its size. There are two doors, and how far each is open is its angle."
      },
-     "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 1, "whole": "circle"}},
+     "answerBoard": {"template": "angle@1", "params": {"angles": [{"deg": 90, "name": "chhota", "len": "short"}, {"deg": 90, "name": "bada", "len": "long"}]}},
      "hindi": {
       "hi": "Almirah ka chhota darwaza aur ghar ka bada darwaza, dono bilkul quarter turn tak khule hain. Kiska angle zyada hai, chhote ka ya bade ka, ya dono ka ek jaisa?",
       "en": "The almirah's small door and the house's big door are both open exactly a quarter turn. Whose angle is more, the small one's or the big one's, or are both alike?"
@@ -513,10 +519,13 @@
       "en": "an angle comes from the door's turning: both turned the same quarter turn, so their angle is one even though their lengths differ"
      },
      "viewCaption": {
-      "hi": "Yahan ek seedhi patti hai, chaar barabar hisson mein: har hissa ek quarter turn.",
-      "en": "Here is a straight strip in four equal parts: each part is a quarter turn."
+      "hi": "Yahan dono khulaav ke kone par ek tester rakha hai: kaagaz ka ek seedha kona.",
+      "en": "Here a tester, a paper right-angle corner, sits in the corner of both openings."
      },
-     "answerViewCaption": {"hi": "Patti mein ek hissa bhara hai: dono darwazon ka ek hi quarter turn.", "en": "One part of the strip is filled: the same quarter turn for both doors."}
+     "answerViewCaption": {
+      "hi": "Tester dono khulaav ke kone mein theek baithta hai: chhoti bhujayein hon ya lambi, khulaav ek jaisa.",
+      "en": "The tester fits both corners exactly: short arms or long, the opening is the same."
+     }
     }
    ],
    "ladder": [
@@ -546,12 +555,12 @@
      "targets": "c5-maths-ch03-t01-m-half-is-quarter",
      "move": "a circle on the floor in 4 quarters, board in front, side walls, back wall; step through the quarters saying 'ek quarter, do quarter'; one quarter → side wall, two quarters → back wall; the half turn = 2 quarters",
      "say": {
-      "hi": "Farsh par ek gol socho, 4 barabar hisson mein. Ek quarter ghoomo toh bagal ki deewar dikhti hai. Aadha chakkar mein ek quarter ke baad ek aur ghoomte hain.",
-      "en": "Picture a circle on the floor in 4 equal parts. Turn one quarter and you see the side wall. In a half turn you turn one quarter and then one more."
+      "hi": "Ek quarter ghoomo toh bagal ki deewar saamne aati hai. Aadha chakkar mein ek quarter ke baad ek aur ghoomte hain, aur tum theek ulti taraf dekhte ho.",
+      "en": "Turn one quarter and the side wall comes in front. In a half turn you turn one quarter and then one more, and you face the exact opposite way."
      },
      "simpler": {
-      "hi": "Farsh par gol ke 4 barabar hisse socho. Aadha chakkar mein tum pehle ek quarter ghoomte ho, phir ek aur.",
-      "en": "Picture a floor circle in 4 equal parts. In a half turn you first turn one quarter, then one more."
+      "hi": "Aadha chakkar mein tum pehle ek quarter ghoomte ho, phir ek aur, aur ulti taraf aa jaate ho.",
+      "en": "In a half turn you first turn one quarter, then one more, and end up facing the opposite way."
      },
      "then": {
       "prompt": {
@@ -560,8 +569,8 @@
       },
       "key": "the poster",
       "why": {
-       "hi": "aadha chakkar 2/4 chakkar hai, jo tumhe ulti taraf ghuma deta hai, toh peeche wala poster saamne aa jaata hai",
-       "en": "a half turn, 2/4 of a turn, makes you face the opposite way, so the poster behind you comes in front"
+       "hi": "ek quarter ke baad ek aur quarter tumhe ulti taraf ghuma deta hai, toh peeche wala poster saamne aa jaata hai",
+       "en": "one quarter and then one more turns you to face the opposite way, so the poster behind you comes in front"
       },
       "accept": ["poster", "poster saamne", "saamne poster", "the poster is in front"],
       "targets": "c5-maths-ch03-t01-m-half-is-quarter",
@@ -571,7 +580,7 @@
        "hi": "Aadha chakkar matlab ek quarter, phir ek aur quarter. Daayein ek quarter ghoomo toh khidki saamne aati hai; ab ek quarter aur ghoomo.",
        "en": "A half turn means one quarter, then one more. A quarter turn to the right brings the window in front; now turn one quarter more."
       },
-      "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 2, "whole": "circle"}},
+      "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 0, "whole": "circle"}},
       "hindi": {
        "hi": "Tumhare saamne TV hai, peeche poster aur daayein haath par khidki. Tum aadha ghoom jaate ho: ab tumhare aage poster hoga ya khidki?",
        "en": "The TV is in front of you, a poster behind and a window on your right. You turn half way round: does the poster come in front now, or the window?"
@@ -581,21 +590,21 @@
        "en": "With the TV in front and the poster behind, after a half turn is the poster in front or the window?"
       },
       "whyAlt": {
-       "hi": "pehla quarter turn khidki ko saamne laata hai, aur doosra quarter turn khidki se bhi aage, peeche wali deewar tak",
-       "en": "the first quarter turn brings the window in front, and the second goes on past the window to the wall that was behind"
+       "hi": "jo cheez peeth ke peeche thi, aadha chakkar ghoomkar wahi aankhon ke saamne aati hai",
+       "en": "what was behind your back is what comes before your eyes after a half turn"
       },
       "viewCaption": {
        "hi": "Yahan ek seedhi patti hai, chaar barabar hisson mein: har hissa ek quarter turn.",
        "en": "Here is a straight strip in four equal parts: each part is a quarter turn."
       },
       "answerViewCaption": {
-       "hi": "Patti mein chaar mein se do hisse bhare hain: do quarter, yaani aadha chakkar.",
-       "en": "In the strip two of the four parts are filled: two quarters, a half turn."
+       "hi": "Patti ke chaar hisse chaar quarter turn hain; aadha chakkar tumhe theek ulti taraf le jaata hai.",
+       "en": "The strip's four parts are four quarter turns; a half turn takes you to face the exact opposite way."
       }
      },
      "sayAlt": {
-      "hi": "Aadha chakkar ko tod kar lo: pehle ek quarter turn, phir doosra quarter turn. Dono milkar aadha chakkar banate hain.",
-      "en": "Break a half turn up: first one quarter turn, then a second quarter turn. Together they make a half turn."
+      "hi": "Ek kitaab ko mez par aadha ghumao: jo kinaara tumhari taraf tha, woh ab doosri taraf chala jaata hai. Aadha chakkar cheez ko theek ulta kar deta hai.",
+      "en": "Turn a book half way round on the table: the edge that faced you now faces the other way. A half turn sets a thing exactly the other way round."
      }
     },
     {
@@ -650,8 +659,8 @@
     }
    ],
    "bridgeToNext": {
-    "hi": "Ghoomne ki maatra quarter turn, aadha chakkar ya poora chakkar hoti hai. Ab dekhenge ki ghoomne ki disha kya hai: ghadi ki suiyon wali taraf, ya ulti taraf.",
-    "en": "The amount of a turn is a quarter turn, a half turn or a full turn. Next we see which way a turn goes: the way the clock hands go, or the other way.",
+    "hi": "Ghoomna quarter turn ginkar naapte hain: ek quarter, aadha chakkar, teen-chauthai ya poora chakkar. Ab dekhenge ki ghoomne ki disha kya hai: ghadi ki suiyon wali taraf, ya ulti taraf.",
+    "en": "A turn is measured by counting quarter turns: a quarter, a half, three quarters or a full turn. Next we see which way a turn goes: the way the clock hands go, or the other way.",
     "simpler": {
      "hi": "Kitna ghoome, yeh quarter aur aadhe chakkar mein bolte hain. Agla sawaal hai ki ghoome kis taraf.",
      "en": "How much we turn is said in quarters and half turns. The next question is which way we turn."
@@ -742,10 +751,10 @@
       {"hi": "quarter turn anticlockwise", "en": "quarter turn anticlockwise"},
       {"hi": "3 number", "en": "3 numbers"}
      ],
-     "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 0, "whole": "circle"}},
+     "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 1, "whole": "circle"}},
      "point": {
-      "hi": "Ghadi ka gola 4 barabar hisson mein socho, har hissa ek quarter turn. Sui 12 par ho aur quarter turn clockwise le, toh 3 par rukti hai. Quarter turn anticlockwise mein bhi sui 3 number chalti hai, bas ulti taraf.",
-      "en": "Think of the clock face in 4 equal parts, each part one quarter turn. With the hand at 12, a quarter turn clockwise stops it at 3. In a quarter turn anticlockwise the hand also moves 3 numbers, just the other way."
+      "hi": "Is gol ko ghadi socho: upar 12, daayein 3, neeche 6, baayein 9. Sui 12 par ho aur quarter turn clockwise le, toh 3 par rukti hai; quarter turn anticlockwise mein bhi sui 3 number chalti hai, bas ulti taraf.",
+      "en": "Think of this circle as a clock: 12 at the top, 3 on the right, 6 at the bottom, 9 on the left. With the hand at 12, a quarter turn clockwise stops it at 3; in a quarter turn anticlockwise the hand also moves 3 numbers, just the other way."
      },
      "ask": {
       "prompt": {
@@ -777,8 +786,8 @@
       "en": "One part of the circle is a quarter turn, and in it the hand moves 3 numbers. Clockwise means the way the clock hands go, like from 2 towards 3."
      },
      "viewCaption": {
-      "hi": "Yahan ghadi ka gol ek seedhi patti mein hai, chaar barabar hisson mein: har hissa ek quarter turn.",
-      "en": "Here the clock's circle is a straight strip in four equal parts: each part a quarter turn."
+      "hi": "Yahan wahi gol ek seedhi patti mein hai, chaar barabar hisson mein, aur ek hissa bhara hai: ek quarter turn.",
+      "en": "Here the same circle is a straight strip in four equal parts, one part filled: one quarter turn."
      },
      "pointAlt": {
       "hi": "Ghadi ke 12 number chaar barabar toliyon mein baanto, har toli mein 3 number. Sui ek toli paar kare toh quarter turn: clockwise 12 se 3, aur anticlockwise bhi 3 number, ulti taraf.",
@@ -805,12 +814,12 @@
       },
       "key": "1 quarter turn",
       "why": {
-       "hi": "teen-chauthai chakkar anticlockwise ke baad poore chakkar ka sirf 1/4 bachta hai, jo clockwise 1 quarter turn hai",
-       "en": "three quarters anticlockwise leaves just 1/4 of the full turn, which is 1 quarter turn clockwise"
+       "hi": "3 bhare hisse ek taraf, 1 khaali hissa doosri taraf: dono milkar poora gol, toh dono ek hi jagah pahunchte hain",
+       "en": "3 filled parts one way, 1 empty part the other: together the whole circle, so both end at the same place"
       },
       "accept": ["1", "ek", "ek quarter turn", "one quarter turn", "one", "quarter turn"],
       "targets": "c5-maths-ch03-t01-m-cw-confuse",
-      "wrongIfMis": "3 quarter turns",
+      "wrongIfMis": "3 quarter turns anticlockwise",
       "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 1, "whole": "circle"}},
       "hindi": {
        "hi": "Ek robot ghadi ki ulti disha mein teen-chauthai ghoom jaata hai. Ghadi ki disha mein kitne quarter turn lekar uska muh wahin ho jaayega?",
@@ -821,10 +830,21 @@
        "en": "How many quarter turns clockwise reach the same place as a three-quarter turn anticlockwise?"
       },
       "whyAlt": {
-       "hi": "ek taraf ke 3 quarter aur doosri taraf ka 1 quarter milkar poora chakkar dete hain, toh dono ek hi jagah pahunchte hain",
-       "en": "3 quarters one way and 1 quarter the other way together make a full turn, so both end at the same place"
+       "hi": "ulti taraf ke teen quarter ke baad gol ka jo hissa khaali bachta hai, wahi seedhi taraf ka raasta hai",
+       "en": "after three quarters one way, the part of the circle left empty is the way round the other side"
       },
-      "answerViewCaption": {"hi": "Patti mein ab bas ek hissa bhara hai: wahi ek quarter turn.", "en": "Now just one part of the strip is filled: that one quarter turn."}
+      "answerViewCaption": {"hi": "Patti mein ab bas ek hissa bhara hai: wahi ek quarter turn.", "en": "Now just one part of the strip is filled: that one quarter turn."},
+      "whyAltAsHelp": true,
+      "wrongAnswers": [
+       {
+        "answer": "3 quarter turns",
+        "accept": ["3", "teen", "three", "3 quarter", "teen quarter", "teen quarter turn", "3 quarter turn", "three quarter turns"],
+        "why": {
+         "hi": "Teen quarter toh robot pehle hi ulti taraf ghooma tha. Doosri taraf se wahi jagah gol ka khaali hissa hai.",
+         "en": "Three quarters is what the robot already turned the other way. From the other side that same place is the circle's empty part."
+        }
+       }
+      ]
      },
      "simpler": {
       "hi": "Gol ke 4 mein se 3 hisse bhare hain, aur ek hissa khaali hai. Khaali hissa kitna bada hai, dhyaan se dekho.",
@@ -1046,12 +1066,12 @@
      "targets": "c5-maths-ch03-t01-m-cw-confuse",
      "move": "a real clock face with an arrow along the hands' path; the child traces the path with a finger 12 → 1 → 2 → 3, then turns their own body the same way; the other way 12 → 11 → 10 → 9 = anticlockwise",
      "say": {
-      "hi": "Ghadi par ungli sui ke raaste chalao: 12 se 1, 2, 3 ki taraf. Yahi clockwise hai. Ungli ulti chale, jaise 6 se 5, 4 ki taraf, toh anticlockwise.",
-      "en": "Move a finger on the clock along the hand's path: from 12 towards 1, 2, 3. That is clockwise. If the finger goes the other way, like from 6 towards 5, 4, it is anticlockwise."
+      "hi": "Is gol ko ghadi socho: upar 12, neeche 6. Ungli 12 se daayein 3 ki taraf chale toh clockwise; 6 se 5, 4 ki taraf ulti chale toh anticlockwise.",
+      "en": "Think of this circle as a clock: 12 at the top, 6 at the bottom. A finger going from 12 to the right towards 3 is clockwise; going back from 6 towards 5, 4 is anticlockwise."
      },
      "simpler": {
-      "hi": "Ungli usi taraf chale jidhar ghadi ki suiyan chalti hain, jaise 12 se 1 ki taraf, toh clockwise. Ulti taraf chale, jaise 6 se 5 ki taraf, toh anticlockwise.",
-      "en": "If the finger moves the way the clock hands go, like from 12 towards 1, it is clockwise. If it goes the other way, like from 6 towards 5, it is anticlockwise."
+      "hi": "Ungli usi taraf chale jidhar ghadi ki suiyan chalti hain, jaise 12 se 3 ki taraf, toh clockwise. Ulti taraf chale, jaise 6 se 5 ki taraf, toh anticlockwise.",
+      "en": "If the finger moves the way the clock hands go, like from 12 towards 3, it is clockwise. If it goes the other way, like from 6 towards 5, it is anticlockwise."
      },
      "then": {
       "prompt": {
@@ -1091,8 +1111,8 @@
     }
    ],
    "bridgeToNext": {
-    "hi": "Har quarter turn mein ghadi ki sui 3 number aage jaati hai. Agle hisse mein dekhenge ki ek quarter turn ek right angle hota hai.",
-    "en": "In every quarter turn the clock hand moves 3 numbers on. Next we will see that one quarter turn is one right angle.",
+    "hi": "Har quarter turn mein ghadi ki sui 3 number chalti hai. Agle hisse mein dekhenge ki ek quarter turn ek right angle hota hai.",
+    "en": "In every quarter turn the clock hand moves 3 numbers. Next we will see that one quarter turn is one right angle.",
     "simpler": {
      "hi": "Ek quarter turn mein sui teen number chalti hai. Is quarter turn ka ek apna naam bhi hai, woh ab sunenge.",
      "en": "In a quarter turn the hand moves three numbers. This quarter turn also has a name of its own, which we hear now."
@@ -1141,10 +1161,7 @@
        "en": "The minute hand goes clockwise from 6 to 12. Which turn is that: a quarter turn or a half turn?"
       },
       "key": "half turn",
-      "why": {
-       "hi": "6 se 12 tak clockwise do quarter hain, 6 se 9 aur 9 se 12, yaani aadha chakkar",
-       "en": "6 to 12 clockwise is two quarters, 6 to 9 and 9 to 12, a half turn"
-      },
+      "why": {"hi": "6 se 12 tak clockwise do quarter hain, yaani aadha chakkar", "en": "6 to 12 clockwise is two quarters, a half turn"},
       "accept": ["aadha chakkar", "aadha", "half", "a half turn", "2 quarter turn"],
       "targets": "c5-maths-ch03-t01-m-half-is-quarter",
       "wrongIfMis": "quarter turn",
@@ -1201,8 +1218,8 @@
       "wrongIfMis": "1",
       "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 2, "whole": "circle"}},
       "hindi": {
-       "hi": "Sui ghadi ki disha mein 12 se ghoomkar 6 par aati hai. Is ghoomne mein kitaab ke kone jaise kitne kone bane?",
-       "en": "The hand turns the clock's way from 12 and comes to 6. How many right angles are in that turn?"
+       "hi": "Sui ghadi ki disha mein 12 se ghoomkar 6 par aati hai. Woh kitne quarter ghoom gayi?",
+       "en": "The hand turns the clock's way from 12 and comes to 6. How many quarters did it turn?"
       },
       "reask": {
        "hi": "12 se 6 tak clockwise ghoomne mein sui kitne right angle ghoomti hai?",
@@ -1404,8 +1421,8 @@
      "targets": "c5-maths-ch03-t01-m-half-is-quarter",
      "move": "the clock face in 4 quarters, stepping through them aloud 'ek quarter, do quarter': 12 to 3 = one quarter = one right angle; 12 to 6 = two quarters = 2/4 = a half turn = two right angles",
      "say": {
-      "hi": "Ghadi ko 4 quarter mein socho. 12 se 3 ek quarter hai, ek right angle. Har quarter mein sui 3 number chalti hai; ek-ek quarter gino.",
-      "en": "Think of the clock in 4 quarters. 12 to 3 is one quarter, one right angle. In each quarter the hand moves 3 numbers; count the quarters one by one."
+      "hi": "Ghadi ko 4 quarter mein socho. 12 se 3 ek quarter hai, ek right angle. Har quarter mein sui 3 number chalti hai, toh quarter-quarter 3 number jodo.",
+      "en": "Think of the clock in 4 quarters. 12 to 3 is one quarter, one right angle. In each quarter the hand moves 3 numbers, so add 3 numbers a quarter."
      },
      "simpler": {
       "hi": "Ek quarter matlab 3 number, jaise 12 se 3, aur woh ek right angle hai. Quarter ek-ek karke gino.",
@@ -1418,18 +1435,18 @@
       },
       "key": "6",
       "why": {
-       "hi": "aadha chakkar do quarter hai, aur har quarter mein 3 number: 3 + 3 = 6, yaani 10 se 4 tak",
-       "en": "a half turn is two quarters of 3 numbers each: 3 + 3 = 6, from 10 round to 4"
+       "hi": "ghadi mein 12 number, aadha chakkar unka aadha: sui 10 se clockwise chalti hai aur 6 number aage 4 par aati hai",
+       "en": "12 numbers on a clock, a half turn is half: clockwise from 10 the hand goes 6 numbers on, to 4"
       },
       "accept": ["6 number", "6 numbers", "chhah", "chhe", "six"],
       "targets": "c5-maths-ch03-t01-m-half-is-quarter",
       "wrongIfMis": "3",
-      "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 0, "whole": "circle"}},
+      "board": {"template": "compare@1", "params": {"left": {"title": "sui", "items": ["10 se chalti hai"]}, "right": {"title": "clockwise", "items": ["aadha chakkar"]}}},
       "simpler": {
-       "hi": "Aadha chakkar do quarter ka hota hai, aur har quarter mein teen number. Dono quarter ke number milakar jawab banta hai.",
-       "en": "A half turn is two quarters, with three numbers in each. The numbers of both quarters together give the answer."
+       "hi": "Ghadi ke saare number poore chakkar mein aate hain. Aadha chakkar mein unka aadha hissa aata hai.",
+       "en": "A full turn passes all the clock's numbers. A half turn passes half of them."
       },
-      "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 2, "whole": "circle"}},
+      "answerBoard": {"template": "compare@1", "params": {"left": {"title": "sui", "items": ["10 se chalti hai"]}, "right": {"title": "clockwise", "items": ["aadha chakkar"]}}},
       "hindi": {
        "hi": "Ghadi ki sui 10 se shuru hokar ghadi ki disha mein aadha ghoom jaati hai. Woh kitne number aage chali gayi?",
        "en": "A clock hand starts at 10 and turns half way round the clock's way. How many numbers on has it gone?"
@@ -1438,16 +1455,18 @@
        "hi": "10 se aadha chakkar clockwise ghoomkar sui kitne number aage jaati hai?",
        "en": "Turning a half turn clockwise from 10, how many numbers on does the hand go?"
       },
-      "whyAlt": {"hi": "aadha chakkar ghadi ke 12 numberon ka aadha hai, aur 12 ka aadha 6", "en": "a half turn is half of the clock's 12 numbers, and half of 12 is 6"},
-      "viewCaption": {"hi": "Yahan ghadi ka gol ek seedhi patti mein hai, chaar barabar hisson mein.", "en": "Here the clock's circle is a straight strip in four equal parts."},
-      "answerViewCaption": {
-       "hi": "Patti mein chaar mein se do hisse bhare hain: do quarter, yaani aadha chakkar.",
-       "en": "In the strip two of the four parts are filled: two quarters, a half turn."
+      "whyAlt": {
+       "hi": "10 se 11, 12, 1, 2, 3 aur 4: sui 6 number aage jaakar 10 ke theek saamne pahunchti hai",
+       "en": "10 to 11, 12, 1, 2, 3 and 4: the hand goes 6 numbers on to right opposite 10"
+      },
+      "viewCaption": {
+       "hi": "Board par sui ka shuru, 10, aur uska ghoomna likha hai: aadha chakkar clockwise.",
+       "en": "The board shows where the hand starts, 10, and its turn: a half turn clockwise."
       }
      },
      "sayAlt": {
-      "hi": "Har 15 minute mein minute ki sui ek quarter chalti hai, yaani ek right angle. Ek-ek quarter jodkar dekho kitna ghooma.",
-      "en": "Every 15 minutes the minute hand moves one quarter, one right angle. Add up quarter by quarter to see how far it turned."
+      "hi": "Har 15 minute mein minute ki sui ek quarter chalti hai, yaani ek right angle. Har quarter ke 3 number jodkar dekho sui kitna aage gayi.",
+      "en": "Every 15 minutes the minute hand moves one quarter, one right angle. Add 3 numbers for each quarter to see how far on the hand went."
      }
     },
     {
@@ -1512,29 +1531,29 @@
  ],
  "teachback": {
   "prompt": {
-   "hi": "Ghadi ki sui 7 par hai. Woh ek right angle anticlockwise ghoomti hai. Ab woh kis number par ruk jaati hai?",
-   "en": "A clock hand is at 7. It turns one right angle anticlockwise. At which number does it stop now?"
+   "hi": "Ghadi ki sui 2 par hai. Woh ek right angle anticlockwise ghoomti hai. Ab woh kis number par ruk jaati hai?",
+   "en": "A clock hand is at 2. It turns one right angle anticlockwise. At which number does it stop now?"
   },
   "hindi": {
-   "hi": "Sui abhi 7 par hai, aur ghadi ki ulti disha mein kitaab ke kone jitna ghoomti hai. Ab woh kahan jaakar thahregi?",
-   "en": "The hand is at 7 now, and turns a book-corner's worth against the clock. Where will it come to rest?"
+   "hi": "Sui abhi 2 par hai, aur ghadi ki ulti disha mein kitaab ke kone jitna ghoomti hai. Ab woh kahan jaakar thahregi?",
+   "en": "The hand is at 2 now, and turns a book-corner's worth against the clock. Where will it come to rest?"
   },
   "reask": {
-   "hi": "7 par khadi sui ek right angle anticlockwise ghoome, toh kis number par rukegi?",
-   "en": "If the hand at 7 turns one right angle anticlockwise, which number does it stop at?"
+   "hi": "2 par khadi sui ek right angle anticlockwise ghoome, toh kis number par rukegi?",
+   "en": "If the hand at 2 turns one right angle anticlockwise, which number does it stop at?"
   },
-  "key": "4",
-  "accept": ["4 par", "chaar", "char", "four", "at 4", "sui 4 par"],
+  "key": "11",
+  "accept": ["11 par", "gyarah", "gyaarah", "eleven", "at 11", "sui 11 par"],
   "targets": "c5-maths-ch03-t01-m-cw-confuse",
-  "wrongIfMis": "10",
-  "did": {"hi": "ek right angle anticlockwise ghumakar sui ki nayi jagah nikaali", "en": "found where a hand lands after one right angle anticlockwise"},
+  "wrongIfMis": "5",
+  "did": {"hi": "12 ko paar karke sui ko ek right angle anticlockwise ghumaya", "en": "turned a hand one right angle anticlockwise, past 12"},
   "why": {
-   "hi": "ek right angle ek quarter turn hai, teen number; anticlockwise mein number ghatte hain: 7 se 6, 5, 4",
-   "en": "one right angle is a quarter turn, three numbers; anticlockwise the numbers go down: 7 to 6, 5, 4"
+   "hi": "ek right angle teen number ka hai, aur anticlockwise mein number ghatte hain: 2 se 1, phir 12, phir 11",
+   "en": "one right angle is three numbers, and anticlockwise the numbers go down: 2 to 1, then 12, then 11"
   },
   "simpler": {
-   "hi": "Ek right angle mein sui teen number chalti hai, aur anticlockwise mein number ghatte hain. 7 se us taraf teen number chalo; wahin sui rukti hai.",
-   "en": "In one right angle the hand moves three numbers, and anticlockwise the numbers go down. Go three numbers that way from 7; that is where it stops."
+   "hi": "Ek right angle mein sui teen number chalti hai, aur anticlockwise mein number ghatte hain; 1 ke baad 12 aata hai. 2 se us taraf teen number chalo; wahin sui rukti hai.",
+   "en": "In one right angle the hand moves three numbers, and anticlockwise the numbers go down; after 1 comes 12. Go three numbers that way from 2; that is where it stops."
   },
   "leadIn": [
    {"hi": "Chalo, aaj ka ek aakhri sawaal, poore paath se.", "en": "Okay, one last question for today, from the whole lesson."},
