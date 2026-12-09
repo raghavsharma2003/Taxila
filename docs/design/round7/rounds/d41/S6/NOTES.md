@@ -212,3 +212,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch02-t02 pass 3 done: 1127877e (A1, B1 via a named "2", C1/C2/C4; C3 the walk's). Its one failing test is
   r8-learning-d32-lists (list growth from ch07-t05, M14). Started r4 read (ab4d926bae668ca80) and first blind solve of
   ch02-t02 at 1127877e (a431535ceb199300e). Running: author ch05-t01, fixer ch02-t01 p5, r4 ch02-t02 (+ blind).
+- ch02-t02 blind 1 (a431535ceb199300e): 19/23 + 4 by-eye angle cards ("cannot tell" without the board) → ruling S5, Q4 sent
+  to main (b4f8f20f).
+- Fixer ch02-t01 pass 5 done: 1712ac0c (B1, B2, rem0 follow-up rewritten). Started r6 read (a2bf30b890c876016) and blind 3
+  (ac2902b07a70c70b8). Running: author ch05-t01, r4 ch02-t02, r6 ch02-t01 (+ blind).
