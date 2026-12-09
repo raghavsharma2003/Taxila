@@ -16,7 +16,7 @@
 //                    `viewCaption` or `answerViewCaption` — never a code-written caption
 import { sentencesOf, normSentence } from "../../server/director/help.js";
 import { FRAMES } from "../../server/brain/say.js";
-import { closingTurnOf } from "../../server/director/question-run.js";
+import { closingTurnOf, wrapTurnOf } from "../../server/director/question-run.js";
 
 const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
 const low = (t) => norm(t).toLowerCase();
@@ -73,7 +73,7 @@ export const D28_PREDICATES = {
     if (r.who !== "teacher" || !endsOnCheckin(r)) return null;
     // (Brain 047 R4: no check-in between a worked example's problem and its close, on any path — her turn before asked a step, and this one
     // ends on a check-in: director31 c6 steering 32, a reason read as a request for easier words)
-    if ((ctx?.prevT?.pageParts ?? []).some((p) => p.part === "stepAsk") && !/^(?:wrap|safeguard|break|done)$/.test(String(r.move?.kind ?? r.move ?? ""))) return "a check-in while a worked example's step is asked";
+    if ((ctx?.prevT?.pageParts ?? []).some((p) => p.part === "stepAsk") && !(wrapTurnOf(r.move) || /^(?:safeguard|break|done)$/.test(String(r.move?.kind ?? r.move ?? "")))) return "a check-in while a worked example's step is asked";
     const pp = parts(r);
     if (pp.some((p) => p.part === "simpler")) return null;
     // (a worked example that asks no step — a script before Learning 016, the 30 staged — is told as before)

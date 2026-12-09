@@ -253,7 +253,7 @@ export const PREDICATES = {
    *  on one of Learning's reply forms — a form with a word the child said in its slot, a plain form, or the sad set — and then goes on
    *  with the lesson. Never a park again, never a model-written sentence. */
   returnReply(L, r, i, ctx) {
-    if (!ctx.prevT?.returnSaid || !ctx.prevChild || /^(?:wrap|safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? ""))) return null;
+    if (!ctx.prevT?.returnSaid || !ctx.prevChild || (wrapTurnOf(r.move) || /^(?:safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? "")))) return null;
     const t = norm(r.text);
     const ss = sentencesOf(t);
     // (dc-r8-director25 L2: the card her reply leads back to is the card's — "… ya baad mein?" — never a promise)
@@ -418,7 +418,7 @@ export const PREDICATES = {
     // (d38 RULING-A11 W6: only where the AI line in that turn asked no question of its own — an aiLine seam, never aiQuestion)
     const sm = (ctx.prevT?.seams ?? []).map((x) => String(x.right ?? "")), ai0 = sm.includes("aiQuestion") ? -1 : sm.findIndex((x) => x === "aiLine");
     if (ai0 >= 0 && sm.at(-1) === "checkin" && sm.slice(ai0 + 1).some((x) => x === "key" || (x === "workedStep" && !!ctx.prevT.stepAnswer?.told))) return null;
-    if (!q || r.j2 || /·/.test(ctx.prevRead ?? "") || /^(?:wrap|safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? ""))) return null;
+    if (!q || r.j2 || /·/.test(ctx.prevRead ?? "") || (wrapTurnOf(r.move) || /^(?:safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? "")))) return null;
     const first = (r.pageParts ?? [])[0]?.part;
     return !first || UNIT_PART.has(first) || first === "card" ? `her question after the AI line, "${sentencesOf(ctx.prevT.text).at(-1).slice(0, 50)}", not answered` : null;
   },
@@ -429,7 +429,7 @@ export const PREDICATES = {
     // (dc-r8-director23 K2: a yes-or-no key is said as the fact — no "jawab hai", no "Haan, kyunki" — the row records it gave the key)
     const keyed = (t) => !!t?.check?.gave || !!t?.keyFact || KEY_SAID.test(t?.text ?? "");
     if (!p || !GIVE_UP_ANY.test(ctx.prevChild) || CLARIFY.test(ctx.prevChild) || cardIn(p) || !CHECKIN.test(norm(p.text))) return null;
-    if (/^(?:wrap|safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? ""))) return null;
+    if ((wrapTurnOf(r.move) || /^(?:safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? "")))) return null;
     // (dc-r8-director27 Brain 042: a check-in after her reply said alone before a worked segment is no part's — the segment comes, and teaches)
     if (p.leadAlone) return null;
     // (dc-r8-director25 L2: a check-in that ends a hook, or a verdict whose next part waits for the next turn, is no part's check-in —
@@ -473,7 +473,7 @@ export const PREDICATES = {
   hindiCard(L, r, i, ctx) {
     const p = ctx.prevT;
     if (!p || !/·\s*language/.test(ctx.prevRead ?? "") || !cardIn(p) || !/:ask:e\d+$/.test(String(p.check?.itemId ?? ""))) return null;
-    if (/^(?:wrap|safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? ""))) return null;
+    if ((wrapTurnOf(r.move) || /^(?:safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? "")))) return null;
     const simpler = (r.pageParts ?? []).some((x) => x.part === "simpler");
     const q = sentencesOf(p.card ?? "").at(-1) ?? "";
     // (Brain 046 Q2: the card's `hindi` form asked in its place is the answer to a Hindi request)
@@ -530,7 +530,7 @@ export const PREDICATES = {
   },
   /** S1: no turn ends on a close with nothing for the child — a close is followed by the next part, a card or a check-in. */
   bareClose(L, r) {
-    if (/^(?:wrap|safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? "")) || cardIn(r) || /[?？]\s*$/.test(norm(r.text))) return null;
+    if ((wrapTurnOf(r.move) || /^(?:safeguard|break)$/.test(String(r.move?.kind ?? r.move ?? ""))) || cardIn(r) || /[?？]\s*$/.test(norm(r.text))) return null;
     // (049 B6 and to-brain 053 B4: a right verdict's close split from what it led into ends on the go-on line — an allowed ending)
     if (r.noFit === "vpc" || r.noFitGoOn) return null;
     const last = (r.pageParts ?? []).at(-1)?.part;
@@ -855,7 +855,7 @@ export const ORDER_LAWS = {
     return ok ? null : `the teach-back's key ("${key}") said on page ${pageAt} of ${pages.length || 1}, before its answer board (${H.unit ?? "no unit"})`;
   },
   orderNoUnit(L, r, i, ctx) {
-    const noUnit = !!r.held?.intent?.noUnit || (r.beat == null && /^(?:teachback|wrap|break)$/.test(String(r.move ?? "")));
+    const noUnit = !!r.held?.intent?.noUnit || (r.beat == null && (wrapTurnOf(r.move) || /^(?:teachback|break)$/.test(String(r.move ?? ""))));
     if (!noUnit) return null;
     // (dc-r8-director27 Brain 042: her reply to an aside said alone before a worked segment leaves the board where it was, as the break's offer
     // does; its words still name no figure)
@@ -1250,7 +1250,7 @@ export function asideLeadWords(r) {
   return Math.min(ASIDE_LEAD_MAX, words(t.slice(0, firstAt)));
 }
 PREDICATES.longTwoPart = (L, r, i, ctx) => {
-  if (/^(?:wrap|safeguard|break|greet)$/.test(String(r.move ?? ""))) return null;
+  if ((wrapTurnOf(r.move) || /^(?:safeguard|break|greet)$/.test(String(r.move ?? "")))) return null;
   // (to-brain 053 B6: a turn that says a bridge counts her aside reply's lead like any other part — director34 c5-t02 steady 42, 84 words)
   const bridged = ((ctx?.o ?? {}).bridgeKeys ??= (ctx?.script?.skills ?? []).map((k) => k.bridgeToNext).filter(Boolean).flatMap((b) => [b.hi, b.en, typeof b === "string" ? b : null]).filter(Boolean).flatMap((t) => sentencesOf(t)).map(key).filter((k) => k.split(" ").length >= 4))
     .some((k) => key(r.text).includes(k));
@@ -1276,7 +1276,7 @@ PREDICATES.longTwoPart = (L, r, i, ctx) => {
  *  check-in, her return or aside question) or on the card's own words. The wrap's goodbye, a break and the safety turn are not this
  *  rule's. Gated. */
 PREDICATES.endsOnQuestion = (L, r, i, ctx) => {
-  if (/^(?:wrap|safeguard|break)$/.test(String(r.move ?? ""))) return null;
+  if ((wrapTurnOf(r.move) || /^(?:safeguard|break)$/.test(String(r.move ?? "")))) return null;
   // (049 B6 and to-brain 053 B4: a right verdict's close split from what it led into ends on the go-on line — an allowed ending)
   // (to-brain 054 A, main's fifth ruling item 2: never her reply's go-on line, noFit "aside" — the go-on turn of D1 is gone)
   if ((r.noFit === "vpc" || r.noFitGoOn) && r.noFit !== "aside") return null;

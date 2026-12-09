@@ -74,7 +74,7 @@ D26_PREDICATES.requestAnswered = function requestAnswered(L, r, i, ctx) {
 /** N1 item 3: a teaching turn of a scripted lesson is said in parts (her line's parts, each on its unit's board) — a turn the model drafted
  *  whole (the seam record: one "whole" seam) is the fault (c5-t02 steering 4: cut by the length guard, ending on no question). */
 D26_PREDICATES.teachingParts = function teachingParts(L, r, i, ctx) {
-  if (!ctx.script || r.who !== "teacher" || /^(?:wrap|safeguard|break|teachback|done|greet)$/.test(String(r.move?.kind ?? r.move ?? ""))) return null;
+  if (!ctx.script || r.who !== "teacher" || (wrapTurnOf(r.move) || /^(?:safeguard|break|teachback|done|greet)$/.test(String(r.move?.kind ?? r.move ?? "")))) return null;
   const sm = r.seams ?? [];
   return sm.length === 1 && sm[0].right === "whole" ? `a ${r.move?.kind ?? r.move} turn with no parts (drafted whole): "${norm(r.text).slice(0, 60)}"` : null;
 };

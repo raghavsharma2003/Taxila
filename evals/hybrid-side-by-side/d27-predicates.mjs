@@ -16,6 +16,7 @@
 // P5, joints:
 //   returnLed        a card said again after other parts were said since its last telling (a return) is led by the back-to joint or the
 //                    after-key return form
+import { wrapTurnOf } from "../../server/director/question-run.js";
 import { bareBridgeGoOn, ownReasonDue } from "./help-predicates.mjs";
 import { stepToldAfterSimpler, hindiFormSaid, hindiFormAt } from "./d30-predicates.mjs";
 import { FALLBACK_JOINTS, helpPart, ladderOf, sentencesOf, normSentence, sameSentence, at } from "../../server/director/help.js";
@@ -298,7 +299,7 @@ export const D27_PREDICATES = {
     const col = String(r.cell?.column ?? "");
     const intent = ctx.prevIntent ?? null;
     const req = ["clarify", "give_up", "hindi"].includes(intent) ? intent : ["clarify", "give_up", "hindi"].includes(col) ? col : null;
-    if (!req || /^(?:wrap|safeguard|break|greet|done|hook)$/.test(String(r.move?.kind ?? r.move ?? ""))) return null;
+    if (!req || (wrapTurnOf(r.move) || /^(?:safeguard|break|greet|done|hook)$/.test(String(r.move?.kind ?? r.move ?? "")))) return null;
     // (Brain 044 T5: after her reply said alone, a park or any turn that taught nothing, the part to help is the one taught before it — the
     // address does not move on an aside — and the worked segment is no answer: c5-t01 stuck 44, steering 40; c5-t02 stuck 44; c6 stuck 46,
     // offtopic 36)

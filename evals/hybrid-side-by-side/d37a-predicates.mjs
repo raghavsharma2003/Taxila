@@ -133,7 +133,7 @@ export const D37A_PREDICATES = {
   asideGoOnNext(L, r, i, ctx) {
     const after = goOnRow(ctx?.prevT), afterAi = !after && aiAfterGoOn(ctx);
     if (r.who !== "teacher" || (!after && !afterAi)) return null;
-    if (/^(?:wrap|safeguard|break|stop)$/.test(String(r.move?.kind ?? r.move ?? ""))) return null;
+    if ((wrapTurnOf(r.move) || /^(?:safeguard|break|stop)$/.test(String(r.move?.kind ?? r.move ?? "")))) return null;
     const k = rightsOf(r);
     if (after && k.at(-1) === "aiQuestion") return null;
     if (!againShaped(r)) return `the turn after her reply's go-on line says a second go-on joint or runs past ${VPC_MAX} words (${wordsOf(r.text)})`;
