@@ -198,8 +198,8 @@
   ],
   "afterKeyGoOn": [
    {
-    "hi": "Koi baat nahi, chalo aage badhte hain.",
-    "en": "That's okay, let's go on."
+    "hi": "Ab aage ka kaam karte hain.",
+    "en": "Now let's do the work ahead."
    },
    {
     "hi": "Theek hai, abhi agli baat dekhte hain.",
@@ -237,6 +237,76 @@
     "hi": "Aao, agla sawaal main aur tum saath mein karenge.",
     "en": "Come, you and I will do the next problem together."
    }
+  ],
+  "afterAside": [
+   {
+    "hi": "Ab wapas apni padhai par aate hain.",
+    "en": "Now let's come back to our lesson."
+   },
+   {
+    "hi": "Toh ab wahin se shuru karte hain jahan ruke the.",
+    "en": "So let's pick up from where we stopped."
+   },
+   {
+    "hi": "Theek hai, ab phir se apne kaam par lagte hain.",
+    "en": "Alright, back to our work now."
+   }
+  ],
+  "afterTryFirst": [
+   {
+    "hi": "Yeh raha sawaal.",
+    "en": "Here is the question."
+   },
+   {
+    "hi": "Toh sawaal yeh hai.",
+    "en": "So here's the question."
+   },
+   {
+    "hi": "Dhyaan se suno.",
+    "en": "Listen carefully."
+   }
+  ],
+  "afterAiLine": [
+   {
+    "hi": "Ab seekhne par wapas aate hain.",
+    "en": "Now let's go back to learning."
+   },
+   {
+    "hi": "Chalo, ab padhai aage badhate hain.",
+    "en": "Come on, let's carry on with the lesson now."
+   },
+   {
+    "hi": "Ab phir se apni baat par aate hain.",
+    "en": "Now back to what we were doing."
+   }
+  ],
+  "beforeRemediation": [
+   {
+    "hi": "Ise alag tareeke se dekhte hain.",
+    "en": "Let's look at it another way."
+   },
+   {
+    "hi": "Ise doosri tarah samajhte hain.",
+    "en": "Let's understand it differently."
+   },
+   {
+    "hi": "Ek aur tareeka dekhte hain.",
+    "en": "Let's see another way."
+   }
+  ],
+  "noPicture": [
+   {
+    "hi": "Iski aur koi drawing mere paas nahi hai.",
+    "en": "I don't have another drawing of this."
+   },
+   {
+    "hi": "Iske liye aur koi tasveer nahi bachi.",
+    "en": "There is no other picture left for this."
+   },
+   {
+    "hi": "Is sawaal ke liye dikhane ko ab kuch naya nahi hai.",
+    "en": "There is nothing new left to show for this question."
+   }
   ]
  },
  "skills": [
@@ -273,10 +343,6 @@
       {
        "hi": "even",
        "en": "even"
-      },
-      {
-       "hi": "sam sankhya",
-       "en": "even number"
       }
      ],
      "board": {
@@ -287,8 +353,8 @@
       }
      },
      "point": {
-      "hi": "8 bachche hain, har jodi mein 2: 4 jodiyan bani, koi akela nahi. Jab koi akela na bache, woh number even hai, yaani sam sankhya.",
-      "en": "There are 8 children, 2 in each pair: 4 pairs, nobody alone. When nobody is left alone, the number is even, a sam sankhya."
+      "hi": "8 bachche hain, har jodi mein 2: 4 jodiyan bani, koi akela nahi. Jab koi akela na bache, woh number even hai.",
+      "en": "There are 8 children, 2 in each pair: 4 pairs, nobody alone. When nobody is left alone, the number is even."
      },
      "ask": {
       "prompt": {
@@ -334,11 +400,48 @@
       "hindi": {
        "hi": "4 jodiyan bani hui hain, aur ek naya bachcha aa gaya. Kya ab koi bachcha akela reh jaayega?",
        "en": "4 pairs are already made, and a new child has come. Will some child be left alone now?"
+      },
+      "viewCaption": {
+       "hi": "Board par 4 jodiyan hain, aur unke paas ek naya bachcha khada hai.",
+       "en": "The board shows 4 pairs, with one new child standing beside them."
+      },
+      "whyAlt": {
+       "hi": "har jodi mein pehle se 2 bachche hain, toh naye bachche ke liye kisi jodi mein jagah nahi bachti",
+       "en": "every pair already has 2 children, so no pair has room for the new child"
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Jodiyon mein",
+         "items": [
+          "8 bachche"
+         ]
+        },
+        "right": {
+         "title": "Naya",
+         "items": [
+          "1 bachcha"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ek taraf jodiyon wale bachche hain, doosri taraf naya bachcha.",
+       "en": "On one side are the children in pairs, on the other the new child."
       }
      },
      "simpler": {
       "hi": "Har jodi poori bhari hai, aur 4 jodiyan bani hain. Naya bachcha aaya, toh dekho use saathi milega ya woh akela rahega.",
       "en": "Every pair is full, and there are 4 pairs. A new child came, so see whether it gets a partner or stays alone."
+     },
+     "viewCaption": {
+      "hi": "Board par 4 jodiyan hain, har jodi mein 2 bachche.",
+      "en": "The board shows 4 pairs, 2 children in each."
+     },
+     "pointAlt": {
+      "hi": "Socho, 8 joote jodi mein rakhte ho: 4 jodiyan poori ban jaati hain aur koi joota akela nahi bachta. Aisi ginti even kehlati hai.",
+      "en": "Picture putting 8 shoes into pairs: 4 whole pairs, and no shoe is left alone. Such a count is called even."
      }
     },
     {
@@ -348,10 +451,6 @@
       {
        "hi": "odd",
        "en": "odd"
-      },
-      {
-       "hi": "visham sankhya",
-       "en": "odd number"
       },
       {
        "hi": "1 akela",
@@ -380,7 +479,7 @@
       }
      },
      "point": {
-      "hi": "8 bachche hain, unki 4 jodiyan bani, koi akela nahi, toh 8 even hai. 7 bachche hain, unki 3 jodiyan bani aur 1 akela reh gaya. Jab 1 akela bachta hai, toh woh number odd hai, yaani visham sankhya.",
+      "hi": "8 bachche hain, unki 4 jodiyan bani, koi akela nahi, toh 8 even hai. 7 bachche hain, unki 3 jodiyan bani aur 1 akela reh gaya. Jab 1 akela bachta hai, toh woh number odd hai.",
       "en": "8 children made 4 pairs with nobody alone, so 8 is even. 7 children made 3 pairs and 1 was left alone. When 1 is left alone, that number is odd, called 'visham sankhya' in Hindi."
      },
      "ask": {
@@ -423,11 +522,31 @@
       "hindi": {
        "hi": "7 bachchon mein 2 naye bachche jud gaye, ab 9 ho gaye. 9 odd hai ya even?",
        "en": "2 new children joined the 7, and now there are 9. Is 9 odd or even?"
+      },
+      "viewCaption": {
+       "hi": "Board par 9 khaane hain, har khaana ek bachcha.",
+       "en": "The board shows 9 boxes, each box a child."
+      },
+      "reask": {
+       "hi": "7 bachchon mein 2 aur aaye, toh 9 hue: 9 odd hai ya even?",
+       "en": "2 more joined 7 children, making 9: is 9 odd or even?"
+      },
+      "whyAlt": {
+       "hi": "naye 2 bachche aapas mein jodi bana lete hain, par 7 wala akela bachcha akela hi rehta hai",
+       "en": "the 2 new children pair with each other, but the lone child from the 7 stays alone"
       }
      },
      "simpler": {
       "hi": "7 mein 3 jodiyan bani aur 1 bachcha akela tha. Naye 2 bachche aapas mein jodi bana lete hain; ab dekho 9 mein kitne akele bache, aur yaad karo aise number ko kya kehte hain.",
       "en": "In 7 there were 3 pairs and 1 child alone. The 2 new children pair with each other; now see how many are alone in 9, and remember what such a number is called."
+     },
+     "viewCaption": {
+      "hi": "Board par do list hain: ek mein 4 jodiyan aur koi akela nahi, doosri mein 3 jodiyan aur 1 akela.",
+      "en": "The board has two lists: one with 4 pairs and none alone, the other with 3 pairs and 1 alone."
+     },
+     "pointAlt": {
+      "hi": "6 chammach socho: 3 jodiyan bani, koi akeli nahi, toh 6 even. 5 chammach mein 2 jodiyan aur ek akeli bachti hai; aisi ginti odd kehlati hai.",
+      "en": "Picture 6 spoons: 3 pairs, none alone, so 6 is even. 5 spoons make 2 pairs and leave one alone; such a count is called odd."
      }
     },
     {
@@ -505,11 +624,24 @@
       "hindi": {
        "hi": "Khaali plate mein ek bhi laddoo nahi, yaani 0 laddoo. 0 odd hai, even hai, ya dono mein se koi nahi?",
        "en": "The empty plate has not a single laddoo, that is 0 laddoos. Is 0 odd, even, or neither?"
-      }
+      },
+      "whyAlt": {
+       "hi": "0 ka matlab kuch nahi, aur jahan kuch nahi wahan koi akela bhi nahi bachta; akela na bachna hi woh test hai jo 2 ne paas kiya",
+       "en": "0 means nothing, and where there is nothing, nobody is left alone; nobody left alone is the very test 2 passed"
+      },
+      "whyAltAsHelp": true
      },
      "simpler": {
       "hi": "Khaali plate mein ek bhi laddoo nahi hai. Jab laddoo hi nahi hai, toh koi laddoo akela bhi nahi bachta.",
       "en": "The empty plate has not a single laddoo. When there is no laddoo at all, no laddoo is left alone either."
+     },
+     "viewCaption": {
+      "hi": "Board par do plate hain: ek par 2 laddoo ki jodi, doosri khaali.",
+      "en": "The board shows two plates: one with a pair of 2 laddoos, the other empty."
+     },
+     "pointAlt": {
+      "hi": "Pehli plate ke 2 laddoo aapas mein saathi ban gaye, isliye 2 even hai. Doosri plate par kuch nahi rakha, uski ginti 0 hai.",
+      "en": "The 2 laddoos on the first plate became partners, so 2 is even. Nothing is on the second plate; its count is 0."
      }
     }
    ],
@@ -519,8 +651,8 @@
      "en": "A box has 11 bangles. Put them in pairs of 2. How many pairs are made, how many bangles are left alone, and is 11 odd or even?"
     },
     "simpler": {
-     "hi": "11 chudiyan hain. Do-do ki jodi banao. Phir dekho, koi chudi akeli bachti hai ya nahi.",
-     "en": "There are 11 bangles. Make pairs of two. Then see whether any bangle is left alone."
+     "hi": "11 chudiyon ko do-do karke jodi mein rakho. Aakhir mein jitni akeli bachen, usi se 11 ka naam tay karo.",
+     "en": "Put the 11 bangles into pairs of two. Name 11 from however many are left alone at the end."
     },
     "givens": [
      {
@@ -590,6 +722,10 @@
      "hindi": {
       "hi": "11 chudiyon mein ek chudi ko saathi nahi mila. Toh 11 odd hai ya even?",
       "en": "Among 11 bangles, one bangle got no partner. So is 11 odd or even?"
+     },
+     "whyAlt": {
+      "hi": "jab ek cheez ko jodi ka saathi na mile, toh poori ginti odd kehlati hai",
+      "en": "when one thing finds no partner, the whole count is called odd"
      }
     },
     "answer": {
@@ -612,6 +748,14 @@
        1
       ]
      }
+    },
+    "problemAlt": {
+     "hi": "Chudiyon ki ginti 11 hai. Inhe 2-2 karke jodiyon mein rakhna hai, aur dekhna hai ki 11 odd hai ya even.",
+     "en": "There are 11 bangles. They go into pairs of 2, and we find whether 11 is odd or even."
+    },
+    "viewCaption": {
+     "hi": "Board par chudiyan do-do ki jodiyon mein rakhi hain.",
+     "en": "The board shows the bangles set out in pairs of two."
     }
    },
    "checks": [
@@ -676,7 +820,20 @@
      "hindi": {
       "hi": "8, 6, 4, 2: har baar 2 kam ho raha hai. Isi tarah 2 ke baad kaunsi ginti aayegi?",
       "en": "8, 6, 4, 2: it goes down by 2 each time. In the same way, which number comes after 2?"
-     }
+     },
+     "did": {
+      "hi": "8, 6, 4, 2 ki ulti ginti mein agla even number dhoonda",
+      "en": "found the next even number after 8, 6, 4, 2 counting down"
+     },
+     "viewCaption": {
+      "hi": "Board par 8, 6, 4, 2 likhe hain, aur unke aage ek khaali jagah.",
+      "en": "The board shows 8, 6, 4, 2, with an empty place after them."
+     },
+     "whyAlt": {
+      "hi": "ginti 2 par khatam nahi hoti: 2 se bhi 2 kam karo, aur jo number aaye usme koi akela nahi bachta",
+      "en": "the count does not stop at 2: take 2 away from 2 as well, and the number you get leaves nobody alone"
+     },
+     "whyAltAsHelp": true
     },
     {
      "id": "c2",
@@ -741,7 +898,20 @@
      "hindi": {
       "hi": "Ek group mein 14 bachche hain, doosre mein 15. Kis group ke saare bachchon ko jodi ka saathi milega: pehle ke, doosre ke, ya kisi ke nahi?",
       "en": "One group has 14 children, the other 15. In which group does every child get a partner: the first, the second, or neither?"
-     }
+     },
+     "did": {
+      "hi": "14 aur 15 bachchon ke group mein even group pehchana",
+      "en": "picked the even group out of 14 and 15 children"
+     },
+     "viewCaption": {
+      "hi": "Board par do group hain: ek mein 14 bachche, doosre mein 15.",
+      "en": "The board shows two groups: 14 children in one, 15 in the other."
+     },
+     "whyAlt": {
+      "hi": "dono group odd nahi hain: 14 ki 7 poori jodiyan banti hain, sirf 15 mein ek akela bachta hai",
+      "en": "the groups are not both odd: 14 makes 7 whole pairs, only 15 leaves one alone"
+     },
+     "whyAltAsHelp": true
     },
     {
      "id": "c3",
@@ -805,7 +975,24 @@
      "hindi": {
       "hi": "16 chappal ko do-do karke rakho. Kitni chappal bina saathi ke reh jaayengi?",
       "en": "Put 16 slippers two by two. How many slippers will be left without a partner?"
-     }
+     },
+     "did": {
+      "hi": "16 chappal ki jodiyan banakar akeli chappal gini",
+      "en": "paired 16 slippers and counted the ones left alone"
+     },
+     "reask": {
+      "hi": "16 chappal ki do-do ki jodiyan banane par kitni chappal akeli bachengi?",
+      "en": "When 16 slippers are put in pairs of two, how many are left alone?"
+     },
+     "viewCaption": {
+      "hi": "Board par 16 chappal hain, aur ek jodi mein 2-2 chappal.",
+      "en": "The board shows 16 slippers, with 2 slippers to a pair."
+     },
+     "whyAlt": {
+      "hi": "16 ka 1 ek dahaai hai, yaani 10 chappal, aur 10 ki poori jodiyan banti hain; bache 6 ki bhi",
+      "en": "the 1 in 16 is one ten, 10 slippers, and 10 pairs fully; so do the remaining 6"
+     },
+     "whyAltAsHelp": true
     }
    ],
    "ladder": [
@@ -894,7 +1081,24 @@
       "hindi": {
        "hi": "Tray se 6 cup hata diye, toh ab 0 cup bache. {friend} ka kehna hai ki 0 na odd hai na even: kya yeh theek hai?",
        "en": "6 cups were taken off the tray, so now 0 cups are left. {friend} says 0 is neither odd nor even: is that right?"
-      }
+      },
+      "reask": {
+       "hi": "Tray ke 0 cup na odd hain na even, kya {friend} ki yeh baat sahi hai?",
+       "en": "Are the tray's 0 cups neither odd nor even, is {friend} right about that?"
+      },
+      "viewCaption": {
+       "hi": "Board par tray ki baat hai: 6 cup utha liye, ab ek bhi cup nahi.",
+       "en": "The board tells the tray: 6 cups taken, not one left."
+      },
+      "whyAlt": {
+       "hi": "tray ke 0 cup mein koi cup akela nahi, aur jahan koi akela na bache wahi test even ka hai",
+       "en": "no cup is alone among the tray's 0 cups, and nobody alone is the test for even"
+      },
+      "whyAltAsHelp": true
+     },
+     "sayAlt": {
+      "hi": "Ek jodi ke liye do chahiye. Jo cheez bina saathi ke reh jaaye wahi akeli hai; ek bache toh odd, aur koi na bache toh even.",
+      "en": "A pair needs two. Whatever is left without a partner is alone; if one is left it is odd, and if none is left it is even."
      }
     },
     {
@@ -986,7 +1190,28 @@
       "hindi": {
        "hi": "18 ke ank mein 1 dikhta hai. {friend} ka kehna hai ki phir bhi 18 laddoo do-do karke poori jodiyon mein lag jaayenge: kya yeh theek hai?",
        "en": "You can see a 1 in 18. {friend} says that even so, 18 laddoos will all go into pairs of two: is that right?"
-      }
+      },
+      "reask": {
+       "hi": "18 mein 1 hai, phir bhi kya 18 laddoo ki do-do ki poori jodiyan banengi?",
+       "en": "18 has a 1 in it; will 18 laddoos still all go into pairs of two?"
+      },
+      "viewCaption": {
+       "hi": "Board par 18 laddoo hain, aur ek jodi mein 2-2 laddoo.",
+       "en": "The board shows 18 laddoos, with 2 laddoos to a pair."
+      },
+      "whyAlt": {
+       "hi": "18 ka 1 ek dahaai hai, yaani 10 laddoo, jo poori jodiyon mein lag jaate hain; bache 8 bhi jodiyon mein lagte hain",
+       "en": "the 1 in 18 is one ten, 10 laddoos that all pair up; the other 8 pair up too"
+      },
+      "whyAltAsHelp": true
+     },
+     "viewCaption": {
+      "hi": "Board par 12 do hisson mein hai: 10 ki 5 jodiyan, aur 2 ki 1 jodi.",
+      "en": "The board shows 12 in two parts: 10 as 5 pairs, and 2 as 1 pair."
+     },
+     "sayAlt": {
+      "hi": "Ek dahaai matlab 10 cheezein, aur 10 ki poori 5 jodiyan banti hain. Toh 12 ka 1 koi akela nahi chhodta; bas aakhri 2 dekhne hain, aur woh bhi ek jodi hain.",
+      "en": "One ten means 10 things, and 10 makes 5 whole pairs. So the 1 in 12 leaves nobody alone; only the last 2 need looking at, and they are a pair too."
      }
     }
    ],
@@ -997,6 +1222,10 @@
      "hi": "Bade number ki jodiyan banana lamba kaam hai. Agle hisse mein ek chhota tareeka hai: sirf ekai ka ank dekho.",
      "en": "Pairing a big number is long work. Next is a short way: look only at the ones digit."
     }
+   },
+   "covered": {
+    "hi": "Jodiyan banane par koi akela na bache toh number even hai, aur theek ek bache toh odd.",
+    "en": "A number is even when pairing leaves nobody alone, and odd when exactly one is left."
    }
   },
   {
@@ -1079,11 +1308,24 @@
       "hindi": {
        "hi": "36 mein 3 dahaai poori jodiyan bana lete hain, aur 6 ekai bachte hain. Toh 36 odd hai ya even?",
        "en": "In 36, the 3 tens make whole pairs, and 6 ones are left. So is 36 odd or even?"
-      }
+      },
+      "whyAlt": {
+       "hi": "36 mein 3 odd dikhta hai, par woh 3 dahaai hai, yaani 30, jiski poori jodiyan banti hain; ab sirf 6 dekhna hai",
+       "en": "36 shows a 3, which is odd, but it is 3 tens, 30, which pairs fully; only the 6 needs looking at"
+      },
+      "whyAltAsHelp": true
      },
      "simpler": {
       "hi": "36 ke 3 dahaai toh poori jodiyon mein lag jaate hain. Ab sirf 6 ekai bache: unki jodiyan banao, aur usi se 36 ka naam tay karo.",
       "en": "The 3 tens of 36 all go into whole pairs. Only the 6 ones are left: pair them, and name 36 from that."
+     },
+     "viewCaption": {
+      "hi": "Board par 36 ke ank hain: 3 dahaai aur 6 ekai.",
+      "en": "The board shows the digits of 36: 3 tens and 6 ones."
+     },
+     "pointAlt": {
+      "hi": "Das-das ke bundle socho: har bundle ki 5 jodiyan poori ban jaati hain. Isliye bundle chhod do, aur sirf khule ekai ki jodiyan dekho.",
+      "en": "Think of bundles of ten: each bundle makes 5 whole pairs. So leave the bundles, and pair only the loose ones."
      }
     },
     {
@@ -1159,11 +1401,27 @@
       "hindi": {
        "hi": "Train ka number 12153 hai. Iska aakhri ank board par kis taraf likha hai, Even wali ya Odd wali?",
        "en": "The train's number is 12153. On which side of the board is its last digit written, the Even side or the Odd side?"
+      },
+      "reask": {
+       "hi": "12153 ka aakhri ank board ke Even column mein hai ya Odd column mein?",
+       "en": "Is the last digit of 12153 in the Even column or the Odd column of the board?"
+      },
+      "whyAlt": {
+       "hi": "12153 ke pehle ank kuch bhi hon, aakhri ank 3 hai, aur 3 Odd wale column mein likha hai",
+       "en": "whatever the first digits of 12153 are, the last is 3, and 3 is written in the Odd column"
       }
      },
      "simpler": {
       "hi": "Sirf aakhri ank dekho, baaki ank chhod do. 12153 ka aakhri ank board ke kis column mein hai, bas woh dhoondo.",
       "en": "Look only at the last digit and leave the other digits. Just find which column on the board the last digit of 12153 is in."
+     },
+     "viewCaption": {
+      "hi": "Board par do column hain, Even aur Odd, aur har column mein paanch ank.",
+      "en": "The board has two columns, Even and Odd, with five digits in each."
+     },
+     "pointAlt": {
+      "hi": "Do-do karke gino: 2, 4, 6, 8, 10, 12. Har baar aakhri ank 0, 2, 4, 6 ya 8 par aata hai. Jo number 1, 3, 5, 7 ya 9 par khatam ho, woh in mein kabhi nahi aata.",
+      "en": "Count in twos: 2, 4, 6, 8, 10, 12. Each time the last digit lands on 0, 2, 4, 6 or 8. A number ending in 1, 3, 5, 7 or 9 never comes up."
      }
     },
     {
@@ -1226,11 +1484,32 @@
       "hindi": {
        "hi": "7 dahaai ki jagah 9 dahaai lo, toh number 90 ban gaya. 90 odd hai ya even?",
        "en": "Take 9 tens instead of 7 tens, and the number becomes 90. Is 90 odd or even?"
-      }
+      },
+      "viewCaption": {
+       "hi": "Board par 90 ke dahaai aur ekai ke ank alag-alag khaanon mein hain.",
+       "en": "The board shows the tens and ones digits of 90 in separate boxes."
+      },
+      "reask": {
+       "hi": "9 dahaai yaani 90: 90 odd hai ya even?",
+       "en": "9 tens, that is 90: is 90 odd or even?"
+      },
+      "whyAlt": {
+       "hi": "9 akela odd hai, par yahan 9 dahaai hain, yaani 90, aur har dahaai ki poori jodiyan banti hain",
+       "en": "9 alone is odd, but here it is 9 tens, 90, and every ten pairs fully"
+      },
+      "whyAltAsHelp": true
      },
      "simpler": {
       "hi": "90 mein 9 dahaai hain, aur har dahaai poori jodiyan banata hai. Ab ekai ka ank dekho, woh 0 hai.",
       "en": "90 has 9 tens, and every ten makes full pairs. Now look at the ones digit, it is 0."
+     },
+     "viewCaption": {
+      "hi": "Board par is number ke dahaai aur ekai ke ank alag-alag khaanon mein hain.",
+      "en": "The board shows this number's tens and ones digits in separate boxes."
+     },
+     "pointAlt": {
+      "hi": "70 ko 7 bundle socho, har bundle mein 10 cheezein. Har bundle ki 5 jodiyan banti hain, toh 70 mein koi cheez akeli nahi bachti.",
+      "en": "Think of 70 as 7 bundles of 10 things. Each bundle makes 5 pairs, so nothing in 70 is left alone."
      }
     }
    ],
@@ -1240,8 +1519,8 @@
      "en": "247 has 2 hundreds, 4 tens and 7 ones. Without pairing all 247 things, we have to tell whether 247 is odd or even."
     },
     "simpler": {
-     "hi": "247 ka sirf ekai ka ank dekho, jo 7 hai. Usi se pata chalega ki 247 odd hai ya even.",
-     "en": "Look only at the ones digit of 247, which is 7. That alone tells whether 247 is odd or even."
+     "hi": "Sau aur dahaai ki jodiyan hamesha poori banti hain. Bas ekai ka 7 dekhna hai: uski jodiyan banao.",
+     "en": "Hundreds and tens always pair fully. Only the 7 in the ones needs looking at: pair it."
     },
     "givens": [
      {
@@ -1307,11 +1586,15 @@
      "hindi": {
       "hi": "247 ka aakhri ank 7 hai; 7 ko do-do karke rakho. Toh 247 odd hai ya even?",
       "en": "The last digit of 247 is 7; put 7 in twos. So is 247 odd or even?"
+     },
+     "whyAlt": {
+      "hi": "7 ki 3 jodiyan banti hain aur ek bachta hai; jab ek bache, toh poora number odd hota hai",
+      "en": "7 makes 3 pairs and leaves one; when one is left, the whole number is odd"
      }
     },
     "answer": {
-     "hi": "247 odd hai",
-     "en": "247 is odd"
+     "hi": "247 ek odd number hai",
+     "en": "247 is an odd number"
     },
     "why": {
      "hi": "uska ekai ka ank 7 hai, aur 7 ki jodi banane par 1 akela bachta hai",
@@ -1322,6 +1605,14 @@
      "params": {
       "value": 247
      }
+    },
+    "problemAlt": {
+     "hi": "Ek number hai 247: 2 sau, 4 dahaai, 7 ekai. Har cheez ki jodi banaye bina dhoondhna hai ki yeh odd hai ya even.",
+     "en": "The number is 247: 2 hundreds, 4 tens, 7 ones. Without pairing every thing, find whether it is odd or even."
+    },
+    "viewCaption": {
+     "hi": "Board par 247 ke sau, dahaai aur ekai ke ank alag-alag khaanon mein hain.",
+     "en": "The board shows the hundreds, tens and ones digits of 247 in separate boxes."
     }
    },
    "checks": [
@@ -1367,7 +1658,24 @@
      "hindi": {
       "hi": "50 mein aage 5 hai, aur 5 odd hai. Isliye {friend} ka kehna hai ki 50 bhi odd hai: kya yeh theek hai?",
       "en": "50 has a 5 in front, and 5 is odd. So {friend} says 50 is odd too: is that right?"
-     }
+     },
+     "did": {
+      "hi": "50 ka ekai ka ank dekhkar ek dost ki baat jaanchi",
+      "en": "checked a friend's claim by looking at the ones digit of 50"
+     },
+     "reask": {
+      "hi": "{friend} ka kehna hai ki 5 odd hai, isliye 50 bhi odd hai: kya yeh sahi hai?",
+      "en": "{friend} says 5 is odd, so 50 is odd too: is that right?"
+     },
+     "viewCaption": {
+      "hi": "Board par 50 ke dahaai aur ekai ke ank alag-alag khaanon mein hain.",
+      "en": "The board shows the tens and ones digits of 50 in separate boxes."
+     },
+     "whyAlt": {
+      "hi": "50 ka 5 dahaai ka ank hai, yaani 5 das, aur dahaai ki jodiyan hamesha poori banti hain; ekai mein 0 hai",
+      "en": "the 5 of 50 is the tens digit, five tens, and tens always pair fully; the ones place has 0"
+     },
+     "whyAltAsHelp": true
     },
     {
      "id": "c2",
@@ -1435,7 +1743,20 @@
      "hindi": {
       "hi": "Baayein ghar ka number 563 hai aur daayein ghar ka 536. Even number kis ghar ka hai, baayein ya daayein?",
       "en": "The house on the left is number 563 and the one on the right is 536. Which house has the even number, the left or the right?"
-     }
+     },
+     "did": {
+      "hi": "563 aur 536 mein even number pehchana",
+      "en": "picked the even number out of 563 and 536"
+     },
+     "viewCaption": {
+      "hi": "Board par do ghar ke number hain: baayein 563, daayein 536.",
+      "en": "The board shows two house numbers: 563 on the left, 536 on the right."
+     },
+     "whyAlt": {
+      "hi": "dono numbers mein wahi teen ank hain, bas jagah badli hai; faisla har number ka aakhri ank karta hai",
+      "en": "both numbers have the same three digits in other places; the last digit of each decides"
+     },
+     "whyAltAsHelp": true
     },
     {
      "id": "c3",
@@ -1479,7 +1800,20 @@
      "hindi": {
       "hi": "Bus mein kul 20 kursiyan hain. Yeh 20 odd hai, even hai, ya dono mein se koi bhi nahi?",
       "en": "The bus has 20 seats in all. Is this 20 odd, even, or neither?"
-     }
+     },
+     "did": {
+      "hi": "20 seats ko odd ya even bataya",
+      "en": "told whether 20 seats are odd or even"
+     },
+     "viewCaption": {
+      "hi": "Board par 20 ke dahaai aur ekai ke ank alag-alag khaanon mein hain.",
+      "en": "The board shows the tens and ones digits of 20 in separate boxes."
+     },
+     "whyAlt": {
+      "hi": "ekai ka 0 koi kami nahi: 0 mein koi akela nahi bachta, aur 2 dahaai bhi poori jodiyan hain",
+      "en": "the 0 in the ones is no gap: 0 leaves nobody alone, and the 2 tens pair fully too"
+     },
+     "whyAltAsHelp": true
     }
    ],
    "ladder": [
@@ -1555,7 +1889,24 @@
       "hindi": {
        "hi": "54 mein aage 5 likha hai, jo odd hai. Phir bhi poora 54 odd hai ya even?",
        "en": "54 has a 5 written in front, which is odd. Even so, is the whole of 54 odd or even?"
-      }
+      },
+      "viewCaption": {
+       "hi": "Board par 54 hai: 5 dahaai aur 4 ekai.",
+       "en": "The board shows 54: 5 tens and 4 ones."
+      },
+      "whyAlt": {
+       "hi": "54 ka 5 dahaai hai, yaani 50, jiski poori jodiyan banti hain; aakhri 4 ki bhi 2 jodiyan",
+       "en": "the 5 of 54 is 5 tens, 50, which pairs fully; the last 4 makes 2 pairs too"
+      },
+      "whyAltAsHelp": true
+     },
+     "viewCaption": {
+      "hi": "Board par 38 hai: 3 dahaai aur 8 ekai.",
+      "en": "The board shows 38: 3 tens and 8 ones."
+     },
+     "sayAlt": {
+      "hi": "Das-das kele ke gucche socho: har gucche ki 5 jodiyan poori banti hain. 3 gucche aur 8 khule kele hain, aur khule 8 ki 4 jodiyan; koi akela nahi.",
+      "en": "Think of bunches of 10 bananas: each bunch makes 5 whole pairs. There are 3 bunches and 8 loose bananas, and the loose 8 make 4 pairs; none alone."
      }
     },
     {
@@ -1610,7 +1961,24 @@
       "hindi": {
        "hi": "60 ka aakhri ank 0 hai. {friend} ka kehna hai ki is wajah se 60 na odd hai na even: kya yeh theek hai?",
        "en": "The last digit of 60 is 0. {friend} says that because of this, 60 is neither odd nor even: is that right?"
-      }
+      },
+      "reask": {
+       "hi": "60 ke ekai mein 0 hai, toh kya 60 na odd hai na even?",
+       "en": "60 has 0 in the ones, so is 60 neither odd nor even?"
+      },
+      "viewCaption": {
+       "hi": "Board par 60 ke dahaai aur ekai ke ank alag-alag khaanon mein hain.",
+       "en": "The board shows the tens and ones digits of 60 in separate boxes."
+      },
+      "whyAlt": {
+       "hi": "0 ka matlab kuch nahi bacha, aur kuch na bache toh koi akela nahi; 6 dahaai ki bhi poori jodiyan banti hain",
+       "en": "0 means nothing is left, and with nothing left nobody is alone; the 6 tens pair fully too"
+      },
+      "whyAltAsHelp": true
+     },
+     "sayAlt": {
+      "hi": "Khaali haath mein jodiyan dhoondo toh koi cheez akeli nahi milti. Jis number ke aakhir mein 0 ho, jaise 30, uske ekai mein bhi koi akela nahi.",
+      "en": "Look for pairs in an empty hand and nothing is alone. A number ending in 0, like 30, has nobody alone in its ones either."
      }
     }
    ],
@@ -1621,6 +1989,10 @@
      "hi": "Aakhri ank 0, 2, 4, 6 ya 8 ho, toh number even hai, warna odd. Ab do numbers ko saath milayenge.",
      "en": "If the last digit is 0, 2, 4, 6 or 8, the number is even, otherwise odd. Now we put two numbers together."
     }
+   },
+   "covered": {
+    "hi": "Kisi number ka ekai ka ank hi batata hai ki woh odd hai ya even.",
+    "en": "A number's ones digit alone tells whether it is odd or even."
    }
   },
   {
@@ -1714,11 +2086,28 @@
       "hindi": {
        "hi": "3 dot aur 5 dot ek saath aa gaye. Do-do ki jodi banane par kya koi dot akela reh gaya?",
        "en": "3 dots and 5 dots came together. When you make pairs of two, is any dot left alone?"
-      }
+      },
+      "viewCaption": {
+       "hi": "Board par 3 aur 5 ke saare dots saath hain, kul abhi chhupa hai.",
+       "en": "The board shows all the dots of 3 and 5 together, the total still hidden."
+      },
+      "whyAlt": {
+       "hi": "dono akele dots ek-doosre ke saathi ban sakte hain, aur baaki sab pehle se jodiyon mein hain",
+       "en": "the two lone dots can partner each other, and all the rest are already in pairs"
+      },
+      "whyAltAsHelp": true
      },
      "simpler": {
       "hi": "3 mein ek dot akela hai, aur 5 mein bhi ek. Dono saath aaye, toh dekho in do akele dots ka kya hota hai.",
       "en": "3 has one dot alone, and 5 has one too. When both come together, see what happens to these two lone dots."
+     },
+     "viewCaption": {
+      "hi": "Board par 3 dots aur 5 dots hain, dono mein ek-ek dot akela.",
+      "en": "The board shows 3 dots and 5 dots, each with one dot alone."
+     },
+     "pointAlt": {
+      "hi": "3 mein ek jodi aur ek akela dot hai; 5 mein do jodiyan aur ek akela. Jodiyan jaisi hain waisi rahengi, bas dono akelon ko dekhna hai.",
+      "en": "3 has one pair and one lone dot; 5 has two pairs and one lone dot. The pairs stay as they are; only the two lone ones need looking at."
      }
     },
     {
@@ -1794,11 +2183,27 @@
       "hindi": {
        "hi": "Do tokriyon mein 9 aur 6 aam hain. {friend} ne ginkar kul 14 bataye; bina jode batao, kya 14 theek ho sakta hai?",
        "en": "Two baskets have 9 and 6 mangoes. {friend} counted and said 14 in all; without adding, can 14 be right?"
+      },
+      "viewCaption": {
+       "hi": "Board par 9 aur 6 aam ke dots hain, kul abhi chhupa hai.",
+       "en": "The board shows dots for 9 and 6 mangoes, the total still hidden."
+      },
+      "whyAlt": {
+       "hi": "9 odd hai aur 6 even, aur odd + even hamesha odd hota hai; 14 even hai, isliye woh kul nahi ho sakta",
+       "en": "9 is odd and 6 is even, and odd + even is always odd; 14 is even, so it cannot be the total"
       }
      },
      "simpler": {
       "hi": "Pehle dekho, 9 aur 6 mein se kaun odd hai aur kaun even. Phir odd + even ka niyam yaad karo, aur 14 se milao.",
       "en": "First see which of 9 and 6 is odd and which is even. Then remember the rule for odd + even, and compare it with 14."
+     },
+     "viewCaption": {
+      "hi": "Board par do jod hain: ek mein saare dots jodiyon mein, doosre mein ek dot akela.",
+      "en": "The board shows two sums: in one all the dots are in pairs, in the other one dot is alone."
+     },
+     "pointAlt": {
+      "hi": "Do even dher milao: sab pehle se jodi mein hain, toh kul bhi even. Odd dher ka akela dot even dher mein koi saathi nahi paata, toh kul odd rehta hai.",
+      "en": "Put two even heaps together: all are already paired, so the total is even. The odd heap's lone dot finds no partner in an even heap, so the total stays odd."
      }
     }
    ],
@@ -1883,6 +2288,10 @@
      "hindi": {
       "hi": "Doosri tokri ke 9 aam ko do-do karke rakho. Ab dono tokriyon ke saare aam milakar odd honge ya even?",
       "en": "Put the second basket's 9 mangoes two by two. Now will all the mangoes of both baskets together be odd or even?"
+     },
+     "whyAlt": {
+      "hi": "16 even hai aur 9 odd; even + odd mein 9 ka ek akela aam akela hi rehta hai",
+      "en": "16 is even and 9 is odd; in even + odd, the lone mango of the 9 stays alone"
      }
     },
     "answer": {
@@ -1909,6 +2318,14 @@
        ]
       }
      }
+    },
+    "problemAlt": {
+     "hi": "Do tokriyon mein 16 aur 9 aam hain. Unhe jode bina dekhna hai ki saare aam milakar odd hain ya even.",
+     "en": "Two baskets hold 16 and 9 mangoes. Without adding them, find whether all the mangoes together are odd or even."
+    },
+    "viewCaption": {
+     "hi": "Board par do tokriyan hain: pehli mein 16 aam, doosri mein 9.",
+     "en": "The board shows two baskets: 16 mangoes in the first, 9 in the second."
     }
    },
    "checks": [
@@ -1958,7 +2375,24 @@
      "hindi": {
       "hi": "Pehle over mein 5 aur doosre mein 9 bane. {friend} ka kehna hai ki dono milakar even hain: kya yeh theek hai?",
       "en": "5 and 9 runs were made in two overs. {friend} says the two together are even: is that right?"
-     }
+     },
+     "did": {
+      "hi": "5 aur 9 run ke jod ko bina jode jaancha",
+      "en": "checked the sum of 5 and 9 runs without adding"
+     },
+     "reask": {
+      "hi": "5 aur 9 run milakar even hain, kya {friend} ki yeh baat sahi hai?",
+      "en": "5 and 9 runs together are even: is {friend} right?"
+     },
+     "viewCaption": {
+      "hi": "Board par 5 aur 9 run ke dots hain, kul abhi chhupa hai.",
+      "en": "The board shows dots for 5 and 9 runs, the total still hidden."
+     },
+     "whyAlt": {
+      "hi": "5 aur 9 dono odd hain, aur dono ke akele run aapas mein saathi ban jaate hain",
+      "en": "5 and 9 are both odd, and their two lone runs partner each other"
+     },
+     "whyAltAsHelp": true
     },
     {
      "id": "c2",
@@ -2021,7 +2455,20 @@
      "hindi": {
       "hi": "Ek dabbe mein 11 laddoo hain. Doosre dabbe mein 6 rakhein ya 7, ki dono milakar saare laddoo jodiyon mein lag jaayein?",
       "en": "One box has 11 laddoos. Should the other box get 6 or 7, so that together all the laddoos go into pairs?"
-     }
+     },
+     "did": {
+      "hi": "11 laddoo ke saath even banane ke liye doosra number chuna",
+      "en": "chose the other number that makes an even with 11 laddoos"
+     },
+     "viewCaption": {
+      "hi": "Board par ek dabbe mein 11 laddoo hain, aur doosre dabbe ki jagah sawaal ka nishaan.",
+      "en": "The board shows 11 laddoos in one box, and a question mark for the other box."
+     },
+     "whyAlt": {
+      "hi": "11 ka ek laddoo akela hai; 6 ke saath woh akela hi rehta hai, use saathi tabhi milta hai jab doosre dabbe mein bhi ek akela ho",
+      "en": "11 has one lone laddoo; with 6 it stays alone, and finds a partner only when the other box has a lone one too"
+     },
+     "whyAltAsHelp": true
     }
    ],
    "ladder": [
@@ -2104,11 +2551,162 @@
       "hindi": {
        "hi": "Plate mein 9 laddoo aur 3 laddoo rakh do, aur do-do ki jodi banao. Kitne laddoo bina saathi ke reh jaayenge?",
        "en": "Put 9 laddoos and 3 laddoos on the plate, and make pairs of two. How many laddoos will be left without a partner?"
-      }
+      },
+      "reask": {
+       "hi": "9 aur 3 laddoo ek plate par rakhkar jodi banane par kitne laddoo akele bachenge?",
+       "en": "With 9 and 3 laddoos on one plate in pairs, how many laddoos are left alone?"
+      },
+      "viewCaption": {
+       "hi": "Board par 9 laddoo aur 3 laddoo hain, kul abhi chhupa hai.",
+       "en": "The board shows 9 laddoos and 3 laddoos, the total still hidden."
+      },
+      "whyAlt": {
+       "hi": "9 ka akela aur 3 ka akela alag nahi rehte, woh aapas mein saathi ban jaate hain",
+       "en": "the lone one of 9 and the lone one of 3 do not stay apart; they partner each other"
+      },
+      "whyAltAsHelp": true
+     },
+     "viewCaption": {
+      "hi": "Board par 3 kanche aur 1 kancha hain.",
+      "en": "The board shows 3 marbles and 1 marble."
+     },
+     "sayAlt": {
+      "hi": "Do dost socho, dono ke paas ek-ek kancha bach gaya. Dono milte hain toh yeh do kanche ek jodi ban jaate hain, aur koi akela nahi rehta.",
+      "en": "Picture two friends, each with one marble left over. When they meet, those two marbles make a pair, and nobody is left alone."
      }
     }
    ],
-   "bridgeToNext": null
+   "bridgeToNext": null,
+   "covered": {
+    "hi": "Do odd numbers milkar even bante hain, even aur even milkar even, aur odd aur even milkar odd.",
+    "en": "Two odd numbers make an even, even and even make even, and odd and even make odd."
+   }
   }
- ]
+ ],
+ "teachback": {
+  "prompt": {
+   "hi": "Ek mele mein 358 gubbare hain. Bina saari jodiyan banaye batao, 358 odd hai ya even?",
+   "en": "A fair has 358 balloons. Without making all the pairs, is 358 odd or even?"
+  },
+  "reask": {
+   "hi": "358 gubbare odd hain ya even?",
+   "en": "Are 358 balloons odd or even?"
+  },
+  "key": "Even",
+  "did": {
+   "hi": "358 ko bina jodiyan banaye odd ya even bataya",
+   "en": "told whether 358 is odd or even without pairing it all"
+  },
+  "accept": [
+   "even",
+   "sam",
+   "sam sankhya",
+   "358 even hai",
+   "358 is even"
+  ],
+  "targets": "c4-maths-ch03-t01-m-any-odd-digit",
+  "wrongIfMis": "Odd",
+  "why": {
+   "hi": "358 ka ekai ka ank 8 hai, aur 8 ki 4 poori jodiyan banti hain",
+   "en": "the ones digit of 358 is 8, and 8 makes 4 whole pairs"
+  },
+  "whyAlt": {
+   "hi": "3 aur 5 sau aur dahaai ke ank hain, aur sau aur dahaai ki poori jodiyan banti hain; faisla sirf ekai ka 8 karta hai",
+   "en": "3 and 5 are the hundreds and tens digits, and hundreds and tens pair fully; only the ones digit 8 decides"
+  },
+  "whyAltAsHelp": true,
+  "simpler": {
+   "hi": "Sirf aakhri ank dekho. Woh ank do-do ki jodi mein poora lag jaata hai ya ek bachta hai, yeh socho.",
+   "en": "Look only at the last digit. Think whether it goes fully into pairs of two or leaves one."
+  },
+  "hindi": {
+   "hi": "Mele mein 358 gubbare hain. Inka aakhri ank dekhkar batao, 358 odd hai ya even?",
+   "en": "There are 358 balloons at the fair. Looking at the last digit, is 358 odd or even?"
+  },
+  "board": {
+   "template": "place-value@1",
+   "params": {
+    "value": 358
+   }
+  },
+  "viewCaption": {
+   "hi": "Board par 358 ke teen ank hain: 3 sau, 5 dahaai aur 8 ekai.",
+   "en": "The board shows the three digits of 358: 3 hundreds, 5 tens and 8 ones."
+  },
+  "answerBoard": {
+   "template": "place-value@1",
+   "params": {
+    "value": 358,
+    "mark": {
+     "place": "ones"
+    }
+   }
+  },
+  "leadIn": [
+   {
+    "hi": "Chalo, aaj ka ek aakhri sawaal, poore paath se.",
+    "en": "Okay, one last question for today, from the whole lesson."
+   },
+   {
+    "hi": "Ab poore paath mein se bas ek sawaal aur aata hai.",
+    "en": "Now just one more question comes, from the whole lesson."
+   },
+   {
+    "hi": "Jaane se pehle, aaj ki saari baaton par ek aakhri sawaal.",
+    "en": "Before we finish, one last question on everything from today."
+   }
+  ]
+ },
+ "wrap": {
+  "covered": {
+   "hi": "Aaj dekha ki koi akela na bache toh number even hai, aur ek bache toh odd. Ekai ka ank yahi batata hai, aur do odd milkar even bante hain.",
+   "en": "Today we saw that a number is even when nobody is left alone, and odd when one is. The ones digit tells this, and two odds make an even."
+  },
+  "goodbye": {
+   "hi": "Aaj ke liye itna hi, phir milte hain.",
+   "en": "That is all for today, see you next time."
+  },
+  "ask": [
+   {
+    "hi": "Aaj ka paath kaisa laga?",
+    "en": "How did today's lesson feel?"
+   },
+   {
+    "hi": "Aaj ki padhai mein kuch aisa tha jo achha laga?",
+    "en": "Was there something in today's lesson you liked?"
+   },
+   {
+    "hi": "Aaj ka kaam aasaan laga ya thoda mushkil?",
+    "en": "Did today's work feel easy or a little hard?"
+   }
+  ],
+  "ack": [
+   {
+    "hi": "Achha, batane ke liye shukriya.",
+    "en": "Okay, thank you for telling me."
+   },
+   {
+    "hi": "Hmm, theek hai, samajh gayi.",
+    "en": "Hmm, okay, I see."
+   },
+   {
+    "hi": "Achha, theek hai, maine sun liya.",
+    "en": "Okay, alright, I heard you."
+   }
+  ],
+  "didFrames": [
+   {
+    "hi": "Aaj tumne {did}.",
+    "en": "Today you {did}."
+   },
+   {
+    "hi": "Aaj ek kaam tumne khud karke dikhaya: {did}.",
+    "en": "Today you showed one thing yourself: you {did}."
+   },
+   {
+    "hi": "Aaj ki padhai mein tumne {did}.",
+    "en": "In today's lesson you {did}."
+   }
+  ]
+ }
 }
