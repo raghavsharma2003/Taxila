@@ -48,3 +48,36 @@ The session's blind solve should also cover the three asked steps.
 3. The s3 calendar cards over their new boards, with remediation[0] heard after c2's "13".
 4. The s3 opening over the grid.
 5. The s3 worked close.
+
+## Second pass (after `reports/reread-c4-ch03-t02.md`)
+
+Script at 925269a35. Walk: `/tmp/claude-0/s/270297527662/scratchpad/d41/f-c4-ch03-t02/w2/`. Rows are named by child; numbers are approximate.
+
+| # | Fixed or left | What changed (old → new), and where it is now heard |
+|---|---|---|
+| A1 | fixed (R7) | The s1 worked example moves from 7, 12, 17, 22 (+5) to **9, 13, 17, 21 (+4)**. The step key 5 → **4**, own step 27 → **25**. Every changed field follows the new numbers: problem, problemAlt, givens, find, simpler, step do/result/why/told/simpler/reask/accept/right, own step prompt/reask/hindi/simpler/why/whyAlt/accept, answer, why. The board was a `number-line-hop@1` that wrote "+5" and the sum; it is now `compare@1` "Pattern 9, 13, 17, 21 \| Agla number ?". The answer board is "9, 13, 17, 21, 25 \| Har baar: 4 juda". The verdict before is about 2, 7, 12, 17 and +5, and 4 is neither said nor drawn before the question. Heard: steady "chaar judta hai" → "Haan, 4: teeno kadam 4 ke hain…"; stuck and steering "5" → the told step for 9, 13, 17, 21; offtopic help "13 mein se 9 ghatao…". |
+| A2, B1 | fixed (another first step) | The s3 step is now "2 tareekh ke baad agla Tuesday kis tareekh ko aayega?" (key **9**; wrongIfMis 3, the +1 misconception). The board no longer lists the Tuesdays: "Tuesday: 2 tareekh \| Mahine mein: 31 din". The help leads to the date, not a count: "Agla Tuesday poore ek hafte baad aata hai, agle din nahi; 2 tareekh se ek hafta aage chalo." The reask asks for a date. Right: "Haan, 9 tareekh; aise hi 7-7 jodkar Tuesday hain 2, 9, 16, 23." Heard: steady, "9th" → right → own step. |
+| B2 | fixed | The s3 close why "37 tareekh is mahine mein nahi aati" → "30 + 7 = 37 hota, aur 37 tareekh is mahine mein nahi aati". Heard: steady, "Bilkul sahi. 30 + 7 = 37 hota, aur 37 tareekh…". |
+| B3 | fixed | s2 `remediation[1].simpler` → "Board par nishaanon ke beech ki doori badal rahi hai; jab kadam badle, toh pehle kadam jitna jodna niyam nahi hai." This is true of the 10, 13, 17 marks (gaps 3, 4). A version that named the numbers is refused (numbers outside its givens). Not reached in the four walks: it is the third help rung. |
+
+**C fixed:** the teach-back reask drops "81 se".
+**C left:**
+- The calendar answer boards: `compare@1` has no mark that writes a value, and the figure must stay the same.
+- s1 e2's scale shows three marks, the template's limit.
+
+**Keys re-solved:** 13 − 9 = 4; 21 + 4 = 25; 2 + 7 = 9; 23 + 7 = 30 (30 + 7 = 37 > 31). Everything else is unchanged. The session's blind solve should take the s1 and s3 worked examples again.
+
+**Checks:**
+- **Checker:** 0 in plain, `--standard` and `--d36`, under SK's merged rules (c0fc703a6); `--all` 0.
+- **`dry.sh`:** matrix rc 0. The only gated hits are steering 16. Pending: 13.
+- **The four tests of the brief:** 58 pass, 0 fail.
+
+### Gated rows that are the walk's (M4)
+- **steering 16 `noPictureThenBoard`:** "a page change to number-line-hop@1 at char 78 on a no-picture turn".
+- **steering 16 `pictureDrawn`:** "the picture drew compare@1, the plan named number-line-scale@1".
+
+After e1's picture, "ek aur picture dikhao" gets the noPicture form, and the walk goes on to e2's point with e2's board up at the point. No script cure: the author's walk w1 without e1's picture moved the fault to row 14.
+
+**Rows a second reader should hear first:**
+1. The s1 worked turn after e2's "17" (new numbers).
+2. The s3 worked turn after e2's "19", and its close.
