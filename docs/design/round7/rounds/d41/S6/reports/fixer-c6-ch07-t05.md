@@ -135,3 +135,32 @@ Re-solved: 2/3 + 1 1/2 = 4/6 + 9/6 = 13/6 = 2 1/6 ✓. The asked step's key (six
 - steady 76, 78 and 80 (the new s3 worked problem, the own step on its line, the close's reason);
 - steady 68–88 (the improper ties);
 - steady 56 and 60.
+
+## Fourth pass (fourth reader 86f7ee48)
+
+**Walk:** `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch07-t05/fix4-walk1/`. Both rc 0, every gated predicate 0, pending rows unchanged.
+
+**Drives:** the reader's drv and drv3 files, plus one for "2 1/6 km", in `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch07-t05/drv4/`. The skip counts now land one card later (the s3 worked example has one step fewer); each row below was found by the driven answer.
+
+| # | fix | drive result |
+|---|---|---|
+| B1 | **s3 worked `answer`** (said on the right-answer path) → "Sunita ghar se market tak 2 1/6 km paidal chali; chhathe hisson mein gino toh 13/6 km". **s3 rem0 then `why`** → "rassi 4 1/6 = 3 7/6 m; 1 5/6 lagi: 14/6 m bachi, yaani 2 2/6, 2 1/3 ya 7/3 m." | **own13** 43 ("13/6"), **own216** 43 ("2 1/6 km") and **ownhi** 45 ("13/6 km") each hear the close with "…chhathe hisson mein gino toh 13/6 km". **rem0imp** 41 ("14/6") hears "14/6 m bachi, yaani 2 2/6, 2 1/3 ya 7/3 m". All are true |
+| B2 | **s3 e2 `why`** → "hisse 6/4 = 1 2/4; 2 poore aur yeh 1 milkar 3, toh 3 2/4, yaani 3 1/2 ya 7/2." | **e2told** 43 hears it. **e2imp** and **e2imp14** (7/2, 14/4) and **e1imp** (35/6) hear the short why, which names no form she did not say (the walk's choice, S4) |
+| C | **s3 worked step 0 `prompt`** → "1 ruka rahe; 2/3 aur 1/2 ko kis size ke hisson mein badloge?", with its `hindi` likewise. **step 1 `told`** → "Phir chhathe hisse jode: hisse 7/6 km hue." ("kul" is kept for the distance). **s3 c3 `why`** → "…2 m yaani 16/8, 5/8 ke saath 21/8." | steady 76, 78, 88 |
+
+**Changed fields by card id:**
+- **s3 worked example:** answer; steps[0].ask.prompt; steps[0].ask.hindi; steps[1].told.
+- **s3 e2:** why.
+- **s3 c3:** why.
+- **s3 rem0 then:** why.
+
+No key, accept list or board changed.
+
+**Checks:**
+- Plain 8 and `--d36` 8: only the M1 `quick` rows.
+- `--standard`, and `--standard` with `--d32`, `--d33`, `--d34`, `--d35` or `--d36`: 0 each.
+- `--all` exits 0. The four tests: 58 pass.
+
+**Left (C):**
+- own11 ("1 1/6 km"): the why opens on the whole in 7/6 (as before).
+- The ownpic caption, said over a split screen whose left panel still shows the line. The caption is true of the view.
