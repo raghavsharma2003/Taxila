@@ -116,3 +116,15 @@ S5 runs that test on its six scripts from a scratch copy whose STAGED list names
 naming it (S5 does so: M17's note). A reply read correct that a child with the wrong answer could say is a G4 breach:
 always an A, always removed, the card re-solved. REPORT says the wall was run and what it found. Main adds every merged
 topic to that list at the merge. (S5's first run, 13:55: wrong side clean on all six; right side: c5-ch03-t02 "B wali".)
+
+## M19, M20, M21 (main, 14:28 UTC)
+- M19 (S5 Q6): SK is building the list-key change in the script validator, proving it on c5-maths-ch13-t02; when it
+  stands, ch13-t02's factor cards take the honest wrong list as `wrongIfMis`. Until then: listed "waiting on S5 Q6".
+- M20: no single-letter option labels (A/B, P/Q, X/Y/Z) in a voice lesson; a card that uses one is relabelled by
+  something a child says aloud (a name, a colour, an object, "pehla/doosra"), everywhere the label is said or drawn;
+  then the G4 wall (M18) on a scratch copy. Cards found (14:30): ch01-t01 s2 c2, s3 step 1, s3 own step, s3 c3 (+ A/B
+  names elsewhere); ch03-t01 s1 e3 (P/Q); ch03-t02 s1 rem0.then, s2 c2, s2 rem1.then, s3 c2 (+ angle names A/B/C, P/Q);
+  ch13-t01 s1 c1 (List A/B); ch13-t02 s3 rem0.then. ch05-t01: none.
+- M21 (S5 Q7): the reader's table takes the Roman number spellings (to-brain 058 Part F). In an M17 sample a spelling
+  the table lacks is the grader's (listed, not a script miss); no more number spellings go into accept lists (those
+  added stay).
