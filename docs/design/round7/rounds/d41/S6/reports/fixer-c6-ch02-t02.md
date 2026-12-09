@@ -175,3 +175,34 @@ The walk is in `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/wal
 **Changed fields by card id:**
 - s2 c1: prompt, reask, hindi
 - teachback: simpler
+
+# Sixth pass (G4): the G4 wall, M16 and M18
+
+`tools/g4.sh c6-maths-ch02-t02` found one breach: s2 worked steps[1] (key "12 se 4 tak") read the near-wrong reply "4, 12" as correct.
+
+**Fix.** The step's options no longer carry the 12. Only the end of each turn is asked.
+- prompt: "Ghante wali sui zyada kahan tak ghoomti hai: 2 tak ya 4 tak?"
+- reask: "12 se chalne wali ghante ki sui ka lamba ghumaav kaunsa hai: 2 tak ya 4 tak?"
+- hindi: "Ghadi par ghante ki sui ka safar kab lamba hota hai, 2 tak thamne mein ya 4 tak jaane mein?"
+- key: "4 tak"; accept: ["4", "chaar", "chaar tak", "4 par", "chaar par", "4 tak zyada", "4 tak wala"]. Every accepted form names only the 4, so a child with the wrong answer could say none of them.
+- right: "Haan, 4 tak: raaste mein sui 2 ko bhi paar karti hai."
+
+The 12 the step starts from is still said in the same turn, in the problem ("dono baar minute wali sui 12 par") and the told step.
+
+**Re-solved:** to 4, so the hour hand turns further to 4 than to 2.
+
+**G4 result:** ok, 0 breaches (right forms 3923, of which 3919 are correct; wrong forms 6893).
+
+**Drives** (`/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/drv10/`):
+- "4 tak" is right, and the verdict is "Haan, 4 tak…".
+- "2 tak" gets the told step.
+- "4, 12" is re-asked and is not read as correct.
+- "12 se 4 tak" is also re-asked. This is a multi-number right answer said with its method, which belongs to the grader (M16): for REPORT under "Replies the grader marks wrong" as s2 worked step 1, "12 se 4 tak", re-asked.
+
+**Checks.**
+- All seven modes are 0. Plain and `--d36` are 0 too, because the topic is now a member.
+- `--all` is 0.
+- Walk gate: only steering 16 (M4).
+- Tests: 57 of 58. The failure is `r8-learning-d32-lists`, from c6-maths-ch07-t05 in the lists (5b343d0f), not from this script.
+
+**Changed fields by card id:** s2 worked steps[1].ask: prompt, reask, hindi, key, accept, right.
