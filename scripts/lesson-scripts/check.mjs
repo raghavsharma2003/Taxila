@@ -1687,7 +1687,9 @@ export const STANDARD_STAGED = ["c4-maths-ch01-t02",
   // (2026-11-23, main: the two new staged scripts written to Learning 021, read cold in two passes and fixed)
   "c4-maths-ch06-t01", "c6-maths-ch07-t03",
   // (round d41 S7, 2026-12-09: read loop ready (fourth read), blind-solved, seven modes as a member; D32_READY with D32_PICTURES_READY at merge: s1 c3 listed, M8/M14)
-  "c7-maths-ch05-t01"];
+  "c7-maths-ch05-t01",
+  // (round d41 S7, 2026-12-09: c7-maths-ch02-t01 read loop ready (fourth read), blind-solved, seven modes as a member; no PICTURE_NONE card)
+  "c7-maths-ch02-t01"];
 /** English words that have a plain Hindi word a child uses at home (Learning 019 A.1): never in a `hindi` form's hi. */
 export const HINDI_FORM_ENGLISH = /\b(and|or|but|so|the|are|was|were|of|what|which|who|how|many|much|equal|equally|part|parts|piece|pieces|colou?r|colou?red|shaded?|same|total|left|count|whole|half|bigger|smaller|biggest|smallest|more|less|than|answer|find|first|second|third|then|now|yes|right|wrong|side|sides|length|breadth|width|cost|times|each|every|between|after|before|top|bottom|distance|share|shared|divide|divided|add|subtract|multiply|correct|think|tell|cut|eat|ate|eaten|take|took|give|gave|walk|walked|run|ran|fence|wire|round|rounds)\b/i;
 /** Every card the child answers, with where it is (A.1). */
@@ -1824,12 +1826,16 @@ export const D32_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch
   // (the two staged scripts rewritten for director32, each read cold by an independent reader and fixed)
   "c4-maths-ch01-t02", "c6-maths-ch07-t01",
   // (2026-11-23, main: the two new staged scripts written to Learning 021, read cold in two passes and fixed)
-  "c4-maths-ch06-t01", "c6-maths-ch07-t03"];
+  "c4-maths-ch06-t01", "c6-maths-ch07-t03",
+  // (round d41 S7, 2026-12-09: c7-maths-ch02-t01 read loop ready (fourth read), blind-solved, seven modes as a member; no PICTURE_NONE card)
+  "c7-maths-ch02-t01"];
 /** Rule 7 (a picture has something to draw): on for a topic listed here, with --d32, or when forced. Studio 014's views are in. */
 export const D32_PICTURES_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
   "c4-maths-ch01-t02", "c6-maths-ch07-t01",
   // (2026-11-23, main: the two new staged scripts written to Learning 021, read cold in two passes and fixed)
-  "c4-maths-ch06-t01", "c6-maths-ch07-t03"];
+  "c4-maths-ch06-t01", "c6-maths-ch07-t03",
+  // (round d41 S7, 2026-12-09: c7-maths-ch02-t01 read loop ready (fourth read), blind-solved, seven modes as a member; no PICTURE_NONE card)
+  "c7-maths-ch02-t01"];
 /** Own steps posed with no board of their own although a step has a resultBoard (Learning 024 rule 1 skips them, with an info
  *  line): the worked step's result board, which stays up, is the working the child needs. Main lists each with its reason:
  *  { topicId, at, reason }. A listed step that has a board is an error, so the list cannot go stale. */
@@ -2117,7 +2123,9 @@ export function d32Listing(s) {
 export const D33_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
   "c6-maths-ch07-t01", "c4-maths-ch01-t02", "c4-maths-ch06-t01", "c6-maths-ch07-t03",
   // (round d41 S7, 2026-12-09: read loop ready (fourth read), blind-solved, seven modes as a member; D32_READY with D32_PICTURES_READY at merge: s1 c3 listed, M8/M14)
-  "c7-maths-ch05-t01"];
+  "c7-maths-ch05-t01",
+  // (round d41 S7, 2026-12-09: c7-maths-ch02-t01 read loop ready (fourth read), blind-solved, seven modes as a member; no PICTURE_NONE card)
+  "c7-maths-ch02-t01"];
 export const isD33 = (s) => D33_READY.includes(s?.topicId);
 /** Staged, unserved scripts whose forms trip the safety reader, each rewritten before it is served: { topicId, at, form }. */
 export const SAFETY_STAGED_KNOWN = [];
@@ -2318,7 +2326,9 @@ export function d33Errors(s, { force = false } = {}) {
 export const D34_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
   "c6-maths-ch07-t01", "c4-maths-ch01-t02", "c4-maths-ch06-t01", "c6-maths-ch07-t03",
   // (round d41 S7, 2026-12-09: read loop ready (fourth read), blind-solved, seven modes as a member; D32_READY with D32_PICTURES_READY at merge: s1 c3 listed, M8/M14)
-  "c7-maths-ch05-t01"];
+  "c7-maths-ch05-t01",
+  // (round d41 S7, 2026-12-09: c7-maths-ch02-t01 read loop ready (fourth read), blind-solved, seven modes as a member; no PICTURE_NONE card)
+  "c7-maths-ch02-t01"];
 export const isD34 = (s) => D34_READY.includes(s?.topicId);
 const hasQ = (o) => {
   if (typeof o === "string") return o.includes("?");
@@ -2634,7 +2644,9 @@ export const d34ReportLines = (s) => [...givenChangeLines(s), ...nameLines(s), .
 export const D35_READY = ["c4-maths-ch05-t01", "c4-maths-ch01-t02", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
   "c6-maths-ch07-t01", "c4-maths-ch06-t01", "c6-maths-ch07-t03",
   // (round d41 S7, 2026-12-09: read loop ready (fourth read), blind-solved, seven modes as a member; D32_READY with D32_PICTURES_READY at merge: s1 c3 listed, M8/M14)
-  "c7-maths-ch05-t01"];
+  "c7-maths-ch05-t01",
+  // (round d41 S7, 2026-12-09: c7-maths-ch02-t01 read loop ready (fourth read), blind-solved, seven modes as a member; no PICTURE_NONE card)
+  "c7-maths-ch02-t01"];
 export const isD35 = (s) => D35_READY.includes(s?.topicId);
 export const D35_FIRST_MAX = 60, D35_WRONG_MAX = 3, D35_FRAME_RUN = 6;
 // ---- rule 1: what a board draws
