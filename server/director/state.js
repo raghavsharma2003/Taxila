@@ -2907,10 +2907,36 @@ const ACK_THANKS = /(?<![\p{L}])(?:shukriya|thank)/iu;
 // (to-brain 053 C3: "Hmm" never opens the reply to a child who liked it — "aasaan laga", "maza aaya", "sawaal achhe the" — release 59's reader
 // lets the reply reach this choice, so it is tested with a stubbed model: tests/r8-d35-053b.test.mjs)
 const ACK_HMM = /^\s*hmm+\b[\s,.]*/iu;
-/** to-brain 056 B1: the kind of her answer to the wrap's closing question as the walk reads it: "hard", "liked", or null (any other reply). */
+/** d40 RULING R8: the one reader of negation at the goodbye — whether the word of a kind at [from, to) of `t` is negated: a negator after it
+ *  within its clause and three words ("maza nahi aaya", "sawaal achhe nahi the", "mushkil bilkul nahi tha"), or right before it ("not fun",
+ *  "didn't like", "na-pasand", "koi maza nahi"). A clause ends at punctuation or a joining word ("mushkil tha par maza aaya": the liking is not
+ *  negated by anything of the first clause). A word that holds its own "nahi" ("samajh nahi aaya") is read from its end: it is not negated by
+ *  itself. A bare "na" after a word is a tag ("maza aaya na?"), never a negation. */
+const NEG_AFTER = /^(?:nahi|nahin|nahii|nhi|nai|not|never|mat)$/iu;
+const NEG_BEFORE = /^(?:nahi|nahin|nhi|not|no|never|didn'?t|don'?t|doesn'?t|wasn'?t|weren'?t|isn'?t|wasnt|na)$/iu;
+const CLAUSE_END = /[.,;!?\u0964]|\s(?:par|pr|lekin|magar|but|aur|and|phir)\s/iu;
+export function negatedWord(t, from, to) {
+  const s = String(t ?? "");
+  const tail = s.slice(to).split(CLAUSE_END)[0] ?? "";
+  if (tail.split(/[\s-]+/).filter(Boolean).slice(0, 3).some((w) => NEG_AFTER.test(w))) return true;
+  const head = s.slice(0, from);
+  if (/[.,;!?\u0964]\s*$/u.test(head)) return false;
+  const before = head.split(/[\s-]+/).filter(Boolean);
+  if (before.length && NEG_BEFORE.test(before.at(-1))) return true;
+  // ("koi maza nahi" is read by the negator after it; "not much fun", "didn't really like": two words back, not the bare "na" tag)
+  return before.length > 1 && NEG_BEFORE.test(before.at(-2)) && !/^na$/iu.test(before.at(-2));
+}
+/** Whether `t` says a word of the kind (its pattern) and never negates one: a kind with a negated word is no kind of hers (R8: "maza nahi
+ *  aaya" is not liking, "mushkil nahi tha" is not hard — the reply then takes the forms true of any reply, round d39 R1). */
+function saysKind(t, re) {
+  const all = [...String(t ?? "").matchAll(new RegExp(re.source, `${re.flags.replace("g", "")}g`))];
+  return all.length > 0 && !all.some((m) => negatedWord(t, m.index, m.index + m[0].length));
+}
+/** to-brain 056 B1: the kind of her answer to the wrap's closing question as the walk reads it: "hard", "liked", or null (any other reply,
+ *  and a reply that negates the kind's own word: d40 RULING R8, negatedWord — the one reader `ackFits` reads through this). */
 export function wrapReplyKind(said) {
   const t = String(said ?? "");
-  return WRAP_HARD.test(t) ? "hard" : WRAP_LIKED.test(t) ? "liked" : null;
+  return saysKind(t, WRAP_HARD) ? "hard" : saysKind(t, WRAP_LIKED) ? "liked" : null;
 }
 /** Whether a form meets a reply of that kind (`wrapReplyKind`): the one rule `ackFits` and the script checker both read. */
 export function ackFitsKind(form, kind) {
