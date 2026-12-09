@@ -121,3 +121,37 @@ The walk is in `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/wal
 - s1 c1: wrongAnswers[0].why
 - s3 c3: wrongAnswers (new, "2")
 - teachback: wrongAnswers[0].why, wrongAnswers[1].why
+
+# Fourth pass (r4-c6-ch02-t02 B1, C1, C3; main's M15)
+
+The walk is in `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/walk5/`. The drives are in `.../drv5/` (s3c3-2, s3e3-M, tb-W, tb-Z). The source is in `edit.py`, in the "fixer pass 4" block.
+
+| finding | done |
+|---|---|
+| B1 the teach-back reason and the help after it are the same moves | **Fixed.** The second help (`teachback.simpler`) now gives a different action on the held four-part circle: "Board ke gole par ungli rakho: chaar hisson mein se ek hissa chhod do, aur baaki hisson par ungli ghumao." (tb-W 54, tb-Z 54) |
+| C1 the "2" reason and the re-ask say the same given | **Fixed.** The "2" reason now reads "2 quarter turn ho toh ghadi ki sui 12 se 6 tak khulti; S ka khulapan usse aadha hi hai." (s3c3-2 50) |
+| C3 tb-W says the given twice | **Fixed.** The W reason now reads "Z ko gin kar dekho: poore chakkar ke chaar quarter turn mein se ek hata do; jitne bache, utna Z khula hai." (tb-W 52) |
+| M15 prompts point at the board | **Fixed.** `s3.e1.prompt` now begins "Board par P ki copy Q par aise hi rakho…" (one word shorter so that hook + point + card stays ≤ 75). `s3.e3.prompt` now reads "Board par angle M aur angle N hain. Socho, M par bahut bada arc banaya aur N par chhota sa. Ab kaunsa angle bada hai: M ya N?" `s3.e3.reask` now begins "Board ke M par bada arc…". s2 e1, s3 e2 and s3 rem1.then already pointed at the board. No board needed new parameters: every pair is at least 35° apart, and the arms are equal unless arm length is what the card asks about. |
+| C2 a second "2" hears the arm-length simpler | **Left.** That is the walk's help ladder (the simpler after the named reason). |
+
+## M15: cards read off the drawing (held board, drawn facts, key)
+| card | held board (angle@1, drawn facts) | key |
+|---|---|---|
+| s2 e1 | angle A 35°, angle B 110°, arms equal | angle B |
+| s3 e1 | angle P 45°, angle Q 80°, arms equal | angle Q |
+| s3 e2 (about arm length; the prompt says so) | angle A 60° with short arms, angle B 60° with long arms | barabar |
+| s3 e3 | angle M 50°, angle N 85°, arms equal; the arcs are the same size as drawn (the prompt asks the child to imagine a big arc on M) | angle N |
+| s3 rem1.then | angle G 100°, angle H 45°, arms equal; the arcs are the same size as drawn (the prompt asks the child to imagine a small arc on G and a big one on H) | haan (G is bigger) |
+
+**Checks.**
+- All seven modes are 0; plain and `--d36` show only the 8 M1 rows. `--all` is 0.
+- Walk gate: only steering 16, orderStays and partOnce (M4); 12 pending.
+- Tests: 57 of 58. The one failure is `r8-learning-d32-lists` "hold the same nine topics", which now finds c6-maths-ch07-t05 in the lists. That comes from the orchestrator's list commit 5b343d0f and not from this script.
+
+**Re-solved by hand:** keys unchanged (Q, N, barabar, 1).
+
+**Changed fields by card id:**
+- s3 e1: ask.prompt
+- s3 e3: ask.prompt, ask.reask
+- s3 c3: wrongAnswers[0].why
+- teachback: simpler, wrongAnswers[0].why
