@@ -155,3 +155,23 @@ The walk is in `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/wal
 - s3 e3: ask.prompt, ask.reask
 - s3 c3: wrongAnswers[0].why
 - teachback: simpler, wrongAnswers[0].why
+
+# Fifth pass (r5-c6-ch02-t02 B1; blind re-solve 2, s2 c1)
+
+The walk is in `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/walk6/`. The drives are in `.../drv6/` (tb-W, tb-Z, tb-hindi), `.../drv7/` (s2c1-3) and `.../drv8/` (s2c1-hindi). The source is in `edit.py`, in the "fixer pass 5" block.
+
+| finding | done |
+|---|---|
+| r5 B1: the teach-back's second help ends on tracing | **Fixed.** `teachback.simpler` is now another way in, a clock, and it ends on the card's own question (R4's exception): "Ghadi par socho: W ki sui 12 se 9 tak ghoomi, aur Z ki sui poore chakkar se ek quarter turn pehle ruk gayi. Toh bada kaun, W, Z, ya barabar?" (tb-W 54, tb-Z 54). The walk then adds its own "Ab tum batao, main sun rahi hoon." after the question; that line is the walk's. |
+| blind solve: s2 c1 direction | **Fixed.** The prompt, reask and hindi now say "phir ghadi ki disha mein (hi) aage 9 tak", so the only fair answer is 7. The prompt is heard at the return (drv7), the hindi at s2c1-hindi, and 7 is graded right (drv8). |
+
+**Re-solved by hand:** s2 c1 is 7 (4 + 3, going clockwise); the teach-back is barabar.
+
+**Checks.**
+- All seven modes are 0; plain and `--d36` show only the 8 M1 rows. `--all` is 0.
+- Walk gate: only steering 16 (M4); 12 pending.
+- Tests: 57 of 58. The failure is again `r8-learning-d32-lists`, from c6-maths-ch07-t05 in the lists (5b343d0f), not from this script.
+
+**Changed fields by card id:**
+- s2 c1: prompt, reask, hindi
+- teachback: simpler
