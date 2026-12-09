@@ -98,3 +98,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch02 second read (`a0f72267f68958545`, 58a6ab2f3/51fd17004): 1 A, 5 B → fixer2 then third read; also a driven-lesson
   throw (propose.js:746) at a second picture request on the teach-back — fixer2 checks if the script causes it.
   ch03 third reader started `a46d460d1e772407d`. Running: ch05-t01 third, ch05-t02 reread, ch03 third. Queue: ch02 fixer2.
+- ch05-t01 third read (`a2cb0658e5a42c851`, 54fec7dac): 1 A, 2 B (+C) → fixer3 then a fourth read of fixer3's diff.
+  s1 c3 picture agreed M8's case. ch02 fixer2 started (author id). Running: ch05-t02 reread, ch03 third, ch02 fixer2.
+  Queue: ch05-t01 fixer3.
