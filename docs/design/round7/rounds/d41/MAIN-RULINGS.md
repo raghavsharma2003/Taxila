@@ -71,3 +71,14 @@
   step's value and whether a place-value board is taken there, and proposes the smallest change if none can. Until
   then the 2 lines are listed as blocked outside the script (M6) and the topic stays out of `D35_READY`. (c) A
   place-value lesson's `PICTURE_NONE` list is cut first by the M8 addition (a picture of another number).
+- **M11 (SK's proposal after S5 Q5; conditional).** SK found: no named number reader existed; the grouping regex is now
+  one function `ungroupDigits` (Indian and western), --all byte-identical. The live scripts satisfy --d35 rule 1 at an
+  own step through `workedExample.yourStep.answerBoard` (all 27 live and worked own steps draw their key there);
+  director10 cause #2 refuses a place-value answer board over a compare@1 posing board (the same figure rule). Ruled:
+  in cause #2 an own step's `answerBoard` may be a `place-value@1` board whose value is exactly the step's key, over a
+  `compare@1` posing board; nothing wider. S5's step writes a numeral from its words on a compare@1 board used as a
+  word list, and the numeral in its places is the honest drawing of the answer. CONDITION, proved by SK before it
+  stands: on a scratch copy of the script, the offline walk and two driven lessons at that step (right; missed to the
+  told answer) read 0 on every gated predicate and every sentence is true of the screen as held across the change of
+  figure. If not, the exception is reverted and the rows reported. What would reverse it: a judged run in which a child
+  is lost at the change of board on this step.
