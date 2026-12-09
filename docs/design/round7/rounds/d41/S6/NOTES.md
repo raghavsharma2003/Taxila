@@ -312,3 +312,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch02-t03 pass 2 done: 19d7582a (B1-B5; g4 0; walk 0 gated). Started third reader (a954135a2fe155369) and blind
   solve at 19d7582a with M15 drawn facts (a663abffc273ec7df). M17 sample ch02-t02 = a8e0ec639bbb304df.
   Running: author ch02-t04, reread ch08-t01, third ch02-t03 (+ m17 ch02-t02, blind ch02-t03).
+- M17 sample + read of the G4 pass ch02-t02 (a8e0ec639bbb304df): 1392ebd8. Pass: no A/B, Ready yes. 202 forms, 0 misses, G4 ok
+  → **ch02-t02 closed** (already in all six lists).
+- Started M17 samples for ch07-t04, ch07-t05, ch02-t01 (one agent, light; id next turn).
