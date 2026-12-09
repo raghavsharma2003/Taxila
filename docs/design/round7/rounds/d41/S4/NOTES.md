@@ -142,3 +142,5 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   ch04-t01's two drives kept in `S4/drives/`.
 - 2026-12-09: sixth read c4-ch03-t02 (a58538bb162a67fab) 6c046a6aa: A1 calendar remediation picture draws e2's key 19; A2 s3 own-step caption false; B1 leaning pictures (yes/no cards); B2 option cards name no wrong options; B3 pictures drawing other keys. Ruling S4-R8 (scope of B3; yes/no cards to M8a; option cards). AGENTS.md gained the option-card, picture and Hindi-form lessons. Fixer 6 queued after the ch04-t01 sixth read.
 - 2026-12-09: sixth read c4-ch03-t01 (aaa1aeccb53b17f15) 027a0a1ff: A1 s1 c2 named wrong forms swallow the right reply (classify value_names_wrong); A2 'koi nahi' unheard; A3 three option cards name no wrong option. Its skillRemediation question is M13's (order 057 A3). Fixer 6 queued. Fixer 6 c4-ch03-t02 started. AGENTS.md gained the classify lesson.
+- 2026-12-09 12:30 UTC: merged origin/claude/r8-d41-tools again (ST's count words, M13/Q5 stands) at 95cd18803; `--all`
+  0. The ch04-t02 fixer told to write "N chhalaang" span labels itself.
