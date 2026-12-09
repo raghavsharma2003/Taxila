@@ -160,3 +160,10 @@ fd6ebee3, plus this report.
 - **Checks:** the seven modes are as before, `--all` exits 0, and the gate shows only steering 16 and stuck 52.
 - **Grader's (M16):** "paper corner jaise hi hain" goes to the model grader.
 - **Commit:** 46ce9952.
+
+## Seventh pass (M17)
+- s1 e3 and s3 c1 accept "haan woh hain", "haan, woh hain" and "yes they are"; Learning 019 A.1 holds.
+- Probes: the three forms grade right. "nahi", "no" and "nahi woh nahi hain" grade as the misconception or go to the model grader, never right.
+- G4 copy (assert on): 24/24, no row of this script.
+- C1: the Hindi form says "khada", not "seedha", for upright.
+- Seven modes as before; gate shows steering 16 and stuck 52 only.
