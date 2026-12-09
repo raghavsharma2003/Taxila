@@ -232,3 +232,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r5 read ch02-t02 done (a2348d867754a866d): e1abed5c, 697b2a4e. 0 A, 1 B (teach-back second help ends on tracing). M15 (2):
   all five by-eye cards pass at 360 px. Fifth pass sent (+ clock card direction). Running: author ch05-t01, r7 ch02-t01,
   fixer ch02-t02 p5.
+- r7 read ch02-t01 done (a13e17e7ff0147d45): 1e123380, 8c403dc5. 0 A, 2 B (rem0 follow-up still two fair answers; whyAlt
+  repeats). Decision: the rem0 follow-up asks what the arrowed AB now is (line segment or line; key "line"), not its
+  length. Seventh pass sent. Running: author ch05-t01, fixer ch02-t02 p5, fixer ch02-t01 p7.
