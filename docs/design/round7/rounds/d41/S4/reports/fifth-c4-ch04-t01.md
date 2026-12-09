@@ -4,14 +4,14 @@ Heard: e1000a6b2 to 4ad4ff1a6 (the script changed in fd2ae08f8).
 
 - **Checker:** six modes (each with `--standard`) and `--all` exit 0. `--d32` has exactly the three M8a rows.
 - **Walk** (scratch `d41/r5-c4-ch04-t01/`): gated rows only at steering 16 and 18.
-- **Drives** there: the fourth reader's four files run again, plus `drive5` and `drive6`. These cover wrong options after every changed Hindi form, both option cards, and the pictures at 7203, 5310 and 2408.
+- **Drives** there: the fourth reader's four files again, plus `drive5` and `drive6`.
 
 ## B
 - **B1. s2 e2's other named option gets no verdict.**
   - Plain card: "daayein wale ka", "daayein" and "right wale ka" are each read as no evidence. Asha re-asks with no verdict (drv5 e2wR 23-24).
   - After the changed Hindi form, which itself offers "baayein ka ya daayein ka?": "daayein ka" gets "Achha, ab pehle wale sawaal ko phir se dekhte hain." That is the same question, so this return is false, and her mistake is never named (e2hW 25-26).
   - The card names only "dono barabar".
-  - What must change: the card names "daayein" (and its spoken forms) as a wrong answer, with a reason.
+  - What must change: the card names "daayein" as a wrong answer, with a reason.
 
 ## C
 - **C1.** Three s3 captions repeat "…ikai ke khaane mein 0": c1, the own step (5310) and rem[0].then. At the own step that 0 sits where the step puts 2.
@@ -32,27 +32,14 @@ Heard: e1000a6b2 to 4ad4ff1a6 (the script changed in fd2ae08f8).
 C1 to C4 are cured. The bridge no longer echoes (steady 42-46).
 
 ## Pictures (S4-R6 with main's conditions; S4-R7)
-| Picture | Where | Heard at | Conditions |
-|---|---|---|---|
-| 7203 | s3 worked step | st2w 46 | 0 in the tens, not the asked hundreds: both hold |
-| 5310 | own step | pic17 48 | no place digit shared with 6042: both hold |
-| 2408 | s3 rem[1].then | r1p 54 | its 0 is in the tens; 5070's zeros are in the hundreds and ones: both hold |
-| 2513 | teach-back | tbC 56 | both hold |
-| 6128 | s1 c1 | pic4 14 | both hold |
-
-Every caption is true and names its number. After each picture the card is asked again and its key is taken.
+Both conditions hold at 7203 (st2w 46), 5310 (pic17 48), 2408 (r1p 54), 2513 (tbC 56) and 6128 (pic4 14). Every caption is true, and the key is taken after it.
 
 **The three M8a lines convince.**
 - s1 c3 and s1 rem[0].then: picture turns are unsplit, so any picture hides the number the asking points at (M7 condition 1).
 - s1 worked step 1: this rests on the fourth reader's reading that boxes lean to their own count.
 
 ## Hindi forms
-In all nine:
-- the whole question is kept, with the board's nouns;
-- the key is taken after the form (hindi0-19, thh12, thh14, tbB, e2hR);
-- a wrong answer is heard as wrong, with a verdict (drv5 e1hW, c3hW, wkhW, s2c1hW, s2c2hW, abhW, s3r0hW, tbhW).
-
-The one exception is B1.
+All nine keep the question and the board's nouns. Each takes its key, and hears a wrong answer as wrong (drv5 e1hW, c3hW, wkhW, s2c1hW, s2c2hW, abhW, s3r0hW, tbhW). The exception is B1.
 
 ## Option cards
 - s3 c3 ("600 ya 60?") names 60.
