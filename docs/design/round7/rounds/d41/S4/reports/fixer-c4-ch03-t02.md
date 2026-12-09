@@ -148,3 +148,33 @@ Script at the commit below. Walk: `/tmp/claude-0/s/270297527662/scratchpad/d41/f
    - I took the calendar cards off "?" (a named cell instead), and moved own steps to scales, where marks are free.
    - **What I would do:** let `figureOf` treat a "?" item filled by the answer board as the same figure. Then the calendar cards could draw 15, 7 and 27.
 2. **s2's asked step picture** (M8a line above).
+
+## Fifth pass (after `reports/fifth-c4-ch03-t02.md`)
+
+**Checker:** all seven modes exit 0 (plain, `--standard`, `--d36`, `--d32`, `--d33`, `--d34`, `--d35`, each with `--standard`). `--d32` was 1 before. No picture row is listed now. `--all` exits 0.
+
+**Walk:** `.../f-c4-ch03-t02/w6/`, matrix rc 0. The only gated hits are steering 16 (M4). Pending: 13.
+
+**Drives:** the reader's `drive-pic.json` and `drive-hi.json` were re-run in `.../f-c4-ch03-t02/d5pic/` and `d5hi/`, plus `d5h0/` for the s1 step Hindi form.
+
+| # | Fixed | Old → new; where heard |
+|---|---|---|
+| A1 | yes | s3 own step picture "Friday 1, 8, 15, 22, 29" → "Sunday 3, 17, 31 \| Har baar 14 din". Copying the drawn relation gives 37. No later key is drawn. Heard: `card14`. |
+| B1 | yes, all 11 (order 2: another example whose copying gets it wrong) | Calendar: two weeks (+14) instead of one. s3 step "Saturday 4 → do hafte baad 18" (copies to 16); c1 "Monday 3 → do khaane neeche 17" (22); c2 "Wednesday 25 → do hafte pehle 11" (0); rem then "Tuesday 5 → 19" (34); own step as A1. "Dugna" → "teen guna": s2 c2 "2, 6, 18" (96); s3 rem then "2, 6, 18, 54" (120). "Each step one bigger" → "each step 2 bigger": s2 c3 "1, 3, 7, 13" (30); s2 rem then "2, 4, 8, 14" (23). s2 own step "aadha" → "chautha hissa": "32, 8, 2" (3). s1 rem then: a pattern whose rule holds, "31, 35, 39, 43 \| +4" (copies to Yes; key No). Order 1 (the card's own numbers) was not used: on every one of these cards, drawing its own numbers draws the step that gives the key. Heard: `step2`, `card15`, `card16`, `r-s3a-pic`, `card10`, `r-s3b-pic`, `card11`, `r-s2b-pic`, `card08`, `r-s1-pic`. |
+| B2 | yes, all 18 | Every caption names its example: "Ek aur misaal: …". Pictures whose numbers were a later key were renumbered: s1 c2 → 1, 5, 10, 14; s1 step and own step → 31, 34, 37, 40; s2 rem0 then → 91, 87, 83, 79; s2 c1 → 73, 68, 63, 58. |
+| B3 | yes, drawn; the M8a line withdrawn | s2 step picture: "48, 12, 3 \| Har baar: chautha hissa". Copying gives "chautha", which is wrong. Heard: `step1`. |
+| B4 | yes | s1 c2 Hindi: "4, 10, 16, 23, 29 likhe hain. Ginti badhne ka kaunsa kadam doosron se mel nahi khata: pehla, doosra, teesra, chautha, ya ek bhi nahi?". The accept list adds "teesri jagah", "16 aur 23 ke beech", "16 se 23 wala", "16 se 23 tak". Heard: `hi-c2-jagah` ("teesri jagah" taken). |
+
+**C fixed:**
+- s2 c3's picture no longer draws 16.
+- The s1 c1 Hindi form says "pattern" (not "kataar"); so does the s1 step's.
+- The s2 c1 Hindi form keeps "ulti ginti".
+- The s3 e2 Hindi form says "neeche".
+
+**C left:** s3 c3's picture "5, 10, 15 \| +5, +5" leans to Yes, which is the wrong answer (key No). Condition 1 holds.
+
+**M12:** the calendar cards stay off "?".
+
+**Keys:** unchanged. The blind solve should hold the 18 pictures to condition 1.
+
+**Tests:** the four tests of the brief: 58 pass, 0 fail.
