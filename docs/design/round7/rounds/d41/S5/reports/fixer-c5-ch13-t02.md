@@ -111,3 +111,15 @@ final walk `…/a-c5-ch13-t02/w11/`, with the turns before and after it.
 ## Fourth pass (the blind solve's flag on the teach-back)
 - `teachback.prompt`, `hindi` and `reask` now say that all the laddoos in a single box counts ("saare laddoo akele dabbe mein jaayein, toh woh bhi ginta hai"). No factor is named, and the key and accept list are unchanged.
 - Checks: the probe is unchanged ("1, 2, 4, 44" reads as the mix-up), the seven modes are as before, and walk w15 gates only the six M4 rows. The new prompt is heard in steady.
+
+## Fifth pass (M17 sample, M18)
+- **Accept forms added:**
+  - s1 c1: "sahi hai", "yeh sahi hai";
+  - s3 e3: "artaalees", "artalis";
+  - s1 yourStep: "ek, do, chaar, aath, solah".
+- **Wrong side still not graded right:**
+  - s1 c1: "nahi" reads as the mix-up; "sahi nahi hai" and "Meena galat hai" go to the model.
+  - s3 e3: "8" and "aath" read as the mix-up; "56" and "40" read incorrect.
+  - s1 yourStep: "do, chaar, aath" reads as the mix-up; "ek, do, chaar, aath" goes to the model.
+- **G4 wall** (S5's six-topic copy, line 293 on): 24/24, no row of this script.
+- **Checks:** all seven modes are 0. Walk w16 gates only the six M4 rows.
