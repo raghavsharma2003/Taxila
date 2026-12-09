@@ -90,3 +90,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Third reader ch07-t04 done (ac0357ffcba89db1a): cb766086, 459ebdf0. All second-reader rows cured, no A/B, 3 C.
   **Ready for a judged run: yes.** Blind packet made from 7bcef086 (25 questions, 3 worked) in scratch
   S6/blind-c6-ch07-t04/; blind solver (sonnet, medium; reads only q.json) started.
+- Blind solve ch07-t04 (af5087da7fe27e08e): 25/25 agree, 3/3 worked ok, 1 flag ({friend} slot: not a fault). Report
+  blind-c6-ch07-t04.md. **c6-maths-ch07-t04 joined STANDARD_STAGED (920ddebc); --all 0.**
+- Found: the worked three and live six are also in D32_READY/D32_PICTURES_READY/D33/D34/D35_READY; our topics fail --d32,
+  --d34, --d35 (t04 28/2/6, ch02-t01 41/5/11, t05 5/13/10). Q3 to main (387173ce). New authors check those modes too.
+- Started author c6-ch02-t02 (opus, medium; with S3, M6, d32-d35, lines@1 straight) = id on next line.
