@@ -1,7 +1,7 @@
 // dc-r8-director26 (docs/patches/to-brain/040): the predicates written for director26's faults. Each was run over the director26 rows
 // the judges named for it and reads non-zero there (tests/r8-director26-predicates.test.mjs) before it is gated at 0 on the dry matrix.
 // Merged into dry-predicates.mjs's PREDICATES. Pure.
-import { bareBridgeGoOn } from "./help-predicates.mjs";
+import { bareBridgeGoOn, lastAnswerAt } from "./help-predicates.mjs";
 import { FALLBACK } from "../../server/brain/say.js";
 import { stepToldAfterSimpler } from "./d30-predicates.mjs";
 import { toAap } from "../../server/director/register.js";
@@ -132,6 +132,10 @@ D26_PREDICATES.skillRemediation = function skillRemediation(L, r, i, ctx) {
   const t = c?.targets ?? c?.ask?.targets ?? null;
   const sk = (ctx.script.skills ?? []).find((x) => x.skillId === S);
   if (!t || !(sk?.remediation ?? []).some((x) => x.targets === t) || before.has(`${S}|${t}`)) return null;
+  // (to-brain 057 A3: a remediation is owed only for an answer that carries the card's mix-up; the child's last answer there positively one of
+  // the card's other named wrong answers — wrongAnswers[k], the one reader's n ≥ 1 — is its own mistake with its own reason (053 F: "the card's
+  // remediation stays its wrongIfMis's"). Every other reading as before)
+  if (lastAnswerAt(L, i, ctx, part)?.n >= 1) return null;
   return `the mix-up ${t} on ${part} without ${S}'s own remediation for it (never said in this lesson)`;
 };
 
