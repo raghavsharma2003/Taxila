@@ -98,4 +98,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fixer pass 4 done | a5ce2e32fd319f286 | 57c7d7fb, 746e5955 | 4th read's A + C fixed; modes: d33 0, d34 0, d35 2 (clash → Q5 to main), d32 20 (all rule 7 = D32_PICTURES_READY only: 20 cards for PICTURE_NONE) |
 | c5-ch01-t01 | fifth reader | a78ceae12f49d3c89 | | started on 57c7d7fb (also judges each PICTURE_NONE line) |
 | c5-ch03-t01 | fixer pass 2 done | a72f99bbb50a9acd5 | eb13e8e8, 2cda4cda | reread A1-A2, B1-B6 fixed; all seven modes pass (but quick lines); no PICTURE_NONE; gate 0 |
-| c5-ch03-t01 | third reader | (id below) | | started on eb13e8e8 |
+| c5-ch03-t01 | third reader | a29531e931cf6afd4 | | started on eb13e8e8 |
