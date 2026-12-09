@@ -97,12 +97,14 @@ Checker before and after:
 - **Rule 2 reads numbers and fractions only.** A two-way card's word options ("kam"/"zyada", "haan"/"nahi", "dono barabar", "obtuse") are often the next card's key in the worked c4-ch01-t02 and in the batch. Naming them gives no value away, so the rule does not read them. An asked step's `wrongIfMis` is never read by the walk and its `whyAlt` never said (to-brain 052 B3, the checker's own F line), so an asked step names no option.
 - **Rule 1 small numbers.** The own then-card's key is read only when it is a fraction or a number above 10, the same reading as `remediationKeyErrors`. A whole number of 10 or less in a teaching line ("3 se 4, aur 4 se 5" before a key of "4 cm") is too common to read.
 
-## Gates run
-- `node scripts/lesson-scripts/check.mjs --all` exits 0.
+## Gates run (on the final tree, 8e31a738 code)
+- `node scripts/lesson-scripts/check.mjs --all` exits 0. Its output is byte-identical to the baseline at 186ddcdd.
+- The three worked staged scripts exit 0 in plain, `--standard` and `--d36`, with output identical to the baseline.
 - `npx tsc -b`: 0. `node scripts/check-prompt-budget.mjs`: PASS.
-- `tests/r8-d41-checker.test.mjs`: 13/13.
-- The 58 test files that import `check.mjs` or `board-first.js`: see the end.
-- `npm run test:all` and `vite build` were not run: the order's gates are the three above, and the machine has four cores.
+- `tests/r8-d41-checker.test.mjs`: 17/17.
+- The 59 test files that import `check.mjs` or `board-first.js`, the new one included, ran four at a time: 681 pass, 0 fail.
+- `npm run test:all` and `vite build` were not run: the order's gates are the ones above, and the machine has four cores.
+- Tests that pin old words or counts of my scripts: none. I changed no script.
 
 ## The cold review and what was done (`review-cold.md`)
 An agent that built none of this reviewed HEAD 9a949773 at high effort. Each rule caught its source row as the reader found it, and CI

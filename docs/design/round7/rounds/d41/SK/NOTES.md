@@ -35,3 +35,9 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
   c4-ch07-t01 (rule 6) and c6-ch07-t05 (rule 2) gain errors; rule 7 fires on c5-ch13-t01 and c7-ch05-t02 (batch).
 - `tests/r8-d41-checker.test.mjs` 13/13; `npx tsc -b` 0; the 58 files that import check.mjs or board-first.js: first run on
   the pre-rule-7 tree all passing so far (rerun at the end).
+- Rule 5: Q1 was raised and main answered it (the view the walk would hold, plus dead-text info lines). Q2 was raised and main
+  answered it (018 A.1 and A.3 refusals stay, dead text in addition). See QUESTIONS.md.
+- Cold review (agent ac6ffe6a, opus, high effort, built nothing): `review-cold.md`. Fixed: A1 (D41_SEEN keyed by value), B1 (a wrong
+  answer's unit), B2 (R10 constants only from relations before the asking, 12 off the unit facts, a TAUGHT bug), B3 (labels at a
+  common denominator), and the C items listed in REPORT.md.
+- Final: the checker gates as in REPORT.md; 59 test files, 681 pass, 0 fail; tsc 0. Done: REPORT.md.
