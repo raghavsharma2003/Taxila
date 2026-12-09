@@ -183,3 +183,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Reread ch02-t02 done (ae58aab95d0646b52): 7029cc25, 076c31ed, eb3c455f. 2 A (teach-back board draws the key; added reasons
   say arcs differ), 4 B. Fixer pass 2 sent (a752e4747e546bef3); a third read follows. Running: m9read ch02-t01, r6 t05,
   fixer ch02-t02 p2. Queued: r8 read ch07-t04; authors ch02-t03, ch02-t04, ch05-t01, ch08-t01.
+- r6 read ch07-t05 done (a285742026e6c3a0f): f3f8653d, fa7e5592. 0 A, 1 B (rope why says 3 7/6 without tying it to the held
+  4 1/6). Sixth pass sent. Running: m9read ch02-t01, fixer ch02-t02 p2, fixer t05 p6. Queued: r8 read t04.
