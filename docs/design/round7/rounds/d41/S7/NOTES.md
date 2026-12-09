@@ -92,3 +92,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch03 fixer2 done (4e3b8fa54, 3e0f336ba): reread A1, A2, B1–B5 + all 41 M9 rows fixed, nothing listed; 7 modes 0; gate
   clean. Third read queued. ch05-t01 third reader started `a2cb0658e5a42c851`. Running: ch05-t02 fixer, ch02 reread, ch05-t01
   third read. Queue: ch03 third read.
+- ch05-t02 fixer done (5e73e5df7, 2f20a6092): reader A1, A2, B1–B8 + all 40 M9 rows fixed, nothing listed; 7 modes 0;
+  gate steering 16/18 only (M4). Second reader started `a2f61526467502428`. Running: ch02 reread, ch05-t01 third read, ch05-t02
+  reread. Queue: ch03 third read.
