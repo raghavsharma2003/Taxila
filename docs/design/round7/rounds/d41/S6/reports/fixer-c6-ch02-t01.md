@@ -240,3 +240,13 @@ No other change.
 Checks: plain 0, --standard 0, --d36 0, --d33 0, --d34 0, --d35 0; --d32 18, all the PICTURE rows; `--all` 0; G4
 (`tools/g4.sh c6-maths-ch02-t01`): ok, right forms 3924 (correct 3919, model 0), wrong forms 6887. Tests: 57 pass, 1 fail,
 not this script's (`r8-learning-d32-lists` "nine topics", since 5b343d0f). No walk (accept lists only).
+
+## Tenth pass (M17b b7071a19: reversed-letter forms)
+- s2/e1 ask (key NM; the prompt gives MN): accept "N M" removed. Probe after: "NM", "segment NM" correct; "N M", "MN", "M N", "line segment MN", "N-M" model (none correct).
+- s2/workedExample.yourStep (key ray OB): accept "O B" removed. Probe after: "ray OB", "OB" correct; "ray BO" misconception; "O B", "BO", "B O", "ray B O", "O se B" model.
+- Every other card where letter order matters, probed unchanged: s2/e2 (key Q): "Q", "Q se" correct; "P", "P se", "P par" misconception. s2/c2 (key H): "G", "G par", "G wala" misconception. s2 rem[0].then (key E wali): "D", "D wali", "D par" incorrect; "E" correct. s2/c3 (key line segment MN; MN and NM name the same segment, both right): "MN", "NM" correct, "M N" model. s3 rem[0].then (key 2): "PQ aur PT" incorrect; "SP aur RP" reads incorrect though it names the same two segments (a right child refused, not a wrong one passed: listed, not added).
+- s2/remediation[1].then (key haan): + "haan, hissa hai" (correct). "hissa hai" was added and refused by the checker in every mode: `S c6-maths-ch02-t01-s2/remediation[1].then.hindi: names the answer "hissa hai" that the question does not state (Learning 019 A.1)` (the Hindi form says "…us ray ka hissa hai, haan ya nahi?", the prompt "…ray UV par hai…"). Left out, so "hissa hai" alone still reads incorrect: a miss for main. The cure would be the Hindi form (e.g. "…kya W bhi us ray par hai, haan ya nahi?", whose echo "par hai" is accepted and in the prompt), which this pass was told not to change. "hissa nahi hai", "nahi, hissa nahi hai" stay model (not correct).
+Keys unchanged; re-solved s2/e1 (NM) and s2 own step (ray OB).
+
+Checks: plain, --standard, --d36, --d33, --d34, --d35 0; --d32 18 (the PICTURE rows); `--all` 0; G4 ok; tests 57 pass,
+1 fail, not this script's (`r8-learning-d32-lists` "nine topics"). No walk (accept lists only).
