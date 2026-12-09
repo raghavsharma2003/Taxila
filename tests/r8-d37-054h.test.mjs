@@ -255,7 +255,8 @@ describe("item 17b: a told key whose why names the key as written is the why alo
     try {
       const env = { ...process.env, DATABASE_URL: "", DATABASE_URL_DIRECT: "", TAXILA_DB: "", TAXILA_R7_SCRIPT_DIR: FX };
       delete env.NODE_TEST_CONTEXT;
-      execFileSync(process.execPath, [join(ROOT, "evals/hybrid-side-by-side.mjs"), "--matrix", "--director-only", "--reactive", "--topics", "c4-maths-ch05-t01", "--dry", "--out", out],
+      // (d40 G3: --no-drives — this test pins the four children's walks; the topic's driven lessons, walked by the matrix since order 056 G1, are not its sample)
+      execFileSync(process.execPath, [join(ROOT, "evals/hybrid-side-by-side.mjs"), "--matrix", "--director-only", "--reactive", "--topics", "c4-maths-ch05-t01", "--dry", "--no-drives", "--out", out],
         { cwd: ROOT, env, stdio: ["ignore", "ignore", "pipe"], timeout: 140_000, maxBuffer: 64 * 1024 * 1024 });
       const script = JSON.parse(readFileSync(join(FX, "c4-maths-ch05-t01.json"), "utf8"));
       const rows = JSON.parse(readFileSync(join(out, "steady-c4-ch05-t01.json"), "utf8")).director;

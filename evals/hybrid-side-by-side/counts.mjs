@@ -16,6 +16,7 @@ import { join } from "node:path";
 import { QUIET_PICTURE_LINES } from "../../server/stagecraft/board-first.js";
 import { PREDICATES, lessonFlags } from "./dry-predicates.mjs";
 import { helpTurnOf } from "./help-predicates.mjs";
+import { DRIVEN_PREFIX } from "./drives.mjs";
 /** The context helpTurnOf reads at row i (the child's line before it), as dry-predicates' lessonFlags keeps it. */
 const helpCtx = (rows, i, script) => { const ch = [...rows.slice(0, i)].reverse().find((x) => x.who !== "teacher"); return { o: {}, script, prevChild: ch?.text ?? "", prevRead: String(ch?.read ?? "") }; };
 /** A turn that ends on a check-in (brain/say.js BEAT_ASK and WORKED_ASK, both languages). */
@@ -112,6 +113,8 @@ export function countsOf(dir) {
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".json") && x !== "meter.json").sort()) {
     const j = JSON.parse(readFileSync(join(dir, f), "utf8"));
     if (!Array.isArray(j.director) || !j.topicId) continue;
+    // (d40 G3, to-brain 056 G3: the table holds the four children only — a driven lesson is a path, not a sample)
+    if (j.driven || f.startsWith(DRIVEN_PREFIX)) continue;
     const snap = join(dir, "scripts", `${j.topicId}.json`);
     const path = existsSync(snap) ? snap : join(ROOT, "data/lesson-scripts", `${j.topicId}.json`);
     const script = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
