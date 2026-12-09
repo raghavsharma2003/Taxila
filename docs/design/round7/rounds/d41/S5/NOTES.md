@@ -170,3 +170,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | fixer pass 3 | a454f819f58a5e1b2 | | started |
 | c5-ch13-t01 | third reader done | abc322bcb2547414e | e8d27643, eeed3b4d | 1 A (ordinal 24 graded wrong), 2 B (rem0 simpler; rem0.then picture leans to 84); agrees 4 PICTURE_NONE; ready: no |
 | c5-ch13-t01 | fixer pass 3 | add0e5aa92990247f | | started |
+| c5-ch13-t01 | fixer pass 3 done | add0e5aa92990247f | 0873142a | A1', B3, B7 + Cs fixed; modes ok; gate 5 walk rows |
+| c5-ch13-t01 | fourth reader | (agent) | | started |
