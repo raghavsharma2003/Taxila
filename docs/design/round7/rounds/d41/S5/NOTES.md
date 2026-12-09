@@ -251,3 +251,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | fixer pass 9 | a454f819f58a5e1b2 | | started |
 | c5-ch03-t01, c5-ch13-t02 | M20 read | a226a3e752f8a9106 | 67437bc98, b21375f85 | ch13-t02 READY yes (0 misses); ch03-t01 2 B (joints say "pehle wala sawaal"; convey says P/Q) → pass 7 |
 | c5-ch03-t01 | fixer pass 7 | a72f99bbb50a9acd5 | | started |
+| c5-ch13-t01 | M17 fourth sample | a47317bee3d1ec5cb | 59e8c5688, 9b8aa5ba7 | 361 forms, 3 misses (s1 e3 invited verbs); M18-kind: c2 reask either/or + "haan"; bells "Ghanti A/B" (M20) → pass 8 |
+| c5-ch13-t01 | fixer pass 8 | add0e5aa92990247f | | started |
