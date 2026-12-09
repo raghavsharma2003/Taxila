@@ -138,3 +138,47 @@ C rows fixed:
 - The grader reads replies without commas.
 - It reads lakh and hundred-thousand readings as one value.
 - It grades a reply with two numbers incorrect.
+
+## Fourth pass (fourth-c5-ch01-t01.md; M9)
+
+**Fourth read**
+- **A1.** Removed "4 ke baad" and "chaar ke baad" from s2.e3's `accept`. "after 4", "4 ke baad", "4 ank ke baad" and "4" now grade incorrect. "5", "paanch", "five digits" and "5 ank ke baad" grade correct. "6" grades misconception.
+- **C, s2.e3 hint.** It names no count now: "…jab baaki aur hazaar, dono groups ke saare ank gine ja chuke hon; right se unhe ek-ek karke gino."
+- **C, s2 worked `why`.** It is now about the groups: "commas ne chhah ank ko teen group diye: lakh ka 6, hazaar ka 09, aur baaki 275" (steady 56).
+
+**M9 modes** (error lines, not counting S5-4's 8 quick lines, before → after)
+
+| mode | before | after |
+|---|---|---|
+| plain, `--standard`, `--d36` | 0 | 0 |
+| `--d33` | 0 | 0 |
+| `--d32` | 43 | 20 |
+| `--d34` | 1 | 0 |
+| `--d35` | 11 | 2 |
+
+**Fixes by mode**
+- **d32, rule 1.** 15 `hindi` forms rewritten in their own words.
+- **d32, rule 6.** s1.e2's point is cut to 62 words.
+- **d32, rule 7.** pictureBoards added at s1.e1 (place-value 9999), s1.c1 (60040) and s1.c3 (506070).
+- **d32, rule 10.** The help at s2.c1, s2.c3 and s3.e1 names no answer and leaves no single option.
+- **d34.** A compare answer board cannot fill a "?", so s2's own step is posed over `group [6, 2 7 5] | naam [lakh, baaki]`. Its key is now "nau". Probe: "9", "09", "nau hazaar", "nine thousand" → correct; "609" → misconception.
+- **d35.** s1's two steps have result boards that draw their digits (paged per step, steady 14–18). s3's worked boards use Indian-comma items. s3's own-step reason now states only drawn numbers.
+
+**PICTURE_NONE, for main** (the 20 remaining d32 lines; what every honest drawing would show)
+- **Writing cards:** s1.c2, s1 worked steps[0] and s1's own step. A place chart draws the digits asked.
+- **Comma cards:** s2.e1, e2, e3, the follow-up card, c1, c2, c3, worked steps[0] and the own step. A lakh/hazaar chart draws the grouping asked.
+- **Comparison cards:** s3.e1, e2, the follow-up card, c1, c2, c3, worked steps[0] and the own step. A to-scale drawing shows which is bigger.
+
+**Questions**
+- **Q (d35 rule 1 against director10 and markGround).** At s1's own step (key 1,07,040), `answer` and `why` must name the value (director10), and d35 wants it drawn under them. The posing board cannot draw it (W9), and a compare answer board can only ring an item, never add one (markGround). That leaves 2 d35 lines: `workedExample.answer` and `yourStep.why`.
+  - d35's reader also splits "1,07,040" as "07,040" (western grouping).
+  - I would ask main to read Indian grouping in `statedValues`, or allow a place-value answer board at an own step.
+
+**Walk and grader**
+- Walk pw1: both rc 0, gated 0. Pending: 11 (pointNoFit 7, thenHelpOtherBoard 2, ownStepWorkedHelp 1, returnColdAfterVerdict 1).
+- `--all` exits 0.
+- Heard:
+  - steady 54–56: own step, then close
+  - offtopic 50–52: "609", then the remediation
+  - offtopic 66: s2.c3's hint
+- Re-solve: s2's own step (nau), s2.e3.
