@@ -37,3 +37,15 @@
 - 2026-12-09 04:59 UTC: the leak check rerun on the quiet machine (same seed 20261204) is CLEAN: four processes ok,
   wall 1364 s (the first run, under four builders' load, took 3726 s and failed two timing tests: load, not leaks).
   origin int/r6 moved ac2d83007 → 20f35272d (the script round d39, fast-forward). Not released, not judged.
+- 2026-12-09 06:10 UTC: builder A's second pass in (a0894e3e5): R1 to R6 done; R5 was the predicate (`waitAt`
+  counted the wrap's goodbye as a wait turn), corrected and pinned both ways; A4 built through the card's own wait
+  functions; `goOnNoTeach` now counts the closing question as a teaching part (for the reviewer); KNOWN-RED 68 → 52
+  (left: R7's helpLadder 25, skillRemediation 21, helpNotOwn 4, keyAfterFive 2). The teach-back `simpler` of
+  c5-maths-ch02-t02 names its key ("7/10 ya 7/12"): the script's. Launched: a cold reviewer of the whole round
+  (a00860b5a8e5b0b0d, `reports/review.md`), fixer-tb for that `simpler` (aa161cb565a9de10e), and an analyst of the 52
+  known-red rows (ad5eb23fb59073fac, `reports/analysis-known-red.md`) before main writes order 057. Builder A's
+  uncommitted work had been snapshotted to `claude/r8-d40-wip` (7de53944d) at 06:00 for safety; superseded by a0894e3e5.
+- Cloud sessions' first questions answered (send_message): S4 and S5 Q1, a staged script joins STANDARD_STAGED per
+  topic when it passes all three modes, in its own commit, then gets asked steps; S4-R1 confirmed (add the v2.4 fields);
+  SK Q1, the checker reads the view the walk would HOLD (altCall and pictureTurn through the walk's functions), a
+  caption where no view is laid out is dead text (info, not error), `018 A.1` stands.
