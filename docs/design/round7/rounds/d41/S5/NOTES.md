@@ -131,3 +131,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch05-t01 | blind solve done | a2e32949bd13903ba | (this commit) | 26/26 agree, 3/3 worked ok, no flags |
 | c5-ch05-t01 | lists (S5) | — | (commit above) | joined STANDARD_STAGED, D33/D34/D35_READY; D32 at merge (3 PICTURE_NONE) |
 | c5-ch03-t02 | cold reader | aba3145de129b6c92 | | started (also the four extra modes, steering 16 rows, 4 PICTURE_NONE) |
+| c5-ch03-t01 | fourth reader done | ad5dd7961e4c1e30f | 818804e9 | 3rd read's rows cured; 3 B (repeat simpler; step picture = e3 answer board, gated pictureSame in a drive; close untrue of held board); wrongIfMis spoken-form lists cure 3 grader rows |
+| c5-ch03-t01 | fixer pass 4 | a72f99bbb50a9acd5 | | started |
