@@ -56,3 +56,10 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
 - **S7. M7 and the bill card (c7-ch03-t01 s3 e4, the fixer's question).** M7 covers a card where saying the number
   says the key. Here the key is "₹3 aur 8 paise" and the trap is reading 3.08 as 80 paise: saying "3.08" does not say
   the key, so it is not M7's case, and R10 holds: the number stays spoken (as the fixer kept it). Not sent to main.
+- **S8. Main's M8 and M9 (11:33 UTC).** Ready = all seven modes as a member of the six lists (AGENTS.md). At ready,
+  one commit adds the topic to `STANDARD_STAGED`, `D32_READY`, `D33_READY`, `D34_READY`, `D35_READY` (and
+  `D32_PICTURES_READY` only if no card needs a `PICTURE_NONE` entry; else the cards are listed for main). Measured
+  11:40 UTC (error lines, full bar / without the pictures list): ch02 9/9 (fixer's working copy; worked-board values
+  not drawn); ch03 41/27; ch05-t01 46/20 (26 picture rows on lines@1); ch05-t02 40/19. S2's "corrected" reading was
+  the wrong one: the first measurement (six lists) was the real bar. The rows go to each topic's next fixer pass, read
+  like any other.

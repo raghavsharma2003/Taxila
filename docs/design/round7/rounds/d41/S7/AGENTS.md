@@ -53,11 +53,19 @@ batch, `check.mjs --all`), never in the background.
 Do not message anyone. Write each question in your report under a heading "Questions for main" (what, where, the
 rows, what you would do), and go on with the rest. S7 collects them.
 
-## Checking a script as a STANDARD_STAGED member (S7 RULINGS S2, S4; main's M1)
-All four S7 topics are to join `STANDARD_STAGED`. S7 keeps an untracked, git-excluded copy of the checker with the four
-topics added to that one list: `scripts/lesson-scripts/s7-member-check.mjs` (never commit it, never edit `check.mjs`).
-As a member a script must pass all three modes:
-`LESSON_SCRIPTS_DIR=data/lesson-scripts-staged node scripts/lesson-scripts/s7-member-check.mjs [--standard|--d36] <topic>`.
-It must ALSO still pass `--standard` on the real `check.mjs`, and `node scripts/lesson-scripts/check.mjs --all` exits 0.
-The real checker's plain and `--d36` modes may fail only on the `quick`-on-every-beat lines that membership removes;
-say so in your report. Once a member, its worked examples have asked steps as the live six do (Learning 017 A.4).
+## Checking a script as a member: SEVEN modes (main's M9, 2026-12-09 11:33 UTC)
+The live standard is membership of `STANDARD_STAGED`, `D32_READY`, `D33_READY`, `D34_READY`, `D35_READY` and, unless
+a card needs a `PICTURE_NONE` entry, `D32_PICTURES_READY` (Learning 020 to 023). S7 keeps two untracked, git-excluded
+copies of the checker with the four S7 topics added to those lists (never commit them, never edit `check.mjs`):
+- `scripts/lesson-scripts/s7-member-check.mjs`: all six lists (the full bar);
+- `scripts/lesson-scripts/s7-member-nopic-check.mjs`: the same without `D32_PICTURES_READY` (to tell picture rows apart).
+As a member a script passes plain, `--standard`, `--d36`, `--d32`, `--d33`, `--d34` and `--d35`:
+`LESSON_SCRIPTS_DIR=data/lesson-scripts-staged node scripts/lesson-scripts/s7-member-check.mjs [mode] <topic>`.
+It also still passes `--standard` on the real `check.mjs`, and `node scripts/lesson-scripts/check.mjs --all` exits 0.
+The real checker's plain and `--d36` may fail only on the `quick`-on-every-beat lines that membership removes.
+Once a member, its worked examples have asked steps as the live six do (Learning 017 A.4).
+Picture rows ("its board has no second view: author a pictureBoard"): author a `pictureBoard` (any existing template
+and parameters) with a `pictureCaption` that names what is drawn and gives the child something to look at that the
+board did not, without settling the card. Where EVERY honest drawing on an existing template would show the key (or
+`lines@1`'s missing view leaves nothing honest to draw), add NO `PICTURE_NONE` entry (main's M8): list the card in your
+report, one line each on what the drawing would show; main enters them at the merge.

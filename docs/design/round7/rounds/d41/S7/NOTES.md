@@ -72,3 +72,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t02 author done (`ae42cb6a3dd90c0ac`; 5bb1e79d5, 95ffaf86f, ea535a7ae): member 0/0/0, real --standard 0; gate
   steering 16/18 only (M4 kind a). Cold reader started `ad4a6776420054e66`. Running: ch03 reread, ch02 fixer, ch05-t02
   reader. Queue: ch05-t01 fixer2.
+- 11:33 UTC main's M9: ready = 7 modes as member of six lists. Member copies rebuilt: `s7-member-check.mjs` (six
+  lists) and `s7-member-nopic-check.mjs` (without D32_PICTURES_READY); recreate by inserting the four topics after
+  `export const <LIST> = [` for each list. Measured (RULINGS S8). Rows go to: ch02 fixer (now), ch05-t01 fixer2, ch03
+  fixer2, ch05-t02 fixer.
