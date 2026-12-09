@@ -482,8 +482,8 @@
             "en": "The centre mark goes where both arms meet. In a three-letter name that point is written in the middle."
           },
           "pointAlt": {
-            "hi": "Ghadi ki dono suiyan beech ki ek keel se judi hoti hain, aur wahin se ghoomti hain. Protractor ke saare numbers bhi ek hi point ke chaaron taraf bane hain.",
-            "en": "A clock's two hands are fixed to one pin in the middle, and they turn from there. A protractor's numbers too are all drawn round one point."
+            "hi": "Ghadi ki suiyan beech ki ek keel se ghoomti hain. Protractor ki keel uska centre mark hai, aur angle par woh keel vertex par aati hai, jahan dono arms milti hain.",
+            "en": "A clock's hands turn about one pin in the middle. The protractor's pin is its centre mark, and on an angle that pin goes on the vertex, where both arms meet."
           },
           "viewCaption": {
             "hi": "Is picture mein angle XYZ ke vertex par ek halka seedha kona rakha hai; dono arms wahin se shuru hoti hain.",
@@ -606,11 +606,13 @@
               "angles": [
                 {
                   "deg": 35,
-                  "name": "copy"
+                  "name": "copy",
+                  "len": "short"
                 },
                 {
                   "deg": 35,
-                  "name": "blackboard"
+                  "name": "blackboard",
+                  "len": "long"
                 }
               ]
             }
@@ -634,7 +636,13 @@
               "nahi hota",
               "utna hi",
               "barabar hota hai",
-              "no, it is the same"
+              "no, it is the same",
+              "barabar",
+              "same",
+              "dono barabar",
+              "ek jaisa",
+              "utna hi hota hai",
+              "nahi, barabar"
             ],
             "targets": "c6-maths-ch02-t03-m-tool-size",
             "wrongIfMis": "haan",
@@ -644,11 +652,13 @@
                 "angles": [
                   {
                     "deg": 35,
-                    "name": "copy"
+                    "name": "copy",
+                    "len": "short"
                   },
                   {
                     "deg": 35,
-                    "name": "blackboard"
+                    "name": "blackboard",
+                    "len": "long"
                   }
                 ]
               }
@@ -675,8 +685,8 @@
             }
           },
           "simpler": {
-            "hi": "Bada protractor sirf dikhne mein bada hai. Socho, dono par ek hi angle kitna khula dikhta hai.",
-            "en": "The big protractor is only bigger to look at. Think how wide one angle looks on both."
+            "hi": "Bada protractor sirf dikhne mein bada hai; uske degree bhi aadhe chakkar mein utne hi aate hain jitne chhote mein.",
+            "en": "The big protractor is only bigger to look at; its degrees fit into a half turn just as many as the small one's."
           },
           "pointAlt": {
             "hi": "Ek roti ko chaar barabar hisson mein kaato, roti chhoti ho ya badi: har hissa chauthai hi hai. Degree bhi aadhe chakkar ka ek tay hissa hai.",
@@ -690,175 +700,192 @@
       ],
       "workedExample": {
         "problem": {
-          "hi": "Angle JKL naapna hai. Arm KL daayein jaati hai, aur arm KJ ke paas protractor ke dono scale 70 aur 110 dikhate hain. Angle kitna hai?",
-          "en": "Angle JKL is to be measured. Arm KL goes to the right, and next to arm KJ the protractor's two scales show 70 and 110. How big is the angle?"
+          "hi": "Angle BCD naapna hai, aur board par uski arm CD daayein jaati hai. Protractor kaise rakhoge?",
+          "en": "Angle BCD is to be measured, and on the board its arm CD goes to the right. How will you place the protractor?"
         },
         "simpler": {
-          "hi": "Pehle protractor ko sahi jagah rakhna hai, phir dekhna hai ki ginti kis 0 se hogi. Aakhir mein do numbers mein se ek chunna hai.",
-          "en": "First put the protractor in the right place, then see which 0 the counting starts from. Last, pick one of the two numbers."
+          "hi": "Protractor ki do cheezein jagah par aani hain: uska chhota centre mark aur uski seedhi baseline. Pehle vertex dhoondho, phir ek arm.",
+          "en": "Two things of the protractor must go in place: its small centre mark and its straight baseline. First find the vertex, then an arm."
         },
         "givens": [
           {
-            "hi": "arm KL daayein jaati hai, arm KJ ke paas dono scale 70 aur 110 dikhate hain",
-            "en": "arm KL goes to the right, next to arm KJ the two scales show 70 and 110"
+            "hi": "angle BCD, arm CD daayein jaati hai",
+            "en": "angle BCD, arm CD goes to the right"
           }
         ],
         "find": {
-          "hi": "angle JKL kitne degree ka hai",
-          "en": "how many degrees angle JKL is"
+          "hi": "protractor ka centre mark kahan aur baseline kahan",
+          "en": "where the protractor's centre mark goes and where its baseline goes"
         },
         "steps": [
           {
             "do": {
-              "hi": "Centre mark ko rakho",
-              "en": "Place the centre mark"
+              "hi": "Vertex ko dhoondho",
+              "en": "Find the vertex"
             },
-            "result": "K par",
+            "result": "C",
             "why": {
-              "hi": "K vertex hai",
-              "en": "K is the vertex"
+              "hi": "beech wala letter",
+              "en": "the middle letter"
             },
             "simpler": {
-              "hi": "Naam JKL mein beech wala letter K hai, wahi vertex hai. Centre mark wahin, aur baseline daayein jaati arm par.",
-              "en": "In the name JKL the middle letter is K, and that is the vertex. The centre mark goes there, and the baseline along the arm going right."
+              "hi": "Teen letters ke naam mein vertex beech mein likha jaata hai. BCD ke beech mein dekho.",
+              "en": "In a three-letter name the vertex is written in the middle. Look at the middle of BCD."
             },
             "told": {
-              "hi": "Centre mark vertex K par, aur baseline arm KL par.",
-              "en": "Centre mark on vertex K, and the baseline on arm KL."
+              "hi": "Naam BCD ka beech wala letter C hai, wahi vertex hai; centre mark C par.",
+              "en": "The middle letter of BCD is C, and that is the vertex; the centre mark goes on C."
             }
           },
           {
             "do": {
-              "hi": "Ginti ka 0 chuno",
-              "en": "Choose the counting 0"
+              "hi": "Baseline ko bichhao",
+              "en": "Lay the baseline"
             },
-            "result": "daayein wala",
+            "result": "arm CD par",
             "why": {
-              "hi": "KL daayein hai",
-              "en": "KL is on the right"
+              "hi": "baseline ek arm par aati hai",
+              "en": "the baseline lies along an arm"
             },
             "simpler": {
-              "hi": "Baseline wali arm KL jis taraf padi hai, usi taraf ka 0 ginti ka shuru hai.",
-              "en": "The 0 on the side where the baseline arm KL lies is where the count starts."
+              "hi": "Seedhi baseline angle ki kisi ek arm ke upar bichhti hai. Board par jo arm likhi hai, use dekho.",
+              "en": "The straight baseline lies along one arm of the angle. Look at the arm named on the board."
             },
             "told": {
-              "hi": "KL daayein hai, toh ginti daayein wale scale se hoti hai.",
-              "en": "KL is on the right, so the count is on the right-hand scale."
+              "hi": "Baseline ko arm CD ke upar seedha bichhao.",
+              "en": "Lay the baseline straight along arm CD."
             },
             "ask": {
               "prompt": {
-                "hi": "Ginti baseline arm wale 0 se hoti hai; KL daayein hai, toh kaunsa 0?",
-                "en": "Counting starts at the baseline arm's 0; KL is right, so which 0?"
+                "hi": "Ab protractor ki seedhi baseline kahan bichhaoge?",
+                "en": "Now where will you lay the protractor's straight baseline?"
               },
               "reask": {
-                "hi": "Baseline wali arm KL daayein ho, toh kis taraf ke 0 se ginoge?",
-                "en": "With the baseline arm KL on the right, from which side's 0 do you count?"
+                "hi": "Centre mark vertex C par tika hai: protractor ki seedhi baseline kis cheez ke upar aayegi?",
+                "en": "The centre mark rests on vertex C: along what will the protractor's straight baseline lie?"
               },
               "hindi": {
-                "hi": "Protractor ke do 0 mein se ek KL wali bhuja par padta hai, aur KL daayein haath ki taraf hai; tum kis 0 se shuru karoge?",
-                "en": "Of the protractor's two zeros, one lies on the arm KL, and KL is to the right hand; which 0 will you start from?"
+                "hi": "Chaande ka beech wala mark C par jam gaya; uski seedhi patti ab angle ke kis hisse ke upar letaoge?",
+                "en": "The protractor's middle mark is set on C; along which part of the angle will you now lay its straight edge?"
               },
-              "key": "daayein wala",
+              "key": "arm CD par",
               "accept": [
-                "daayein",
-                "daayein wale",
-                "daayein wale 0 se",
-                "daayein se",
-                "daayein wala 0",
-                "right",
-                "the right one"
+                "CD par",
+                "CD",
+                "arm CD",
+                "CD ke upar",
+                "arm CD ke upar",
+                "CB par",
+                "CB",
+                "arm CB",
+                "arm CB par",
+                "arm par",
+                "ek arm par",
+                "kisi bhi arm par",
+                "kisi ek arm par",
+                "on CD",
+                "on arm CD",
+                "along CD",
+                "on an arm"
               ],
               "right": {
-                "hi": "Haan, daayein wala: baseline wali arm KL daayein hai.",
-                "en": "Yes, the right-hand one: the baseline arm KL is on the right."
+                "hi": "Theek, ek arm par: jaise board wali arm CD par.",
+                "en": "Right, along an arm: such as arm CD on the board."
               },
               "whyAlt": {
-                "hi": "Ginti wahin se shuru hoti hai jahan baseline wali arm padi hai, aur KL daayein padi hai.",
-                "en": "The count starts where the baseline arm lies, and KL lies to the right."
+                "hi": "Ginti ek arm se shuru hoti hai, isliye baseline ko ek arm ke saath milna hai; board par arm CD hi likhi hai.",
+                "en": "The count starts from one arm, so the baseline must lie along an arm; the board names arm CD."
               }
             }
           }
         ],
         "yourStep": {
           "prompt": {
-            "hi": "Angle JKL patla hai, yaani 90° se kam. Toh angle JKL kitna hai: 70° ya 110°?",
-            "en": "Angle JKL is narrow, that is, less than 90°. So how big is angle JKL: 70° or 110°?"
+            "hi": "Ab protractor ghuma kar baseline arm CB par rakh do. Kya centre mark C par hi rahega?",
+            "en": "Now turn the protractor and put the baseline on arm CB. Will the centre mark stay on C?"
           },
-          "key": "70°",
+          "key": "haan",
           "accept": [
-            "70",
-            "70 degree",
-            "70 degrees",
-            "sattar"
+            "yes",
+            "haan, rahega",
+            "rahega",
+            "C par hi",
+            "C par hi rahega",
+            "haan, C par hi",
+            "yes, it stays on C"
           ],
-          "targets": "c6-maths-ch02-t03-m-wrong-scale",
-          "wrongIfMis": "110°",
+          "targets": "c6-maths-ch02-t03-m-centre-on-arm",
+          "wrongIfMis": [
+            "nahi",
+            "nahi rahega",
+            "B par"
+          ],
           "simpler": {
-            "hi": "Dono numbers ki 90 se tulna karo. Patla angle 90 se kam wala hota hai.",
-            "en": "Compare both numbers with 90. A narrow angle is the one below 90."
+            "hi": "Baseline kisi bhi arm par ho, angle ka vertex wahi rehta hai. Protractor sirf us point ke chaaron taraf ghoomta hai.",
+            "en": "Whichever arm the baseline is on, the angle's vertex stays the same. The protractor only turns about that point."
           },
           "answerBoard": {
             "template": "angle@1",
             "params": {
               "angles": [
                 {
-                  "deg": 70,
-                  "name": "angle JKL"
+                  "deg": 65,
+                  "name": "angle BCD"
                 }
               ],
-              "vertex": "K",
-              "arm": "KL",
-              "mark": {
-                "index": 0,
-                "show": "deg"
-              }
+              "vertex": "C",
+              "arm": "CD"
             }
           },
           "why": {
-            "hi": "angle JKL patla hai, toh chhota number 70° hi uska naap hai",
-            "en": "angle JKL is narrow, so the smaller number, 70°, is its measure"
+            "hi": "angle BCD mein baseline kisi bhi arm par ho, centre mark vertex C par hi rehta hai",
+            "en": "in angle BCD, whichever arm the baseline is on, the centre mark stays on vertex C"
           },
           "reask": {
-            "hi": "70° aur 110° mein se patle angle JKL ka naap kaunsa hai?",
-            "en": "Of 70° and 110°, which is the measure of the narrow angle JKL?"
+            "hi": "Baseline CD se hata kar CB par rakhi: kya centre mark C par hi tika rahega?",
+            "en": "The baseline moved from CD to CB: does the centre mark stay resting on C?"
           },
           "hindi": {
-            "hi": "Yeh angle sankra hai, 90 se kam khula; toh 70 aur 110 mein se JKL ke ansh kitne hain?",
-            "en": "This angle is tight, open less than 90; so of 70 and 110, how many degrees is JKL?"
+            "hi": "Chaande ki seedhi patti ab doosri bhuja CB par hai; kya beech wala mark ab bhi C akshar par hi rahega, haan ya nahi?",
+            "en": "The protractor's straight edge is now on the other arm CB; will its middle mark still stay on the letter C, yes or no?"
           },
           "whyAlt": {
-            "hi": "110 toh 90 se bada hai, woh kisi chaude angle ka naap hota; JKL patla hai.",
-            "en": "110 is bigger than 90, it would measure a wide angle; JKL is narrow."
+            "hi": "Ghumane se protractor ka centre mark apni jagah par ghoomta hai; vertex C wahi rehta hai, sirf baseline doosri arm par aati hai.",
+            "en": "Turning the protractor spins it about its centre mark; vertex C stays, only the baseline moves to the other arm."
+          },
+          "answerViewCaption": {
+            "hi": "Is picture mein kona vertex C par hi hai; dono arms wahin se nikalti hain.",
+            "en": "In this picture the corner sits on vertex C; both arms leave from there."
           }
         },
         "answer": {
-          "hi": "angle JKL 70° ka hai",
-          "en": "angle JKL is 70°"
+          "hi": "centre mark vertex C par, aur baseline ek arm par, jaise CD par",
+          "en": "the centre mark on vertex C, and the baseline along an arm, such as CD"
         },
         "why": {
-          "hi": "ginti KL ke 0 se hui, aur patla angle 90° se kam hota hai",
-          "en": "the count started at KL's 0, and a narrow angle is less than 90°"
+          "hi": "dono arms vertex C se nikalti hain, aur ginti ek arm se shuru hoti hai",
+          "en": "both arms leave vertex C, and the count starts from one arm"
         },
         "board": {
           "template": "angle@1",
           "params": {
             "angles": [
               {
-                "deg": 70,
-                "name": "angle JKL"
+                "deg": 65,
+                "name": "angle BCD"
               }
             ],
-            "vertex": "K",
-            "arm": "KL"
+            "vertex": "C",
+            "arm": "CD"
           }
         },
         "problemAlt": {
-          "hi": "Socho kaagaz par angle JKL bana hai, KL seedha daayein. Protractor rakhne par arm KJ ke paas do number padhe ja sakte hain, 70 aur 110; inmein se angle ka sahi naap chunna hai.",
-          "en": "Picture angle JKL on paper, with KL straight to the right. With the protractor laid on it, two numbers can be read next to arm KJ, 70 and 110; the right measure has to be picked from them."
+          "hi": "Socho tumhare saamne angle BCD bana hai, arm CD daayein. Protractor ko us par aise rakhna hai ki reading sahi aaye: ek cheez vertex par aur ek cheez arm par.",
+          "en": "Picture angle BCD in front of you, with arm CD to the right. The protractor has to sit on it so that the reading comes out right: one thing on the vertex and one along an arm."
         },
         "viewCaption": {
-          "hi": "Is picture mein angle JKL ke vertex par halka seedha kona rakha hai, ek kinaara arm KL par.",
-          "en": "In this picture a light square corner is laid at the vertex of angle JKL, one edge along arm KL."
+          "hi": "Is picture mein angle BCD ke vertex C par halka seedha kona rakha hai, ek kinaara arm CD par.",
+          "en": "In this picture a light square corner is laid at vertex C of angle BCD, one edge along arm CD."
         }
       },
       "checks": [
@@ -879,7 +906,11 @@
             "galat aayegi",
             "nahi milenge",
             "nahi, centre M par hona chahiye",
-            "no, the centre must be on M"
+            "no, the centre must be on M",
+            "M",
+            "M par",
+            "nahi, M par",
+            "centre M par"
           ],
           "targets": "c6-maths-ch02-t03-m-centre-on-arm",
           "wrongIfMis": [
@@ -899,8 +930,8 @@
             }
           },
           "simpler": {
-            "hi": "Pehle angle LMN ka vertex dhoondho: naam ka beech wala letter. Phir socho, L wahi point hai ya koi aur.",
-            "en": "First find the vertex of angle LMN: the middle letter of the name. Then think whether L is that point or another one."
+            "hi": "Centre mark sirf vertex par sahi baithta hai, aur angle LMN ka vertex naam ka beech wala letter hai.",
+            "en": "The centre mark sits right only on the vertex, and the vertex of angle LMN is the middle letter of its name."
           },
           "answerBoard": {
             "template": "angle@1",
@@ -958,7 +989,15 @@
             "haan, 40° hi",
             "abhi bhi 40°",
             "yes, still 40°",
-            "haan, wahi"
+            "haan, wahi",
+            "haan, rehta hai",
+            "rehta hai",
+            "40 hi",
+            "haan, 40 hi",
+            "haan 40 degree hi",
+            "wahi rehta hai",
+            "haan rehta hai",
+            "40 degree hi"
           ],
           "targets": "c6-maths-ch02-t03-m-tool-size",
           "wrongIfMis": [
@@ -979,8 +1018,8 @@
             }
           },
           "simpler": {
-            "hi": "Degree sirf arms ke beech ka khulapan naapti hai. Socho, arms lambi karte waqt khulapan ko kisi ne chheda ya nahi.",
-            "en": "A degree measures only the opening between the arms. Think whether anyone touched the opening while the arms were made longer."
+            "hi": "Degree sirf arms ke beech ka khulapan naapti hai, arms ki lambai nahi. Rohan ne sirf lambai badhaayi.",
+            "en": "A degree measures only the opening between the arms, not their length. Rohan only made them longer."
           },
           "answerBoard": {
             "template": "angle@1",
@@ -995,8 +1034,8 @@
             }
           },
           "reask": {
-            "hi": "Arms 4 cm se 10 cm hone par, kya 40° wala angle 40° hi rehta hai?",
-            "en": "When the arms go from 4 cm to 10 cm, does the 40° angle stay 40°?"
+            "hi": "Arms 4 cm se 10 cm hone par, kya angle ab bhi 40° ka hai?",
+            "en": "With the arms going from 4 cm to 10 cm, is the angle still 40°?"
           },
           "hindi": {
             "hi": "Bhujaon ko 4 se 10 cm tak khinch diya, unka khulapan nahi chheda; ab bhi 40 ansh hai, haan ya nahi?",
@@ -1135,16 +1174,16 @@
           "targets": "c6-maths-ch02-t03-m-centre-on-arm",
           "move": "centre mark slid along the arm from its end point back to the vertex: the scale is drawn round the centre mark → with the centre on an arm's end the other arm meets the scale tens of degrees off, or misses it; back on the vertex the reading settles; the vertex is the middle letter of the name",
           "say": {
-            "hi": "Protractor ke numbers centre mark ke chaaron taraf bane hain. Centre mark arm ke kisi point par ho, toh reading door ki aati hai, ya milti hi nahi.",
-            "en": "The protractor's numbers are drawn round the centre mark. If the centre mark is on some point of an arm, the reading comes out far off, or does not come at all."
+            "hi": "Protractor ke saare numbers centre mark ke chaaron taraf bane hain, isliye centre mark us point par chahiye jahan dono arms milti hain.",
+            "en": "All the protractor's numbers are drawn round the centre mark, so the centre mark belongs on the point where both arms meet."
           },
           "simpler": {
-            "hi": "Vertex woh point hai jahan dono arms milti hain, aur naam mein woh beech wala letter hai. Centre mark wahin baithta hai.",
-            "en": "The vertex is the point where both arms meet, and in the name it is the middle letter. The centre mark sits there."
+            "hi": "Board par dekho, dono arms jis point par judti hain: wahi vertex hai, aur centre mark wahin baithta hai.",
+            "en": "Look on the board at the point where both arms join: that is the vertex, and the centre mark sits there."
           },
           "sayAlt": {
-            "hi": "Pankhe ki pankhudiyan beech ki dhuri se ghoomti hain; dhuri khisak jaaye toh ghumaav ki ginti bigad jaati hai. Protractor ki dhuri uska centre mark hai.",
-            "en": "A fan's blades turn about the axle in the middle; if the axle slips, the count of the turning goes wrong. The protractor's axle is its centre mark."
+            "hi": "Pankhe ke blade beech ki dhuri se ghoomte hain; dhuri khisak jaaye toh ghumaav ki ginti bigad jaati hai. Protractor ki dhuri centre mark hai, aur woh angle ke vertex par rakhi jaati hai.",
+            "en": "A fan's blades turn about the axle in the middle; if the axle slips, the count of the turning goes wrong. The protractor's axle is its centre mark, and it goes on the angle's vertex."
           },
           "then": {
             "prompt": {
@@ -1222,8 +1261,8 @@
           "targets": "c6-maths-ch02-t03-m-tool-size",
           "move": "two protractors of different sizes over the same angle: predict both readings, then see them match; 1 degree is a part of a full turn, not a length on the tool",
           "say": {
-            "hi": "Degree ghumaav naapti hai. Chhota ho ya bada, har protractor aadhe chakkar ko 180 barabar degree mein baantta hai, toh reading size par nahi tikti.",
-            "en": "A degree measures turning. Small or big, every protractor splits a half turn into 180 equal degrees, so the reading does not depend on size."
+            "hi": "Degree ghumaav naapti hai, arms ki lambai nahi. Arms lambi hon ya protractor bada, aadhe chakkar mein 180 degree hi hote hain.",
+            "en": "A degree measures turning, not the arms' length. Long arms or a big protractor, a half turn still holds just 180 degrees."
           },
           "simpler": {
             "hi": "Kaunsa angle bada hai, yeh sirf degree batati hai. Arms ki lambai ya protractor ka size usmein kuch nahi jodta.",
@@ -1235,23 +1274,28 @@
           },
           "then": {
             "prompt": {
-              "hi": "Angle P ki arms 8 cm, naap 35°. Angle Q ki arms 3 cm, naap 55°. Kaunsa angle bada hai, P ya Q?",
-              "en": "Angle P has 8 cm arms and measures 35°. Angle Q has 3 cm arms and measures 55°. Which angle is bigger, P or Q?"
+              "hi": "Angle P ki arms 8 cm, naap 20°. Angle Q ki arms 3 cm, naap 55°. Kaunsa angle bada hai, P ya Q?",
+              "en": "Angle P has 8 cm arms and measures 20°. Angle Q has 3 cm arms and measures 55°. Which angle is bigger, P or Q?"
             },
             "key": "Q",
             "why": {
-              "hi": "angle Q 55° ghooma, angle P 35°; arms 8 cm hon ya 3 cm, lambai khulapan nahi badalti",
-              "en": "angle Q turned 55°, angle P 35°; 8 cm arms or 3 cm, length does not change the opening"
+              "hi": "angle Q 55° ghooma, angle P 20°; arms 8 cm hon ya 3 cm, lambai khulapan nahi badalti",
+              "en": "angle Q turned 55°, angle P 20°; 8 cm arms or 3 cm, length does not change the opening"
             },
             "accept": [
               "angle Q",
               "Q bada hai",
               "Q wala",
               "3 cm wala",
-              "the 3 cm one"
+              "the 3 cm one",
+              "55 wala"
             ],
             "targets": "c6-maths-ch02-t03-m-tool-size",
-            "wrongIfMis": "P",
+            "wrongIfMis": [
+              "P",
+              "20",
+              "20 wala"
+            ],
             "board": {
               "template": "compare@1",
               "params": {
@@ -1259,7 +1303,7 @@
                   "title": "angle P",
                   "items": [
                     "arms 8 cm",
-                    "35°"
+                    "20°"
                   ]
                 },
                 "right": {
@@ -1293,8 +1337,8 @@
               "en": "These are two other angles, both 60°: one with short arms, one with long, and the same opening."
             },
             "simpler": {
-              "hi": "Lambi arms se angle bada nahi hota. Sirf degree dekho, aur 35 aur 55 ki tulna karo.",
-              "en": "Long arms do not make an angle bigger. Look only at the degrees, and compare 35 and 55."
+              "hi": "Lambi arms se angle bada nahi hota. Sirf degree dekho, aur 20 aur 55 ki tulna karo.",
+              "en": "Long arms do not make an angle bigger. Look only at the degrees, and compare 20 and 55."
             },
             "answerBoard": {
               "template": "compare@1",
@@ -1303,7 +1347,7 @@
                   "title": "angle P",
                   "items": [
                     "arms 8 cm",
-                    "35°"
+                    "20°"
                   ]
                 },
                 "right": {
@@ -1316,16 +1360,16 @@
               }
             },
             "reask": {
-              "hi": "8 cm arms wala 35° ka P, aur 3 cm arms wala 55° ka Q: bada kaunsa?",
-              "en": "P of 35° with 8 cm arms, and Q of 55° with 3 cm arms: which is bigger?"
+              "hi": "8 cm arms wala 20° ka P, aur 3 cm arms wala 55° ka Q: bada kaunsa?",
+              "en": "P of 20° with 8 cm arms, and Q of 55° with 3 cm arms: which is bigger?"
             },
             "hindi": {
-              "hi": "Ek ki bhujayein 8 cm lambi aur khulapan 35 ansh, doosre ki 3 cm aur khulapan 55 ansh; zyada khula hua kaun hai, P ya Q?",
-              "en": "One has 8 cm arms and opens 35 degrees, the other 3 cm arms and opens 55 degrees; which is open wider, P or Q?"
+              "hi": "Ek ki bhujayein 8 cm lambi aur khulapan 20 ansh, doosre ki 3 cm aur khulapan 55 ansh; zyada khula hua kaun hai, P ya Q?",
+              "en": "One has 8 cm arms and opens 20 degrees, the other 3 cm arms and opens 55 degrees; which is open wider, P or Q?"
             },
             "whyShort": {
-              "hi": "55° ka ghumaav 35° se zyada",
-              "en": "a 55° turn is more than 35°"
+              "hi": "55° ka ghumaav 20° se zyada",
+              "en": "a 55° turn is more than 20°"
             },
             "whyAlt": {
               "hi": "Lambi arms sirf door tak jaati hain; kitna ghoome, yeh degree batati hai, aur Q ki degree zyada hai.",
@@ -1345,8 +1389,8 @@
             "en": "The protractor's numbers are round one small point; that point belongs on the vertex. With the edge on the vertex, the other arm falls on a wrong number."
           },
           "simpler": {
-            "hi": "Kinaare ka koi bhi point vertex ko chhoo sakta hai, par numbers sirf ek point ke chaaron taraf hain: centre mark.",
-            "en": "Any point of the edge can touch the vertex, but the numbers are drawn round only one point: the centre mark."
+            "hi": "Kinaare ka koi bhi point vertex ko chhoo sakta hai, par numbers sirf ek point ke chaaron taraf bane hain.",
+            "en": "Any point of the edge can touch the vertex, but the numbers are drawn round only one point."
           },
           "sayAlt": {
             "hi": "Compass ki nok jahan tiki ho, wahi gole ka centre hota hai; nok khiske toh gola bhi khisak jaata hai. Protractor ki reading bhi aise hi khisakti hai.",
@@ -1354,19 +1398,23 @@
           },
           "then": {
             "prompt": {
-              "hi": "Angle FGH 45° ka hai. Neel ne G par centre mark ki jagah protractor ka kinaara rakha. Kya use 45° hi milega?",
-              "en": "Angle FGH is 45°. Neel put the protractor's edge on G instead of the centre mark. Will he still get 45°?"
+              "hi": "Angle FGH 45° ka hai. Neel ke protractor ka neeche wala kinaara G ko chhoo raha tha. Kya use 45° hi milega?",
+              "en": "Angle FGH is 45°. The bottom edge of Neel's protractor was touching G. Will he still get 45°?"
             },
             "key": "nahi",
             "why": {
-              "hi": "angle FGH mein centre mark G par nahi tha, toh doosri arm khisak kar padi aur reading 45° se hat gayi",
-              "en": "in angle FGH the centre mark was off G, so the other arm fell shifted and the reading moved off 45°"
+              "hi": "angle FGH mein numbers ka beech wala point G par nahi tha, toh reading 45° se hat gayi",
+              "en": "in angle FGH the numbers' middle point was not on G, so the reading moved off 45°"
             },
             "accept": [
               "no",
               "nahi milega",
               "galat milega",
-              "nahi, thoda alag"
+              "nahi, thoda alag",
+              "alag aayega",
+              "nahi, alag",
+              "alag milega",
+              "galat aayega"
             ],
             "targets": "c6-maths-ch02-t03-m-vertex-off",
             "wrongIfMis": [
@@ -1386,8 +1434,8 @@
               }
             },
             "simpler": {
-              "hi": "Reading tabhi theek aati hai jab numbers ka beech wala point vertex par ho. Socho, Neel ne vertex par kya rakha tha.",
-              "en": "The reading comes right only when the numbers' middle point is on the vertex. Think what Neel put on the vertex."
+              "hi": "Reading tabhi theek aati hai jab numbers ka beech wala point vertex par ho; kinaare ka koi aur point us jagah nahi le sakta.",
+              "en": "The reading comes right only when the numbers' middle point is on the vertex; no other point of the edge can take its place."
             },
             "answerBoard": {
               "template": "angle@1",
@@ -1401,38 +1449,38 @@
               }
             },
             "reask": {
-              "hi": "Kinaara G par aur centre mark hata hua: kya reading phir bhi 45° aayegi?",
-              "en": "Edge on G and the centre mark off it: will the reading still be 45°?"
+              "hi": "Kinaara G ko chhoo raha ho, toh kya reading phir bhi 45° aayegi?",
+              "en": "With the edge touching G, will the reading still be 45°?"
             },
             "hindi": {
-              "hi": "Neel ke chaande ka kinaara G ko chhoo raha hai par beech wala mark G se hata hai; kya FGH ke 45 ansh hi padhe jaayenge, haan ya nahi?",
-              "en": "The edge of Neel's protractor touches G but its middle mark is off G; will FGH still be read as 45 degrees, yes or no?"
+              "hi": "Neel ke chaande ka neeche ka kinaara G se laga hai; kya FGH ke 45 ansh hi padhe jaayenge, haan ya nahi?",
+              "en": "The bottom edge of Neel's protractor is against G; will FGH still read 45 degrees, yes or no?"
             },
             "whyShort": {
-              "hi": "centre mark G se hata tha",
-              "en": "the centre mark was off G"
+              "hi": "beech wala point G se hata tha",
+              "en": "the middle point was off G"
             },
             "whyAlt": {
-              "hi": "Scale ka har number centre mark se naapa gaya hai; centre hila toh har reading hil jaati hai.",
-              "en": "Every number on the scale is set from the centre mark; move the centre and every reading moves."
+              "hi": "Scale ka har number us beech wale point se gina gaya hai; woh hila toh har reading hil jaati hai.",
+              "en": "Every number on the scale is counted from that middle point; move it and every reading moves."
             },
             "viewCaption": {
               "hi": "Is picture mein angle FGH ke vertex par halka seedha kona rakha hai, ek kinaara pehli arm par.",
               "en": "In this picture a light square corner is laid at the vertex of angle FGH, one edge along the first arm."
             },
             "answerViewCaption": {
-              "hi": "Is picture mein kona theek vertex par hai; protractor ka centre mark bhi aise hi theek vertex par chahiye.",
-              "en": "In this picture the corner is exactly on the vertex; the protractor's centre mark must be exactly there too."
+              "hi": "Is picture mein kona theek vertex par baitha hai, khiska hua nahi.",
+              "en": "In this picture the corner sits exactly on the vertex, not slipped."
             }
           }
         }
       ],
       "bridgeToNext": {
-        "hi": "Agle hisse mein dekhenge ki protractor ke do scale mein se kaunsa padhna hai.",
-        "en": "In the next part we see which of the protractor's two scales to read.",
+        "hi": "Agle hisse mein protractor ke numbers padhna seekhenge.",
+        "en": "In the next part we learn to read the protractor's numbers.",
         "simpler": {
-          "hi": "Protractor tab sahi baithta hai jab centre mark vertex par aur baseline ek arm par ho. Aage uske numbers padhna seekhenge.",
-          "en": "A protractor sits right when the centre mark is on the vertex and the baseline on one arm. Next we learn to read its numbers."
+          "hi": "Protractor tab sahi baithta hai jab centre mark vertex par aur baseline ek arm par ho. Aage uske do scale ke number dekhenge.",
+          "en": "A protractor sits right when its centre mark is on the vertex and its baseline on an arm. Next we look at the numbers of its two scales."
         }
       },
       "covered": {
@@ -1596,18 +1644,18 @@
             }
           },
           "point": {
-            "hi": "Protractor par numbers ke do scale hote hain: ek daayein 0 se shuru, ek baayein 0 se. Arm OB daayein hai, toh daayein 0 wala scale padho.",
-            "en": "A protractor has two scales of numbers: one starts at the right-hand 0, one at the left-hand 0. Arm OB is on the right, so read the scale from the right-hand 0."
+            "hi": "Protractor par do scale hote hain, ek daayein 0 se, ek baayein 0 se; arm ke paas do number aate hain. Patle angle ka naap 90° se kam wala hai.",
+            "en": "A protractor has two scales, one from the right-hand 0, one from the left-hand 0; two numbers come at an arm. A narrow angle's measure is the one under 90°."
           },
           "ask": {
             "prompt": {
-              "hi": "Arm OA ke paas dono scale 50 aur 130 dikhate hain. Yeh patla angle AOB kitne degree ka hai?",
-              "en": "Next to arm OA the two scales show 50 and 130. How many degrees is this narrow angle AOB?"
+              "hi": "Protractor rakho, toh arm OA ke paas 50 aur 130 aate hain. Board ke angle ko dekh kar batao: angle AOB kitne degree ka hai?",
+              "en": "Lay a protractor, and 50 and 130 come at arm OA. Look at the board's angle and say: how many degrees is angle AOB?"
             },
             "key": "50°",
             "why": {
-              "hi": "patla angle AOB 90° se kam hai, toh daayein 0 wale scale ka 50",
-              "en": "the narrow angle AOB is less than 90°, so it is the right-hand scale's 50"
+              "hi": "board par angle AOB right angle se patla hai, toh 90° se kam wala 50",
+              "en": "on the board angle AOB is narrower than a right angle, so it is 50, the one under 90°"
             },
             "accept": [
               "50",
@@ -1635,29 +1683,29 @@
               }
             },
             "reask": {
-              "hi": "50 aur 130 mein se patle angle AOB ka naap kaunsa hai?",
-              "en": "Of 50 and 130, which is the measure of the narrow angle AOB?"
+              "hi": "Protractor rakhne par 50 aur 130 aate hain: board wala angle AOB kitne degree ka hai?",
+              "en": "Laying the protractor gives 50 and 130: how many degrees is the board's angle AOB?"
             },
             "hindi": {
-              "hi": "Bhuja OA par ek ginti 50 aur doosri 130 padhti hai; yeh sankra angle AOB kitne ansh ka hai, 50 ya 130?",
-              "en": "On arm OA one count reads 50 and the other 130; how many degrees is this tight angle AOB, 50 or 130?"
+              "hi": "Is angle par chaanda rakhoge toh bhuja OA par ek ginti 50 aur doosri 130 aayegi; board par dikh raha AOB kitne ansh ka hai, 50 ya 130?",
+              "en": "Lay the protractor on this angle and one count at arm OA will be 50, the other 130; how many degrees is the AOB shown on the board, 50 or 130?"
             },
             "whyShort": {
-              "hi": "patla angle, toh 90° se kam",
-              "en": "a narrow angle, so under 90°"
+              "hi": "board ka angle patla, toh 90° se kam",
+              "en": "the board's angle is narrow, so under 90°"
             },
             "whyAlt": {
-              "hi": "Daayein 0 se ginti 10, 20, 30 karke badhti hai, aur patli arm OA wahan jaldi aa jaati hai; 130 ulti taraf ki ginti hai.",
-              "en": "From the right-hand 0 the count goes 10, 20, 30, and the narrow arm OA comes early; 130 is the count from the other side."
+              "hi": "130 kisi chaude angle ka naap hota; board ka AOB right angle se patla hai.",
+              "en": "130 would measure a wide angle; the board's AOB is narrower than a right angle."
             }
           },
           "simpler": {
-            "hi": "Board ka angle right angle se patla hai. Dono numbers mein se woh lo jo right angle se chhota naap ho.",
-            "en": "The board's angle is narrower than a right angle. Of the two numbers, take the one that measures less than a right angle."
+            "hi": "Board par angle AOB ko right angle se milao. Patla angle ho toh naap chhota number hota hai.",
+            "en": "Set the board's angle AOB against a right angle. If it is narrow, the measure is the smaller number."
           },
           "pointAlt": {
-            "hi": "Ek seedhi sadak par do log ulti dishaon se kilometre ginte hain: ek hi jagah ek ke liye kam aur doosre ke liye zyada hai. Ginti us sire se lo jahan tumhari baseline wali arm hai.",
-            "en": "Two people count kilometres along a straight road from opposite ends: one spot is a small number for one and a big one for the other. Count from the end where your baseline arm is."
+            "hi": "Ek seedhi sadak ke do siron se do log kilometre ginte hain: ek hi jagah ek ke liye chhota number hai, doosre ke liye bada. Protractor par bhi arm ke paas do number aate hain, aur angle ki shakal batati hai kaunsa lena hai.",
+            "en": "Two people count kilometres from the two ends of a straight road: one spot is a small number for one, a big one for the other. On a protractor too two numbers come at an arm, and the angle's shape tells which to take."
           },
           "viewCaption": {
             "hi": "Is picture mein angle AOB ke vertex O par halka seedha kona rakha hai, ek kinaara arm OB par.",
@@ -1694,8 +1742,8 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Is chaude angle ki arm ke paas ek scale 60 dikhata hai. Angle kitne degree ka hai?",
-              "en": "Next to this wide angle's arm one scale shows 60. How many degrees is the angle?"
+              "hi": "Is chaude angle par protractor rakho, toh arm ke paas ek scale 60 dikhata hai. Angle kitne degree ka hai?",
+              "en": "Lay a protractor on this wide angle, and one scale shows 60 next to its arm. How many degrees is the angle?"
             },
             "key": "120°",
             "why": {
@@ -1725,12 +1773,12 @@
               }
             },
             "reask": {
-              "hi": "Ek scale 60 dikhaye, toh yeh chauda angle kitne degree ka hai?",
-              "en": "If one scale shows 60, how many degrees is this wide angle?"
+              "hi": "Protractor rakhne par ek scale 60 dikhaye, toh yeh chauda angle kitne degree ka hai?",
+              "en": "If one scale shows 60 when the protractor is laid, how many degrees is this wide angle?"
             },
             "hindi": {
-              "hi": "Is khule hue angle ki bhuja par ek ginti 60 aati hai, par yeh angle kitaab ke kone se bhi zyada khula hai; toh iske ansh kitne hain?",
-              "en": "On this open angle's arm one count reads 60, but the angle is open wider than even a book's corner; so how many degrees is it?"
+              "hi": "Is khule angle par chaanda rakhoge toh bhuja ke paas ek ginti 60 aayegi, par yeh angle kitaab ke kone se bhi zyada khula hai; toh iske ansh kitne hain?",
+              "en": "Lay the protractor on this open angle and one count at the arm will be 60, but the angle is open wider than even a book's corner; so how many degrees is it?"
             },
             "whyShort": {
               "hi": "180 − 60, aur chauda angle 90° se bada",
@@ -1757,171 +1805,131 @@
       ],
       "workedExample": {
         "problem": {
-          "hi": "Ghadi ka poora chakkar 360° hai. 2 baje ghante wali sui 2 par, minute wali 12 par hai. Suiyon ke beech kitne degree?",
-          "en": "A clock's full turn is 360°. At 2 o'clock the hour hand is on 2, the minute hand on 12. How many degrees between the hands?"
+          "hi": "Angle JKL naapna hai; board par arm KL daayein hai. Protractor rakho, toh arm KJ ke paas daayein 0 wala scale 70, baayein 0 wala 110 dikhata hai.",
+          "en": "Angle JKL is to be measured; arm KL is on the right on the board. With a protractor, at arm KJ the right-0 scale shows 70, the left-0 one 110."
         },
         "simpler": {
-          "hi": "Ghadi ke 12 ghante barabar faasle par hain. Pehle ek ghante ka ghumaav nikaalo, phir 12 se 2 tak ka.",
-          "en": "A clock's 12 hours are equally spaced. First find one hour's turn, then the turn from 12 to 2."
+          "hi": "Pehle protractor sahi jagah rakho, phir dekho ginti kis 0 se hogi. Usi scale ka number angle ka naap hai.",
+          "en": "First put the protractor in place, then see which 0 the count starts from. That scale's number is the angle's measure."
         },
         "givens": [
           {
-            "hi": "poora chakkar 360°; ghante wali sui 2 par, minute wali 12 par",
-            "en": "a full turn is 360°; hour hand on 2, minute hand on 12"
+            "hi": "arm KL daayein; arm KJ ke paas daayein 0 wala scale 70, baayein 0 wala 110",
+            "en": "arm KL to the right; at arm KJ the right-hand-0 scale reads 70, the left-hand-0 one 110"
           }
         ],
         "find": {
-          "hi": "2 baje suiyon ke beech ka angle kitne degree ka hai",
-          "en": "how many degrees the angle between the hands is at 2 o'clock"
+          "hi": "angle JKL kitne degree ka hai",
+          "en": "how many degrees angle JKL is"
         },
         "steps": [
           {
             "do": {
-              "hi": "Chakkar ko baanto",
-              "en": "Split the turn"
+              "hi": "Centre mark ko rakho",
+              "en": "Place the centre mark"
             },
-            "result": "12 barabar hisse",
+            "result": "K par",
             "why": {
-              "hi": "12 ghante hain",
-              "en": "there are 12 hours"
+              "hi": "K vertex hai",
+              "en": "K is the vertex"
             },
             "simpler": {
-              "hi": "Sui 12 ghante mein ek poora chakkar lagaati hai, aur har ghanta barabar hota hai.",
-              "en": "The hand goes one full turn in 12 hours, and every hour is equal."
+              "hi": "Naam JKL mein beech wala letter K hai, wahi vertex hai. Centre mark wahin, aur baseline arm KL par.",
+              "en": "In the name JKL the middle letter is K, and that is the vertex. The centre mark goes there, and the baseline along arm KL."
             },
             "told": {
-              "hi": "Poora chakkar 360° ka, aur ghadi par 12 barabar ghante.",
-              "en": "A full turn is 360°, and the clock has 12 equal hours."
+              "hi": "Centre mark vertex K par, aur baseline arm KL par.",
+              "en": "Centre mark on vertex K, and the baseline on arm KL."
             }
           },
           {
             "do": {
-              "hi": "Ek ghante ka ghumaav nikaalo",
-              "en": "Find one hour's turn"
+              "hi": "Ginti ka 0 chuno",
+              "en": "Choose the counting 0"
             },
-            "result": "30°",
+            "result": "daayein wala",
             "why": {
-              "hi": "360 ko 12 se baanto",
-              "en": "divide 360 by 12"
+              "hi": "KL daayein hai",
+              "en": "KL is on the right"
             },
             "simpler": {
-              "hi": "Socho, 360 ke 12 barabar hisse karne par ek hissa kitna banta hai.",
-              "en": "Think how big one part is when 360 is split into 12 equal parts."
+              "hi": "Baseline wali arm KL board par jis taraf padi hai, usi taraf ka 0 ginti ka shuru hai.",
+              "en": "The 0 on the side where the baseline arm KL lies on the board is where the count starts."
             },
             "told": {
-              "hi": "Ek ghante ka ghumaav 360 ko 12 se baant kar 30° hai.",
-              "en": "One hour's turn is 360 divided by 12, 30°."
-            },
-            "resultBoard": {
-              "template": "compare@1",
-              "params": {
-                "left": {
-                  "title": "poora chakkar",
-                  "items": [
-                    "360°",
-                    "12 ghante"
-                  ]
-                },
-                "right": {
-                  "title": "ek ghanta",
-                  "items": [
-                    "30°"
-                  ]
-                }
-              }
+              "hi": "Board par KL daayein hai, toh ginti daayein wale scale se.",
+              "en": "On the board KL is on the right, so the count is on the right-hand scale."
             },
             "ask": {
               "prompt": {
-                "hi": "Toh 12 se 1 tak, ek ghante ka ghumaav kitne degree ka hai?",
-                "en": "So from 12 to 1, how many degrees is one hour's turn?"
+                "hi": "Ginti baseline wali arm ke 0 se hoti hai. Board par dekho: kaunsa 0?",
+                "en": "The count starts at the baseline arm's 0. Look at the board: which 0?"
               },
               "reask": {
-                "hi": "360° ko 12 barabar ghanton mein baanto, toh ek ghanta kitne degree?",
-                "en": "Split 360° into 12 equal hours: how many degrees is one hour?"
+                "hi": "Board par arm KL jis taraf padi hai, ginti us taraf ke 0 se: woh daayein wala hai ya baayein wala?",
+                "en": "The count starts at the 0 on the side where arm KL lies on the board: is that the right-hand one or the left-hand one?"
               },
               "hindi": {
-                "hi": "Ghadi ke gol mein barabar ghante bante hain; 12 se 1 tak ki doori kitne ansh hai?",
-                "en": "The clock face holds equal hours; how many degrees is the distance from 12 to 1?"
+                "hi": "Board par KL wali bhuja jis taraf leti hai, ginti usi taraf ke 0 se hogi; toh kaunsa 0 loge?",
+                "en": "On the board, the count starts at the 0 on the side the arm KL lies; so which 0 will you take?"
               },
-              "key": "30°",
+              "key": "daayein wala",
               "accept": [
-                "30",
-                "30 degree",
-                "30 degrees",
-                "tees"
+                "daayein",
+                "daayein wale",
+                "daayein wala 0",
+                "daayein wale 0 se",
+                "daayein se",
+                "daayein 0",
+                "right",
+                "the right one",
+                "the right-hand 0"
               ],
               "right": {
-                "hi": "Haan, 30°: 360 ke 12 barabar hisson mein se ek.",
-                "en": "Yes, 30°: one of 360's 12 equal parts."
+                "hi": "Haan, daayein wala: board par KL daayein padi hai.",
+                "en": "Yes, the right-hand one: on the board KL lies to the right."
               },
               "whyAlt": {
-                "hi": "Ek quarter turn, 90°, mein 12 se 3 tak teen ghante hain; toh har ghanta 90 ka tihaai, 30°.",
-                "en": "A quarter turn, 90°, holds three hours, 12 to 3; so each hour is a third of 90, 30°."
-              },
-              "pictureBoard": {
-                "template": "fraction-parts@1",
-                "params": {
-                  "parts": 4,
-                  "shade": 1,
-                  "whole": "circle"
-                }
-              },
-              "pictureCaption": {
-                "hi": "Yeh ek doosra baantna hai: poora chakkar 4 barabar hisson mein, aur har hissa ek quarter turn.",
-                "en": "This is another split: a full turn in 4 equal parts, each part one quarter turn."
+                "hi": "Ghumaav baseline wali arm se shuru hota hai, aur board par KL daayein padi hai.",
+                "en": "The turn starts from the baseline arm, and on the board KL lies to the right."
               }
             }
           }
         ],
         "yourStep": {
           "prompt": {
-            "hi": "12 se 2 tak do ghante hain. Toh 2 baje suiyon ke beech kitne degree hain?",
-            "en": "From 12 to 2 is two hours. So how many degrees are there between the hands at 2 o'clock?"
+            "hi": "Toh daayein 0 wale scale se angle JKL kitne degree ka hai?",
+            "en": "So on the right-hand-0 scale, how many degrees is angle JKL?"
           },
-          "key": "60°",
+          "key": "70°",
           "accept": [
-            "60",
-            "60 degree",
-            "60 degrees",
-            "saath"
+            "70",
+            "70 degree",
+            "70 degrees",
+            "sattar",
+            "70°"
           ],
-          "wrongAnswers": [
-            {
-              "answer": "30°",
-              "accept": [
-                "30",
-                "30 degree"
-              ],
-              "why": {
-                "hi": "30° sirf 12 se 1 tak ka ghumaav hai; sui 2 tak ek ghanta aur aage gayi.",
-                "en": "30° is the turn from 12 to 1 alone; the hand went one hour further, to 2."
-              }
-            }
+          "targets": "c6-maths-ch02-t03-m-wrong-scale",
+          "wrongIfMis": [
+            "110°",
+            "110",
+            "110 degree"
           ],
           "simpler": {
-            "hi": "Ek ghante ka ghumaav abhi nikala. 12 se 2 tak aise kitne ghumaav hain, yeh socho.",
-            "en": "You just found one hour's turn. Think how many such turns there are from 12 to 2."
-          },
-          "board": {
-            "template": "angle@1",
-            "params": {
-              "angles": [
-                {
-                  "deg": 60,
-                  "name": "12 se 2"
-                }
-              ]
-            }
+            "hi": "Problem mein do number the, har scale ka ek. Jo number daayein 0 wale scale ka hai, wahi lo.",
+            "en": "The problem had two numbers, one for each scale. Take the one that belongs to the right-hand-0 scale."
           },
           "answerBoard": {
             "template": "angle@1",
             "params": {
               "angles": [
                 {
-                  "deg": 60,
-                  "name": "12 se 2"
+                  "deg": 70,
+                  "name": "angle JKL"
                 }
               ],
+              "vertex": "K",
+              "arm": "KL",
               "mark": {
                 "index": 0,
                 "show": "deg"
@@ -1929,58 +1937,50 @@
             }
           },
           "why": {
-            "hi": "12 se 2 tak do ghanton ka ghumaav: 2 baje ka angle 60° hai",
-            "en": "two hours' turning from 12 to 2: the angle at 2 o'clock is 60°"
+            "hi": "ginti KL wale daayein scale se hui, aur angle JKL 70° hai",
+            "en": "the count was on KL's right-hand scale, and angle JKL is 70°"
           },
           "reask": {
-            "hi": "Do ghante ka ghumaav: 2 baje suiyon ke beech ka angle kitne degree?",
-            "en": "Two hours of turning: how many degrees is the angle between the hands at 2 o'clock?"
+            "hi": "Daayein 0 wala scale 70 aur baayein 0 wala 110: angle JKL kitne degree?",
+            "en": "Right-hand-0 scale 70 and left-hand-0 scale 110: how many degrees is angle JKL?"
           },
           "hindi": {
-            "hi": "12 se 2 tak ghadi par do ghante ka faasla hai; 2 baje dono suiyon ke beech kitne ansh khule hain?",
-            "en": "From 12 to 2 is two hours apart on the clock; how many degrees open are the two hands at 2 o'clock?"
+            "hi": "Daayein 0 wali ginti ke hisaab se JKL kitne ansh khula hai?",
+            "en": "Going by the count from the right-hand 0, how many degrees open is JKL?"
           },
           "whyAlt": {
-            "hi": "Sui 12 se 1 tak ek ghanta ghoomi, phir 1 se 2 tak ek aur; do barabar ghumaav milkar 2 baje ka angle hai.",
-            "en": "The hand turned one hour from 12 to 1, then one more from 1 to 2; two equal turns together make the angle at 2 o'clock."
-          },
-          "viewCaption": {
-            "hi": "Is picture mein 12 se 2 wale angle par halka seedha kona rakha hai, ek kinaara pehli arm par.",
-            "en": "In this picture a light square corner is laid on the 12-to-2 angle, one edge along the first arm."
+            "hi": "110 baayein se gina hua hai, jo KL ki ulti taraf hai; aur board ka angle patla bhi hai, toh 70 hi theek baithta hai.",
+            "en": "110 is counted from the left, the side away from KL; and the board's angle is narrow too, so 70 is what fits."
           }
         },
         "answer": {
-          "hi": "2 baje suiyon ke beech 60° ka angle hai",
-          "en": "at 2 o'clock the angle between the hands is 60°"
+          "hi": "angle JKL 70° ka hai",
+          "en": "angle JKL is 70°"
         },
         "why": {
-          "hi": "har ghanta 30° ka hai, aur 12 se 2 tak do ghante",
-          "en": "each hour is 30°, and from 12 to 2 is two hours"
+          "hi": "ginti KL wale daayein 0 se hui, aur woh scale 70 dikhata hai",
+          "en": "the count started at KL's right-hand 0, and that scale shows 70"
         },
         "board": {
-          "template": "compare@1",
+          "template": "angle@1",
           "params": {
-            "left": {
-              "title": "poora chakkar",
-              "items": [
-                "360°"
-              ]
-            },
-            "right": {
-              "title": "ghadi ke ghante",
-              "items": [
-                "12"
-              ]
-            }
+            "angles": [
+              {
+                "deg": 70,
+                "name": "angle JKL"
+              }
+            ],
+            "vertex": "K",
+            "arm": "KL"
           }
         },
         "problemAlt": {
-          "hi": "Ghadi ka gol 360° ka hai, aur us par 12 ghante barabar faasle par hain. 2 baje minute wali sui 12 par aur ghante wali 2 par hai; dono ke beech ka khulapan degree mein nikaalna hai.",
-          "en": "A clock face is 360°, with 12 hours equally spaced round it. At 2 o'clock the minute hand is on 12 and the hour hand on 2; the opening between them is to be found in degrees."
+          "hi": "Socho angle JKL par protractor rakha hai, KL daayein. Arm KJ ke paas do number hain: daayein 0 se ginti 70, baayein 0 se 110; jo scale KL wali taraf se shuru hota hai, wahi angle ka naap deta hai.",
+          "en": "Picture a protractor laid on angle JKL, KL to the right. At arm KJ there are two numbers: counted from the right-hand 0 it is 70, from the left-hand 0 it is 110; the scale that starts on KL's side gives the angle's measure."
         },
         "viewCaption": {
-          "hi": "Board par poore chakkar ke 360° aur ghadi ke 12 ghante likhe hain.",
-          "en": "The board lists the full turn's 360° and the clock's 12 hours."
+          "hi": "Is picture mein angle JKL ke vertex K par halka seedha kona rakha hai, ek kinaara arm KL par.",
+          "en": "In this picture a light square corner is laid at vertex K of angle JKL, one edge along arm KL."
         }
       },
       "checks": [
@@ -2028,7 +2028,7 @@
             "template": "lines@1",
             "params": {
               "kind": "cross",
-              "deg": 40,
+              "deg": 30,
               "ends": [
                 "A",
                 "B",
@@ -2039,18 +2039,18 @@
               "angles": [
                 {
                   "at": 1,
-                  "value": 40
+                  "value": 30
                 },
                 {
                   "at": 2,
-                  "value": 140
+                  "value": 150
                 }
               ]
             }
           },
           "pictureCaption": {
-            "hi": "Is picture mein ek doosri crossing hai: ek seedhi line par 40° aur 140° ke do angle, jo milkar 180° hain.",
-            "en": "This picture is another crossing: two angles of 40° and 140° on one straight line, which add up to 180°."
+            "hi": "Is picture mein do seedhi lines ek doosre ko kaat-ti hain: ek line par 30° aur 150° ke do angle hain, jo milkar 180° hain.",
+            "en": "In this picture two straight lines cut each other: on one line are two angles of 30° and 150°, which add up to 180°."
           },
           "simpler": {
             "hi": "Ginti hamesha baseline wali arm ke 0 se hoti hai. Dekho 20 kis scale par hai, aur us scale ka 0 kis taraf hai.",
@@ -2101,8 +2101,8 @@
         {
           "id": "c2",
           "prompt": {
-            "hi": "Board wale angle ki arm ke paas dono scale 145 aur 35 dikhate hain. {friendM} kehta hai angle 145° hai, kyunki bada number hamesha sahi hota hai. Kya woh sahi hai?",
-            "en": "Next to the arm of the angle on the board the two scales show 145 and 35. {friendM} says the angle is 145°, because the bigger number is always right. Is he right?"
+            "hi": "Board wale angle par protractor rakho, toh arm ke paas dono scale 145 aur 35 dikhate hain. {friendM} kehta hai angle 145° hai, kyunki bada number hamesha sahi hota hai. Kya woh sahi hai?",
+            "en": "Lay a protractor on the board's angle, and next to its arm the two scales show 145 and 35. {friendM} says the angle is 145°, because the bigger number is always right. Is he right?"
           },
           "key": "nahi",
           "why": {
@@ -2115,10 +2115,20 @@
             "galat hai",
             "nahi, 35° hai",
             "no, it is 35°",
-            "no, he is wrong"
+            "no, he is wrong",
+            "35",
+            "35 degree",
+            "35°",
+            "nahi, 35",
+            "35 hai"
           ],
           "targets": "c6-maths-ch02-t03-m-wrong-scale",
-          "wrongIfMis": "haan",
+          "wrongIfMis": [
+            "haan",
+            "145",
+            "145°",
+            "haan, 145"
+          ],
           "board": {
             "template": "angle@1",
             "params": {
@@ -2146,12 +2156,12 @@
             }
           },
           "reask": {
-            "hi": "145 aur 35 mein se board wala angle {friendM} ke hisaab se 145° hai; kya {friendM} sahi hai?",
-            "en": "Of 145 and 35, {friendM} reckons the board's angle is 145°; is {friendM} right?"
+            "hi": "Protractor par 145 aur 35 aate hain, aur {friendM} board wale angle ko 145° kehta hai; kya {friendM} sahi hai?",
+            "en": "The protractor gives 145 and 35, and {friendM} calls the board's angle 145°; is {friendM} right?"
           },
           "hindi": {
-            "hi": "Board ke angle par ek ginti 145 aur doosri 35 hai; {friendM} bolta hai badi ginti hi naap hai. Uski baat sahi hai, haan ya nahi?",
-            "en": "On the board's angle one count is 145 and the other 35; {friendM} says the bigger count is the measure. Is his claim right, yes or no?"
+            "hi": "Board ke angle par chaanda rakhoge toh ek ginti 145 aur doosri 35 aayegi; {friendM} bolta hai badi ginti hi naap hai. Uski baat sahi hai, haan ya nahi?",
+            "en": "Lay the protractor on the board's angle and one count is 145, the other 35; {friendM} says the bigger count is the measure. Is his claim right, yes or no?"
           },
           "did": {
             "hi": "angle ki shakal dekh kar sahi number chuna",
@@ -2252,7 +2262,7 @@
               "template": "lines@1",
               "params": {
                 "kind": "cross",
-                "deg": 70,
+                "deg": 80,
                 "ends": [
                   "A",
                   "B",
@@ -2263,18 +2273,18 @@
                 "angles": [
                   {
                     "at": 1,
-                    "value": 70
+                    "value": 80
                   },
                   {
                     "at": 2,
-                    "value": 110
+                    "value": 100
                   }
                 ]
               }
             },
             "pictureCaption": {
-              "hi": "Is picture mein ek doosri crossing hai: seedhi line par 70° aur 110° ke do angle, jo milkar 180° hain.",
-              "en": "This picture is another crossing: two angles of 70° and 110° on a straight line, which add up to 180°."
+              "hi": "Is picture mein do seedhi lines ek doosre ko kaat-ti hain: ek line par 80° aur 100° ke do angle hain, jo milkar 180° hain.",
+              "en": "In this picture two straight lines cut each other: on one line are two angles of 80° and 100°, which add up to 180°."
             },
             "simpler": {
               "hi": "Baseline arm daayein hai, toh daayein 0 wale scale ki ginti chahiye. Ek jagah par dono scale ke numbers ka jod aadha chakkar hota hai.",
@@ -2364,8 +2374,8 @@
               "en": "arm BC"
             },
             {
-              "hi": "centre B par",
-              "en": "centre on B"
+              "hi": "centre mark B par",
+              "en": "centre mark on B"
             }
           ],
           "board": {
@@ -2382,8 +2392,8 @@
             }
           },
           "point": {
-            "hi": "Angle ABC banane ke liye pehle ruler se arm BC kheencho. Phir protractor ka centre B par, baseline BC par rakho, aur BC wali taraf ke 0 se gino.",
-            "en": "To draw angle ABC, first draw arm BC with a ruler. Then put the protractor's centre on B and its baseline on BC, and count from the 0 on BC's side."
+            "hi": "Angle ABC banane ke liye pehle ruler se arm BC kheencho. Phir centre mark B par, baseline BC par rakho, aur BC wali taraf ke 0 se gino.",
+            "en": "To draw angle ABC, first draw arm BC with a ruler. Then put the centre mark on B and the baseline on BC, and count from the 0 on BC's side."
           },
           "ask": {
             "prompt": {
@@ -2478,8 +2488,8 @@
             }
           },
           "point": {
-            "hi": "Teen letters ke naam mein beech wala letter vertex hai, jahan protractor ka centre tha. Dono arms vertex se nikalti hain, isliye nayi arm bhi vertex se kheenchte hain.",
-            "en": "In a three-letter name the middle letter is the vertex, where the protractor's centre was. Both arms leave from the vertex, so the new arm is drawn from the vertex too."
+            "hi": "Teen letters ke naam mein beech wala letter vertex hai, jahan centre mark tha. Dono arms vertex se nikalti hain, isliye nayi arm bhi vertex se kheenchte hain.",
+            "en": "In a three-letter name the middle letter is the vertex, where the centre mark was. Both arms leave from the vertex, so the new arm is drawn from the vertex too."
           },
           "ask": {
             "prompt": {
@@ -2553,8 +2563,8 @@
           "en": "A 125° angle GHK is to be drawn. Arm HK is 6 cm, and goes right from H. How will you draw it?"
         },
         "simpler": {
-          "hi": "Pehle 6 cm ki arm HK kheencho, phir protractor H par rakhkar 125 par point G lagao. Aakhir mein G ko vertex se jodna hai.",
-          "en": "First draw the 6 cm arm HK, then put the protractor on H and mark point G at 125. Last, G has to be joined to the vertex."
+          "hi": "Pehle 6 cm ki arm HK kheencho, phir centre mark H par rakhkar 125 par point G lagao. Aakhir mein G ko vertex se jodna hai.",
+          "en": "First draw the 6 cm arm HK, then put the centre mark on H and mark point G at 125. Last, G has to be joined to the vertex."
         },
         "givens": [
           {
@@ -2569,21 +2579,21 @@
         "steps": [
           {
             "do": {
-              "hi": "Pehli arm ko kheencho",
-              "en": "Draw the first arm"
+              "hi": "Protractor ko rakho",
+              "en": "Place the protractor"
             },
-            "result": "HK 6 cm",
+            "result": "G 125 par",
             "why": {
-              "hi": "H se",
-              "en": "from H"
+              "hi": "H vertex hai",
+              "en": "H is the vertex"
             },
             "simpler": {
-              "hi": "Ruler se 6 cm ki seedhi line kheencho, H baayein sire par. Phir protractor ka centre H par aur baseline HK par.",
-              "en": "Draw a straight 6 cm line with a ruler, H at its left end. Then the protractor's centre on H and its baseline on HK."
+              "hi": "Ruler se 6 cm ki seedhi line kheencho, H baayein sire par. Phir centre mark H par, baseline HK par, aur daayein wale scale par 125 tak gino.",
+              "en": "Draw a straight 6 cm line with a ruler, H at its left end. Then the centre mark on H, the baseline on HK, and count to 125 on the right-hand scale."
             },
             "told": {
-              "hi": "Ruler se 6 cm ki arm HK kheencho, H se daayein.",
-              "en": "Draw the 6 cm arm HK with a ruler, rightwards from H."
+              "hi": "Arm HK kheencho; centre mark H par, baseline HK par, aur daayein 0 se 125 par point G.",
+              "en": "Draw arm HK; centre mark on H, baseline on HK, and point G at 125 from the right-hand 0."
             }
           },
           {
@@ -2606,16 +2616,16 @@
             },
             "ask": {
               "prompt": {
-                "hi": "Protractor rakh kar 125 par point G laga. G ko kis point se jodoge?",
-                "en": "With the protractor down, G is marked at 125. Which point does G join?"
+                "hi": "Ab point G ko kis point se jodoge?",
+                "en": "Now which point will you join point G to?"
               },
               "reask": {
                 "hi": "125 wale point G se nayi arm kheenchni hai: woh kis point tak jaayegi?",
                 "en": "A new arm is to be drawn from point G at 125: which point will it go to?"
               },
               "hindi": {
-                "hi": "Chaande se 125 par G lag gaya; ab G se line kheench kar kis akshar tak le jaaoge, taaki GHK angle bane?",
-                "en": "With the protractor, G is marked at 125; now to which letter will you draw the line from G, so that angle GHK is made?"
+                "hi": "G lag gaya; ab G se line kheench kar kis akshar tak le jaaoge, taaki GHK angle bane?",
+                "en": "G is marked; now to which letter will you draw the line from G, so that angle GHK is made?"
               },
               "key": "H",
               "accept": [
@@ -2629,8 +2639,8 @@
                 "en": "Yes, to the vertex H: both arms leave from there."
               },
               "whyAlt": {
-                "hi": "Protractor ka centre H par tha, aur angle ki dono arms vertex se nikalti hain; K toh arm HK ka doosra point hai.",
-                "en": "The protractor's centre was on H, and both arms of an angle leave the vertex; K is just the other point of arm HK."
+                "hi": "Centre mark H par tha, aur angle ki dono arms vertex se nikalti hain; K toh arm HK ka doosra point hai.",
+                "en": "The centre mark was on H, and both arms of an angle leave the vertex; K is just the other point of arm HK."
               },
               "pictureBoard": {
                 "template": "angle@1",
@@ -2660,10 +2670,18 @@
             "chauda dikhna chahiye",
             "wide",
             "it should look wide",
-            "chauda angle"
+            "chauda angle",
+            "zyada khula",
+            "usse zyada khula",
+            "zyada khula hua"
           ],
           "targets": "c6-maths-ch02-t03-m-wrong-scale",
-          "wrongIfMis": "patla",
+          "wrongIfMis": [
+            "patla",
+            "sankra",
+            "sankra angle",
+            "patla dikhna chahiye"
+          ],
           "simpler": {
             "hi": "125 ki right angle se tulna karo. Right angle se bade angle ka khulapan zyada hota hai.",
             "en": "Compare 125 with a right angle. An angle bigger than a right angle opens wider."
@@ -2677,6 +2695,7 @@
                   "name": "angle GHK"
                 }
               ],
+              "vertex": "H",
               "arm": "HK"
             }
           },
@@ -2685,15 +2704,15 @@
             "params": {
               "angles": [
                 {
-                  "deg": 40,
-                  "name": "doosra angle"
+                  "deg": 90,
+                  "name": "right angle"
                 }
               ]
             }
           },
           "pictureCaption": {
-            "hi": "Yeh ek doosra angle hai, 40° ka: 90° se kam, toh patla.",
-            "en": "This is another angle, of 40°: under 90°, so narrow."
+            "hi": "Yeh ek right angle hai, 90° ka: iski dono arms ek doosre par seedhi khadi hain.",
+            "en": "This is a right angle, 90°: its two arms stand straight on each other."
           },
           "why": {
             "hi": "angle GHK right angle se zyada khula hai, isliye chauda dikhta hai",
@@ -2704,8 +2723,8 @@
             "en": "Angle GHK came out 125°: should it look narrow or wide?"
           },
           "hindi": {
-            "hi": "GHK banane ke baad dekho: kya woh chauthai chakkar se kam khula sankra angle hai, ya usse zyada khula?",
-            "en": "Having drawn GHK, look: is it a tight angle opened less than a quarter turn, or opened wider?"
+            "hi": "GHK banane ke baad dekho: kya woh chauthai chakkar se kam khula sankra angle dikhega, ya chauda?",
+            "en": "Having drawn GHK, look: will it look a tight angle opened less than a quarter turn, or wide?"
           },
           "whyAlt": {
             "hi": "90° par angle right angle jaisa khula hota hai; 125 usse aage hai, toh khulapan right angle se bhi zyada.",
@@ -2717,8 +2736,8 @@
           }
         },
         "answer": {
-          "hi": "angle GHK ek chauda angle bana hai",
-          "en": "angle GHK came out a wide angle"
+          "hi": "point ko vertex H se jodne par angle GHK banta hai, aur woh chauda dikhta hai",
+          "en": "joining the point to the vertex H makes angle GHK, and it looks wide"
         },
         "why": {
           "hi": "ginti HK ke 0 se hui, aur 125 right angle se bada hai",
@@ -2737,7 +2756,7 @@
             "right": {
               "title": "point G",
               "items": [
-                "125 par"
+                "daayein 0 se 125 par"
               ]
             }
           }
@@ -2747,8 +2766,8 @@
           "en": "Picture a 6 cm arm HK on paper, H on the left and K on the right. A 125° angle GHK is to be drawn on it: with the protractor on H, point G is marked and joined to the right point."
         },
         "viewCaption": {
-          "hi": "Board par likha hai: arm HK 6 cm ki, H se daayein; point G 125 par.",
-          "en": "The board says: arm HK is 6 cm, rightwards from H; point G is at 125."
+          "hi": "Board par likha hai: arm HK 6 cm ki, H se daayein; point G daayein 0 se 125 par.",
+          "en": "The board says: arm HK is 6 cm, rightwards from H; point G is at 125 from the right-hand 0."
         }
       },
       "checks": [
@@ -2791,7 +2810,7 @@
             "template": "lines@1",
             "params": {
               "kind": "cross",
-              "deg": 45,
+              "deg": 20,
               "ends": [
                 "A",
                 "B",
@@ -2802,18 +2821,18 @@
               "angles": [
                 {
                   "at": 1,
-                  "value": 45
+                  "value": 20
                 },
                 {
                   "at": 2,
-                  "value": 135
+                  "value": 160
                 }
               ]
             }
           },
           "pictureCaption": {
-            "hi": "Is picture mein ek doosri crossing hai: seedhi line par 45° aur 135° ke do angle, jo milkar 180° hain.",
-            "en": "This picture is another crossing: two angles of 45° and 135° on a straight line, which add up to 180°."
+            "hi": "Is picture mein do seedhi lines ek doosre ko kaat-ti hain: ek line par 20° aur 160° ke do angle hain, jo milkar 180° hain.",
+            "en": "In this picture two straight lines cut each other: on one line are two angles of 20° and 160°, which add up to 180°."
           },
           "simpler": {
             "hi": "Baayein 0 wala scale ulti taraf se ginta hai. Dono scale milkar aadha chakkar banate hain, toh socho 40 ke saath kaunsa number poora aadha chakkar banata hai.",
@@ -2878,7 +2897,10 @@
             "nahi, ED hai",
             "nahi, D ko E se jodna tha",
             "no, D must join E",
-            "no, it is ED"
+            "no, it is ED",
+            "ED",
+            "nahi, ED",
+            "arm ED"
           ],
           "targets": "c6-maths-ch02-t03-m-join-wrong-end",
           "wrongIfMis": [
@@ -2899,8 +2921,8 @@
             }
           },
           "simpler": {
-            "hi": "Angle ki dono arms ek hi point se nikalti hain, vertex se. Naam DEF ka beech wala letter dhoondho, phir dekho Vikram ki nayi line kis point se nikli.",
-            "en": "Both arms of an angle leave one point, the vertex. Find the middle letter of the name DEF, then see which point Vikram's new line came from."
+            "hi": "Angle ki dono arms ek hi point se nikalti hain, vertex se; DEF mein vertex beech wala letter hai.",
+            "en": "Both arms of an angle leave one point, the vertex; in DEF the vertex is the middle letter."
           },
           "answerBoard": {
             "template": "angle@1",
@@ -2976,24 +2998,28 @@
           },
           "then": {
             "prompt": {
-              "hi": "Arm baayein thi, 70° banana tha, par bana angle chauda dikhta hai. Ginti kis 0 se hui, baayein ya daayein?",
-              "en": "The arm was on the left, 70° was wanted, but the angle looks wide. Which 0 was it counted from, left or right?"
+              "hi": "Arm baayein thi aur 70° ka angle banana tha, par bana angle chauda dikhta hai. Kya angle sahi bana?",
+              "en": "The arm was on the left and a 70° angle was wanted, but the angle drawn looks wide. Did the angle come out right?"
             },
-            "key": "daayein",
+            "key": "nahi",
             "why": {
-              "hi": "arm baayein thi; 70° patla hota, par bana angle chauda hai, toh ginti ulti taraf, daayein 0 se hui",
-              "en": "the arm was left; 70° would be narrow, but the angle drawn is wide, so it was counted from the right 0"
+              "hi": "arm baayein thi; 70° patla hota, par bana angle chauda hai, toh galat 0 se gina gaya",
+              "en": "the arm was left; 70° would be narrow, but the angle drawn is wide, so it was counted from the wrong 0"
             },
             "accept": [
-              "daayein wale",
-              "daayein 0 se",
-              "daayein se",
-              "right",
-              "the right one",
-              "the right-hand 0"
+              "no",
+              "nahi bana",
+              "galat bana",
+              "nahi, chauda hai",
+              "nahi, galat 0 se",
+              "nahi, galat"
             ],
             "targets": "c6-maths-ch02-t03-m-wrong-scale",
-            "wrongIfMis": "baayein",
+            "wrongIfMis": [
+              "haan",
+              "haan bana",
+              "haan, sahi"
+            ],
             "board": {
               "template": "compare@1",
               "params": {
@@ -3016,19 +3042,19 @@
               "params": {
                 "angles": [
                   {
-                    "deg": 30,
-                    "name": "30° wala angle"
+                    "deg": 90,
+                    "name": "right angle"
                   }
                 ]
               }
             },
             "pictureCaption": {
-              "hi": "Yeh ek doosra angle hai, 30° ka: 90° se kam, isliye patla dikhta hai.",
-              "en": "This is another angle, of 30°: less than 90°, so it looks narrow."
+              "hi": "Yeh ek right angle hai, 90° ka: iski dono arms ek doosre par seedhi khadi hain.",
+              "en": "This is a right angle, 90°: its two arms stand straight on each other."
             },
             "simpler": {
-              "hi": "70° ka angle patla hota hai, toh chauda angle galat 0 se ginne par bana. Socho, arm wali taraf ka 0 kaunsa tha.",
-              "en": "A 70° angle is narrow, so the wide one came from counting at the wrong 0. Think which 0 was on the arm's side."
+              "hi": "70° ka angle right angle se patla hota hai. Board par likha hai ki bana angle chauda hai.",
+              "en": "A 70° angle is narrower than a right angle. The board says the angle drawn is wide."
             },
             "answerBoard": {
               "template": "compare@1",
@@ -3048,20 +3074,20 @@
               }
             },
             "reask": {
-              "hi": "Baayein arm par 70° ki jagah chauda angle bana: kis 0 se gina gaya, baayein ya daayein?",
-              "en": "On a left arm a wide angle came out instead of 70°: which 0 was it counted from, left or right?"
+              "hi": "Baayein arm par 70° ki jagah chauda angle bana: kya woh sahi hai?",
+              "en": "On a left arm a wide angle came out instead of 70°: is it right?"
             },
             "hindi": {
-              "hi": "Pehli bhuja baayein haath ki taraf thi aur 70 ansh ka sankra angle chahiye tha, par khula hua nikla; shuruaat protractor ke kis 0 se hui?",
-              "en": "The first arm lay to the left hand and a tight 70-degree angle was wanted, but an open one came out; from which 0 of the protractor did the start come?"
+              "hi": "Pehli bhuja baayein haath ki taraf thi aur 70 ansh ka sankra angle chahiye tha, par khula hua nikla; kya yeh theek bana, haan ya nahi?",
+              "en": "The first arm lay to the left hand and a tight 70-degree angle was wanted, but an open one came out; did it come out right, yes or no?"
             },
             "whyShort": {
-              "hi": "chauda bana, toh daayein 0 se gina",
-              "en": "it came out wide, so the right 0"
+              "hi": "70° patla hota, yeh chauda hai",
+              "en": "70° would be narrow, this is wide"
             },
             "whyAlt": {
-              "hi": "Baayein arm ke liye baayein ka 0 sahi tha; chauda angle batata hai ki ginti doosre 0 se hui.",
-              "en": "For a left arm the left-hand 0 was right; the wide angle tells that the count began at the other 0."
+              "hi": "Sahi 70° ka angle right angle se patla rehta; chauda angle batata hai ki ginti ulte 0 se hui.",
+              "en": "A true 70° angle stays narrower than a right angle; a wide one tells that the count began at the opposite 0."
             },
             "viewCaption": {
               "hi": "Board par likha hai ki arm baayein thi, aur bana angle chauda hai.",
@@ -3099,10 +3125,9 @@
               "UV and UT",
               "UT and UV",
               "UV, UT",
-              "TU aur UV",
-              "UV aur TU",
-              "UV and TU",
-              "arm UV aur arm UT"
+              "UT, UV",
+              "arm UV aur arm UT",
+              "UV aur UT dono"
             ],
             "targets": "c6-maths-ch02-t03-m-join-wrong-end",
             "wrongIfMis": "UV aur TV",
@@ -3277,8 +3302,8 @@
   },
   "wrap": {
     "covered": {
-      "hi": "Aaj protractor ka centre mark vertex par aur baseline ek arm par rakha, aur sahi scale se degree padhi. Phir diye hue degree ka angle banaya, naya point vertex se jod kar.",
-      "en": "Today a protractor's centre mark went on the vertex, its baseline on an arm, and the right scale was read. Then an angle of given degrees was drawn, its new point joined to the vertex."
+      "hi": "Protractor ka centre mark vertex par, baseline ek arm par; naap baseline wali arm ke 0 se padhte hain. Angle banane mein naya point vertex se jodte hain.",
+      "en": "A protractor's centre mark goes on the vertex, its baseline on an arm; the count starts at that arm's 0. To draw an angle, the new point is joined to the vertex."
     },
     "goodbye": {
       "hi": "Aaj ke liye itna hi, phir milte hain.",
