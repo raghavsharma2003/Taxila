@@ -333,3 +333,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   started (id next turn).
 - Fixer ch07-t04 ninth pass (M17) done: ef0740b4 (removed "Ravi, Neha, Imran"; wrong orders no longer correct; g4 ok).
   M17: 1 miss fixed and listed → **ch07-t04 closed** (its blind solve stands: no key, prompt or worked step changed).
+- M17 resample ch02-t01 = ab7739ecc2d83f4da. Fixer ch02-t03 third pass done: 324be95a (B1, B2, C; g4 0; walk 0 gated).
+  Started read of the third pass + M17 sample (one agent). Running: reader ch02-t04, fixer ch08-t01 p2, r4+m17 ch02-t03
+  (+ resample ch02-t01).
