@@ -307,3 +307,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - M17 sample ch05-t01 (ab9830f3fb492949d): 0cd6d26d. 222 forms, 0 misses, G4 ok → **M17 closes**. Model-graded right forms
   noted (four bare corrections etc.; not misses). The worked why changed in the reply-form pass → blind re-solve 2 of the
   packet at 14029c0a started (add12aa9af68d54f8); then ch05-t01 joins the lists.
+- **c6-maths-ch05-t01 DONE**: blind re-solve 2 25/25 at 14029c0a; joined all six lists.
