@@ -188,3 +188,14 @@ s2 rem0.then grades as before: 42 is correct and 84 is the misconception. I chan
   - six modes 0, and --d32 shows the 4 PICTURE_NONE cards only;
   - `--all` exits 0;
   - the walk gate shows only the five walk rows.
+
+## Eighth pass (sample f, 9b8aa5ba7)
+- **s1 e3:** the Hindi form ("Jo 5-5 karke badhta hi jaaye, kya woh bilkul 100 par girega…") and the reask ("…kabhi theek 100 par girega…") now use the prompt's "100 par girega". The three missed forms are accepted. All "nahi …" replies go to the model or grade as the misconception.
+- **s1 c2:** the reask is now one yes/no in the key's direction: "300 ke aage bhi kya 3 ki ginti mein multiples aate rehte hain, haan ya nahi?" A bare "haan" can only mean yes; "nahi" grades as the misconception. Heard in the walk.
+- **M20, s3 e1:** "Ghanti A/B" is now "school ki ghanti / mandir ki ghanti" in the point, `pointAlt`, `simpler`, reasons, Hindi form, reask, boards and caption. The why names both bells for the answer board. Heard at steady s3 e1. 24 grades correct; 12, 48 and 36 grade incorrect.
+- **C:** the s1 c1 Hindi form says "Pehli taraf".
+- **Checks:**
+  - G4 copy: 24 pass, no row from this script;
+  - six modes 0, and --d32 shows the 4 PICTURE_NONE cards only;
+  - `--all` exits 0;
+  - the walk gate shows only the five walk rows.
