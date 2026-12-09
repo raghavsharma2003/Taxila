@@ -13,3 +13,10 @@ q.json; its answers in scratch `S6/blind-c6-ch07-t04/answers.json`. Compared by 
   are two parts short of 1" (true as a count; the lesson's point is that the parts differ), s3/we states "half of 13 is
   6.5" (a scaffold, not the answer).
 - Rewrites: none. Keys kept: all.
+
+## Re-solve after the M9 passes (script at 51d43ed3, the last change to any card)
+Packet remade from 51d43ed3: 25 questions, 3 worked examples (scratch `S6/blind2-c6-ch07-t04/`). A fresh solver (agent
+afe1d70775fe7af32) that read only q.json. 25/25 agree with the key or an accept form; 3/3 worked examples ok; no flags.
+One note: s2's own step ("which is bigger, 5/6 or 4/5") follows the told step that says 25/30 and 24/30, so its answer is
+nearly read off what was just said. That is the worked example's design (a told step, then her own last move: the
+comparison), as the M9 restructure intends; not a rewrite. Keys kept: all.
