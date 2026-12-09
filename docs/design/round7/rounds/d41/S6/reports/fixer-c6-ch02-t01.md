@@ -224,3 +224,19 @@ first gloss (M14's case).
 Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18 (the PICTURE list); `--all` 0. Walk:
 matrix 0, check 1, only the three M2 rows. Tests (the four and director20): 69 pass, 2 fail, neither curable here:
 `r8-learning-d32-lists` "nine topics" (since 5b343d0f) and `r8-learning-director20` "W1" (above).
+
+## Ninth pass (M17: accept forms only)
+Forms added (each the yes/no side the card's own question invites; checked with classifyFast through the sampler's
+`probe.mjs`, before → after, and its wrong-side neighbours after):
+- s2/c1 (key haan, "Kya ray TS aur ray TR ek hi ray hai, haan ya nahi?"): + "ek hi ray hai", "ek hi ray", "haan, ek hi"
+  (each incorrect → correct). Neighbours after: "nahi", "nahi hai" misconception; "alag ray hai" incorrect; "ek hi ray nahi
+  hai", "ek hi nahi", "nahi, ek hi nahi" model (none correct).
+- s2/remediation[1].then (key haan, "Kya W ray UV par hai, haan ya nahi?"): + "hai", "par hai" (incorrect → correct), "W ray
+  par hai" (model → correct). Neighbours after: "nahi", "nahi hai", "par nahi hai" misconception; "W ray par nahi hai" model.
+- s1/e2 ask (key nahi, "Kya isse line MN khud lambi ho gayi, haan ya nahi?"): + "lambi nahi hui", "nahi hui" (model →
+  correct). Neighbours after: "hui", "haan hui", "lambi hui", "haan, lambi hui", "lambi ho gayi" incorrect.
+No other change.
+
+Checks: plain 0, --standard 0, --d36 0, --d33 0, --d34 0, --d35 0; --d32 18, all the PICTURE rows; `--all` 0; G4
+(`tools/g4.sh c6-maths-ch02-t01`): ok, right forms 3924 (correct 3919, model 0), wrong forms 6887. Tests: 57 pass, 1 fail,
+not this script's (`r8-learning-d32-lists` "nine topics", since 5b343d0f). No walk (accept lists only).
