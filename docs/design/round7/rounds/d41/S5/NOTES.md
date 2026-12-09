@@ -253,3 +253,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t01 | fixer pass 7 | a72f99bbb50a9acd5 | | started |
 | c5-ch13-t01 | M17 fourth sample | a47317bee3d1ec5cb | 59e8c5688, 9b8aa5ba7 | 361 forms, 3 misses (s1 e3 invited verbs); M18-kind: c2 reask either/or + "haan"; bells "Ghanti A/B" (M20) → pass 8 |
 | c5-ch13-t01 | fixer pass 8 | add0e5aa92990247f | | started |
+| c5-ch03-t01 | fixer pass 7 done | a72f99bbb50a9acd5 | 504dbb3a8, 9bc200950 | joints say "wahi/jo sawaal chhoda tha"; convey pehla/doosra; modes 0; gate 0; fixed and listed → blind re-solve of s1 e3, then CLOSED |
+| c5-ch01-t01 | read of pass 9 | (agent) | | started |
