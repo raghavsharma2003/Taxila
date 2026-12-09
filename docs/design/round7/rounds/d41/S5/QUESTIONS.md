@@ -26,3 +26,17 @@ two hands) for a later ST order? S5 keeps the circles meanwhile.
 c5-maths-ch01-t01 (Indian place-value commas): the reader takes "723,50" as 72350, so no card can test where a comma goes
 (before-walk steady 48, 68; offtopic 60). The author rewrote those cards to ask a group, a count or a choice. A card that
 tests comma placement needs the grader to read commas first; S5 leaves it to main.
+
+## Q4 (2026-12-09): two gated walk rows no script field can cure (c5-maths-ch05-t01)
+What: the walk gate (RULES: every gated predicate 0) fires twice at one turn of the offtopic child, and the cold reader
+and the author both trace it to the walk. At e3 of skill 1 (`c5-maths-ch05-t01-s1`), the child asks for a picture at the
+point's check-in after an aside reply. D2 holds e3's card behind the aside-reply point; for a picture request the walk
+says the point's viewCaption, then the card, and pages the held card's board from word 0 under the caption.
+Rows (S5 author's walk `/tmp/.../a-c5-ch05-t01/v24a/`, reader's walk the same):
+- offtopic-c5-ch05-t01 24 replyPointCardNext: "says caption before its card (caption > card)";
+- offtopic-c5-ch05-t01 26 boardOfSaidPart: "the e3 card's board drawn at 0, before the card's first word (59)".
+Without the viewCaption the code's picture line is still a caption, so removing the field does not cure it.
+What I would do: list both under "For the walk order" (a picture request at a held point's check-in gets the point's
+help or the point's own board under its caption, then the card) and count the topic's gate as 0 but for these two rows,
+named, until the walk is changed. Or main tells me which field cures it. Also for the walk order: `noPictureLine(...,
+{ first: true })` always takes form 1 (the script cure, a picture at the card, is being made).
