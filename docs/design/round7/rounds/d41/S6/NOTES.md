@@ -280,3 +280,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   (s1 example does s2's work; s3 example never tells placement; M16; remediations hand their card the key; help ending on
   refused sub-steps; pictures). Decision: JKL moves to s2, s1 example stops at placement. Fixer sent (a5760dca5eb7a63b2).
   Running: fixer ch02-t02 (G4), fixer ch05-t01 p2, fixer ch02-t03. Queued: author ch02-t04, cold read ch08-t01, audits.
+- Fixer ch02-t02 pass 6 (G4) done: ac1920c1 (step 1 key "4 tak"; g4 0 breaches; "12 se 4 tak" now re-asked: for REPORT under
+  "Replies the grader marks wrong"). Blind packet unchanged (the packet carries the step's result, not its ask). A short
+  read + M17 sample queued for ch02-t02.
+- Started author ch02-t04 (opus, medium). Running: fixer ch05-t01 p2, fixer ch02-t03, author ch02-t04. Queued: cold read
+  ch08-t01, ch02-t02 read+sample, audits of ch07-t04, ch07-t05, ch02-t01.
