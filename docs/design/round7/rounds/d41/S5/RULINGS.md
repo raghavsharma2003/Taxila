@@ -85,3 +85,10 @@ its reads. (c) PICTURE_NONE candidates: first apply M8's addition: a check card 
 pictureBoard of ANOTHER number by the same method, if that number does not show the card's key by analogy (a reader
 solving the card from the picture alone must fail) and the caption says it is another number and names it. Only cards
 that cannot meet both go on the list for main, one line each on what every honest drawing would show.
+
+## M11 (SK via main, 12:02 UTC): place-value answer board at a place-value own step (cures Q5's clash)
+Merged origin/claude/r8-d41-checker at ead22d3f (Indian-grouping reader `ungroupDigits`) into this branch (88239d42).
+For c5-maths-ch01-t01: s1 `workedExample.yourStep.answerBoard` = { template: "place-value@1", params: { value: 107040 } }
+(no mark; the value equals the key); `yourStep.why` reworded by digits (the groups "07", "040" are not drawn on the
+chart); `whyAlt` checked against the chart now under it. Then --d35 rule 1 is cured there and the topic can join
+D35_READY. SK's drives: SK/m11-drives.json. The change is read in the topic's next read like any other.
