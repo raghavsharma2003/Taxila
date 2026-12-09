@@ -1,0 +1,94 @@
+diff --git a/evals/hybrid-side-by-side/dry-predicates.mjs b/evals/hybrid-side-by-side/dry-predicates.mjs
+index 9313cdbff..f878acade 100644
+--- a/evals/hybrid-side-by-side/dry-predicates.mjs
++++ b/evals/hybrid-side-by-side/dry-predicates.mjs
+@@ -8,7 +8,7 @@
+ import { readFileSync } from "node:fs";
+ import { asideReplyForms, phraseOf, saidPhrase } from "../../server/brain/asideReplies.js";
+ import { asideTopic, wrapAckForms, wrapAckPool, wrapAckAfter } from "../../server/director/state.js";
+-import { seamJoint, joinProblem } from "../../server/brain/seams.js";
++import { seamJoint, joinProblem, AI_LINE } from "../../server/brain/seams.js";
+ import { FALLBACK, RETURN_TOLD_RE } from "../../server/brain/say.js";
+ import { FALLBACK_JOINTS } from "../../server/director/help.js";
+ import { endsOnYourTurn, wrapTurnOf } from "../../server/director/question-run.js";
+@@ -43,7 +43,7 @@ export const TWINS = JSON.parse(readFileSync(new URL("../../data/lesson-twins.js
+   .map((t) => ({ en: t.en, hi: t.hi, enRe: twinRe(t.en), hiRe: twinRe(t.hi) }));
+ 
+ const GOODBYE = /^(?:wrap|break)$/;
+-const AI_LINE = /(?:Main AI teacher hoon|I'm an AI|No favourites for me|Main AI hoon)/i;
++// (d40 RULING R18 B1: her AI line is read by the seam recorder's one matcher, brain/seams.js AI_LINE — not a copy here)
+ /** The parts of a turn that are the lesson's own (a return or a park's turn is checked against them). */
+ const UNIT_PART = new Set(["body", "simpler", "card", "alt", "bridge"]);
+ /** A joint form with its {aside} slot as a pattern; the slot's words are captured. */
+diff --git a/server/brain/seams.js b/server/brain/seams.js
+index a50a863cf..af87cad00 100644
+--- a/server/brain/seams.js
++++ b/server/brain/seams.js
+@@ -140,7 +140,10 @@ export const seamJoint = (left, right) => TABLE.get(`${left}>${right}`) ?? null;
+ 
+ const FILLER = /^(achha|acha|theek hai|thik hai|chalo|toh|haan|okay|ok|so|right|alright)\s*[,!.]\s*/i;
+ const FILLER_ONLY = /^(?:(?:hmm+|achha|acha|theek hai|thik hai|haan|okay|ok|accha|wah|oh)[\s,!.]*)+$/i;
+-const AI_LINE = /(?:main ai teacher hoon|main ai hoon|i'm an ai|i am an ai|meri (?:apni )?koi pasand nahi|no favourites for me)/i;
++/** d40 RULING R18 B1 (review-2 B1): the one matcher of her AI line — the seam recorder's, and the checks' (dry-predicates.mjs imports it).
++ *  It matches the authored line every scripted turn takes (conversation/fallback-lead.js: "Main ek AI teacher hoon, koi insaan nahi.", "I'm
++ *  an AI teacher, not a person.") as well as the model's wordings of a card's (shapes.js). */
++export const AI_LINE = /(?:main (?:ek )?ai teacher hoon|main (?:ek )?ai hoon|i'm an ai|i am an ai|meri (?:apni )?koi pasand nahi|no favourites for me)/i;
+ 
+ /** A lesson's own start for a joint kind: two lessons do not open on the same form (the eval runs every lesson with one seed). */
+ export function seamStart(lessonKey, kind) {
+diff --git a/tests/r8-d40-review2.test.mjs b/tests/r8-d40-review2.test.mjs
+index e25b6f3ae..6cadd1ac2 100644
+--- a/tests/r8-d40-review2.test.mjs
++++ b/tests/r8-d40-review2.test.mjs
+@@ -14,13 +14,18 @@
+ //       after the word, at any distance); clauses split at a comma (and a sentence's end), "par", "lekin", "aur", "magar", never at a question
+ //       mark; a bare "nahi" clause straight after the word's clause denies it. The one reader, state.js negatedWord, read by wrapReplyKind and
+ //       through it by ackFits (R8's path, corrected).
++//   R18 B1 (review-2 B1): one matcher of her AI line, brain/seams.js AI_LINE, used by the seam recorder and imported by the checks
++//       (dry-predicates.mjs): it matches the authored line ("Main ek AI teacher hoon, koi insaan nahi."), so the closing question's AI turn is
++//       recorded under the AI seam and orderAnswerFirst holds its place (the AI line first, then the question).
+ import { test } from "node:test";
+ import assert from "node:assert/strict";
+ import { execFileSync } from "node:child_process";
+ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+ import { tmpdir } from "node:os";
+ import { join } from "node:path";
+-import { lessonFlags, PENDING } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
++import { lessonFlags, PENDING, PREDICATES } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
++import { AI_LINE } from "../server/brain/seams.js";
++import { FALLBACK_LEADS } from "../server/conversation/fallback-lead.js";
+ import { namedOfRow } from "../evals/hybrid-side-by-side/help-predicates.mjs";
+ import { wrapTurnOf } from "../server/director/question-run.js";
+ import { wrapReplyKind, ackFits, negatedWord } from "../server/director/state.js";
+@@ -215,3 +220,31 @@ test("R13: driven, every gated predicate reads 0, and each goodbye opens on a fo
+     if (!kind) assert.ok(!opens(t, w.ackLiked) && !opens(t, w.ackHard), `${x.name}: ${norm(t.text)}`);
+   }
+ });
++
++// ---------------------------------------------------------------------------------------------------------------------------------------
++// R18 B1 (review-2 B1): r-ai2 ("aap AI ho?" at the open closing question) — her AI line, then the question: the seam record names it the AI
++// line, and orderAnswerFirst flags the same line said after the question ("…bahar? Main ek AI teacher hoon, koi insaan nahi.").
++const B1_WALKS = [{ ...C4B, name: "r-ai2", then: ["@key", "aap AI ho?", "aap insaan ho ya robot?", "bilkul fit"] }];
++let B1_RUN = null;
++const b1Run = () => (B1_RUN ??= walk(B1_WALKS));
++
++test("R18 B1: the one matcher matches the authored AI line in both languages, and the checks read it", () => {
++  for (const l of ["hinglish", "english"]) assert.ok(AI_LINE.test(FALLBACK_LEADS[l].identity), FALLBACK_LEADS[l].identity);
++  for (const t of ["Main AI teacher hoon.", "Main AI hoon, koi insaan nahi.", "I'm an AI teacher.", "No favourites for me, I'm an AI."]) assert.ok(AI_LINE.test(t), t);
++  const r = { who: "teacher", text: "Rumaal bilkul fit hoga, kona khaali bachega, ya rumaal bahar niklega? Main ek AI teacher hoon, koi insaan nahi." };
++  assert.ok(PREDICATES.orderAnswerFirst({ rows: [r] }, r, 0, {}), "the AI line after the question is flagged");
++});
++
++test("R18 B1 pin (must FLAG): r-ai2's AI turn with her AI line moved after the question — orderAnswerFirst through the whole gated list", { timeout: 600_000 }, () => {
++  const L = b1Run()["r-ai2"], k = turnAfter(L, "aap AI ho?", closingAt(L)), t = L[k];
++  assert.ok(norm(t.text).startsWith(FALLBACK_LEADS.hinglish.identity), norm(t.text));
++  const rest = norm(t.text).slice(FALLBACK_LEADS.hinglish.identity.length).trim();
++  const made = L.map((r, j) => (j === k ? { ...r, text: `${rest} ${FALLBACK_LEADS.hinglish.identity}` } : r));
++  assert.ok(has(gated(made, S4), k, "orderAnswerFirst"), JSON.stringify(gated(made, S4)));
++});
++
++test("R18 B1 pin (must stay CLEAN): r-ai2 as walked — her AI line first, recorded under the AI seam, every gated predicate 0", { timeout: 600_000 }, () => {
++  const R = b1Run(), L = R["r-ai2"], k = turnAfter(L, "aap AI ho?", closingAt(L));
++  assert.ok(["aiLine", "aiQuestion"].includes(seams(L[k])[0]), seams(L[k]).join(","));
++  assert.deepEqual(allGated(R, B1_WALKS), []);
++});

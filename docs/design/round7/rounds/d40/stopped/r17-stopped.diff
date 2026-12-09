@@ -1,0 +1,106 @@
+diff --git a/server/brain/say.js b/server/brain/say.js
+index 44ab7164c..ee734f228 100644
+--- a/server/brain/say.js
++++ b/server/brain/say.js
+@@ -2022,7 +2022,9 @@ async function textReply0({ instructions, state, kit, childText, trace, history
+     // (d40 RULING R9, review A2: "aap AI ho?", "aap insaan ho ya robot?" at the open closing question — her AI line, then the question, as a card's
+     // turn answers it. The line is code's one identity line, conversation/fallback-lead.js (FALLBACK_LEADS.identity, via fallbackLead): this end
+     // makes no model call, so the lead a card's model turn would say from SH.disclose is said here as code says it when no model can)
+-    const idEnd = end === "teachback" && state.lastMove.endAside && !aiEnd && String(state.lastMove.request ?? "") === "identity" ? fallbackLead({ request: "identity", lang: L }) : null;
++    // (d40 RULING R17, review-2 A5: and on the wrap's turns — after the closing question's key, at the goodbye question — her AI line opens the
++    // turn in the acknowledgement's place (state.js toWrap), then the wrap's own lines)
++    const idEnd = (end === "teachback" && state.lastMove.endAside && !aiEnd || ["wrapCovered", "wrap"].includes(end)) && String(state.lastMove.request ?? "") === "identity" ? fallbackLead({ request: "identity", lang: L }) : null;
+     const parkedEnd = end === "teachback" && state.lastMove.endAside && !aiEnd && !idEnd ? (state.later ?? []).find((p) => p.at === state.turn && p.servedAt == null) : null;
+     // (d35 follow-up 4: the wrap held for an aside's return — round d35 — opens on her reply to the child's answer to that return, as a card's
+     // turn does (j2, below): dry steady c5-ch02-t03 row 86 (d35 m1) went from "Virat" to what was covered with "Virat" unheard)
+diff --git a/server/brain/turn.js b/server/brain/turn.js
+index e4ce9aab4..06909a9a2 100644
+--- a/server/brain/turn.js
++++ b/server/brain/turn.js
+@@ -2170,7 +2170,9 @@ export function readByAsked(state, cls, text, kit = null) {
+   if ((state?.phase === "teachback" && state?.teachbackKeyed) || state?.phase === "done" || state?.wrapTwo) cls = { ...cls, outcome: "no_evidence", confidence: 1, misconceptionId: undefined };
+   // (to-brain 056 A1: while the closing question is open it is a question like any other — a request there is a request, as at a card
+   // (state.js closingOpen); after its key, or in the wrap, a line asks for nothing)
+-  if (state?.phase === "teachback" && cls.request && !["stop", "goodbye", "end", "break"].includes(cls.request.type) && !closingOpen(state)) { const { request: _r, ...rest } = cls; cls = rest; }
++  // (d40 RULING R17, review-2 A5: but "aap AI ho?" is answered wherever it is asked — the identity request is kept there, and the wrap's turn
++  // says her AI line: state.js toWrap)
++  if (state?.phase === "teachback" && cls.request && !["stop", "goodbye", "end", "break", "identity"].includes(cls.request.type) && !closingOpen(state)) { const { request: _r, ...rest } = cls; cls = rest; }
+   return cls;
+ }
+ 
+diff --git a/server/director/state.js b/server/director/state.js
+index 6e92fa85c..083ef866f 100644
+--- a/server/director/state.js
++++ b/server/director/state.js
+@@ -2812,7 +2812,8 @@ function teachback(s, input) {
+     // (dc-r8-director22 T3: the verdict is a turn of its own — her reply to it, whatever it is, gets the wrap)
+     // (026: the wrap is said over the teach-back's answer board and holds it)
+     // (dc-r8-director23 T2: when the child says something after the key's check-in, the wrap opens with one short authored acknowledgement)
+-    if (s.teachbackKeyed) { s.teachbackKeyed = undefined; return { ...toWrap(s, { kit, afterKey: String(input.text ?? "").trim().length > 0 }), ...(tb.answerBoard ? { holdBoard: true } : {}) }; }
++    // (d40 RULING R17: an identity question there hears her AI line in the acknowledgement's place: toWrap's `identity`)
++    if (s.teachbackKeyed) { s.teachbackKeyed = undefined; return { ...toWrap(s, { kit, afterKey: String(input.text ?? "").trim().length > 0, identity: input.cls?.request?.type === "identity" }), ...(tb.answerBoard ? { holdBoard: true } : {}) }; }
+     // (d40 RULING R6, A4: the wait's first and second turns at the closing question — the question again, then 054 B's forms in its place)
+     if (input.closingWait) { const p = closingAskAgain(s, kit); if (p) return { ...p, endAside: undefined, endGaveUp: true }; }
+     // (2.4: a right answer — the key or a form Learning accepts — is told so; anything else gets the key and its why, once)
+@@ -2990,7 +2991,10 @@ export function ackFitting(acks, said) {
+   const bare = (acks ?? []).filter((x) => ACK_HMM.test(x)).map((x) => { const r = String(x).replace(ACK_HMM, "").trim(); return r ? r.charAt(0).toUpperCase() + r.slice(1) : r; });
+   return bare.filter((x) => x && ackFits(x, said));
+ }
+-function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afterKey = false, second = null }) {
++/** d40 RULING R17 (review-2 A5): `identity` — the child asked whether she is an AI after the closing question's key — and `second.identity` at
++ *  the goodbye question: her AI line (brain/say.js, code's one identity line) is said in the acknowledgement's place; the plan carries
++ *  request "identity". Never on her stop: a goodbye is let go. */
++function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afterKey = false, second = null, identity = false }) {
+   if (stopping && !["wrap", "done"].includes(s.phase)) s.stoppedEarly = true;   // child.js countsAsDone (owner-truth item 3)
+   const phase0 = s.phase;
+   // round 4: a wrap the lesson reaches by itself (time, the plan) keeps the promise to come back to what they shared or asked;
+@@ -3030,7 +3034,7 @@ function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afte
+   if (bye && String(bye).trim()) {
+     // (Learning's `wrap.ack` forms: one, rotated by the lesson's seed, when the child spoke after the closing key's check-in)
+     // (to-brain 056 B2: turn one's form is a `wrap.ack` form only)
+-    const acks = afterKey && !stopping ? wrapAckForms(w, { first: true }).map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim()) : [];
++    const acks = afterKey && !stopping && !identity ? wrapAckForms(w, { first: true }).map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim()) : [];
+     const ack = acks.length ? acks[(Math.imul(((s.seed ?? 0) >>> 0) ^ [...String(s.ctx?.lessonKey ?? s.ctx?.sessionId ?? "")].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261), 2654435761) >>> 0) % acks.length] : null;
+     // (dc-r8-director25 L2 item 2: the wrap is two turns while the child is still there. Turn one: what was covered, ending on a check-in
+     // (brain/say.js), the lesson not yet over. Turn two, after her reply: the acknowledgement — only when she spoke after the closing key's
+@@ -3050,9 +3054,9 @@ function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afte
+       const pick2 = second.replied && !second.ack ? lessonPick(s, pool2, "wrapAck") : null;
+       // (to-brain 056 B3, replacing 053 C3's "said again": where the only form left is the one turn one said, turn two opens on no reply form)
+       const ack2 = wrapAckAfter(pool2, pick2, second.ackSaid);
+-      const ackS = second.ack ?? ack2;
++      const ackS = second.identity ? null : second.ack ?? ack2;
+       const lines2 = [ackS, bye].filter((x) => x && String(x).trim()).map(endLine);
+-      return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: lines2, authoredEnd: "wrap", wrapPart: 2, ...(ackS ? { wrapAck: endLine(ackS) } : {}),
++      return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: lines2, authoredEnd: "wrap", wrapPart: 2, ...(ackS ? { wrapAck: endLine(ackS) } : {}), ...(second.identity ? { request: "identity" } : {}),
+         ...(second.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback:answer", kind: "teachback", board: second.board, mode: "fresh" } } : {}) });
+     }
+     if (l2On() && !stopping && covered && String(covered).trim()) {
+@@ -3063,7 +3067,7 @@ function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afte
+       const wrapAsk = lessonPick(s, asks, "wrapAsk") ?? saidIn(WRAP_ASK_FALLBACK, lang);
+       // (dc-r8-director26 W1: what the child said after the closing key's check-in is answered by the acknowledgement first — c5-t02 steady
+       // 157 "mujhe laga aisa hi hoga", c6 steady 113 "shayad gin ke" were dropped)
+-      return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: [...(ack ? [endLine(ack)] : []), endLine(covered)], authoredEnd: "wrapCovered", wrapPart: 1, wrapAsk: String(wrapAsk).trim(),
++      return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: [...(ack ? [endLine(ack)] : []), endLine(covered)], authoredEnd: "wrapCovered", wrapPart: 1, wrapAsk: String(wrapAsk).trim(), ...(identity ? { request: "identity" } : {}),
+         ...(ack ? { wrapAck: endLine(ack) } : {}),
+         ...(keyFirst?.line ? { endKey: keyFirst.line } : {}),
+         ...(keyFirst?.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback:answer", kind: "teachback", board: keyFirst.board, mode: "fresh" } } : {}) });
+@@ -3295,7 +3299,8 @@ function decide(s, input, item) {
+   if (s.phase === "done") return toWrap(s, { stopping: true, kit: input.kit });
+   // (dc-r8-director25 L2 item 2: the wrap's second turn, whatever her reply to what was covered — a stop or a goodbye of hers included:
+   // the acknowledgement, the sentence to her, the goodbye)
+-  if (s.wrapTwo) { const w2 = { ...s.wrapTwo, replied: String(input.text ?? input.answer ?? "").trim().length > 0, said: String(input.text ?? input.answer ?? "").trim() }; s.wrapTwo = undefined; return { ...toWrap(s, { kit: input.kit, second: w2 }), ...(w2.board ? { holdBoard: true } : {}) }; }
++  // (d40 RULING R17: "aap AI ho?" to the goodbye question — her AI line in the reply form's place, then the sentence to her and the goodbye)
++  if (s.wrapTwo) { const w2 = { ...s.wrapTwo, replied: String(input.text ?? input.answer ?? "").trim().length > 0, said: String(input.text ?? input.answer ?? "").trim(), ...(input.cls?.request?.type === "identity" ? { identity: true } : {}) }; s.wrapTwo = undefined; return { ...toWrap(s, { kit: input.kit, second: w2 }), ...(w2.board ? { holdBoard: true } : {}) }; }
+   // round 7 (Learning patch 006): the Conductor's lesson slot ends at its window (≤ bedtime − 60): never past hardStopAt
+   if (pastBrief(s, "hardStopAt")) return toWrap(s, { kit: input.kit });
+   // A wrong belief voiced outside a keyed item is a hypothesis: flag it, and verify it with its spoken
+@@ -3384,6 +3389,9 @@ function decide(s, input, item) {
+     return resume(s, input, item, "they chose to keep going: straight back in, warmly, no fuss");
+   }
+   // (to-brain 056 A1: help's decision at the closing question, decided before the walk as at a card — step()'s helpBefore)
++  // (d40 RULING R17, review-2 A5: "aap AI ho?" after the closing question's key is answered by the wrap's turn — her AI line, then the wrap's
++  // own lines — never parked as an aside of a question no longer open)
++  if (req?.type === "identity" && s.phase === "teachback" && s.teachbackKeyed && s.teachbackScript) return teachback(s, input);
+   if (input.closingHelp && s.phase === "teachback") { const p = closingHelpPlan(s, input, input.closingHelp); if (p) return { ...p, request: p.request ?? input.closingHelp.request }; }
+   // (and a picture there is the closing question's own, as at a card — Brain 048 G5's pictureKindOf: its pictureBoard, then its board's view)
+   if (req?.type === "visual" && closingOpen(s)) { const p = closingPicture(s, input); if (p) return p; }
