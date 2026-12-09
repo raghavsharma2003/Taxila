@@ -21,3 +21,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 | c7-maths-ch05-t02 | 1 | 56 | 2 |
 
 ## Log (agent ids; stage; commit)
+- 2026-12-09: authors started (BRIEF-upgrade, opus medium): c7-ch02-t01 `a86008b81230fe328`; c7-ch03-t01
+  `a303909a3afbf563c`; c7-ch05-t01 `afa2cae990a9ee022`. c7-ch05-t02 waits for a free slot. Agent ids resume with
+  SendMessage (the fixer is the author's id).
