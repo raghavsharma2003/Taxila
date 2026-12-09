@@ -33,7 +33,7 @@ import { BOARD_REFS, resolveBoardRef } from "../../server/forge/explainer/board-
 import { expand as expandBoard } from "../../server/forge/explainer/templates.js";
 import { toSpoken } from "../../server/voice/spoken.js";
 // (Learning 018, A.1: the view a picture turn draws beside a board is read from the same call Studio draws it with — read-only)
-import { pictureTurn } from "../../server/stagecraft/board-first.js";
+import { pictureTurn, altCall, scriptLineSays } from "../../server/stagecraft/board-first.js";
 // (Learning 021 rule 1: the frozen safety predicate the walk reads a child's reply with, imported, never copied or changed)
 import { scanSafety } from "../../server/director/safety.js";
 // (to-brain 052 A5: the engine's own word count and its limit for the turn after a right answer, imported, never copied)
@@ -937,7 +937,7 @@ export function structureErrorsV2(s, kit) {
   for (const m of mis) if (!checked.has(m)) e.push(`misconception ${m} is never checked`);
   if ((s.version ?? 1) >= 2.1) e.push(...v21Errors(s));
   if ((s.version ?? 1) >= 2.2) e.push(...v22Errors(s), ...poolNameErrors(s));
-  if ((s.version ?? 1) >= 2.3) e.push(...spokenSymbolErrors(s), ...remediationKeyErrors(s), ...askBoardQuestionErrors(s), ...workedProblemNumberErrors(s), ...unitFigureErrors(s), ...rhetoricalQuestionErrors(s), ...answerOnBoardErrors(s), ...whyKeyErrors(s), ...pointKeyErrors(s), ...jointErrors(s), ...greetErrors(s), ...oneTermErrors(s), ...repeatErrors(s), ...crossingBoardErrors(s), ...markGroundErrors(s), ...spokenKeyErrors(s), ...earlierKeyErrors(s), ...ladderRepeatErrors(s, kit), ...thenSayErrors(s), ...frameRepeatErrors(s, kit), ...wordKeySpreadErrors(s), ...yesNoSpreadErrors(s), ...placeValueKeyErrors(s), ...sayBoardNumberErrors(s), ...negatedClaimErrors(s), ...sharedSentenceErrors(s), ...friendVerbErrors(s), ...bridgeTrueErrors(s), ...hookReuseErrors(s), ...d22Errors(s), ...d24Errors(s), ...d25Errors(s), ...voiceTextErrors(s), ...d27Errors(s), ...d28Errors(s), ...d29Errors(s), ...d30Errors(s), ...d31Errors(s), ...d32Errors(s), ...d33Errors(s), ...d34Errors(s), ...d35Errors(s), ...d36Errors(s));
+  if ((s.version ?? 1) >= 2.3) e.push(...spokenSymbolErrors(s), ...remediationKeyErrors(s), ...askBoardQuestionErrors(s), ...workedProblemNumberErrors(s), ...unitFigureErrors(s), ...rhetoricalQuestionErrors(s), ...answerOnBoardErrors(s), ...whyKeyErrors(s), ...pointKeyErrors(s), ...jointErrors(s), ...greetErrors(s), ...oneTermErrors(s), ...repeatErrors(s), ...crossingBoardErrors(s), ...markGroundErrors(s), ...spokenKeyErrors(s), ...earlierKeyErrors(s), ...ladderRepeatErrors(s, kit), ...thenSayErrors(s), ...frameRepeatErrors(s, kit), ...wordKeySpreadErrors(s), ...yesNoSpreadErrors(s), ...placeValueKeyErrors(s), ...sayBoardNumberErrors(s), ...negatedClaimErrors(s), ...sharedSentenceErrors(s), ...friendVerbErrors(s), ...bridgeTrueErrors(s), ...hookReuseErrors(s), ...d22Errors(s), ...d24Errors(s), ...d25Errors(s), ...voiceTextErrors(s), ...d27Errors(s), ...d28Errors(s), ...d29Errors(s), ...d30Errors(s), ...d31Errors(s), ...d32Errors(s), ...d33Errors(s), ...d34Errors(s), ...d35Errors(s), ...d36Errors(s), ...d41Errors(s));
   return e;
 }
 
@@ -1472,6 +1472,28 @@ export function viewOf(ref, at = "x") {
   const v = pictureTurn(ask, {})?.view;
   return v ? { template: v.template, view: v.view, kind: boardKind(v.call) } : null;
 }
+/** d41 rule 5 (fixer-c6-ch07-t01.md: "the checker's second view of `wholes@1 as:bar` is none, while `altCall` draws circles"; fixer-c6-ch07-
+ *  t03.md), as main ruled it (SK QUESTIONS.md Q1, 2026-12-09): one reading, the walk's — the second view is what `altCall` draws AND
+ *  `pictureTurn` lays out (pictureTurn builds its view from altCall; the checker calls pictureTurn itself, never a copy), at any band
+ *  or language. Where altCall draws one and pictureTurn lays it out at no band (splitBoard refuses the page: c6-ch07-t01 s1 e2's titled strips, c6-ch06-t01 s3 e3's
+ *  rectangle), no caption is ever heard: the walk redraws the held board alone and say.js says no authored caption. Such a caption is dead
+ *  text — a D41 info line (deadCaptionLines), never an error of this rule. Measured on the 34 scripts: no board's view changes with band
+ *  or language. → { template, view, kind } or null */
+const VIEW_BANDS = ["B3", "B1", "B2", "B4", "B5"];
+export function captionViewOf(ref, at = "x") {
+  for (const band of VIEW_BANDS) for (const lang of [null, "english"]) {
+    const ask = { intent: { intentId: `l018:${at}`, lessonId: "l018", kind: "whiteboard", style: { band, lang }, boardRef: ref,
+      scriptBeat: { kind: "check", ownBoard: true, answers: [] }, held: { board: ref, unit: at }, request: { kind: "show" } }, line: { text: "" }, mode: "fresh" };
+    const v = pictureTurn(ask, {})?.view;
+    if (v) return { template: v.template, view: v.view, kind: boardKind(v.call) };
+  }
+  return null;
+}
+/** Captions no child hears (rule 5): a viewCaption or answerViewCaption over a board whose second view (altCall) the walk lays out at no
+ *  band. Info lines. */
+// (a board altCall draws no view for at all — a compare table, a shape — is redrawn alone and its caption IS its picture line: say.js's
+// `noSecond`, d31. Dead is only the board altCall draws a view for and pictureTurn lays none out: say.js then says no authored caption)
+export const deadCaptionLines = (s) => captionViews(s).filter((b) => b.caption && !b.capView && (() => { try { return !!altCall(b.ref); } catch { return false; } })()).map((b) => `D41 dead text: ${b.at.replace(/\.(answer)?[bB]oard$/, "")}.${b.cap} (the walk lays out no second view for its ${b.ref.template} board at any band, so it is never said)`);
 /** The kinds a caption names that are neither the drawn view's nor the held board's. */
 export function wrongKinds(text, viewKind, heldKind) {
   return Object.keys(VIEW_KIND_WORDS).filter((k) => VIEW_KIND_WORDS[k].test(String(text ?? "")) && k !== viewKind && k !== heldKind);
@@ -1501,7 +1523,7 @@ export function captionViews(s) {
     if (Array.isArray(o)) return o.forEach((y, i) => walk(y, `${p}[${i}]`));
     if (!o || typeof o !== "object") return;
     for (const [bk, ck] of [["board", "viewCaption"], ["answerBoard", "answerViewCaption"]]) if (o[bk]?.template)
-      out.push({ at: `${p}.${bk}`, cap: ck, ref: o[bk], caption: o[ck] ?? null, view: viewOf(o[bk], `${p}.${bk}`), held: boardKind(o[bk]), owner: o });
+      out.push({ at: `${p}.${bk}`, cap: ck, ref: o[bk], caption: o[ck] ?? null, view: viewOf(o[bk], `${p}.${bk}`), capView: o[ck] ? captionViewOf(o[bk], `${p}.${bk}`) : null, held: boardKind(o[bk]), owner: o });
     for (const [k, v] of Object.entries(o)) if (!["board", "answerBoard", "bridgeBoard"].includes(k)) walk(v, p ? `${p}.${k}` : k);
   };
   (s?.skills ?? []).forEach((k, i) => walk(k, `skills[${i}]`));
@@ -1515,7 +1537,7 @@ export function answerCards(s) {
     for (const c of k.checks ?? []) out.push({ at: `skills[${i}].${c.id}`, skillId: k.skillId, card: c });
     (k.remediation ?? []).forEach((r, j) => { if (r.then) out.push({ at: `skills[${i}].remediation[${j}].then`, skillId: k.skillId, card: r.then }); });
   });
-  for (const x of out) x.view = x.card.answerBoard?.template ? viewOf(x.card.answerBoard, x.at) : null;
+  for (const x of out) x.view = x.card.answerBoard?.template ? captionViewOf(x.card.answerBoard, x.at) : null;
   return out;
 }
 export function d30Errors(s) {
@@ -1524,8 +1546,12 @@ export function d30Errors(s) {
   for (const b of captionViews(s)) {
     if (!b.caption) continue;
     for (const l of ["hi", "en"]) {
-      const bad = wrongKinds(b.caption[l], b.view?.kind ?? null, b.held);
-      if (bad.length) e.push(`${b.at.replace(/\.(answer)?[bB]oard$/, "")}.${b.cap}${l === "en" ? " (en)" : ""}: names a ${bad.join(" and a ")}, but the view drawn is ${b.view ? `a ${b.view.kind} (${b.view.view})` : "none"} over a ${b.held} board (Learning 018 A.1)`);
+      // (d41 rule 5: the view the caption is held against, captionViewOf — the one the walk lays out at any band. Over a board with none
+      // the caption is dead text (deadCaptionLines); 018 A.1's refusal of a kind the held board is not stays until main rules on
+      // tests/r8-learning-director29.test.mjs, SK QUESTIONS.md Q1)
+      const v = b.capView;
+      const bad = wrongKinds(b.caption[l], v?.kind ?? null, b.held);
+      if (bad.length) e.push(`${b.at.replace(/\.(answer)?[bB]oard$/, "")}.${b.cap}${l === "en" ? " (en)" : ""}: names a ${bad.join(" and a ")}, but the view drawn is ${v ? `a ${v.kind} (${v.view})` : "none"} over a ${b.held} board (Learning 018 A.1)`);
     }
   }
   (s.skills ?? []).forEach((k, i) => { for (const h of workedCaptionHits(k.workedExample)) e.push(`skills[${i}].workedExample.viewCaption${h.l === "en" ? " (en)" : ""}: names ${h.at}'s answer "${h.form}" (Learning 018 A.2)`); });
@@ -2999,6 +3025,364 @@ export function sinceReport(sNew, sOld) {
   ]);
 }
 
+// ======== Round d41 (order SK, docs/design/round7/rounds/d41/ORDER-checker.md): the rules round d39's readers applied by hand ========
+/** Numbers said as words, read as numbers (d41 rule 6; rules 2 and 4 read them too): Hindi-English as the scripts write them, and
+ *  English. "ek"/"one" stay unread (an article as often as a count: "ek chalk ka mark"), and "do" is a number only before a thing
+ *  counted or a word that describes one ("do gaps", "do chhote hisse", "do-do"): "mila do", "bata do ki" are the verb. */
+export const NUMBER_WORDS = { do: 2, two: 2, teen: 3, three: 3, chaar: 4, char: 4, four: 4, paanch: 5, panch: 5, five: 5, chhah: 6, chhe: 6, chheh: 6, chah: 6, six: 6,
+  saat: 7, seven: 7, aath: 8, eight: 8, nau: 9, nine: 9, das: 10, ten: 10, gyarah: 11, gyaarah: 11, eleven: 11, barah: 12, baarah: 12, twelve: 12 };
+const DO_BEFORE = /^(?:do|barabar|chhot\p{L}*|bad\p{L}*|rangeen|rangin|poor\p{L}*|nay\p{L}*|alag|lamb\p{L}*|gap\p{L}*|hiss\p{L}*|tukd\p{L}*|bhaag|parts?|pieces?|marks?|nishaan\p{L}*|khaan\p{L}*|baar|dost\p{L}*|bachch\p{L}*|log|roti\p{L}*|patti\p{L}*|line\p{L}*|lakeer\p{L}*|kon\p{L}*|kinaar\p{L}*|sir\p{L}*|ghar|dabb\p{L}*|cm|m|km|kg|g|metre|meter|ghant\p{L}*|minute|din|rupay\p{L}*|paise|sikk\p{L}*|chakkar|khamb\p{L}*|number|numbers|ank|bhinn|fraction\p{L}*|wholes?|aur)$/iu;
+const ORDINAL_STEMS = { doosr: 2, teesr: 3, chauth: 4, paanchv: 5, chhath: 6, chhat: 6, saatv: 7, aathv: 8, naunv: 9, nauv: 9, dasv: 10 };
+/** The numbers a text says, digits and words: a Set of strings ("2", "3/4"). With `ordinals`, a Hindi ordinal names its number too
+ *  ("naunva gap" gives 9: what a given has said, rule 6 reads on its givens' side). With `ek`, "ek"/"one" before a thing counted is 1 too
+ *  ("ek hissa rangeen"), and "aadha"/"aadhi"/"half" is 1/2 (d41 rule 4 reads a drawing's counts: "aadhi rangeen patti"). */
+export function numbersSaid(t, { ek = false, ordinals = false } = {}) {
+  const x = String(t ?? "").replace(/,(?=\d{2,3}\b)/g, "");
+  const out = new Set(x.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/g)?.map((n) => n.replace(/\s+/g, "")) ?? []);
+  for (const n of [...out]) if (n.includes("/")) n.split("/").forEach((k) => out.add(k));
+  const w = x.toLowerCase().split(/[^\p{L}-]+/u).filter(Boolean).flatMap((y) => (y === "do-do" ? ["do", "do"] : y.split("-")));
+  if (ek) w.forEach((y) => { if (/^(?:aadh[aie]|half)$/.test(y)) out.add("1/2"); });
+  // ("the two angles", "the other two" is "dono", both: no count)
+  w.forEach((y, i) => { const v = ek && (y === "ek" || y === "one") ? 1 : NUMBER_WORDS[y]; if (v == null) return; if ((y === "do" || v === 1) && !DO_BEFORE.test(w[i + 1] ?? "")) return;
+    if (y === "two" && /^(?:the|other)$/.test(w[i - 1] ?? "")) return; out.add(String(v)); });
+  if (ordinals) w.forEach((y) => { const m = /^(doosr|teesr|chauth|paanchv|chhath|chhat|saatv|aathv|naunv|nauv|dasv)[aeiā]+n?$/.exec(y); if (m) out.add(String(ORDINAL_STEMS[m[1]])); });
+  return out;
+}
+/** The numbers a text says as words only (d41 rule 6): numbersSaid with its digits taken out. */
+export const numberWordsSaid = (t) => numbersSaid(String(t ?? "").replace(/\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/g, " "));
+const d41Said = (x) => (x && typeof x === "object" ? [x.hi, x.en].filter(Boolean).join(" ") : String(x ?? ""));
+const d41Fracs = (t) => [...String(t ?? "").matchAll(D35_FRAC)].map((m) => `${Number(m[1])}/${Number(m[2])}`);
+/** A key's value as a script compares it, when the form is one number or fraction with at most one word after it: "7 dost" → "7",
+ *  "₹1,200" → "1200", "1/4 km" → "1/4", "saat" → "7", "aath dost" → "8"; any other form ("2 se guna", "paanch bata teen", "kam") → null. */
+export function keyValueOf(v) {
+  const t = wordsAsDigits(String(v ?? "").trim().toLowerCase()).replace(/^(₹|rs\.?\s*)/, "").replace(/(\d),(?=\d{2,3}\b)/g, "$1").replace(/[.!?]+$/, "").trim();
+  const m = t.match(/^(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?(?:\s*(°|%|[\p{L}]+))?$/u);
+  // (a fraction said in words is no whole number: "5 tihaai", "3 chauthaai")
+  if (!m || /^(?:tiha+i|chautha+i|bata|by|upon|halves|thirds|quarters|\p{L}+ths)$/iu.test(m[3] ?? "")) return null;
+  return m[2] ? `${Number(m[1])}/${Number(m[2])}` : String(Number(m[1]));
+}
+const D41_UNITS = { mm: "mm", cm: "cm", centimetre: "cm", centimeter: "cm", m: "m", metre: "m", meter: "m", km: "km", kilometre: "km", g: "g", gram: "g", kg: "kg", kilo: "kg",
+  ml: "ml", l: "l", litre: "l", liter: "l", rupaye: "₹", rupees: "₹", rupee: "₹", paise: "paise", minute: "min", minutes: "min", ghante: "h", ghanta: "h", hour: "h", hours: "h" };
+/** The measure unit a form or key names, if any ("2 centimetre" → "cm", "lagbhag 3 se 6 metre" → "m", "₹40" → "₹"). */
+export const unitIn = (v) => { const t = String(v ?? "").toLowerCase(); if (/₹/.test(t)) return "₹"; const w = t.split(/[^\p{L}]+/u).find((x) => D41_UNITS[x]); return w ? D41_UNITS[w] : null; };
+/** Every keyed card of a script in the order the walk poses them — each skill's explain asks, its worked steps' asks, its own step,
+ *  its checks; then the closing question — [{ at, skillId, kind, card }]. A remediation's follow-up card is off this order. */
+export function walkCards(s) {
+  const out = [];
+  for (const k of s?.skills ?? []) {
+    const put = (id, kind, card) => { if (card?.prompt) out.push({ at: `${k.skillId}/${id}`, skillId: k.skillId, kind, card }); };
+    for (const b of k.explain ?? []) put(b.id, "card", b.ask);
+    (k.workedExample?.steps ?? []).forEach((x, j) => put(`workedExample.steps[${j}].ask`, "asked step", x.ask));
+    put("workedExample.yourStep", "own step", k.workedExample?.yourStep);
+    for (const c of k.checks ?? []) put(c.id, "check", c);
+  }
+  if (s?.teachback?.prompt) out.push({ at: "teachback", skillId: null, kind: "closing", card: s.teachback });
+  return out;
+}
+/** The cards whose wrong answer the walk sends to remediation[j] of skill k (server/director/compile.js `remedy`: the remediation of
+ *  the skill whose `targets` is the card's — a follow-up card's own `targets`, else its remediation's): [{ at, card }]. */
+export function routedCards(k, j) {
+  const r = k?.remediation?.[j];
+  if (!r?.targets) return [];
+  // (an asked worked step is told on a miss, never remediated — to-brain 052 B3, as rule 2 reads it: it routes nowhere. The classifier's
+  // mix-up at turn time, knows.js remedyNow, can send a card to another remediation of the skill; that is not readable here)
+  const own = [...(k.explain ?? []).map((b) => [b.id, b.ask]),
+    ["workedExample.yourStep", k.workedExample?.yourStep], ...(k.checks ?? []).map((c) => [c.id, c]),
+    ...(k.remediation ?? []).map((x, i) => [`remediation[${i}].then`, x.then && { ...x.then, targets: x.then.targets ?? x.targets }])];
+  return own.filter(([, c]) => c?.prompt && c.targets === r.targets).map(([id, c]) => ({ at: `${k.skillId}/${id}`, card: c }));
+}
+
+// ---- d41 rule 1: a remediation never draws or names a fraction of a card that routes to it, nor its own follow-up card's key
+/** reread-c6-ch07-t03.md B2, fixer-c6-ch07-t03.md second pass: s3 rem[1] (reached from e3 "9/12 … 12/16", wrongIfMis "12/16") drew 9/12
+ *  and 3/4 and said "12 mein se 9 … 9 ÷ 3 = 3, 12 ÷ 3 = 4, toh 3/4": half of the card she returns to, and its then-card's key 3/4. The
+ *  remediation's say, sayAlt and simpler, its board and its sayAlt's board, against every fraction in the prompt or key of each card
+ *  that routes to it (routedCards) and its own then-card's key (a fraction, or any number). remediationKeyErrors keeps the keys of the
+ *  cards still to come (it skips the own then-card). → [{ at, value, from, how }] */
+export function remediationCardValueHits(s) {
+  const out = [], TAUGHT = taughtBy(s);
+  for (const k of s?.skills ?? []) (k.remediation ?? []).forEach((r, j) => {
+    const at = `${k.skillId}/remediation[${j}]`, vals = new Map(), taught = TAUGHT.get(k.skillId) ?? new Set();
+    // (a fraction in a routed card's prompt that the skill's points have taught — "1/3 matlab teen barabar hisson mein se ek" — is the
+    // lesson, not the card's: taughtBy, as remediationKeyErrors reads it; a routed card's key is read always; the own then-card is the
+    // follow-up, its key alone is read)
+    for (const c of routedCards(k, j).filter((x) => !x.at.endsWith(`remediation[${j}].then`)))
+      for (const [f, key] of [...d41Fracs(d41Said(c.card.prompt)).map((f) => [f, false]), ...d41Fracs(String(c.card.key ?? "")).map((f) => [f, true])])
+        if (!vals.has(f) && (key || !taught.has(f))) vals.set(f, key ? `${c.at} (its key)` : c.at);
+    // (the own then-card's key: a fraction, or a number above 10 — a small number in a teaching line is too common to read, as
+    // remediationKeyErrors reads keys)
+    const tk = keyValueOf(r.then?.key);
+    if (r.then?.prompt && (/^\d+\/\d+$/.test(tk) || (/^\d+(?:\.\d+)?$/.test(tk) && Number(tk) > 10))) vals.set(tk.includes("/") ? `${Number(tk.split("/")[0])}/${Number(tk.split("/")[1])}` : tk, `${at}.then (its key)`);
+    // (a then-card that compares fractions is answered by their lowest terms: "6/8 aur 15/20 … ya dono barabar?", key "the same", is
+    // 3/4 and 3/4 — the reread's "its then-card's 3/4")
+    for (const f of d41Fracs(d41Said(r.then?.prompt))) { const low = lowestTerms(f); if (low !== f && !vals.has(low)) vals.set(low, `${at}.then (${f} in lowest terms)`); }
+    if (!vals.size) return;
+    // (named as itself, or as its two counts said together — "12 mein se 9", "9 out of 12" — number words read as digits)
+    const texts = [["say", r.say], ["sayAlt", r.sayAlt], ["simpler", r.simpler]];
+    for (const [f, o] of texts) { const named = fractionsNamed(d41Said(o)), said = numbersSaid(d41Said(o));
+      for (const [v, from] of vals) if (v.includes("/") ? named.has(v) : said.has(v)) out.push({ at: `${at}.${f}`, value: v, from, how: "names" }); }
+    for (const [f, b] of [["board", r.board], ["sayAlt.board", r.sayAlt?.board]]) { if (!b?.template) continue; const d = drawnValues(b);
+      for (const [v, from] of vals) if (v.includes("/") ? d.fracs.has(v) && shadedOrWritten(b, v) : false) out.push({ at: `${at}.${f}`, value: v, from, how: "draws" }); }
+  });
+  return out;
+}
+/** A text with its number words as digits ("aath mein se do" → "8 mein se 2"), as numbersSaid reads them. */
+export function wordsAsDigits(t) {
+  const parts = String(t ?? "").split(/([^\p{L}-]+)/u);
+  const words = parts.map((y, i) => (i % 2 ? null : y.toLowerCase()));
+  const next = (i) => { for (let j = i + 2; j < parts.length; j += 2) if (words[j]) return words[j]; return ""; };
+  return parts.map((y, i) => { const w = words[i]; if (w == null || NUMBER_WORDS[w] == null) return y; if (w === "do" && !DO_BEFORE.test(next(i))) return y; return String(NUMBER_WORDS[w]); }).join("");
+}
+/** The fractions a text names: "a/b", or its two counts said together — "b mein se a", "b hisson mein se a", "a out of b". */
+export function fractionsNamed(t) {
+  const x = wordsAsDigits(t), out = new Set(d41Fracs(x));
+  for (const m of x.matchAll(/(?<![\d/.])(\d+)\s+(?:[\p{L}]+\s+){0,2}?(?:mein|me|men)\s+se\s+(\d+)(?![\d/])/giu)) out.add(`${Number(m[2])}/${Number(m[1])}`);
+  for (const m of x.matchAll(/(?<![\d/.])(\d+)\s+(?:[\p{L}]+\s+)?out\s+of\s+(?:the\s+)?(\d+)(?![\d/])/giu)) out.add(`${Number(m[1])}/${Number(m[2])}`);
+  return out;
+}
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+/** "9/12" → "3/4". */
+export const lowestTerms = (f) => { const [a, b] = f.split("/").map(Number); const g = gcd(a, b) || 1; return `${a / g}/${b / g}`; };
+/** A fraction a board shows as a fraction — a bar or whole with that many of those parts coloured, or written — not the unit 1/n every
+ *  n-part bar implies (drawnValues reads both). */
+function shadedOrWritten(b, v) {
+  const [a, n] = v.split("/").map(Number), p = b.params ?? {};
+  const bars = b.template === "fraction-bars@1" ? p.bars ?? [] : b.template === "wholes@1" ? p.wholes ?? [] : b.template === "fraction-parts@1" ? [p] : null;
+  if (bars && bars.some((y) => (Array.isArray(y?.parts) ? y.parts.length : Number(y?.parts)) === n && (Array.isArray(y?.shade) ? y.shade.length : Number(y?.shade ?? 0)) === a)) return true;
+  const r = resolveBoardRef(b), x = r.ok ? expandBoard(r.call) : null;
+  const text = x?.ok ? (x.script?.ops ?? []).flatMap((o) => [o.text, o.label, ...(o.rows ?? []).flat()]).filter((y) => y != null).join(" ") : JSON.stringify(p);
+  return d41Fracs(text).includes(v);
+}
+
+// ---- d41 rule 2: a step's (or card's) named wrong option is never the next card's key
+/** third-c6-ch07-t01.md B1 (RULINGS R7): the worked example's own step named "7 dost" as its wrong option, and its whyAlt told why 7 fails;
+ *  two turns later c1 asked for the fewest parts smaller than 1/6, key 7. A card's named wrong answers (wrongIfMis, wrongAnswers[].answer)
+ *  against the key and accept forms of the next card the walk poses (walkCards). → [{ at, wrong, next, key }] */
+export function wrongIsNextKeyHits(s) {
+  const out = [], cards = walkCards(s);
+  cards.forEach((c, i) => {
+    const nx = cards[i + 1];
+    // (an asked step's wrong answers are never read and its whyAlt never said — a miss there is told the step, to-brain 052 B3: it
+    // names no option; it is still the next card of the card before it)
+    if (!nx || c.kind === "asked step") return;
+    // (numbers and fractions, keyValueOf: a two-way card's word options — "kam" / "zyada", "haan" / "nahi" — name no value of the next card)
+    // (a named wrong answer's bare forms carry its unit: wrongIfMis ["5 cm", "5"] is 5 cm twice, never the next card's "5 hisse")
+    const group = (fs) => { const u = fs.map(unitIn).find(Boolean) ?? null; return fs.map((f) => [f, unitIn(f) ?? u]); };
+    const wrongs = [...group(wrongsOf(c.card)), ...(Array.isArray(c.card.wrongAnswers) ? c.card.wrongAnswers.flatMap((w) => group([w?.answer, ...(w?.accept ?? [])].filter((x) => x != null).map(String))) : [])];
+    // (another unit is another quantity: a wrong "5 cm" is not the next card's "5 hisse", nor "4 centimetre" its "4 ribbon"; a bare accept
+    // form carries the unit of its key — "3/8" under the key "3/8 litre")
+    const nu = unitIn(nx.card.key), unitOf = (f) => unitIn(f) ?? nu;
+    for (const [f, u] of wrongs) { const w = keyValueOf(f);
+      const same = [nx.card.key, ...(nx.card.accept ?? [])].filter((x) => keyValueOf(x) === w && (!u || unitOf(x) === u));
+      if (w && same.length && !out.some((x) => x.at === c.at && x.wrong === w)) out.push({ at: c.at, wrong: w, form: String(f), next: nx.at, key: String(nx.card.key), as: String(same[0]) }); }
+  });
+  return out;
+}
+
+// ---- d41 rule 3: an answer board's title or labels name only what it draws
+/** reread-c5-ch02-t03.md B1: s3 rem[1].then's answer board drew one whole of seven parts, two coloured, titled "2/7 = 4/14": the 14 parts
+ *  the title names are not drawn. A fraction n/d written in a whole's title or a bar's label, on a whole or bar of d' parts that d does
+ *  not divide (d' parts group into d only when d divides d': "2/3" on 12 parts is drawn), where no whole or bar of the board has d parts. → [{ at, label, parts }] */
+export function answerLabelHits(s) {
+  const out = [];
+  const walk = (o, p) => {
+    if (Array.isArray(o)) return o.forEach((y, i) => walk(y, `${p}[${i}]`));
+    if (!o || typeof o !== "object") return;
+    const b = o.answerBoard;
+    if (b?.template === "wholes@1" || b?.template === "fraction-bars@1") {
+      const list = (b.template === "wholes@1" ? b.params?.wholes : b.params?.bars) ?? [], field = b.template === "wholes@1" ? "title" : "label";
+      const counts = new Set(list.map((y) => (Array.isArray(y?.parts) ? y.parts.length : Number(y?.parts))));
+      list.forEach((y, i) => { const n = Array.isArray(y?.parts) ? y.parts.length : Number(y?.parts);
+        // (a label whose parts the drawn parts group into — "2/3" on 12 parts, 8 shaded — is drawn: the common denominator of a comparison)
+        for (const f of d41Fracs(y?.[field])) { const d = Number(f.split("/")[1]); if (n % d !== 0 && !counts.has(d)) out.push({ at: `${p}.answerBoard.params.${b.template === "wholes@1" ? "wholes" : "bars"}[${i}].${field}`, label: String(y[field]), fraction: f, parts: n }); } });
+    }
+    for (const [k, v] of Object.entries(o)) if (k !== "answerBoard") walk(v, p ? `${p}.${k}` : k);
+  };
+  (s?.skills ?? []).forEach((k, i) => walk(k, `skills[${i}]`));
+  if (s?.teachback) walk(s.teachback, "teachback");
+  return out;
+}
+
+// ---- d41 rule 4: a remediation's say over a bars or wholes board names what is drawn
+/** reader-c6-ch07-t03.md A: s1 rem[0]'s say "Chahe kaato ya milao, har hissa badalta hai…" over a 2/3 strip and the same strip in sixths
+ *  passed SC2 (board-first scriptBoardSpoken), which passes any line over bars that write no number. Over a fraction-bars@1, wholes@1 or
+ *  fraction-parts@1 board the say names every bar or whole drawn: its coloured parts of its parts as the fraction, or as its two counts
+ *  (digits or words); an uncoloured one, its parts. SC2's own reading (scriptLineSays) with the board's counts in place of its labels.
+ *  → [{ at, missing: [what] }] */
+export function remediationBarsUnsaidHits(s) {
+  const out = [];
+  for (const k of s?.skills ?? []) (k.remediation ?? []).forEach((r, j) => {
+    for (const [f, o, b] of [["say", r.say, r.board], ["sayAlt", r.sayAlt, r.sayAlt?.board]]) {
+      if (!["fraction-bars@1", "wholes@1", "fraction-parts@1"].includes(b?.template) || b.auto) continue;
+      const p = b.params ?? {}, list = b.template === "fraction-bars@1" ? p.bars ?? [] : b.template === "wholes@1" ? p.wholes ?? [] : [p];
+      const line = [...numbersSaid(String(o?.hi ?? ""), { ek: true })].join(" ");
+      // (a part left uncoloured names the drawing as well: "3 aur 8 khaanon ke, ek-ek khaana khaali" over 2/3 and 7/8)
+      const missing = list.map((y) => { const n = Array.isArray(y?.parts) ? y.parts.length : Number(y?.parts), a = Array.isArray(y?.shade) ? y.shade.length : Number(y?.shade ?? 0);
+        return [a > 0 ? `${a}/${n}` : String(n), a > 0 && a < n ? `${n - a}/${n}` : null]; }).filter(([v, u]) => !scriptLineSays(line, [v]) && !(u && scriptLineSays(line, [u]))).map(([v]) => v);
+      if (missing.length) out.push({ at: `${k.skillId}/remediation[${j}].${f}`, missing, board: b.template, text: String(o?.hi ?? "") });
+    }
+  });
+  return out;
+}
+
+// ---- d41 rule 6: numbers outside a remediation's givens, as words too
+/** fixer-c5-ch02-t01.md third pass: s1 rem[0].simpler "ribbon ko do gaps mein kaatna ho toh … ek chalk ka mark …; teen gaps mein … do
+ *  marks" passed the simpler rule of v22Errors (numbers … are not in its givens or key), which reads digits: the first pass had refused
+ *  the same case as "2, 3". A remediation's simpler (its givens: its say, as v22Errors reads them) says no number outside them, its number
+ *  words read as numbers (numbersSaid: "do" before a thing counted, "teen", "aath", "two"…); a given's ordinal ("naunva gap") names its
+ *  number. The digits stay v22Errors' (this rule adds only the numbers said as words). → [{ at, lang, numbers }] */
+export function remediationWordNumberHits(s) {
+  const out = [], nums = (t) => new Set((String(t ?? "").replace(/,(?=\d{2,3}\b)/g, "").match(/\d+(?:[./]\d+)?/g) ?? []));
+  for (const k of s?.skills ?? []) (k.remediation ?? []).forEach((r, i) => {
+    const givens = d41Said(r.say), had = new Set([...nums(givens), ...numbersSaid(givens, { ordinals: true })]);
+    for (const lang of ["hi", "en"]) {
+      const t = String(r.simpler?.[lang] ?? ""), digits = nums(t);
+      const extra = [...numberWordsSaid(t)].filter((n) => !had.has(n) && !digits.has(n));
+      if (extra.length) out.push({ at: `${k.skillId}/remediation[${i}].simpler`, lang, numbers: extra, text: t });
+    }
+  });
+  return out;
+}
+
+// ---- d41 rule 7: R10, every asking says the numbers its answer needs
+/** RULINGS R10 (the close of d39; rj-r8-numbers-left-on-the-board-only; tests/r7-learning-d10.test.mjs holds D10 for the worked problem):
+ *  the c6-ch06-t01 rewrite moved the numbers of four askings onto the board only — the triangle's 4, 5 and 6 cm, the rectangle's 6 and 4
+ *  cm, the khet's five sides, the kyari's 8, 9 and 14 m. "A figure's labels do not say its numbers": in every turn that asks, the numbers
+ *  the answer needs are spoken in that turn, in the point, the card or the problem.
+ *  The reading, made precise against the six live scripts (none fires): the numbers the asking's posing board WRITES (its labels, side
+ *  values, items; a "?" is the question) that its answer's computation uses — the numbers its own reason (`why`, `whyShort`; for the worked
+ *  problem `why` and `answer`) says, or every written number when the key is their sum (the khet's perimeter, a reason that says only
+ *  "29 m") — less the key itself, a constant a mustSay before it defines (one stating a relation), or a unit fact (100, 1000, 60, 90, 180, 360), must be
+ *  said, as digits or words (numbersSaid), in the turn that asks: a card with its beat's point; a follow-up card with its remediation's say;
+ *  a check or the closing question alone; an own step with its worked problem and the steps told before it; the worked problem itself.
+ *  Not read: a scale's tick labels (number-line-scale@1, fraction-line@1, number-line-hop@1 — reading the ruler is what such a card asks,
+ *  c4-ch06-t01 s1); an asked step (R10 names none). A card that asks how a numeral on its board is read, written, named or placed
+ *  (place-value@1, R10_READ; MAIN-RULINGS M7 and spokenKeyErrors: the number read stays on the board) is measured the same way, but
+ *  its misses are R41 info lines (askingReadLines): which written number is the one read is not readable mechanically; a number the reason does not say, unless the key is the sum (see REPORT.md). Hindi only.
+ *  → [{ at, kind, board, missing }] */
+const R10_SCALES = /^(?:number-line-scale|fraction-line|number-line-hop)@/;
+// (a card that asks how a numeral on the board is read, written or named — "words mein kaise padhoge", "numbers mein likha … sahi hai?",
+// "kaunsa naam leta hai" — keeps it on the board only: spoken, it is the answer, spokenKeyErrors)
+const R10_READ = /(?<![\p{L}])(?:words|shabdon|padh\p{L}*|likh\p{L}*|read|write|written|naam\s+leta|naam\s+kya)(?![\p{L}])/iu;
+const R10_UNIT_FACTS = new Set(["60", "90", "100", "180", "360", "1000"]);
+/** The numbers a board writes (its text, labels and rows; "?" texts and the axis 0 and 1 aside), as strings ("6", "3/8"). */
+export function boardWrites(b) {
+  if (!b?.template) return [];
+  const r = resolveBoardRef(b), x = r.ok ? expandBoard(r.call) : null;
+  if (!x?.ok) return [];
+  const out = new Set(), texts = (x.script?.ops ?? []).flatMap((o) => [o.text, o.label, ...(o.rows ?? []).flat()]).filter((t) => t != null).map(String);
+  // (an enumerated name — "Light 1" beside "Light 2", "Cake 1" — names a column, it is no number of the problem)
+  const named = new Set(texts.map((t) => /^(\p{L}+)\s+\d$/u.exec(t.trim())?.[1]).filter(Boolean).filter((w, i, a) => a.indexOf(w) !== i));
+  for (const t of texts) {
+    if (/\?/.test(t) || named.has(/^(\p{L}+)\s+\d$/u.exec(t.trim())?.[1])) continue;
+    for (const m of t.replace(/,(?=\d{3}\b)/g, "").matchAll(/(?<![\d/.])(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?(?![\d/])/g)) out.add(m[2] ? `${m[1]}/${m[2]}` : String(Number(m[1])));
+  }
+  return [...out].filter((n) => n !== "0" && n !== "1");
+}
+export function askingNumberHits(s) {
+  const out = [], hi = (o) => (o && typeof o === "object" ? String(o.hi ?? "") : String(o ?? ""));
+  // (a constant a mustSay defines — "1 m = 100 cm", "1 = 10 tenths" — is recalled, not given: earlierKeyErrors' `defined`, read only
+  // where the mustSay states a relation (=, ×, per, "mein … hote/hain") and only from the beats before the asking; a number a mustSay
+  // names as an example, "5 cm", is no constant)
+  const RELATION = /=|×|(?<![\p{L}])(?:per|har|mein\s+\d+|hote|hoti)(?![\p{L}])/iu, TAUGHT = new Map(), acc = new Set();
+  for (const k of s?.skills ?? []) {
+    for (const b of k.explain ?? []) { TAUGHT.set(`${k.skillId}/${b.id}`, new Set(acc));
+      for (const m of b.mustSay ?? []) if (RELATION.test(d41Said(m))) for (const n of numbersSaid(d41Said(m))) acc.add(n); }
+    TAUGHT.set(k.skillId, new Set(acc));   // (the worked example, checks and follow-ups come after every beat of their skill)
+  }
+  const ask = (at, kind, board, turn, reason, key, skillId, derived = "") => {
+    if (!board?.template || R10_SCALES.test(board.template)) return;
+    // (MAIN-RULINGS M7: a card whose answer is how a number is read or what a digit's place gives keeps that number on its held board;
+    // every other given is still spoken. Which written number is the one read is not readable here: such a card's misses are info lines
+    // (askingReadLines), never errors)
+    const read = kind !== "worked problem" && (board.template === "place-value@1" || R10_READ.test(turn.slice(-400)));
+    const w = boardWrites(board);
+    if (!w.length) return;
+    // (numbers compared by value: a group "080" written and said is 80; a digit a said number writes — the 7 of "0.7" rewritten
+    // "7 tenths" on the board — is said with it)
+    const norm = (set) => new Set([...set].map((n) => (/^\d+$/.test(n) ? String(Number(n)) : n)));
+    // (a fraction in the reason is the fraction: "2/4 chakkar" uses no 4 the board writes as its parts)
+    const kv = keyValueOf(key), taught = TAUGHT.get(at) ?? TAUGHT.get(skillId) ?? new Set(), why = norm(new Set([...d41Fracs(reason), ...numbersSaid(String(reason).replace(/\d+\s*\/\s*\d+/g, " "))]));
+    const sum = /^\d+(?:\.\d+)?$/.test(kv ?? "") && w.length >= 2 && w.every((n) => /^\d+(?:\.\d+)?$/.test(n)) && Math.abs(w.reduce((a, n) => a + Number(n), 0) - Number(kv)) < 1e-9;
+    const got = numbersSaid(derived);
+    const need = w.filter((n) => (sum || why.has(n)) && n !== kv && !taught.has(n) && !R10_UNIT_FACTS.has(n) && !got.has(n));
+    const have = norm(numbersSaid(turn)), digits = [...have].map((n) => n.replace(/\D/g, ""));
+    const missing = need.filter((n) => !have.has(n) && !(n.includes("/") && n.split("/").every((y) => have.has(y))) && !(/^\d$/.test(n) && digits.some((d) => d.length > 1 && d.includes(n))));
+    if (missing.length) out.push({ at, kind, board: board.template, missing, ...(read ? { read: true } : {}) });
+  };
+  for (const k of s?.skills ?? []) {
+    const id = k.skillId, we = k.workedExample;
+    for (const b of k.explain ?? []) if (b.ask?.prompt) ask(`${id}/${b.id}`, "card", b.ask.board ?? b.board, `${hi(b.point)} ${hi(b.ask.prompt)}`, `${hi(b.ask.why)} ${hi(b.ask.whyShort)}`, b.ask.key, id);
+    (k.remediation ?? []).forEach((r, j) => { if (r.then?.prompt) ask(`${id}/remediation[${j}].then`, "follow-up", r.then.board ?? r.board, `${hi(r.say)} ${hi(r.then.prompt)}`, `${hi(r.then.why)} ${hi(r.then.whyShort)}`, r.then.key, id); });
+    for (const c of k.checks ?? []) if (c.prompt) ask(`${id}/${c.id}`, "check", c.board, hi(c.prompt), `${hi(c.why)} ${hi(c.whyShort)}`, c.key, id);
+    if (we?.problem) {
+      // (a number the worked steps work out — "8 × 7 = 56", 7 — is no given of the problem)
+      const y = we.yourStep, told = (we.steps ?? []).map((x) => `${hi(x.do)} ${x.result ?? ""} ${hi(x.told)}`).join(" ");
+      ask(`${id}/workedExample`, "worked problem", we.board, hi(we.problem), `${hi(we.why)} ${hi(we.answer)}`, we.yourStep?.key ?? null, id, told);
+      if (y?.prompt) ask(`${id}/workedExample.yourStep`, "own step", y.board ?? we.board, `${hi(we.problem)} ${told} ${hi(y.prompt)}`, `${hi(y.why)} ${hi(y.whyShort)}`, y.key, id);
+    }
+  }
+  const t = s?.teachback;
+  if (t?.prompt) ask("teachback", "closing", t.board, hi(t.prompt), `${hi(t.why)} ${hi(t.whyShort)}`, t.key, null);
+  return out;
+}
+
+// ---- d41: the gate
+/** Rows where a d41 rule fires on a live script or on a worked staged one (c4-maths-ch01-t02, c4-maths-ch06-t01, c6-maths-ch07-t03),
+ *  found when the rules were built (2026-12-09, docs/design/round7/rounds/d41/SK/REPORT.md): each a finding for main, the script left as
+ *  it is. A listed row is skipped (printed with --d41 as an N41 line); every other row of every v2.3 script is held. A listed row the rule
+ *  no longer fires on is an error: take it off. { topicId, rule, at, values, seen } — `at` as the rule's hit names it; `values` the values
+ *  it was seen with (a fraction, a wrong answer, a number): a hit there with any other value is held (cold review A1: a listed row is the
+ *  likeliest to be edited next, and its new fault must not hide behind the old one). */
+export const D41_SEEN = [
+  // rule 1
+  { topicId: "c4-maths-ch05-t01", rule: 1, at: "c4-maths-ch05-t01-s2/remediation[0].sayAlt", values: ["1/3"], seen: "names 1/3, s2 c1's key (\"toh bhi uske laddoo 1/3 nahi ban jaate\")" },
+  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s2/remediation[0].sayAlt", values: ["1/3"], seen: "names 1/3 (\"3 hisson mein se 1\"), s2 c1's own fraction (1/3 = ?/12)" },
+  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s2/remediation[0].board", values: ["1/3"], seen: "draws 1/3 (3 parts, 1 shaded), s2 c1's own fraction" },
+  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s3/remediation[0].sayAlt", values: ["1/4", "2/8"], seen: "names 1/4 and 2/8, s3 e1's two fractions (\"bas naam alag hain: 1/4 aur 2/8\")" },
+  // rule 2
+  { topicId: "c4-maths-ch05-t01", rule: 2, at: "c4-maths-ch05-t01-s2/e1", values: ["2"], seen: "wrong \"2\"; s2 e2's key is 2 (groups)" },
+  { topicId: "c4-maths-ch05-t01", rule: 2, at: "c4-maths-ch05-t01-s3/e3", values: ["2"], seen: "wrong \"2 tukde\"; the s3 worked step 1's key is 2 (tukde)" },
+  // rule 3
+  { topicId: "c5-maths-ch02-t03", rule: 3, at: "skills[1].workedExample.yourStep.answerBoard.params.wholes[0].title", values: ["6/10", "9/15"], seen: "\"3/5 = 6/10 = 9/15\" over one whole of 5 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[0].remediation[1].then.answerBoard.params.wholes[0].title", values: ["8/14"], seen: "\"4/7 = 8/14\" over 7 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].explain[0].ask.answerBoard.params.bars[0].label", values: ["15/20"], seen: "\"15/20\" on a bar of 4 parts, 3 shaded" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].checks[0].answerBoard.params.wholes[0].title", values: ["12/21"], seen: "\"4/7 = 12/21\" over 7 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].remediation[0].then.answerBoard.params.wholes[0].title", values: ["6/27"], seen: "\"2/9 = 6/27\" over 9 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].remediation[1].then.answerBoard.params.wholes[0].title", values: ["6/14"], seen: "\"3/7 = 6/14\" over 7 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[2].remediation[1].then.answerBoard.params.wholes[1].title", values: ["15/20"], seen: "\"3/4 = 15/20\" over 4 parts" },
+  // rule 4
+  { topicId: "c5-maths-ch02-t03", rule: 4, at: "c5-maths-ch02-t03-s2/remediation[0].say", values: ["1/3", "2/6"], seen: "\"Patti ka har hissa 2 mein kaato…\" over 1/3 and 2/6 bars: neither is named" },
+  { topicId: "c6-maths-ch07-t03", rule: 4, at: "c6-maths-ch07-t03-s1/remediation[1].say", values: ["4/8"], seen: "\"Aadhi rangeen patti ke har hisse ko chaar mein kaato…\" over 1/2 and 4/8: 4/8 is not named" },
+  // rule 6
+  { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s1/remediation[0].simpler", values: ["2", "3"], seen: "the source row: \"do gaps … teen gaps … do marks\" (the fixer kept the field, third pass)" },
+  { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s2/remediation[2].simpler", values: ["2"], seen: "\"do number mein bolo … do jagah … do alag number\" (2; the say has none)" },
+  { topicId: "c6-maths-ch06-t01", rule: 6, at: "c6-maths-ch06-t01-s3/remediation[0].simpler", values: ["4", "2"], seen: "\"chaar bhujaon ko do jodiyon mein\" (4, and 2 in the en; the say has none)" },
+];
+/** Every d41 hit as { rule, at, msg }. */
+export function d41Hits(s) {
+  const r = (n) => ` (round d41 rule ${n})`;
+  return [
+    ...remediationCardValueHits(s).map((h) => ({ rule: 1, at: h.at, vals: [h.value], msg: `${h.at}: ${h.how} ${h.value}, a fraction or key of ${h.from}, which routes to it: a remediation never draws or names a fraction of a card that routes to it, nor its follow-up card's key${r(1)}` })),
+    ...wrongIsNextKeyHits(s).map((h) => ({ rule: 2, at: h.at, vals: [h.wrong], msg: `${h.at}: its named wrong answer "${h.form}" is ${h.next}'s key (${h.key}, as "${h.as}"), the next card posed: a named wrong option is never the next card's key (RULINGS R7)${r(2)}` })),
+    ...answerLabelHits(s).map((h) => ({ rule: 3, at: h.at, vals: [h.fraction], msg: `${h.at}: "${h.label}" names ${h.fraction} over ${h.parts} parts, and no whole or bar of the board has ${h.fraction.split("/")[1]}: an answer board's title or label names only what it draws${r(3)}` })),
+    ...remediationBarsUnsaidHits(s).map((h) => ({ rule: 4, at: h.at, vals: h.missing, msg: `${h.at}: says nothing of ${h.missing.join(", ")}, drawn on its ${h.board} board: over bars or wholes the say names each drawing — its coloured parts of its parts, as the fraction or as the two counts${r(4)}` })),
+    ...askingNumberHits(s).filter((h) => !h.read).map((h) => ({ rule: 7, at: h.at, vals: h.missing, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
+    ...remediationWordNumberHits(s).map((h) => ({ rule: 6, at: h.at, vals: h.numbers, msg: `${h.at}${h.lang === "en" ? " (en)" : ""}: says ${h.numbers.join(", ")} in words, outside its givens (its say): a number word is a number${r(6)}` })),
+  ];
+}
+const d41Listed = (s, h) => D41_SEEN.find((x) => x.topicId === s?.topicId && x.rule === h.rule && x.at === h.at && (h.vals ?? []).every((v) => (x.values ?? []).includes(v))) ?? null;
+/** Round d41's errors: rules 1-4, 6 and 7 on every v2.3 script (structureErrorsV2), its D41_SEEN rows aside. Rule 5 is d30Errors' reading. */
+export function d41Errors(s) {
+  const hits = d41Hits(s), e = hits.filter((h) => !d41Listed(s, h)).map((h) => h.msg);
+  for (const x of D41_SEEN.filter((y) => y.topicId === s?.topicId)) if (!hits.some((h) => h.rule === x.rule && h.at === x.at)) e.push(`D41_SEEN ${x.at}: listed for rule ${x.rule}, but the rule no longer fires there: take it off the list (round d41)`);
+  return e;
+}
+/** The listed rows, for --d41: N41 lines. */
+/** Rule 7's read-aloud and place-value cards (M7): numbers their board writes that the turn does not say — the number read stays on the
+ *  board; any other given among them should be said. Info lines. */
+export const askingReadLines = (s) => askingNumberHits(s).filter((h) => h.read).map((h) => `R41 ${h.at}: a card that asks how a number on its ${h.board} board is read or placed; the turn does not say ${h.missing.join(", ")} (M7: the number read stays on the board, any other given is said; read by hand)`);
+export const d41ReportLines = (s) => [...deadCaptionLines(s), ...askingReadLines(s)].concat(d41Hits(s).filter((h) => d41Listed(s, h)).map((h) => `N41 ${h.msg.replace(/ \(round d41 rule \d\)$/, "")} [D41_SEEN: ${d41Listed(s, h).seen}] (round d41 rule ${h.rule})`));
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2);
   const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
@@ -3049,6 +3433,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (args.includes("--d35") || args.includes("--rules")) for (const m of d35ReportLines(scriptOf(t))) console.log(`  ${m}`);
     // (Learning 024: the first turn with its start line (T36) and the answer values no board draws (P): lines, only with --d36)
     if (args.includes("--d36")) for (const m of d36ReportLines(scriptOf(t))) console.log(`  ${m}`);
+    // (round d41: the rows D41_SEEN lists — findings on live and worked scripts the rules skip — as N41 lines, only with --d41)
+    if (args.includes("--d41")) for (const m of d41ReportLines(scriptOf(t))) console.log(`  ${m}`);
     if (args.includes("--manual")) { const sc = scriptOf(t); for (const m of sc && (sc.version ?? 1) >= 2.3 ? whyVerbErrors(sc) : []) console.log(`  M ${m}`); }
     if (!r.ok) bad++;
     if (opt("--blind")) {
@@ -3950,4 +4336,5 @@ export function negatedClaimErrors(s) {
   }
   return e;
 }
+
 
