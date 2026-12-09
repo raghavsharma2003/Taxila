@@ -73,3 +73,6 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
   at s2 c2, c3 → its author. ch01-t01, ch05-t01, ch03-t02, ch13-t02: none. Main: no smaller model; carry on.
 | c5-ch01-t01 | second reader done | a3c8a0b4463fb8237 | 80c90deb | 2 A (s3.e1 "doosra" refused; teach-back grades the international reading right: grader reads word keys by value), 2 B; ready: no → third read due |
 | c5-ch01-t01 | fixer pass 2 | a5ce2e32fd319f286 | | started; ruling: the script cures A2 (ask what the international reading cannot match); grader-by-value to the walk order |
+- 11:20 UTC: merged origin/claude/r8-d41-tools (SK rules + ST's five boards) at 984c08bb (main's order; replaces the
+  checker-only merge). Rule hits on our topics unchanged. New boards for later fixer passes: lines@1 straight (180°) for
+  c5-ch03-t01/t02 half turns; equal-groups@1 heap (needs a pictureBoard) for ch13 grouping cards. ST names no S5 uses.
