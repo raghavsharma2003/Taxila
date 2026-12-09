@@ -867,10 +867,29 @@
       "pattern A",
       "sirf A",
       "only A",
-      "A wala"
+      "A wala",
+      "A",
+      "A mein",
+      "sirf A mein",
+      "A wale mein",
+      "A pattern",
+      "A hai",
+      "A wala pattern",
+      "pattern A mein",
+      "A mein judta hai",
+      "haan A"
      ],
      "targets": "c4-maths-ch03-t02-m-first-step-only",
-     "wrongIfMis": "Dono",
+     "wrongIfMis": [
+      "Dono",
+      "donon",
+      "donon mein",
+      "dono mein",
+      "both",
+      "A aur B",
+      "A aur B dono",
+      "dono hi"
+     ],
      "board": {
       "template": "compare@1",
       "params": {
@@ -921,8 +940,8 @@
       "en": "Of A: 5, 9, 13, 17 and B: 5, 9, 14, 20, which adds the same number each time: A, B, or both?"
      },
      "hindi": {
-      "hi": "A hai 5, 9, 13, 17 aur B hai 5, 9, 14, 20. Kis pattern mein ginti ek jaisi badhti hai: A mein, B mein, ya donon mein?",
-      "en": "A is 5, 9, 13, 17 and B is 5, 9, 14, 20. In which pattern do the numbers grow evenly: A, B, or both?"
+      "hi": "A ke number 5, 9, 13, 17 aur B ke 5, 9, 14, 20. Kis pattern mein ginti ek jaisi badhti hai: A, B, ya donon?",
+      "en": "A has 5, 9, 13, 17 and B has 5, 9, 14, 20. In which pattern do the numbers grow evenly: A, B, or both?"
      },
      "did": {
       "hi": "do patternon ke saare kadam check karke sahi pattern chuna",
@@ -967,11 +986,14 @@
        "accept": [
         "sirf B",
         "pattern B",
-        "B wala"
+        "B wala",
+        "B mein",
+        "sirf B mein",
+        "B hai"
        ],
        "why": {
-        "hi": "B mein 9 se 14 tak 5 juda, par 14 se 20 tak 6; uske kadam barabar nahi.",
-        "en": "In B, 9 to 14 adds 5 but 14 to 20 adds 6; its steps are not equal."
+        "hi": "B ke kadam 4, phir 5, phir 6 hain; ek jaise nahi.",
+        "en": "B's steps are 4, then 5, then 6; they are not alike."
        }
       }
      ]
@@ -995,13 +1017,24 @@
       "16 se 23 wala",
       "16 se 23 tak",
       "teesra wala",
-      "teesri wali"
+      "teesri wali",
+      "teesra kadam mel nahi khata",
+      "teesra kadam alag hai",
+      "teesra alag hai",
+      "teesra hai",
+      "teesre wala",
+      "teesra wala kadam",
+      "16 se 23 wala kadam",
+      "teesra kadam hai"
      ],
      "targets": "c4-maths-ch03-t02-m-first-step-only",
      "wrongIfMis": [
       "koi nahi",
       "ek bhi nahi",
-      "koi bhi nahi"
+      "koi bhi nahi",
+      "koi kadam nahi",
+      "sab barabar hain",
+      "koi alag nahi"
      ],
      "board": {
       "template": "compare@1",
@@ -1015,7 +1048,8 @@
        "right": {
         "title": "Kadam",
         "items": [
-         "doosra, teesra",
+         "doosra",
+         "teesra",
          "chautha"
         ]
        }
@@ -1041,7 +1075,8 @@
        "right": {
         "title": "Kadam",
         "items": [
-         "doosra, teesra",
+         "doosra",
+         "teesra",
          "chautha"
         ]
        }
@@ -1077,20 +1112,20 @@
        "left": {
         "title": "Pattern",
         "items": [
-         "1, 5, 10, 14"
+         "1, 6, 10, 14"
         ]
        },
        "right": {
         "title": "Kadam",
         "items": [
-         "+4, +5, +4"
+         "+5, +4, +4"
         ]
        }
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: Pattern 1, 5, 10, 14, aur uske Kadam ek-ek karke.",
-      "en": "Another example: the pattern 1, 5, 10, 14, and its steps one by one."
+      "hi": "Ek aur misaal: Pattern 1, 6, 10, 14, aur uske Kadam ek-ek karke.",
+      "en": "Another example: the pattern 1, 6, 10, 14, and its steps one by one."
      },
      "wrongAnswers": [
       {
@@ -1098,7 +1133,10 @@
        "accept": [
         "second",
         "doosra kadam",
-        "10 se 16"
+        "10 se 16",
+        "doosra wala",
+        "doosra hai",
+        "doosra alag hai"
        ],
        "why": {
         "hi": "10 se 16 tak bhi 6 hi juda; yeh kadam pehle wale jaisa hai.",
@@ -1110,11 +1148,14 @@
        "accept": [
         "fourth",
         "chautha kadam",
-        "23 se 29"
+        "23 se 29",
+        "chautha wala",
+        "chautha hai",
+        "chautha alag hai"
        ],
        "why": {
-        "hi": "23 se 29 tak 6 juda; yeh aakhri kadam bhi pehle do jaisa hai.",
-        "en": "23 to 29 adds 6; this last step is like the first two as well."
+        "hi": "Aakhri kadam bhi 6 ka hai, pehle do kadam jaisa.",
+        "en": "The last step is 6 too, like the first two steps."
        }
       }
      ]
@@ -1161,10 +1202,30 @@
        "nahin",
        "no",
        "nahi, aakhri kadam 7 hai",
-       "no, the last step is 7"
+       "no, the last step is 7",
+       "nahi hai",
+       "nahi, theek nahi hai",
+       "theek nahi hai",
+       "nahi, sahi nahi hai",
+       "sahi nahi hai",
+       "galat hai",
+       "galat",
+       "nahi, galat hai",
+       "nahi chalta",
+       "yeh niyam nahi hai",
+       "nahi, yeh niyam nahi hai"
       ],
       "targets": "c4-maths-ch03-t02-m-first-step-only",
-      "wrongIfMis": "Yes",
+      "wrongIfMis": [
+       "Yes",
+       "haan",
+       "haan hai",
+       "haan, sahi hai",
+       "sahi hai",
+       "theek hai",
+       "haan, theek hai",
+       "haan ji"
+      ],
       "board": {
        "template": "compare@1",
        "params": {
@@ -2747,20 +2808,20 @@
          "left": {
           "title": "Saturday",
           "items": [
-           "4 tareekh"
+           "6 tareekh"
           ]
          },
          "right": {
           "title": "Do hafte baad",
           "items": [
-           "18 tareekh"
+           "20 tareekh"
           ]
          }
         }
        },
        "pictureCaption": {
-        "hi": "Ek aur misaal: Saturday 4 tareekh se Do hafte baad 18 tareekh hai.",
-        "en": "Another example: two weeks after Saturday the 4th is the 18th."
+        "hi": "Ek aur misaal: Saturday 6 tareekh se Do hafte baad 20 tareekh hai.",
+        "en": "Another example: two weeks after Saturday the 6th is the 20th."
        }
       },
       "resultBoard": {
@@ -2865,7 +2926,7 @@
        "left": {
         "title": "Sunday",
         "items": [
-         "4, 18"
+         "11, 25"
         ]
        },
        "right": {
@@ -2877,8 +2938,8 @@
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: Sunday 4 aur 18 tareekh; dono ke Beech mein 14 din, yaani do hafte.",
-      "en": "Another example: Sundays the 4th and the 18th; 14 days between them, that is two weeks."
+      "hi": "Ek aur misaal: Sunday 11 aur 25 tareekh; dono ke Beech mein 14 din, yaani do hafte.",
+      "en": "Another example: Sundays the 11th and the 25th; 14 days between them, that is two weeks."
      }
     },
     "answer": {
@@ -3100,10 +3161,30 @@
       "nahin",
       "no",
       "nahi, har baar dugna hota hai",
-      "no, it doubles each time"
+      "no, it doubles each time",
+      "nahi hai",
+      "nahi, theek nahi hai",
+      "theek nahi hai",
+      "nahi, sahi nahi hai",
+      "sahi nahi hai",
+      "galat hai",
+      "galat",
+      "nahi, galat hai",
+      "nahi chalta",
+      "yeh niyam nahi hai",
+      "nahi, yeh niyam nahi hai"
      ],
      "targets": "c4-maths-ch03-t02-m-first-step-only",
-     "wrongIfMis": "Yes",
+     "wrongIfMis": [
+      "Yes",
+      "haan",
+      "haan hai",
+      "haan, sahi hai",
+      "sahi hai",
+      "theek hai",
+      "haan, theek hai",
+      "haan ji"
+     ],
      "board": {
       "template": "compare@1",
       "params": {
@@ -3269,22 +3350,22 @@
        "template": "compare@1",
        "params": {
         "left": {
-         "title": "Sunday",
+         "title": "Monday",
          "items": [
-          "4 tareekh"
+          "3 tareekh"
          ]
         },
         "right": {
          "title": "Do khaane neeche",
          "items": [
-          "18 tareekh"
+          "17 tareekh"
          ]
         }
        }
       },
       "pictureCaption": {
-       "hi": "Ek aur misaal: Sunday 4 tareekh se Do khaane neeche 18 tareekh hai.",
-       "en": "Another example: two boxes below Sunday the 4th is the 18th."
+       "hi": "Ek aur misaal: Monday 3 tareekh se Do khaane neeche 17 tareekh hai.",
+       "en": "Another example: two boxes below Monday the 3rd is the 17th."
       }
      },
      "sayAlt": {
