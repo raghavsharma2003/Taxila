@@ -66,3 +66,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   started `ad8e159a930d835be`. Running: ch05-t01 reread, ch05-t02 author, ch02 reader. Queue: ch03 reread.
 - ch02-t01 cold read (`a52ea5fd0ba48ae00`, fb2cc9589): 0 A, 11 B, not ready; all stand; S3 ruled (keep the English).
   ch03 second reader started `a1bbef985ff0969b7`. Queue: ch02 fixer (= author `a86008b81230fe328`).
+- ch05-t01 second read (`ad8e159a930d835be`, 07e06111a): 0 A, 8 B + first B3 not cured in one field → fixer second
+  pass, then a third read. ch02 fixer started (author id resumed). Running: ch03 reread, ch05-t02 author, ch02 fixer.
+  Queue: ch05-t01 fixer2.
