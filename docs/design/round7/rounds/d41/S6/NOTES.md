@@ -114,3 +114,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   M9 reader ch07-t04 = a228dc19c14bc9dad. Running: author ch02-t02, fixer ch07-t05 pass 2, m9read ch07-t04.
 - Fixer ch07-t05 pass 2 done: 9dd1b2de. Reread B1-B3 fixed; M9 modes --d32/--d34/--d35 5/13/10 → 0; no PICTURE list; tests
   58/58; walk gate 0. Started third reader ch07-t05 (id next line). Running: author ch02-t02, m9read ch07-t04, third t05.
+  Third reader ch07-t05 = a95d221b67f25e623.
