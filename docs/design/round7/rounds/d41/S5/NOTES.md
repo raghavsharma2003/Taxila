@@ -66,3 +66,5 @@ second reader c5-ch05-t01 (a2af1b93df51213eb), author c5-ch03-t02 (a454f819f58a5
 No blind solve has been run yet on any topic (S5-2: after the last change). No topic is in STANDARD_STAGED yet.
 The before-walk lives in scratch (lost on a container change): re-make it from base 186ddcdd with dry.sh if needed
 (`git worktree add` at 186ddcdd, then dry.sh on that worktree).
+
+## Resumed 2026-12-09 11:10 UTC (main: the owner reset the limit). Tree clean at 75fb4be2: nothing to save from the stopped agents. M7 recorded in RULINGS. The three stopped agents resumed with their task lines.

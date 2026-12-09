@@ -53,3 +53,7 @@ Read that file (`git show origin/claude/r8-d40:docs/design/round7/rounds/d41/MAI
 - M5: `lines@1` draws no 180°; no card needing one is posed on it.
 - M6: the target is membership with asked steps; staying out is only an interim where a blocker outside the script
   stops membership, every blocked error listed with "joins when …".
+- M7 (main, 2026-12-09, MAIN-RULINGS at ff445810b): on a card whose answer is how a number is read or what a digit's
+  place gives (read-aloud, place value, expanded form), the number stays on the card's own HELD board and the prompt
+  points at it and names what is asked; every other given the answer needs is still spoken (R10). Applies to
+  c5-maths-ch01-t01 most of all.
