@@ -1044,8 +1044,8 @@
                 "line hai"
               ],
               "why": {
-                "hi": "Yahan arrow sirf ek taraf hai; doosri taraf dot hai, aur dot par woh ruk jaati hai.",
-                "en": "Here the arrow is on one side only; the other side has a dot, and it stops at the dot."
+                "hi": "Tumhare jawab ke liye dono taraf arrows chahiye the; is drawing mein arrow sirf ek hai.",
+                "en": "Your answer needs arrows on both sides; this drawing has only one arrow."
               }
             }
           ]
@@ -1083,21 +1083,23 @@
           },
           "then": {
             "prompt": {
-              "hi": "Line segment AB 6 cm ka hai. A aur B ke aage arrows lage. Kya ab bhi AB ki poori lambai 6 cm hai, haan ya nahi?",
-              "en": "Line segment AB is 6 cm. Now arrows are added past A and B on both sides. Is AB's whole length still 6 cm, yes or no?"
+              "hi": "AB 6 cm ka line segment hai. A aur B ke aage arrows lage. Kya ab poori drawing ko ruler se naap sakte ho, haan ya nahi?",
+              "en": "AB is a 6 cm line segment. Arrows are added past A and B. Can the whole drawing now be measured with a ruler, yes or no?"
             },
             "reask": {
-              "hi": "6 cm ke line segment AB ke dono taraf arrows lag gaye: kya ab bhi uski poori lambai 6 cm hai, haan ya nahi?",
-              "en": "The 6 cm line segment AB got arrows on both sides: is its whole length still 6 cm, yes or no?"
+              "hi": "Arrows lagne ke baad kya poori drawing ko ruler se shuru se ant tak naap sakte ho, haan ya nahi?",
+              "en": "After the arrows went on, can the whole drawing be measured with a ruler from start to end, yes or no?"
             },
             "hindi": {
-              "hi": "6 cm ke line segment AB ke dono endpoints ke aage arrow bana diye; kya ab bhi woh poora 6 cm lamba hai, haan ya nahi?",
-              "en": "Arrows were drawn past both endpoints of the 6 cm line segment AB; is the whole of it still 6 cm long, yes or no?"
+              "hi": "6 cm ke AB ke aage dono taraf teer bana diye; kya ab us poori cheez ko scale rakh kar naapna mumkin hai, haan ya nahi?",
+              "en": "Arrowheads were drawn past the 6 cm AB on both sides; can that whole thing now be measured by laying a scale on it, yes or no?"
             },
             "key": "nahi",
             "accept": [
               "no",
               "nahin",
+              "naap nahi sakte",
+              "nahi, naap nahi sakte",
               "ab woh line hai",
               "now it is a line",
               "nahi, ab line hai"
@@ -1105,12 +1107,12 @@
             "targets": "c6-maths-ch02-t01-m-longer-line",
             "wrongIfMis": "haan",
             "why": {
-              "hi": "pehle AB do dots par rukta tha; ab dono taraf arrows se woh line ban gaya, jo kahin nahi rukti",
-              "en": "before, AB stopped at two dots; with arrows on both sides it is now a line, which never stops"
+              "hi": "pehle AB dots par rukta tha; ab dono taraf arrows hain, woh line hai, toh poori drawing nahi naapi ja sakti",
+              "en": "before, AB stopped at dots; now with arrows on both sides it is a line, so the whole cannot be measured"
             },
             "whyAlt": {
-              "hi": "Arrows lagte hi A aur B endpoints nahi rahe; jiska koi endpoint nahi, uski koi tay lambai bhi nahi.",
-              "en": "Once the arrows go on, A and B are no longer endpoints; what has no endpoint has no fixed length either."
+              "hi": "Ruler ko ek endpoint se doosre endpoint tak rakhte hain; arrows lagte hi A aur B endpoint nahi rahe.",
+              "en": "A ruler goes from one endpoint to the other; once the arrows went on, A and B were no longer endpoints."
             },
             "board": {
               "template": "compare@1",
@@ -1774,8 +1776,8 @@
             "en": "For the ray that starts at T and passes S and R, are ray TS and ray TR the same, yes or no?"
           },
           "hindi": {
-            "hi": "Kaagaz par T se nikli ek ray chalte-chalte S aur R ko chhooti hai; T se S ki taraf jaane wali aur T se R ki taraf jaane wali, kya yeh ek hi ray hai, haan ya nahi?",
-            "en": "On paper a ray from T touches S and R as it goes; the one going from T towards S and the one going from T towards R, is it one ray, yes or no?"
+            "hi": "Kaagaz par T se nikli ek ray chalte-chalte S aur R ko chhooti hai; T se S ki taraf jaane wali aur T se R ki taraf jaane wali, kya yeh dono ek hi ray hain, haan ya nahi?",
+            "en": "On paper a ray from T touches S and R as it goes; the one going from T towards S and the one going from T towards R, are these two one ray, yes or no?"
           },
           "did": {
             "hi": "do naamon wali ray ko uske endpoint aur disha se pehchaana",
@@ -2848,12 +2850,12 @@
           },
           "then": {
             "prompt": {
-              "hi": "PQRST ke paanch points mein P ko baaki har point se jodo. Kitne line segment kinaare par nahi, beech se jaate hain?",
-              "en": "In five-pointed PQRST, join P to every other point. How many of these segments go across the middle, not along an edge?"
+              "hi": "P, Q, R, S, T ek ghere mein ek ke baad ek hain. P ko baaki sab se jodo: kitne line segment beech se jaate hain?",
+              "en": "P, Q, R, S, T stand in a ring, in order. Join P to all the others: how many segments go across the middle?"
             },
             "reask": {
-              "hi": "PQRST mein P se baaki points tak ke line segments mein se kitne beech se jaate hain?",
-              "en": "In PQRST, of the segments from P to the other points, how many go across the middle?"
+              "hi": "Ghere mein ek ke baad ek P, Q, R, S, T: P se baaki sab tak ke line segment mein se kitne beech se jaate hain?",
+              "en": "P, Q, R, S, T one after another in a ring: of the segments from P to all the others, how many go across the middle?"
             },
             "hindi": {
               "hi": "Paanch kono wali PQRST shakal mein P se har doosre kone tak seedhi lakeer kheencho; inmein se kitni andar se hokar jaati hain?",

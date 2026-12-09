@@ -179,3 +179,17 @@ Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 
 Walk: matrix 0, check 1, the three M2 rows (steering 14, steering 16, stuck 52) and nothing else. Tests: 57 pass, 1 fail, not
 from this script: `tests/r8-learning-d32-lists.test.mjs` "d32 lists: D32_READY and D32_PICTURES_READY hold the same nine
 topics, each once" fails since 5b343d0f added c6-maths-ch07-t05 to those lists (the test pins nine topics).
+
+## Sixth pass (r6 1af32072: B1, B2; blind re-solve 3; C)
+| # | fixed | changed fields by card id (old → new); drive (`fixer-c6-ch02-t01/p6/drv`) |
+|---|---|---|
+| B1 | yes | s1/c2 `wrongAnswers[0].why` "Yahan arrow sirf ek taraf hai; doosri taraf dot hai…" → "Tumhare jawab ke liye dono taraf arrows chahiye the; is drawing mein arrow sirf ek hai." (from her answer, what a line needs; names no option). Drive c2line |
+| B2 | yes (key "nahi" stays) | s1/remediation[0].then asks about the whole arrowed drawing: `prompt` → "AB 6 cm ka line segment hai. A aur B ke aage arrows lage. Kya ab poori drawing ko ruler se naap sakte ho, haan ya nahi?"; `reask` → "Arrows lagne ke baad kya poori drawing ko ruler se shuru se ant tak naap sakte ho, haan ya nahi?"; `hindi` → "6 cm ke AB ke aage dono taraf teer bana diye; kya ab us poori cheez ko scale rakh kar naapna mumkin hai, haan ya nahi?"; `why` → "pehle AB dots par rukta tha; ab dono taraf arrows hain, woh line hai, toh poori drawing nahi naapi ja sakti"; `whyAlt` → "Ruler ko ek endpoint se doosre endpoint tak rakhte hain; arrows lagte hi A aur B endpoint nahi rahe."; `accept` adds "naap nahi sakte", "nahi, naap nahi sakte". Drive rem0then ("haan" ×3 through both hints and the Hindi form, then "nahi") |
+| blind 3 | yes | s3/remediation[0].then `prompt` → "P, Q, R, S, T ek ghere mein ek ke baad ek hain. P ko baaki sab se jodo: kitne line segment beech se jaate hain?"; `reask` → "Ghere mein ek ke baad ek P, Q, R, S, T: P se baaki sab tak ke line segment mein se kitne beech se jaate hain?" Drive s3rem |
+| C | yes | s2/c1 `hindi` "…kya yeh ek hi ray hai…" → "…kya yeh dono ek hi ray hain…" (drive s2c1hi); the rem0 reask after its hint no longer says "dono taraf arrows" (B2's new reask) |
+
+Keys unchanged; re-solved: s1 rem0 then (nahi: past A and B the drawing has no end), s3 rem then (2: PR, PS), s1/c2 (ray), s2/c1 (haan).
+
+Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18 (the PICTURE list); `--all` 0. Walk:
+matrix 0, check 1, only the three M2 rows (steering 14, steering 16, stuck 52). Tests: 57 pass, 1 fail, not this script's:
+`r8-learning-d32-lists` "hold the same nine topics" (since 5b343d0f).
