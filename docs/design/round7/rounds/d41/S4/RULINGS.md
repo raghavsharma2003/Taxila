@@ -113,3 +113,7 @@ Meanwhile S4 keeps its present cure (boards name the cell, reasons name the date
 unless a reader faults the present form. Note: joining `STANDARD_STAGED` early (for asked steps) is tolerable while the
 topic passes as a member, but list membership is not the signal of ready: the REPORT says "ready" only after a topic's
 read loop says yes and its blind solve is done (M1, M9).
+- **M12 stands (main via SK, 2026-12-09):** `filledSlotFigure` (SK commit 869757647, merged here at 7a0944e20): a
+  `compare@1` posing item that is or ends in "?", filled on the answer board by the same words with a value, counts as
+  the same figure. The calendar cards MAY go back on "?" with answer boards that fill the value; optional for
+  c4-ch03-t02 (only if a reader faults the present form), free for topics not yet authored.
