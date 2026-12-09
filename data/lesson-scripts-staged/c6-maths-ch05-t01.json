@@ -569,7 +569,7 @@
               }
             },
             "why": {
-              "hi": "16 ki jodiyan se factors 1, 2, 4, 8, 16 bante hain: 4 ek baar, toh 5.",
+              "hi": "16 ki jodiyan dekho: factors 1, 2, 4, 8, 16; 4 ek baar, toh 5.",
               "en": "The pairs of 16 give the factors 1, 2, 4, 8, 16: 4 once, so 5."
             },
             "whyShort": {
@@ -839,8 +839,8 @@
                 "en": "Yes, from 1: 1 × 28, then 2 × 14 and 4 × 7."
               },
               "hindi": {
-                "hi": "28 ke jode banane hain; sabse pehla jod kis ginti se shuru hoga?",
-                "en": "We make the pairs of 28; from which number does the very first pair start?"
+                "hi": "28 ko do numbers ke guna mein todna hai; pehli jodi mein sabse chhota number kaunsa aayega?",
+                "en": "28 is to be broken into a product of two numbers; which smallest number comes in the first pair?"
               },
               "wrongIfMis": [
                 "2"
@@ -1047,26 +1047,27 @@
             "hi": "Factor 28 ko poora baant-ta hai, isliye 28 se bada nahi hota; multiple 28 ko guna karke banta hai, isliye 28 jitna ya usse bada.",
             "en": "A factor shares 28 out exactly, so it is not bigger than 28; a multiple is made by multiplying 28, so it is 28 or bigger."
           },
+          "whyAltAsHelp": true,
           "simpler": {
             "hi": "Pichhla multiple 112 hai. Usmein 28 aur jodo.",
             "en": "The last multiple is 112. Add 28 more to it."
           }
         },
         "answer": {
-          "hi": "28 ke factors 1, 2, 4, 7, 14 aur 28 hain, aur pehle paanch multiples 28, 56, 84, 112 aur 140.",
-          "en": "The factors of 28 are 1, 2, 4, 7, 14 and 28, and its first five multiples are 28, 56, 84, 112 and 140."
+          "hi": "28 ke factors 1, 2, 4, 7, 14, 28; pehle paanch multiples 28, 56, 84, 112, 140.",
+          "en": "The factors of 28: 1, 2, 4, 7, 14, 28; the first five multiples: 28, 56, 84, 112, 140."
         },
         "why": {
-          "hi": "factor 28 ko poora baant-ta hai, isliye uski list ruk jaati hai; pahada aage chalta hi rehta hai",
-          "en": "a factor shares 28 out exactly, so its list stops; the table just keeps going"
+          "hi": "koi factor 28 se bada nahi, toh factors gine-chune hain; multiples ki koi aakhri ginti nahi",
+          "en": "no factor is bigger than 28, so the factors are few; the multiples have no last number"
         }
       },
       "checks": [
         {
           "id": "c1",
           "prompt": {
-            "hi": "{friendM} ne 30 ki jodiyan likhin: 2 × 15, 3 × 10 aur 5 × 6, aur kaha 30 ke 6 factors hain. {friendF} kehti hai 8. Kiski ginti sahi hai, 6 ya 8?",
-            "en": "{friendM} wrote the pairs of 30: 2 × 15, 3 × 10 and 5 × 6, and said 30 has 6 factors. {friendF} says 8. Whose count is right, 6 or 8?"
+            "hi": "{friendM} ne 30 ki jodiyan 2 × 15, 3 × 10, 5 × 6 dekh kar 6 factors gine; {friendF} ne 8. Kiski ginti sahi hai, 6 ya 8?",
+            "en": "{friendM} looked at the pairs of 30, 2 × 15, 3 × 10, 5 × 6, and counted 6 factors; {friendF} counted 8. Whose count is right, 6 or 8?"
           },
           "reask": {
             "hi": "30 ke factors gino: 6 hain ya 8?",
@@ -1083,10 +1084,18 @@
             "8 factors",
             "8 wali",
             "{friendF}",
-            "{friendF} ki"
+            "{friendF} ki",
+            "{friendF} ki ginti",
+            "8 hain"
           ],
           "targets": "c6-maths-ch05-t01-m-miss-ends",
-          "wrongIfMis": "6",
+          "wrongIfMis": [
+            "6",
+            "{friendM}",
+            "{friendM} ki",
+            "{friendM} ki ginti",
+            "6 factors"
+          ],
           "board": {
             "template": "compare@1",
             "params": {
@@ -1184,7 +1193,12 @@
             "sahi hai",
             "yes, he is right",
             "haan, 9 factor hai",
-            "sahi"
+            "sahi",
+            "0",
+            "shesh 0",
+            "haan, shesh 0",
+            "haan, bant jaata hai",
+            "yes"
           ],
           "targets": "c6-maths-ch05-t01-m-factor-multiple",
           "wrongIfMis": "No",
@@ -1239,12 +1253,12 @@
             "en": "A factor shares the bigger number out with nothing left; put 27 in heaps of 9 and see whether any is left."
           },
           "simpler": {
-            "hi": "27 ko 9 se bhaag karo aur dekho shesh kitna bachta hai.",
-            "en": "Divide 27 by 9 and see what remainder is left."
+            "hi": "27 ko 9 se bhaag karke shesh dekho: kuch na bache, tabhi 9, 27 ka factor hota hai.",
+            "en": "Divide 27 by 9 and look at the remainder: only if nothing is left is 9 a factor of 27."
           },
           "hindi": {
-            "hi": "{friendM} ki baat parkho: 27 laddoo 9-9 ke dabbon mein bharo, toh kya saare dabbe poore bhar jaate hain?",
-            "en": "Test what {friendM} says: fill 27 laddoos into boxes of 9; do all the boxes fill up exactly?"
+            "hi": "27 laddoo 9-9 ke dabbon mein rakhe, koi bahar nahi raha: toh kya {friendM} theek keh raha hai?",
+            "en": "27 laddoos went into boxes of 9 with none left out: so is {friendM} saying it right?"
           },
           "pictureBoard": {
             "template": "equal-groups@1",
@@ -1258,15 +1272,15 @@
             }
           },
           "pictureCaption": {
-            "hi": "Yeh ek aur number, 20, ko 7-7 karke baanta hai: teesre ghere mein 6 hi aaye, toh 7 se 20 poora nahi bant-ta.",
-            "en": "This shares another number, 20, in sevens: the third ring got only 6, so 7 does not share 20 out exactly."
+            "hi": "Yeh ek aur number, 20, ko 7-7 karke baanta hai: dekhna yeh hai ki aakhri ghera poora bhara ya nahi.",
+            "en": "This shares another number, 20, in sevens: the thing to see is whether the last ring is full or not."
           }
         },
         {
           "id": "c3",
           "prompt": {
-            "hi": "8 tiles 2 rows aur 4 columns mein lagi hain. 1, 8 ya 16, inmein se kaunsa number 8 ka factor bhi hai aur multiple bhi?",
-            "en": "8 tiles lie in 2 rows and 4 columns. 1, 8 or 16: which of these is both a factor and a multiple of 8?"
+            "hi": "1, 8 ya 16, inmein se kaunsa number 8 ka factor bhi hai aur multiple bhi?",
+            "en": "1, 8 or 16: which of these is both a factor and a multiple of 8?"
           },
           "reask": {
             "hi": "1, 8 ya 16: kaunsa 8 ko poora baant-ta bhi hai aur 8 ke pahade mein bhi aata hai?",
@@ -1292,54 +1306,68 @@
                 "one"
               ],
               "why": {
-                "hi": "1 se yeh tiles poori bant jaati hain, par pahade mein pehla number tiles ki poori ginti hai, 1 nahi.",
-                "en": "1 shares these tiles out exactly, but the first number in the table is the whole count of tiles, not 1."
+                "hi": "Yeh number baant-ta toh hai, par pahade mein nahi aata; har pahada khud apne number se shuru hota hai.",
+                "en": "This number does share it out, but it is not in the table; every table starts at its own number."
               }
             }
           ],
           "board": {
-            "template": "shade-grid@1",
+            "template": "compare@1",
             "params": {
-              "rows": 2,
-              "cols": 4,
-              "shade": 0
+              "left": {
+                "title": "Factors",
+                "items": [
+                  "?"
+                ]
+              },
+              "right": {
+                "title": "Multiples",
+                "items": [
+                  "?"
+                ]
+              }
             }
           },
           "viewCaption": {
-            "hi": "Yahan tiles rows aur columns mein lagi hain.",
-            "en": "Here tiles lie in rows and columns."
+            "hi": "Yahan factors aur multiples ki do khaali jagah hain.",
+            "en": "Here are two empty places, for factors and for multiples."
           },
           "answerBoard": {
-            "template": "equal-groups@1",
+            "template": "compare@1",
             "params": {
-              "groups": 2,
-              "each": 4,
-              "title": "8 ÷ 8 = 1, 8 × 1 = 8"
+              "left": {
+                "title": "Factors",
+                "items": [
+                  "1, 2, 4, 8"
+                ]
+              },
+              "right": {
+                "title": "Multiples",
+                "items": [
+                  "8, 16, 24"
+                ]
+              }
             }
           },
-          "answerViewCaption": {
-            "hi": "Yahan wahi tiles 2 rows mein hain, har row mein 4.",
-            "en": "Here the same tiles are in 2 rows, 4 in each row."
-          },
           "why": {
-            "hi": "8 ÷ 8 = 1 aur 8 × 1 = 8: 8 khud ko baant-ta hai, aur apne pahade mein pehla hai.",
-            "en": "8 ÷ 8 = 1 and 8 × 1 = 8: 8 shares itself out and is first in its table."
+            "hi": "8 ke factors 1, 2, 4, 8 aur 8 ke multiples 8, 16, 24: 8 dono mein hai.",
+            "en": "The factors of 8 are 1, 2, 4, 8 and its multiples 8, 16, 24: 8 is in both."
           },
           "whyShort": {
-            "hi": "8 apna factor bhi hai, apna pahla multiple bhi",
-            "en": "8 is its own factor and its own first multiple"
+            "hi": "8 dono liston mein hai",
+            "en": "8 is in both lists"
           },
           "whyAlt": {
-            "hi": "16 pahade mein toh hai, par itni hi tiles ko 16 baraabar dheron mein nahi baant sakte; factor tiles ki ginti se bada nahi hota.",
-            "en": "16 is in the table, but these tiles cannot be shared into 16 equal heaps; a factor is not bigger than the count of tiles."
+            "hi": "Pahade mein toh woh number hai, par woh 8 se bada hai, aur factor 8 se bada nahi hota.",
+            "en": "That number is in the table, but it is bigger than 8, and a factor is not bigger than 8."
           },
           "simpler": {
-            "hi": "Teeno numbers ko do baaton par parkho: kya woh tiles ko poora baant-ta hai, aur kya woh pahade mein aata hai.",
-            "en": "Test the three numbers on two things: does it share the tiles out exactly, and does it come in the table."
+            "hi": "Is number ke factors ki list aur iske pahade ki list, dono likho; jo number dono liston mein mile, wahi chuno.",
+            "en": "Write the list of this number's factors and the list of its table; choose the number found in both lists."
           },
           "hindi": {
-            "hi": "2 kataar mein 4-4 tile, kul 8: 1, 8 ya 16 mein se kaun 8 ko poora baant-ta hai aur 8 ke pahade mein bhi aata hai?",
-            "en": "2 lines of 4 tiles, 8 in all: of 1, 8 or 16, which shares 8 out exactly and also comes in the 8 times table?"
+            "hi": "Jo 8 ko poora baant-ta ho aur 8 ke pahade mein bhi aaye, woh 1 hai, 8 hai ya 16?",
+            "en": "The one that shares 8 out exactly and also comes in the 8 times table: is it 1, 8 or 16?"
           },
           "pictureBoard": {
             "template": "shade-grid@1",
@@ -1350,8 +1378,8 @@
             }
           },
           "pictureCaption": {
-            "hi": "Yahan wahi tiles 4 rows aur 2 columns mein hain.",
-            "en": "Here the same tiles are in 4 rows and 2 columns."
+            "hi": "Yahan 8 tiles 4 rows aur 2 columns mein lagi hain.",
+            "en": "Here 8 tiles lie in 4 rows and 2 columns."
           }
         }
       ],
@@ -1385,7 +1413,7 @@
             "template": "compare@1",
             "params": {
               "left": {
-                "title": "12 ke factors",
+                "title": "12 ke do factors",
                 "items": [
                   "3, 4"
                 ]
@@ -1403,8 +1431,8 @@
             "en": "Here factors are written on one side and multiples on the other."
           },
           "say": {
-            "hi": "3 aur 4 se 12 poora bant-ta hai: woh 12 ke factors hain, 12 se bade nahi. 12 ke multiples 12 se aage badhte hi jaate hain.",
-            "en": "3 and 4 share 12 out exactly: they are factors of 12, not bigger than 12. The multiples of 12 go on from 12 and keep growing."
+            "hi": "3 aur 4 se 12 poora bant-ta hai: yeh 12 ke do factors hain, 12 se bade nahi. 12 ke multiples 12 se aage badhte hi jaate hain.",
+            "en": "3 and 4 share 12 out exactly: they are two factors of 12, not bigger than 12. The multiples of 12 go on from 12 and keep growing."
           },
           "sayAlt": {
             "hi": "Factor ek number ko andar se todta hai, jaise laddoo dabbon mein baantna; multiple usi number ko baar-baar jodkar banta hai.",
@@ -1551,12 +1579,12 @@
           },
           "then": {
             "prompt": {
-              "hi": "Board par 3 rows aur 7 columns mein tiles hain. Kul tiles ki ginti ka sabse bada factor kaunsa hai?",
-              "en": "On the board tiles lie in 3 rows and 7 columns. What is the biggest factor of the number of tiles?"
+              "hi": "Kuch tiles 3 × 7 karke lagi hain. Kul tiles ki ginti ka sabse bada factor kaunsa hai?",
+              "en": "Some tiles are laid as 3 × 7. What is the biggest factor of the number of tiles?"
             },
             "reask": {
-              "hi": "3 rows aur 7 columns ki tiles: unki ginti ka sabse bada factor kya hai?",
-              "en": "Tiles in 3 rows and 7 columns: what is the biggest factor of their count?"
+              "hi": "3 × 7 tiles: unki ginti ka sabse bada factor kya hai?",
+              "en": "3 × 7 tiles: what is the biggest factor of their count?"
             },
             "key": "21",
             "accept": [
@@ -1568,32 +1596,48 @@
             "targets": "c6-maths-ch05-t01-m-miss-ends",
             "wrongIfMis": "7",
             "board": {
-              "template": "shade-grid@1",
+              "template": "compare@1",
               "params": {
-                "rows": 3,
-                "cols": 7,
-                "shade": 0
+                "left": {
+                  "title": "Tiles",
+                  "items": [
+                    "3 × 7",
+                    "?"
+                  ]
+                },
+                "right": {
+                  "title": "Sabse bada factor",
+                  "items": [
+                    "?"
+                  ]
+                }
               }
             },
             "viewCaption": {
-              "hi": "Yahan tiles rows aur columns mein lagi hain; inki kul ginti socho.",
-              "en": "Here tiles lie in rows and columns; think of their count in all."
+              "hi": "Yahan tiles ki ek jodi likhi hai, aur sabse bade factor ki jagah khaali hai.",
+              "en": "Here one pair for the tiles is written, and the place for the biggest factor is empty."
             },
             "answerBoard": {
-              "template": "equal-groups@1",
+              "template": "compare@1",
               "params": {
-                "groups": 3,
-                "each": 7,
-                "title": "21 = 1 × 21"
+                "left": {
+                  "title": "Tiles",
+                  "items": [
+                    "3 × 7",
+                    "1 × 21"
+                  ]
+                },
+                "right": {
+                  "title": "Sabse bada factor",
+                  "items": [
+                    "21"
+                  ]
+                }
               }
             },
-            "answerViewCaption": {
-              "hi": "Yahan wahi tiles 3 rows mein hain, har row mein 7.",
-              "en": "Here the same tiles are in 3 rows, 7 in each row."
-            },
             "why": {
-              "hi": "Kul 21 tiles; pehli jodi 1 × 21 hai, toh 21 khud apna sabse bada factor hai.",
-              "en": "21 tiles in all; the first pair is 1 × 21, so 21 itself is its biggest factor."
+              "hi": "Tiles 3 × 7 = 21; pehli jodi 1 × 21 hai, toh sabse bada factor 21 khud hai.",
+              "en": "Tiles 3 × 7 = 21; the first pair is 1 × 21, so the biggest factor is 21 itself."
             },
             "whyShort": {
               "hi": "pehli jodi 1 × 21 hai",
@@ -1969,8 +2013,8 @@
               "en": "both numbers of every pair share 20 out exactly"
             },
             "told": {
-              "hi": "20 ke factors jodiyon se milte hain: 1, 2, 4, 5, 10, 20.",
-              "en": "The factors of 20 come from its pairs: 1, 2, 4, 5, 10, 20."
+              "hi": "20 ke factors jodiyon se milte hain, pahada toh multiples deta hai: 1, 2, 4, 5, 10, 20.",
+              "en": "The factors of 20 come from its pairs, a table gives multiples: 1, 2, 4, 5, 10, 20."
             },
             "simpler": {
               "hi": "Factor number ko baant-ta hai; pahada toh multiples deta hai.",
@@ -2066,8 +2110,8 @@
               "en": "4 does not share 30 out exactly; the factors of 30 are 1, 2, 3, 5, 6, 10, 15, 30."
             },
             "simpler": {
-              "hi": "30 ko 4-4 ke dheron mein rakho aur dekho kuch bachta hai ya nahi.",
-              "en": "Put 30 in heaps of 4 and see whether anything is left."
+              "hi": "30 cheezon ke 4-4 ke dher banao, aur dekho ki saare dher poore bante hain ya nahi.",
+              "en": "Make heaps of 4 from 30 things, and see whether all the heaps come out full."
             },
             "ask": {
               "prompt": {
@@ -2075,8 +2119,8 @@
                 "en": "4 is in the list of 20. Does 4 share 30 out exactly?"
               },
               "reask": {
-                "hi": "30 ko 4-4 mein baanto toh kya kuch bachta hai?",
-                "en": "Share 30 in fours: is anything left?"
+                "hi": "Kya 4 se 30 poora bant-ta hai, haan ya nahi?",
+                "en": "Does 4 share 30 out exactly, yes or no?"
               },
               "key": "nahi",
               "accept": [
@@ -2084,7 +2128,12 @@
                 "nahin",
                 "nahi bant-ta",
                 "nahi, 2 bachte hain",
-                "nahi, shesh bachta hai"
+                "nahi, shesh bachta hai",
+                "poora nahi",
+                "shesh bachta hai",
+                "2 bachte hain",
+                "bachta hai",
+                "nahi, poore nahi bante"
               ],
               "right": {
                 "hi": "Sahi, nahi bant-ta; 30 ke factors 1, 2, 3, 5, 6, 10, 15, 30.",
@@ -2526,7 +2575,11 @@
               "poori nahi",
               "no, 1 is missing",
               "nahi, 1 chhoot gaya",
-              "1 chhoot gaya"
+              "1 chhoot gaya",
+              "1 aur 3",
+              "1 bhi hai",
+              "nahi, 1 bhi hai",
+              "1 bhi"
             ],
             "targets": "c6-maths-ch05-t01-m-miss-ends",
             "wrongIfMis": "haan",
@@ -2582,8 +2635,8 @@
             },
             "whyAltAsHelp": true,
             "simpler": {
-              "hi": "6 ke factors likho, phir 9 ke, aur dekho dono mein kya-kya hai.",
-              "en": "Write the factors of 6, then of 9, and see what is in both."
+              "hi": "6 ke factors aur 9 ke factors likho, aur dono mein aane wale numbers ko {friendF} ki list se milao: list poori hai ya nahi.",
+              "en": "Write the factors of 6 and of 9, and match the numbers in both with {friendF}'s list: complete or not."
             },
             "hindi": {
               "hi": "{friendF} ne 6 aur 9, dono ko baantne wale numbers mein bas 3 likha: kya usne sab likh diye?",
@@ -2593,24 +2646,22 @@
               "template": "compare@1",
               "params": {
                 "left": {
-                  "title": "6 ki jodiyan",
+                  "title": "6 cheezein",
                   "items": [
-                    "1 × 6",
-                    "2 × 3"
+                    "2 rows mein 3-3"
                   ]
                 },
                 "right": {
-                  "title": "9 ki jodiyan",
+                  "title": "9 cheezein",
                   "items": [
-                    "1 × 9",
-                    "3 × 3"
+                    "3 rows mein 3-3"
                   ]
                 }
               }
             },
             "pictureCaption": {
-              "hi": "Yahan 6 aur 9 ki saari jodiyan likhi hain.",
-              "en": "Here all the pairs of 6 and 9 are written."
+              "hi": "Yahan 6 aur 9 cheezein rows mein rakhi hain: dono 3-3 ki rows mein bant jaati hain.",
+              "en": "Here 6 and 9 things are set in rows: both share into rows of 3."
             }
           }
         },
@@ -2639,8 +2690,8 @@
             "en": "Here sharing is written on one side and the times table on the other."
           },
           "say": {
-            "hi": "Barabar baantne mein packs ki ginti dono cheezon ko poora baant-ti hai: woh common factor hai. Common multiple pahade mein aata hai, aur bada hota hai.",
-            "en": "In equal sharing the number of packs shares out both things exactly: it is a common factor. A common multiple comes in the tables, and is big."
+            "hi": "Barabar baantne mein packs ki ginti dono cheezon ko poora baant-ti hai: woh common factor hai. Common multiple pahade mein aata hai, dono se chhota nahi.",
+            "en": "In equal sharing the number of packs shares out both things exactly: it is a common factor. A common multiple comes in the tables, smaller than neither."
           },
           "sayAlt": {
             "hi": "Cheezon se zyada packs bharne ke liye cheezein hi kam padengi; isliye packs ki ginti cheezon ko baant-ti hai.",
@@ -3045,8 +3096,8 @@
               "en": "both lists meet first at 24"
             },
             "whyAlt": {
-              "hi": "Guna wala number common toh hai, par pehla nahi bhi ho sakta; listein ek-ek karke likho aur pehle common number par ruko.",
-              "en": "The product is common, but it may not be the first; write the lists one by one and stop at the first common number."
+              "hi": "Do bachche seedhiyan chadhein, ek chhah-chhah aur ek aath-aath: guna wali seedhi se pehle bhi kisi seedhi par dono ke pair padte hain.",
+              "en": "Two children climb stairs, one six at a time and one eight: even before the product's step, there is a step both land on."
             },
             "whyAltAsHelp": true,
             "simpler": {
@@ -3061,22 +3112,22 @@
               "template": "compare@1",
               "params": {
                 "left": {
-                  "title": "6 ke multiples",
+                  "title": "4 ke multiples",
                   "items": [
-                    "6, 12, 18"
+                    "4, 8, 12, 16, 20"
                   ]
                 },
                 "right": {
-                  "title": "9 ke multiples",
+                  "title": "10 ke multiples",
                   "items": [
-                    "9, 18"
+                    "10, 20"
                   ]
                 }
               }
             },
             "pictureCaption": {
-              "hi": "Yeh ek aur jodi, 6 aur 9, ki listein hain: yeh pehli baar 18 par milti hain, 6 × 9 se bahut pehle.",
-              "en": "These are the lists of another pair, 6 and 9: they first meet at 18, long before 6 × 9."
+              "hi": "Yeh ek aur jodi, 4 aur 10, ki listein hain: yeh pehli baar 20 par milti hain, 4 × 10 se pehle.",
+              "en": "These are the lists of another pair, 4 and 10: they first meet at 20, before 4 × 10."
             }
           }
         },
@@ -3130,8 +3181,8 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Dono lights abhi saath jali. Kitne second baad phir saath jalengi?",
-              "en": "Both lights just flashed together. After how many seconds will they flash together again?"
+              "hi": "Har 4 aur har 14 second wali dono lights abhi saath jalin. Kitne second baad phir saath jalengi?",
+              "en": "The lights of every 4 and every 14 seconds just flashed together. After how many seconds will they flash together again?"
             },
             "reask": {
               "hi": "Har 4 second aur har 14 second jalne wali lights agli baar kitne second baad saath jalengi?",
@@ -3181,8 +3232,8 @@
               "en": "it is the first common number in both counts"
             },
             "whyAlt": {
-              "hi": "Guna tak rukna zaroori nahi; light B ki har ginti par dekho ki light A bhi wahan jalti hai ya nahi.",
-              "en": "There is no need to wait for the product; at each of light B's counts, see whether light A flashes there too."
+              "hi": "Dono lights ek saath tab jalti hain jab beete second 4 se bhi poore bant-te hon aur 14 se bhi; 4 × 14 wala pal toh baad ka hai.",
+              "en": "Both lights flash together when the seconds gone by divide exactly by 4 and by 14; the 4 × 14 moment comes later."
             },
             "whyAltAsHelp": true,
             "simpler": {
@@ -3190,8 +3241,8 @@
               "en": "Take each number of the 14 table and see whether it is in the 4 table too."
             },
             "hindi": {
-              "hi": "Dono battiyan abhi ek saath chamki; phir ek saath kitni der baad chamkengi?",
-              "en": "Both lamps just shone together; after how long will they shine together again?"
+              "hi": "Ek light 4 ke pahade par jalti hai, doosri 14 ke pahade par: phir dono ek saath kab jalengi?",
+              "en": "One light flashes on the 4 table, the other on the 14 table: when do both flash together again?"
             },
             "pictureBoard": {
               "template": "number-line-hop@1",
@@ -3276,8 +3327,8 @@
               "en": "repeating jobs come together in both tables"
             },
             "told": {
-              "hi": "Kaam baar-baar hote hain, toh dono ka saath aana common multiple se milega.",
-              "en": "The jobs keep repeating, so their coming together is found by a common multiple."
+              "hi": "Kaam baar-baar hote hain aur kuch baanta nahi ja raha, isliye factor nahi: dono ka saath aana common multiple se milega.",
+              "en": "The jobs keep repeating and nothing is shared out, so not a factor: their coming together is found by a common multiple."
             },
             "simpler": {
               "hi": "Kuch baantna nahi hai; kaam dohraaye jaate hain aur din badhte jaate hain.",
@@ -3435,8 +3486,8 @@
             "en": "The multiples of 10 are 10, 20, 30 and of 15 are 15, 30: the first common number is 30."
           },
           "whyAlt": {
-            "hi": "Guna wala din bhi common hai, par agla saath wala din usse pehle aata hai; dono listein ek-ek karke milao.",
-            "en": "The product day is common too, but the next day together comes before it; match both lists one by one."
+            "hi": "Khaad ke din 10-10 badhte hain aur safai ke 15-15; jis din dono ginti ek ho jaayein, woh din guna wale din se pehle bhi aa sakta hai.",
+            "en": "Feeding days grow by 10 and cleaning days by 15; the day both counts match can come before the product's day."
           },
           "simpler": {
             "hi": "10 wali list ka agla number lo aur 15 wali list mein dhoondo.",
@@ -3456,12 +3507,12 @@
         {
           "id": "c1",
           "prompt": {
-            "hi": "Pehli bus har 6 minute aati hai, doosri bus har 10 minute. Abhi dono saath aayi. Agle 60 minute mein kitni baar phir saath aayengi?",
-            "en": "The first bus comes every 6 minutes, the second bus every 10 minutes. Both came together just now. How many times will they come together again in the next 60 minutes?"
+            "hi": "Pehli bus har 6 minute aati hai, doosri bus har 10 minute. Abhi dono saath aayi. Ab se 60 minute tak, 60 wala minute bhi, kitni baar phir saath aayengi?",
+            "en": "The first bus comes every 6 minutes, the second bus every 10 minutes. Both came together just now. Up to minute 60, minute 60 included, how many times will they come together again?"
           },
           "reask": {
-            "hi": "Har 6 minute aur har 10 minute wali buses agle 60 minute mein kitni baar saath aayengi?",
-            "en": "Buses every 6 minutes and every 10 minutes: how many times together in the next 60 minutes?"
+            "hi": "Har 6 minute aur har 10 minute wali buses 60 minute tak, 60 bhi milakar, kitni baar saath aayengi?",
+            "en": "Buses every 6 minutes and every 10 minutes: how many times together up to minute 60, 60 included?"
           },
           "key": "2",
           "did": {
@@ -3485,14 +3536,14 @@
                 "title": "Pehli bus",
                 "items": [
                   "har 6 minute",
-                  "?"
+                  "Saath: ?"
                 ]
               },
               "right": {
                 "title": "Doosri bus",
                 "items": [
                   "har 10 minute",
-                  "?"
+                  "Baar: ?"
                 ]
               }
             }
@@ -3508,14 +3559,14 @@
                 "title": "Pehli bus",
                 "items": [
                   "har 6 minute",
-                  "30, 60"
+                  "Saath: 30, 60"
                 ]
               },
               "right": {
                 "title": "Doosri bus",
                 "items": [
                   "har 10 minute",
-                  "2 baar"
+                  "Baar: 2"
                 ]
               }
             }
@@ -3537,8 +3588,8 @@
             "en": "Write the 6 and 10 tables side by side up to 60, and count the numbers in both."
           },
           "hindi": {
-            "hi": "Ek gaadi 6-6 minute par, ek 10-10 par: ghante bhar yaani 60 minute ke andar woh kitni dafa ek jagah takrayengi?",
-            "en": "One vehicle every 6 minutes, one every 10: within an hour, that is 60 minutes, how many times will they meet at one spot?"
+            "hi": "Ek gaadi 6-6 minute par, ek 10-10 par: 60 minute tak, 60 wala minute bhi ginkar, woh kitni dafa ek saath aayengi?",
+            "en": "One vehicle every 6 minutes, one every 10: up to minute 60, counting minute 60 too, how many times will they come together?"
           },
           "pictureBoard": {
             "template": "number-line-hop@1",
@@ -3739,8 +3790,8 @@
             "en": "the tables meet before the product"
           },
           "whyAlt": {
-            "hi": "Guna wala number common multiple hai, par pehla hona zaroori nahi; 14 ki list aage likho aur 6 ke pahade se milao.",
-            "en": "The product is a common multiple, but need not be the first; write the 14 list further and match it with the 6 table."
+            "hi": "Do bachche seedhiyan chadhein, ek chhah-chhah aur ek chaudah-chaudah: guna wali seedhi aane se pehle hi dono ke pair ek seedhi par padte hain.",
+            "en": "Two children climb stairs, one six at a time and one fourteen: even before the product's step, there is a step both land on."
           },
           "whyAltAsHelp": true,
           "simpler": {
