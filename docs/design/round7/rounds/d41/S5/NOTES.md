@@ -49,3 +49,20 @@ Waiting to start: authors of c5-ch03-t02, c5-ch13-t01, c5-ch13-t02 (none has a t
 | c5-ch05-t01 | second reader | a2af1b93df51213eb | | started |
 | c5-ch03-t01 | fixer pass 1 done | a72f99bbb50a9acd5 | 6482574e, 2ff13128 | A1-A3 + all B fixed; gate 0; second read waits for a slot |
 | c5-ch03-t02 | author | a454f819f58a5e1b2 | | started (told: v2.4 set, sister readers' faults) |
+
+## Stopped 2026-12-09: the agents' model hit its weekly limit (resets 2026-12-11 19:00 UTC)
+Three agents stopped at their first steps, nothing written or committed: second reader c5-ch01-t01 (a3c8a0b4463fb8237),
+second reader c5-ch05-t01 (a2af1b93df51213eb), author c5-ch03-t02 (a454f819f58a5e1b2). The tree was clean at 0f1f40e4.
+
+### Where each topic stands (resume here)
+| topic | done | next |
+|---|---|---|
+| c5-ch01-t01 | author, cold read (1 A, 10 B), fixer pass 1 (all fixed; gate 0; --standard 0) | second read (task in PROMPTS.md; resume a3c8a0b4463fb8237 or start fresh) → fixer → third read if needed → blind solve → STANDARD_STAGED (M1) |
+| c5-ch03-t01 | author, cold read (3 A, 13 B), fixer pass 1 (all fixed; gate 0) | second read → … as above |
+| c5-ch05-t01 | author (2 stages, v2.4 set), cold read (A + 9 B), fixer pass 1 (all fixed; gate 0) | second read (resume a2af1b93df51213eb) → … as above; asked worked steps s1/s2 to main's PICTURE_NONE list in REPORT |
+| c5-ch03-t02 | nothing (before-walk only) | author (resume a454f819f58a5e1b2; its task line names the sister readers' faults and the v2.4 set) |
+| c5-ch13-t01 | nothing (before-walk only) | author, same task line as c5-ch03-t02 |
+| c5-ch13-t02 | nothing (before-walk only) | author, same task line as c5-ch03-t02 |
+No blind solve has been run yet on any topic (S5-2: after the last change). No topic is in STANDARD_STAGED yet.
+The before-walk lives in scratch (lost on a container change): re-make it from base 186ddcdd with dry.sh if needed
+(`git worktree add` at 186ddcdd, then dry.sh on that worktree).
