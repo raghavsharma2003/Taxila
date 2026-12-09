@@ -1693,7 +1693,9 @@ export const STANDARD_STAGED = ["c4-maths-ch01-t02",
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t02 brought to the standard, read loop ready (r6 yes), blind 23/23 (M15 by-eye cards from drawn facts), no PICTURE_NONE entry)
   "c6-maths-ch02-t02",
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t01 brought to the standard, read loop ready (r9 yes), blind 23/23; D32 lists at the merge with its 18 PICTURE cards, M8/M14)
-  "c6-maths-ch02-t01"];
+  "c6-maths-ch02-t01",
+  // (round d41 S6, 2026-12-09: c6-maths-ch05-t01 brought to the standard, read loop ready (third read yes), M17 sample 222 forms 0 misses, blind 25/25, no PICTURE_NONE entry)
+  "c6-maths-ch05-t01"];
 /** English words that have a plain Hindi word a child uses at home (Learning 019 A.1): never in a `hindi` form's hi. */
 export const HINDI_FORM_ENGLISH = /\b(and|or|but|so|the|are|was|were|of|what|which|who|how|many|much|equal|equally|part|parts|piece|pieces|colou?r|colou?red|shaded?|same|total|left|count|whole|half|bigger|smaller|biggest|smallest|more|less|than|answer|find|first|second|third|then|now|yes|right|wrong|side|sides|length|breadth|width|cost|times|each|every|between|after|before|top|bottom|distance|share|shared|divide|divided|add|subtract|multiply|correct|think|tell|cut|eat|ate|eaten|take|took|give|gave|walk|walked|run|ran|fence|wire|round|rounds)\b/i;
 /** Every card the child answers, with where it is (A.1). */
@@ -1834,7 +1836,9 @@ export const D32_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch
   // (round d41 S6, 2026-12-09: c6-maths-ch07-t05 brought to the standard, read loop ready (r7 yes), blind 24/24, no PICTURE_NONE entry)
   "c6-maths-ch07-t05",
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t02 brought to the standard, read loop ready (r6 yes), blind 23/23 (M15 by-eye cards from drawn facts), no PICTURE_NONE entry)
-  "c6-maths-ch02-t02"];
+  "c6-maths-ch02-t02",
+  // (round d41 S6, 2026-12-09: c6-maths-ch05-t01 brought to the standard, read loop ready (third read yes), M17 sample 222 forms 0 misses, blind 25/25, no PICTURE_NONE entry)
+  "c6-maths-ch05-t01"];
 /** Rule 7 (a picture has something to draw): on for a topic listed here, with --d32, or when forced. Studio 014's views are in. */
 export const D32_PICTURES_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
   "c4-maths-ch01-t02", "c6-maths-ch07-t01",
@@ -1843,7 +1847,9 @@ export const D32_PICTURES_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5
   // (round d41 S6, 2026-12-09: c6-maths-ch07-t05 brought to the standard, read loop ready (r7 yes), blind 24/24, no PICTURE_NONE entry)
   "c6-maths-ch07-t05",
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t02 brought to the standard, read loop ready (r6 yes), blind 23/23 (M15 by-eye cards from drawn facts), no PICTURE_NONE entry)
-  "c6-maths-ch02-t02"];
+  "c6-maths-ch02-t02",
+  // (round d41 S6, 2026-12-09: c6-maths-ch05-t01 brought to the standard, read loop ready (third read yes), M17 sample 222 forms 0 misses, blind 25/25, no PICTURE_NONE entry)
+  "c6-maths-ch05-t01"];
 /** Own steps posed with no board of their own although a step has a resultBoard (Learning 024 rule 1 skips them, with an info
  *  line): the worked step's result board, which stays up, is the working the child needs. Main lists each with its reason:
  *  { topicId, at, reason }. A listed step that has a board is an error, so the list cannot go stale. */
@@ -2137,7 +2143,9 @@ export const D33_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t02 brought to the standard, read loop ready (r6 yes), blind 23/23 (M15 by-eye cards from drawn facts), no PICTURE_NONE entry)
   "c6-maths-ch02-t02",
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t01 brought to the standard, read loop ready (r9 yes), blind 23/23; D32 lists at the merge with its 18 PICTURE cards, M8/M14)
-  "c6-maths-ch02-t01"];
+  "c6-maths-ch02-t01",
+  // (round d41 S6, 2026-12-09: c6-maths-ch05-t01 brought to the standard, read loop ready (third read yes), M17 sample 222 forms 0 misses, blind 25/25, no PICTURE_NONE entry)
+  "c6-maths-ch05-t01"];
 export const isD33 = (s) => D33_READY.includes(s?.topicId);
 /** Staged, unserved scripts whose forms trip the safety reader, each rewritten before it is served: { topicId, at, form }. */
 export const SAFETY_STAGED_KNOWN = [];
@@ -2344,7 +2352,9 @@ export const D34_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t02 brought to the standard, read loop ready (r6 yes), blind 23/23 (M15 by-eye cards from drawn facts), no PICTURE_NONE entry)
   "c6-maths-ch02-t02",
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t01 brought to the standard, read loop ready (r9 yes), blind 23/23; D32 lists at the merge with its 18 PICTURE cards, M8/M14)
-  "c6-maths-ch02-t01"];
+  "c6-maths-ch02-t01",
+  // (round d41 S6, 2026-12-09: c6-maths-ch05-t01 brought to the standard, read loop ready (third read yes), M17 sample 222 forms 0 misses, blind 25/25, no PICTURE_NONE entry)
+  "c6-maths-ch05-t01"];
 export const isD34 = (s) => D34_READY.includes(s?.topicId);
 const hasQ = (o) => {
   if (typeof o === "string") return o.includes("?");
@@ -2666,7 +2676,9 @@ export const D35_READY = ["c4-maths-ch05-t01", "c4-maths-ch01-t02", "c5-maths-ch
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t02 brought to the standard, read loop ready (r6 yes), blind 23/23 (M15 by-eye cards from drawn facts), no PICTURE_NONE entry)
   "c6-maths-ch02-t02",
   // (round d41 S6, 2026-12-09: c6-maths-ch02-t01 brought to the standard, read loop ready (r9 yes), blind 23/23; D32 lists at the merge with its 18 PICTURE cards, M8/M14)
-  "c6-maths-ch02-t01"];
+  "c6-maths-ch02-t01",
+  // (round d41 S6, 2026-12-09: c6-maths-ch05-t01 brought to the standard, read loop ready (third read yes), M17 sample 222 forms 0 misses, blind 25/25, no PICTURE_NONE entry)
+  "c6-maths-ch05-t01"];
 export const isD35 = (s) => D35_READY.includes(s?.topicId);
 export const D35_FIRST_MAX = 60, D35_WRONG_MAX = 3, D35_FRAME_RUN = 6;
 // ---- rule 1: what a board draws
