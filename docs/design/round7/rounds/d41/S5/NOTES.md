@@ -174,3 +174,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | fourth reader | a4c9f4b2223e8225c | | started |
 | c5-ch13-t02 | third reader done | a6fef572cf233ef77 | fd98a045, 52872f9b | 2 B (help repeats), no A; ready: no |
 | c5-ch13-t02 | fixer pass 3 | ac0d4ba39047f7e7e | | started |
+| c5-ch03-t02 | fixer pass 3 done | a454f819f58a5e1b2 | c774cbb6, a17c31a9, 8e1f10db, ed1a0b46 | A1, B1, C1-C4 + M16 accepts; modes ok; gate 2 walk rows |
+| c5-ch03-t02 | fourth reader | (agent) | | started |
