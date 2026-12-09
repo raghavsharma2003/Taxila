@@ -64,3 +64,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   (no view laid out under M3; text true of the held table); asked steps back (M6); tulna (S2). --standard 0; walk only
   steering 16 (M2); four tests 58/58. Started second reader ch07-t04 (opus, high) = a425fec43ba32c456.
   Running: fixer ch02-t01 (S3 pass 1b), fixer ch07-t05, reread ch07-t04.
+- 11:20 UTC: merged origin/claude/r8-d41-tools (SK rules + ST's five boards, main's instruction; it contains the checker
+  branch). ST's REPORT names no use for S6 topics; available: equal-groups@1 heap, wholes@1 shadeAt, shape@1 oval,
+  number-line-scale@1 spans, lines@1 cross straight (180°). Authors of ch02-t02..t04 told of lines@1 straight.
