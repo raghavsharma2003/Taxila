@@ -64,3 +64,26 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
 - 14:50 UTC: M19 and M20 built (REPORT.md sections). M19 reads "what the grader would credit" instead of "any order": "any order"
   broke three live ordering cards (documented). M19's walk condition is proved on S5's script; M20's rule (2) is narrowed to the
   label-letter collapse, with the broad echo as info lines.
+
+## Stopped 14:56 UTC (owner's stop, relayed by main)
+No agent was running. The background test run (120 test files, 4 at a time) was stopped at 29 of 30 batches: 1587 pass, 0 fail so
+far. Nothing is uncommitted, the branch is pushed, and no scratch worktree is left.
+- **M19, list keys in `server/director/script.js` (`wrongIsKey`, both validators): built, committed and pushed (5366eca77,
+  ba7d44c0f).**
+  - Tests: `d41 M19`, in tests/r8-d41-checker.test.mjs at 23/23.
+  - `--all` is byte-identical to the merged baseline fb0998684.
+  - The walk condition is proved on S5's c5-maths-ch13-t02 (scratch, drives in `m19-drives.json`).
+  - It departs from the ruling's "any order": it reads what the grader would credit (the key or an accept form), because "any
+    order" broke three live ordering cards. REPORT.md "MAIN-RULINGS M19" has the rows. **Main to confirm the departure.**
+- **M20, rules 8 (empty canon) and 9 (label letter dropped): built, committed and pushed.** The broad echo is info only
+  (`--d41-echo`).
+  - One live row is listed in D41_SEEN: c5-ch02-t03 s3 c2 "bilkul".
+  - The batch hits (six scripts) are in REPORT.md "MAIN-RULINGS M20".
+  - The last code change was rule 8's message wording (ba7d44c0f), made after `npx tsc -b` last ran.
+- **Next step on resume:**
+  1. Rerun the full test set to completion (the 120-file list: the checker's test files plus those importing
+     `server/director/script.js` or `grading/script-answer`).
+  2. Rerun `npx tsc -b`.
+  3. Confirm `--all` against base-all.
+  4. Record the result in REPORT.md "Gates run".
+  5. Then wait for main's word on M19's departure.
