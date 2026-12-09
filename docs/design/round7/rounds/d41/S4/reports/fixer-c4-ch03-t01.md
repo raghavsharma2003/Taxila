@@ -178,3 +178,27 @@ The reasons are as in the fourth pass.
 - Keys unchanged.
 
 For the walk order: after a Hindi form, a wrong pick's reason ends on "Ab tum batao, main sun rahi hoon." with the question unsaid (hc12-ulte, c1s1-15).
+
+## Sixth pass (after `sixth-c4-ch03-t01.md` and S4-R8)
+
+Walk: scratch `f-c4-ch03-t01/walk11/`. The reader's drives `more`, `opt`, `right`, `three` and `yn` were re-run into `f-c4-ch03-t01/drv6-*` (`yn` again into `drv6b-yn`).
+
+| # | fixed (heard at) |
+|---|---|
+| A1 | s1 c2: the wrong forms are now short and distinct ("doosre ki", "doosra", "doosra group", "doosre group ki", "doosre ka", "15", "the second", "second group"), with no number-plus-word form that holds a right reply's words. Accept adds "14 waala group", "14 bachchon wala", "14 bachchon wale", "14 waala", "14 waale". Every right form is taken, plain and after the Hindi form (r1-*, s1h-14) |
+| A2 | s1 c2: the Hindi form now asks "Kis group mein har bachche ko saathi milega, ya kisi mein nahi?". `wrongIfMis` takes "kisi ki nahi", "koi nahi", "kisi ka nahi", "koi bhi nahi", "kisi mein nahi", "neither" and routes to the remediation, plain and after the Hindi form (s1-koinahi, s1h-koi_nahi, s1h-koibhinahi). s1 e3 and s2 c3 take "koi nahi", "koi bhi nahi", "in mein se koi nahi" as Neither (s2h-koinahi) |
+| A3 | Named wrong answers with a reason that hears the pick, and no option word: s1 e2 "even" ("Naye 2 bachche aapas mein saathi ban jaate hain, par 7 wala ek bachcha phir bhi bina saathi ke rehta hai"); s1 e3 "odd"; s2 c3 "odd"; and, by S4-R8, s2 e2 "even" and s3 e2 "haan". Each pick hears "Nahi, yeh jawab nahi hai." and its reason (s1e2-even, e3-odd, c3s2-odd, c3s2h-odd, s2e2-even, s3e2-haan) |
+
+C1 left: dropping the other option from the confirms (s1 c2 "doosre ke 15…", s2 c2 "563 ka 3") makes the named wrong forms "15" and "563" numbers that no truth states (W4.numbers_from_truth). I kept the reasons.
+
+For the walk order:
+- After a Hindi form, a wrong pick's reason ends "Ab tum batao, main sun rahi hoon." with the question unsaid (c3s2h-odd, s1h-15_waala_group).
+- The second same wrong pick gets the card's help, not its reason again (s1-twice, s2-twice). That is true but generic.
+
+## Checks
+- Modes: six 0; `--d32 --standard` 3 (the M8a rows).
+- `--all` exits 0.
+- Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4); pending 15.
+- Drives: all rc 0.
+- Four tests: 58 pass, 0 fail.
+- Keys unchanged; at most one named wrong answer per card (cap 3).
