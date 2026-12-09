@@ -201,3 +201,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01, c5-ch13-t01, c5-ch13-t02 | M17 sample | (agent) | | started (≥100 forms each) |
 | c5-ch03-t01 | fixer pass 5 (W3) | a72f99bbb50a9acd5 | 739f2761, 9e608bf3 | s1 e3 angles A/B → P/Q (grader reads "A" as an article); W3 rows gone; modes 0; gate 0 |
 | c5-ch03-t01, c5-ch05-t01 | M17 sample + hear the last change | (agent) | | started |
+| c5-ch03-t02 | sixth reader done | a78e9758ee97de1cc | 23126106, 7d33b742, a2341cc1 | 1 A ("khule hain" graded wrong), 1 B (s1 e3 lost the right-angle question); ready: no |
+| c5-ch03-t02 | fixer pass 6 | a454f819f58a5e1b2 | | started: S5's exact shape for s1 e3; G4 "B wali" |
