@@ -342,3 +342,23 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   chord (reverse is the same chord: fine). Fixes sent to ch02-t01 (a1c77432274d6cbb2) and ch02-t02 (a752e4747e546bef3).
   To main: the G4 wall's gap (reversed spaced letters).
 - Fixer ch08-t01 pass 2 done: 156495bf (A1, A2, B1-B7; s2 e3 on the M8 list). Third read + blind queued.
+
+## Stopped 14:57 UTC (main: the owner asked everything to stop)
+No agent is running; every agent committed its work before stopping (two readers' reports marked UNFINISHED: complete
+but untrimmed). Branch pushed. Per topic, where it is and the next step:
+
+| topic | where | next step |
+|---|---|---|
+| c6-maths-ch07-t04 | **closed.** Read loop yes (r8 at f9280191), blind 25/25, M17 sample 244 forms, 1 miss (an A, "Ravi, Neha, Imran" accepted any order) fixed at ef0740b4. In STANDARD_STAGED, D33-35_READY; D32 pair at the merge (4 PICTURE steps, M8). | REPORT.md only. |
+| c6-maths-ch07-t05 | **closed.** Read loop yes (r7 at 01dff0af), blind 24/24, M17 225 forms 0 misses. In all six lists. | REPORT.md only. |
+| c6-maths-ch05-t01 | **closed.** Third read yes, blind 25/25 at 14029c0a, M17 222 forms 0 misses. In all six lists. | REPORT.md only. |
+| c6-maths-ch02-t02 | **closed.** Read loop yes (r6 at 90e9baea), blind 23/23 (M15 facts), M17 202 forms 0 misses (1392ebd8). Then the reversed-letter A ("angle S T R" let "angle R T S" in) found by the ch02-t01 resample and fixed at 4599f5d1 (accept list only; every letter order probed; g4 ok). In all six lists. | REPORT.md only (list the reversed-letter fix as the tail's one miss). |
+| c6-maths-ch02-t01 | Read loop yes (r9 at 359aab46), blind 23/23. In STANDARD_STAGED, D33-35_READY; D32 pair at the merge (18 PICTURE cards). M17: first sample 3 misses → forms added d1cafa39; resample (b7071a19) 3 misses (2 A reversed letters "N M", "O B"; "haan, hissa hai") → fixed a9377f9b ("hissa hai" alone refused by 019 A.1: listed for main). | A fresh M17 sample (≥100 forms) at a9377f9b; ≤2 misses → closed. |
+| c6-maths-ch02-t03 | Second pass 19d7582a, third pass 324be95a; blind 24/24 at 19d7582a (M15 facts). Read of the third pass + M17 (484b410a): sample clean (0 misses), G4 ok, but one B3: s1 own step's `why` ends the turn at the baseline arm. Not in any list yet. | Fixer (a5760dca5eb7a63b2) fourth pass on B3 only; a short read; blind check of the packet (re-solve if changed); then join all six lists (no PICTURE entry). |
+| c6-maths-ch08-t01 | Fixer second pass 156495bf (A1 compass card on its opening, A2 then-card picture, B1-B7; s2 e3 on the M8 list); blind 24/24 at cf0006ee (s2 e2 since rewritten). Not in any list yet. | Third read of 156495bf; blind re-solve; M17 sample; then join (check whether --d32 needs a PICTURE entry for s2 e3: if 0 rows, all six; else D32 pair at the merge). |
+| c6-maths-ch02-t04 | Author c2c1751e (seven modes 0 but M1 rows; walk steering 16 only, M4). Cold read done (6b5278dd, UNFINISHED marker: untrimmed): not ready; A1 (s2 e1 pointAlt tells c1's 180°), B up to B15. | Fixer (author agent a543b7f480a11ee60) pass 1 on the cold read; second read; blind solve; M17; join. |
+
+Open: Q5 (M16 vs rule 10/019 A.1, not blocking). Not sent (message aborted at the stop): a note to main that the G4 wall
+does not try reversed spaced letters (found by the ch02-t01 resample; S6 fixed its three cases). REPORT.md not yet written.
+Tools in scratch: S6/tools/g4.sh (G4 on a scratch test copy), S6/tools/probe.mjs + cards.mjs (fast grade of replies:
+`TOPIC=<id> node probe.mjs <card-part> "<reply>"…`).
