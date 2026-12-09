@@ -209,3 +209,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fixer pass 7 | a5ce2e32fd319f286 | | started: remove "khaali", add bare corrections (no further read: M17) |
 | c5-ch03-t01, c5-ch05-t01 | M17 sample B + last change heard | ac3fb1e6f746286c6 | 0f0add5d | ch03-t01: change true, 272 forms, 0 misses, G4 clean: CLOSED; ch05-t01: change true, 276 forms, 2 misses (s3 c2 "sahi hai") → fixed and listed, no further read |
 | c5-ch05-t01 | fixer pass 6 | aeec24bdc3ab7b28c | | started (2 accept forms) |
+| c5-ch01-t01 | fixer pass 7 done | a5ce2e32fd319f286 | d730cf7e, 19ea9386 | "khaali" forms removed (G4); bare corrections accepted; G4 clean; CLOSED (M17: 2 misses fixed and listed) |
+| c5-ch13-t01 | fixer pass 5 | add0e5aa92990247f | | started: remove "21" (A), 3 misses → then a fresh sample |
