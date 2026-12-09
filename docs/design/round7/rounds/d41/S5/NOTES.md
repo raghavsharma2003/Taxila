@@ -102,4 +102,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fifth reader done | a78ceae12f49d3c89 | a337f644 | 4th read's rows cured; 1 A (Hindi forms say "jodkar"), 6 B; agrees 19/20 PICTURE_NONE (s1.c2 takes an M8 picture) |
 | c5-ch01-t01 | fixer pass 5 | a5ce2e32fd319f286 | | started |
 | c5-ch13-t01 | author done | add0e5aa92990247f | 522b595a, 08e9b192 | v2.4 set; seven modes pass (quick lines only); no PICTURE_NONE; gate 29→5 rows, author calls them the walk's (steady 10 keyWithWordingUnsaid; steering 16/18 orderParts etc.) → cold reader to judge; Q: s3 own step's wrongIfMis unreachable |
-| c5-ch13-t02 | author | (id below) | | started (all seven modes from the start) |
+| c5-ch13-t02 | author | ac0d4ba39047f7e7e | | started (all seven modes from the start) |
