@@ -55,3 +55,6 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
 - 12:40 UTC: M12 built (`filledSlotFigure`, the "?" slot filled is the same compare@1 figure). Condition proved on a scratch worktree
   with S4's script (33ddd5745), s3 c1 on "?": the drives are gated 0; the children's s3 c1 rows are gated 0; two gated flags at steering
   row 16 also fire on S4's own branch unchanged (S4's, not M12's). The rows are true of the held pages. Worktrees removed.
+- 12:50 UTC: main read M12 from the branch (86975764), merged it into claude/r8-d41-tools and relayed it to S4. From here on, results
+  go to REPORT.md and NOTES.md and are pushed; send_message only for a question that blocks work. Nothing further is asked. Last
+  commit after this note: the report typo fix 708775a1 and this log line.
