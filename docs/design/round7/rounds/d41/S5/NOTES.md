@@ -180,3 +180,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | fourth reader | a010c0f2bd210b559 | | started |
 | c5-ch13-t01 | fourth reader done | a4c9f4b2223e8225c | 7242ac99, 83b8e270 | all 3rd-read rows cured but B3' (halving shortcut in rem0 simpler); ready: no |
 | c5-ch13-t01 | fixer pass 4 | add0e5aa92990247f | | started (B3' + 2 accept forms) |
+| c5-ch13-t01 | fixer pass 4 done | add0e5aa92990247f | 60d4ea71 | B3' fixed (one list against the other), 2 accepts |
+| c5-ch13-t01 | fifth reader | (agent) | | started |
