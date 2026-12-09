@@ -125,3 +125,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   Started in parallel: blind re-solve of the whole packet at 51d43ed3 (scratch S6/blind2-c6-ch07-t04; agent
   afe1d70775fe7af32) and a short read of the fourth pass (r4-c6-ch07-t04.md; agent aa2af7bd2c812118e).
   Running also: author ch02-t02, fixer ch07-t05 pass 3.
+- Author ch02-t02 done (a752e4747e546bef3): e8a09a1b, 01223241. All seven modes 0 (plain/d36 8 M1 rows); walk 25→2 gated
+  (steering 16 orderStays, partOnce: author's M2/M4 kind (a) evidence in its report); tests 58/58. Started cold reader
+  ch02-t02 (id next line). Running: fixer ch07-t05 pass 3, r4 read ch07-t04, reader ch02-t02.
