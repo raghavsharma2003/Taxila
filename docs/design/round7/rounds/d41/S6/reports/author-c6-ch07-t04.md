@@ -44,6 +44,13 @@ close + joint + worked opening, whose opening alone is within 53.
   joints (the walk's fallbacks), and, not being d27, its remediations' own boards are not drawn (removed; the says are
   method sentences true over the then-card's board). I would put the topic in STANDARD_STAGED once read, then bring back
   asked steps and the two joints.
+- **After S6 RULINGS M1/M2 (read after this work):** Q2 is answered by M1: once the topic is in STANDARD_STAGED the
+  d27 shape (asked worked steps, remediations with their own boards, `afterKeyReturn`/`tiredBye`) may come back; I did
+  not rebuild it, the fixer or main decides. Q1 is offered under M2 as a gated row that is the walk's: steering-c6-ch07-t04,
+  row 16, `noPictureThenBoard` ("a page change on a turn that says a joints.noPicture form") and `noPictureAfterView`, row
+  text "Iski koi aur drawing mere paas nahi hai. Chalo, abhi aage badhte hain. Ab line par 10 barabar gap hain..."; no
+  script field cures it at no cost (the two tries above broke row 16 into orderStays, partOnce, captionPart); nothing
+  else is red.
 
 ## For the walk order
 steering 16 (Q1); stuck 26 ownStepWorkedHelp (the worked simpler said as own-step help, R4); returnColdAfterVerdict
