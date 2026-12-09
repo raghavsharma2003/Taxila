@@ -28,7 +28,7 @@
 // (spentWithShortUnsaid, C6's, is removed: main's third ruling on cause C, item 2 — C6 is taken out, its premise was wrong)
 import { helpPart, at, normSentence, sentencesOf, TEACHBACK_PART, sameReason, numbersSaid } from "../../server/director/help.js";
 import { saidIn } from "../../server/director/script.js";
-import { wrongList } from "../../server/grading/script-answer.js";
+import { namedAnswersOf, namedOfText } from "./help-predicates.mjs";
 import { D35A_PREDICATES } from "./d35a-predicates.mjs";
 
 const seamsOf = (r) => (r?.seams ?? []).map((x) => x.right);
@@ -50,23 +50,17 @@ const saysWhole = (text, w) => { const k = nk(String(w ?? "").replace(/[.!?।]+
 const NUMS = (t) => String(t ?? "").match(/\d+(?:[./]\d+)?/g) ?? [];
 const hi = (x) => saidIn(x, "hinglish");
 const before = (L, i) => L.rows.slice(0, i).filter((x) => x.who === "teacher").map((x) => String(x.text ?? ""));
-/** The child's answer read against a list of written answers: normalised equal, or the same numbers. */
-function sameAnswer(child, w) {
-  const a = nk(child), b = nk(w);
-  if (!a || !b) return false;
-  if (a === b) return true;
-  const na = NUMS(child).join(" "), nb = NUMS(w).join(" ");
-  return !!na && na === nb;
-}
 /** The child's line before row i. */
 const childBefore = (L, i) => { for (let j = i - 1; j >= 0; j--) if (L.rows[j].who === "child") return String(L.rows[j].text ?? ""); return ""; };
 
-/** The named wrong answer's reason for the child's line at a card node: its marked whyAlt, or a wrongAnswers entry's why; else null. */
+/** The named wrong answer's reason for the child's line at a card node: its marked whyAlt, or a wrongAnswers entry's why; else null.
+ *  (to-brain 057 A1: which named answer the line is, read by the one reader — help-predicates.mjs namedAnswersOf / namedOfText) */
 function namedReason(n, child) {
   if (!n) return null;
-  if (n.whyAltAsHelp === true && wrongList(n.wrongIfMis).some((w) => sameAnswer(child, w)) && hi(n.whyAlt)) return hi(n.whyAlt);
-  for (const w of Array.isArray(n.wrongAnswers) ? n.wrongAnswers : []) if ([w?.answer, ...(w?.accept ?? [])].some((x) => x != null && sameAnswer(child, String(x))) && hi(w?.why)) return hi(w.why);
-  return null;
+  const named = namedAnswersOf(n);
+  const k = namedOfText(named, child);
+  const x = k == null ? null : named.find((y) => y.n === k);
+  return x?.why && hi(x.why) ? hi(x.why) : null;
 }
 /** d38 RULING-A12 X3 (main's ruling on the X3 stop): row i says the named wrong answer's own reason for the child's line before it (at the
  *  row's own card part), a reason none of her turns before it said — order 054 C3's turn. This check's own reading. */

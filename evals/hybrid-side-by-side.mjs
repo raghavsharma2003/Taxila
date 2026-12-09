@@ -213,6 +213,11 @@ async function classOf(state, kit, text, classLevel) {
   return { ...(await classify(args)), path };
 }
 
+/** to-brain 057 A1: the grader's reading of a wrong answer as the walk read it — its mix-up id and which named wrong answer it was (wrongNamed:
+ *  0 the card's wrongIfMis, k ≥ 1 its wrongAnswers[k − 1]; classify.js records it only at a card with wrongAnswers) — kept on the child row so
+ *  the checks read what the walk read (help-predicates.mjs lastAnswerAt) and do not re-derive it. Nothing for any other reading. */
+const gradedOf = (c) => (["incorrect", "partial", "misconception"].includes(String(c?.outcome ?? ""))
+  ? { misconceptionId: c.misconceptionId ?? null, ...(Number.isInteger(c.wrongNamed) ? { wrongNamed: c.wrongNamed } : {}) } : {});
 /** d38 RULING-A7 P7 (tests/r8-d38-055gate): --drive <file.json> walks driven lessons, [{ name, topicId, classLevel, seek: "card"|"step",
  *  skip, then: [line, …] }]: the child answers what is live with its key ("haan" when nothing is) until the seek'th-plus-one card or asked
  *  step is on the table, then says the `then` lines in order ("@key": what is live, answered right), then answers what is live for `tail`
@@ -360,7 +365,7 @@ async function lesson(lane, kit, classLevel, lines, persona = null, learner = nu
     const now = (i + 1) * 20_000;
     s = { ...s, seq: s.seq + 1, recent: [...s.recent, { who: "child", text }] };
     const [c, classifyMs] = await timed(() => classOf(s, kit, text, classLevel));
-    rows.push({ who: "child", text, read: c.outcome + (c.request?.type ? ` · ${c.request.type}` : ""), ...(childIntent ? { intent: childIntent } : {}), ...(Object.entries(c.flags ?? {}).some(([k, v]) => v === true && ["offTopic", "wantsToStop", "dontKnow"].includes(k)) ? { readFlags: ["offTopic", "wantsToStop", "dontKnow"].filter((k) => c.flags[k] === true) } : {}), classifyMs, classifyPath: c.path ?? null });
+    rows.push({ who: "child", text, read: c.outcome + (c.request?.type ? ` · ${c.request.type}` : ""), ...gradedOf(c), ...(childIntent ? { intent: childIntent } : {}), ...(Object.entries(c.flags ?? {}).some(([k, v]) => v === true && ["offTopic", "wantsToStop", "dontKnow"].includes(k)) ? { readFlags: ["offTopic", "wantsToStop", "dontKnow"].filter((k) => c.flags[k] === true) } : {}), classifyMs, classifyPath: c.path ?? null });
     lastClassify = { ms: classifyMs, path: c.path ?? null };
     const activeItem = s.activeItemId ? findItem(s, kit, s.activeItemId) : null;
     const knowsBefore = (s.knowsApplied ?? []).length;
@@ -368,7 +373,7 @@ async function lesson(lane, kit, classLevel, lines, persona = null, learner = nu
       answer: text, childText: text, leaked: false, live: Promise.resolve(live), carried: [], now });
     live = { state: p.learner.after, maxSeq: live.maxSeq };
     // (D, main on director21: the row records the reading the turn acted on — planTurn's, after its own rules — and the raw one beside it)
-    { const eff = p.cls ?? null; const row = rows.at(-1); if (eff && row?.who === "child") { const rq = eff.request?.src === "card_unsaid" ? null : eff.request?.type; const r1 = eff.outcome + (rq ? ` · ${rq}` : "") + (eff.asideReply ? " · aside" : ""); if (r1 !== row.read) { row.readRaw = row.read; row.read = r1; } const fl = ["offTopic", "wantsToStop", "dontKnow"].filter((k) => eff.flags?.[k] === true); if (fl.length) row.readFlags = fl; else delete row.readFlags; } }
+    { const eff = p.cls ?? null; const row = rows.at(-1); if (eff && row?.who === "child") { const rq = eff.request?.src === "card_unsaid" ? null : eff.request?.type; const r1 = eff.outcome + (rq ? ` · ${rq}` : "") + (eff.asideReply ? " · aside" : ""); if (r1 !== row.read) { row.readRaw = row.read; row.read = r1; } delete row.misconceptionId; delete row.wrongNamed; Object.assign(row, gradedOf(eff)); const fl = ["offTopic", "wantsToStop", "dontKnow"].filter((k) => eff.flags?.[k] === true); if (fl.length) row.readFlags = fl; else delete row.readFlags; } }
     let next = { ...p.r.state, mode: "text" };
     let advLost = null;
     let move = p.r.move.kind, ui = p.r.ui, reply = null, fellBack = null, guard = null, guardAfter = null, replyMs = 0, tGuard = null, pickAsk = null, picTake = null;

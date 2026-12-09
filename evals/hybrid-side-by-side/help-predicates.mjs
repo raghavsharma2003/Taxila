@@ -228,7 +228,12 @@ export const helpPartOfItem = (id, ctx) => partOfItem(id, ctx);
  *  (correct, incorrect, partial, misconception) whose card is the one her row before posed live (its walk item), else the card her row after
  *  read it at — and whether it was the card's named wrong answer: the listed `wrongIfMis` (read as the grader reads it, server/grading/
  *  script-answer.js), a `misconception` read at a card that names its `targets`, or any miss at a card that names no wrong answer.
- *  → { j, read, text, right, named } | null (no answer at that card yet). Read from the script the lesson was run with. */
+ *  → { j, read, text, right, named, n } | null (no answer at that card yet). Read from the script the lesson was run with.
+ *  (to-brain 057 A1: the one reader of "which named answer did the child last give": `n` is 0 for the card's wrongIfMis, k ≥ 1 for its
+ *  wrongAnswers[k − 1], null for none — the grader's own record on the child row (wrongNamed) where the walk wrote it, else the child's words
+ *  read against the card's named answers (namedOfText). A2/A3: `named` is false ONLY on a positive match of another named answer (n ≥ 1, order
+ *  053 F: that answer's own reason is its help, the card's whyAlt and remediation stay its wrongIfMis's); every other reading is as before,
+ *  the graded mix-up at a card with `targets` included.) */
 export function lastAnswerAt(L, i, ctx, partId) {
   const part = helpPart(ctx.script, partId);
   if (!part) return null;
@@ -246,10 +251,42 @@ export function lastAnswerAt(L, i, ctx, partId) {
     const R = canon(c.text ?? "");
     const listed = wrongs.some((w) => { const W = canon(w); return normSentence(w) === normSentence(c.text ?? "") || sameAnswer(W, R); });
     // (to-brain 051 C3: a card that names no wrong answer never fits — the "names none: any miss" reading is gone)
-    const named = !right && !!wrongs.length && (listed || (!!node.targets && read === "misconception"));
-    return { j, read, text: String(c.text ?? ""), right, named };
+    const n = right ? null : namedOfRow(c, node);
+    const named = !right && !!wrongs.length && !(n >= 1) && (listed || (!!node.targets && read === "misconception"));
+    return { j, read, text: String(c.text ?? ""), right, named, n };
   }
   return null;
+}
+/** The named wrong answers of a script node: [{ n, answers: [string], why }] — n 0 is `wrongIfMis` with `whyAlt` (only where it is marked
+ *  whyAltAsHelp: an unmarked whyAlt is no help), n ≥ 1 is `wrongAnswers[n − 1]`. (Was d35b-predicates.mjs's; it re-exports it.) */
+export function namedAnswersOf(node) {
+  const out = [];
+  if (wrongList(node?.wrongIfMis).length) out.push({ n: 0, answers: wrongList(node.wrongIfMis), why: node.whyAltAsHelp === true ? node.whyAlt ?? null : null });
+  (Array.isArray(node?.wrongAnswers) ? node.wrongAnswers : []).slice(0, 3).forEach((w, k) => {
+    const answers = [...wrongList(w?.answer), ...(Array.isArray(w?.accept) ? w.accept : [])].filter((x) => x != null && String(x).trim());
+    if (answers.length) out.push({ n: k + 1, answers, why: w?.why ?? null });
+  });
+  return out;
+}
+/** Which named answer a child's words are: its n, or null. (Was d35b-predicates.mjs's; it re-exports it.) */
+export function namedOfText(named, text) {
+  const R = canon(String(text ?? ""));
+  return named.find((x) => x.answers.some((a) => normSentence(a) === normSentence(text) || sameAnswer(canon(a), R)))?.n ?? null;
+}
+/** to-brain 057 A1: which named answer a child row is at a card node — the grader's record (wrongNamed) where the row carries it, else its words. */
+export function namedOfRow(c, node) {
+  if (Number.isInteger(c?.wrongNamed)) return c.wrongNamed;
+  return namedOfText(namedAnswersOf(node), c?.text);
+}
+/** to-brain 057 A2 (requestHelped): the reason of the child's last answer at a card where that answer was another named answer (n ≥ 1, a
+ *  positive match) and its reason is written — its text (Hinglish, else English), or null. */
+export function otherNamedReasonAt(L, i, ctx, partId) {
+  const last = lastAnswerAt(L, i, ctx, partId);
+  if (!last || last.right || !(last.n >= 1)) return null;
+  const part = helpPart(ctx.script, partId);
+  const w = part ? at(ctx.script, part.path)?.wrongAnswers?.[last.n - 1]?.why : null;
+  const t = w && typeof w === "object" ? w.hi ?? w.en : w;
+  return t && String(t).trim() ? String(t) : null;
 }
 /** Whether a card's marked `whyAlt` is due as help at row i (the ruling above): marked, and its last answer was its named wrong answer. */
 export function ownReasonDue(L, i, ctx, partId) {

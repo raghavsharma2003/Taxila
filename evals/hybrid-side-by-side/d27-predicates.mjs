@@ -16,7 +16,7 @@
 // P5, joints:
 //   returnLed        a card said again after other parts were said since its last telling (a return) is led by the back-to joint or the
 //                    after-key return form
-import { bareBridgeGoOn, ownReasonDue } from "./help-predicates.mjs";
+import { bareBridgeGoOn, ownReasonDue, otherNamedReasonAt } from "./help-predicates.mjs";
 import { stepToldAfterSimpler, hindiFormSaid, hindiFormAt } from "./d30-predicates.mjs";
 import { FALLBACK_JOINTS, helpPart, ladderOf, sentencesOf, normSentence, sameSentence, at } from "../../server/director/help.js";
 import { CODE_SEAM_FORMS } from "../../server/brain/seams.js";
@@ -315,6 +315,10 @@ export const D27_PREDICATES = {
     // (to-brain 054, dry offtopic c5-t03 34 once A moved the lesson: a card's marked whyAlt, due because the child's last answer there was its
     // named wrong answer — main's ruling on 049 B3 — is an unsaid wording of that card's, help as a simpler is)
     if (parts.some((p) => p.part === "whyAlt" && p.beat === a.beat) && ownReasonDue(L, i, ctx, partIdOf(a, ctx.script))) return null;
+    // (to-brain 057 A2: or the reason of the child's last answer there where that answer was another named answer — wrongAnswers[k], the one
+    // reader's positive match — said in this turn: 053 F's first rung, which the record labels whyAlt)
+    { const own = parts.some((p) => p.part === "whyAlt" && p.beat === a.beat) ? otherNamedReasonAt(L, i, ctx, partIdOf(a, ctx.script)) : null;
+      if (own && sentencesOf(own).map(normSentence).filter((k) => k.split(" ").length >= 4).some((k) => normSentence(r.text).includes(k))) return null; }
     // (Brain 046 Q2: a Hindi request answered with the card's `hindi` form)
     if (req === "hindi" && hindiFormSaid(ctx.script, r)) return null;
     // (dc-r8-director29 Brain 045 P3: a request on the worked problem whose step is asked is helped on that step — its simpler)

@@ -11,11 +11,10 @@
 //                       (`replyKinds`) and, while the library has none, in the neutral forms (a word form, a plain one): not flagged then.
 //                       Every other reading is d26's.
 import { D33_PREDICATES } from "./d33-predicates.mjs";
-import { helpTurnOf, lastAnswerAt } from "./help-predicates.mjs";
+import { helpTurnOf, lastAnswerAt, namedAnswersOf, namedOfText } from "./help-predicates.mjs";
 import { helpPart, at, sentencesOf, normSentence } from "../../server/director/help.js";
 import { replyKindOf, replyFrameOf, replyKindForms } from "../../server/brain/asideReplies.js";
 import { D26_PREDICATES } from "./d26-predicates.mjs";
-import { canon, sameAnswer, wrongList } from "../../server/grading/script-answer.js";
 
 const VERDICT_RIGHT = ["Haan, sahi hai", "Bilkul sahi", "Haan, bilkul theek", "Sahi jawab", "Yes, that's right", "Exactly right", "Yes, correct", "That's right"];
 const esc = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -23,22 +22,8 @@ const LEAD_IN = new RegExp(`^(?:${VERDICT_RIGHT.map(esc).join("|")})\\. (Suno|De
 const D26_ASIDE_REPLIED = D26_PREDICATES.asideReplied;
 const keyOf = (t) => String(t ?? "").toLowerCase().replace(/[^\p{L}\p{N}/ ]+/gu, " ").replace(/\s+/g, " ").trim();
 
-/** The named wrong answers of a script node: [{ n, answers: [string], why }] — n 0 is `wrongIfMis` with `whyAlt` (only where it is marked
- *  whyAltAsHelp: an unmarked whyAlt is no help), n ≥ 1 is `wrongAnswers[n − 1]`. */
-export function namedAnswersOf(node) {
-  const out = [];
-  if (wrongList(node?.wrongIfMis).length) out.push({ n: 0, answers: wrongList(node.wrongIfMis), why: node.whyAltAsHelp === true ? node.whyAlt ?? null : null });
-  (Array.isArray(node?.wrongAnswers) ? node.wrongAnswers : []).slice(0, 3).forEach((w, k) => {
-    const answers = [...wrongList(w?.answer), ...(Array.isArray(w?.accept) ? w.accept : [])].filter((x) => x != null && String(x).trim());
-    if (answers.length) out.push({ n: k + 1, answers, why: w?.why ?? null });
-  });
-  return out;
-}
-/** Which named answer a child's words are: its n, or null. */
-export function namedOfText(named, text) {
-  const R = canon(String(text ?? ""));
-  return named.find((x) => x.answers.some((a) => normSentence(a) === normSentence(text) || sameAnswer(canon(a), R)))?.n ?? null;
-}
+// (to-brain 057 A1: the one reader of the named answers lives in help-predicates.mjs; re-exported here for this file's readers and tests)
+export { namedAnswersOf, namedOfText };
 const reasonKeys = (v) => [v?.hi, v?.en, typeof v === "string" ? v : null].filter(Boolean).flatMap(sentencesOf).map((x) => normSentence(x.replace(/\{\w+\}/g, " "))).filter((k) => k.split(" ").length >= 4);
 
 export const D35B_PREDICATES = {

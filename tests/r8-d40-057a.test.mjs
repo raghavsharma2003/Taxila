@@ -142,3 +142,30 @@ test("pin 5: a key seam with keyWhy that does not carry the value, or at a card 
   const noSeam = [...fiveMisses, at("Nahi. Do aur do milkar chaar hote hain, yaani 4. Yahan tak theek hai?", { keyWhy: true, seams: [{ right: "missVerdict" }, { right: "help" }, { right: "checkin" }] })];
   assert.deepEqual(kaf(noSeam, small(WHY)), [noSeam.length - 1]);
 });
+
+test("A1: the child row records the grader's wrongNamed and misconceptionId — 4 at s2 e3 is wrongAnswers[0] (1), no mix-up id", { timeout: 180_000 }, () => {
+  const rows = run()["k-e3four"], i0 = caseStart(rows, "4", E3);
+  assert.equal(rows[i0].wrongNamed, 1);
+  assert.equal(rows[i0].misconceptionId, null);
+  const r750 = run()["k-750"], j0 = caseStart(r750, "750", C2);
+  assert.equal(r750[j0].wrongNamed, 1);
+});
+
+test("A2 requestHelped, made rows: after 4 (wrongAnswers[0]) a give-up answered with that answer's own reason is help; with the card's whyAlt it is not", { timeout: 180_000 }, () => {
+  const rows = run()["k-e3req"], i0 = caseStart(rows, "4", E3);
+  const miss = rows[i0 + 1], req = rows[i0 + 3];
+  assert.equal(rows[i0 + 2].text, "pata nahi");
+  const card = miss.text.slice(miss.pageParts.find((x) => x.part === "card").from);
+  const beat = miss.pageParts[0].beat, boards = miss.pageParts[0].boards, own = miss.pageParts[0].own;
+  const pp = (t) => [{ part: "whyAlt", from: 0, beat, boards, own }, { part: "yourTurn", from: t.length - "Ab tum batao.".length, beat, boards, own, kind: "yourTurn" }];
+  // (her miss turn says the verdict and the card only — the named reason is left for the request turn)
+  const made = rows.map((r) => ({ ...r }));
+  made[i0 + 1] = { ...miss, text: `4 sahi nahi hai. ${card}`, pageParts: [{ ...miss.pageParts[0], part: "close" }, { ...miss.pageParts.find((x) => x.part === "card"), from: "4 sahi nahi hai. ".length }],
+    seams: [{ left: "start", right: "missVerdict", joint: null }, { left: "missVerdict", right: "card", joint: null }] };
+  const say = (reason) => { const t = `${reason} Ab tum batao.`; return { ...req, text: t, pageParts: pp(t), seams: [{ left: "start", right: "help", joint: null }, { left: "help", right: "yourTurn", joint: "yourTurn", form: "Ab tum batao.", by: "authored" }] }; };
+  const rh = (rs) => lessonFlags({ rows: rs, script: S5 }).filter((f) => f.predicate === "requestHelped").map((f) => f.row);
+  made[i0 + 3] = say(e3Node.wrongAnswers[0].why.hi);
+  assert.deepEqual(rh(made).filter((r) => r === i0 + 3), [], "the reason for 4, said to the child whose last answer was 4");
+  made[i0 + 3] = say(e3Node.whyAlt.hi);
+  assert.deepEqual(rh(made).filter((r) => r === i0 + 3), [i0 + 3], "the card's whyAlt (the reason for 2) said to the child whose last answer was 4");
+});
