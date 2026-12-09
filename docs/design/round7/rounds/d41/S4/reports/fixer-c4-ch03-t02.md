@@ -108,3 +108,43 @@ Script at b40fb662b. Matrix walk: `/tmp/claude-0/s/270297527662/scratchpad/d41/f
 **Rows a second reader should hear first:**
 1. steady s1 worked turn → c1.
 2. Drives `s1-pn-pic` and `s3-pn-pic`.
+
+## Fourth pass (M9)
+
+Script at the commit below. Walk: `/tmp/claude-0/s/270297527662/scratchpad/d41/f-c4-ch03-t02/w5/`.
+
+**Error lines per mode (each run with `--standard`), before → after:**
+- plain 0 → 0; `--standard` 0 → 0; `--d36` 0 → 0;
+- `--d32` 34 → **1** (the listed picture row below);
+- `--d33` 0 → 0;
+- `--d34` 6 → **0**;
+- `--d35` 10 → **0**.
+
+`--all` exits 0.
+
+| Kind | Rows | What was done |
+|---|---|---|
+| 020 r1: hindi forms overlapping the card | 14 cards (s1 rem then, c1, c2, own step; s2 c1, c2, own step; s3 e2, rem then, c1, c2, c3, step, own step) | Rewritten in other words with the same numbers and slots, e.g. "Agle hafte ka Shukravaar kaunsi tareekh ko aayega?". |
+| 020 r6 / 052 A5: s3 e2 turn 64 > 62, 73 > 70 | s3 e2 | The point drops "Ek Monday se agla Monday" (46 → 41 words). The card's givens are kept. |
+| 020 r7: cards with no second view | 18 | A `pictureBoard` of another example by the same method (S4-R6). The captions name no number and say "Ek aur … dekho". None of the drawn numbers or steps is the card's key, and none sits in the card's asked place. |
+| 022 r1: steps over a "?" board | s1 and s2 asked steps | Each step gets a `resultBoard`: "Pattern \| Har kadam: 8", "Pattern \| Har baar: aadha". |
+| 022 r1: calendar cards over "?" boards | s3 c1, c2, rem then | The posing boards no longer draw "?": "Friday 8 tareekh \| Theek neeche: agla Friday" (and the same for Sunday and Thursday). Reasons now say "theek neeche agle hafte ka Friday hai, 15 tareekh". |
+| 023 r1: numbers said over boards that do not draw them | s1, s3 told/right; three worked answers | s3 gets a resultBoard drawing 2, 9, 16, 23, "hafta: 7", "mahina: 31". Each own step gets its own `number-line-scale@1` board (Learning 024 rule 1), and its answer board marks the key on the same scale (38; 6; 30 with 31). Own-step whys and closes say only drawn numbers, and the s3 close ties to her 30: "30 ke baad agla Tuesday mahine ke 31 din se aage padta". s3's answer is now "aakhri Tuesday 30 tareekh ko hai". |
+
+**Listed (M8a), not drawn: s2 `workedExample.steps[0].ask`.** Every honest picture of the method (a halving pattern, or "48 + 48 = 96") draws the halving relation, which is the step's key "aadha". A reader would solve the step from the picture.
+
+**Heard:**
+- All four children's worked turns (right, miss, help, Hindi request, picture request).
+- The calendar closes, the s3 e2 turn and the picture at s1 rem then.
+
+**Keys:** unchanged; boards and wordings only. The session's blind solve should take the changed cards and steps.
+
+**Checks:**
+- **`dry.sh`:** matrix rc 0. The only gated hits are steering 16 (`noPictureThenBoard`, `pictureDrawn`), the walk's under M4. Pending: 13.
+- **The four tests of the brief:** 58 pass, 0 fail.
+
+### Questions for main
+1. **A compare answer board that fills the posing board's "?" is refused** by director10 cause #2 (same figure, `figureOf` compares items). Tested on s3 c1: posing "Theek neeche ?", answer "Theek neeche 15 tareekh". Learning 022/023's messages suggest exactly that board.
+   - I took the calendar cards off "?" (a named cell instead), and moved own steps to scales, where marks are free.
+   - **What I would do:** let `figureOf` treat a "?" item filled by the answer board as the same figure. Then the calendar cards could draw 15, 7 and 27.
+2. **s2's asked step picture** (M8a line above).
