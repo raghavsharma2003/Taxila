@@ -137,3 +137,12 @@
   child with the WRONG answer could say exactly this; a form that fails is removed); the REPORT gives the count of
   forms added in the tail and the last sample's numbers; method-phrased and multi-number replies are not chased (order
   058 changes the grader). Unstarted topics are started now rather than waiting for the tail.
+- **M18 (S4-R10 confirmed; the G4 wall and staged scripts; to all batch sessions).** In M17's sample a miss is a
+  right-side reply inside the script's part that is not taken, OR a reply read correct that a child with the wrong
+  answer could say; the second kind is a G4 breach, always an A, always removed (S4's c4-maths-ch03-t02: "B, A nahi"
+  read correct because of two added forms). A wrong-side reply that gets only a bare re-ask is not counted.
+  `tests/r8-script-cards-hear.test.mjs` (the G4 wall) reads only the staged topics in its own `STAGED` list, which
+  holds none of this round's: a session runs the wall on a scratch copy with its topic added, for every topic before it
+  is called ready (and again for those already called ready), fixes any breach, and says so in the REPORT. A session
+  does not edit the test; main adds every merged topic to its `STAGED` list at the merge, and a topic that fails there
+  goes back to a fixer.
