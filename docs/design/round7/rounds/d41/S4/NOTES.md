@@ -113,3 +113,6 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: author c4-ch04-t02 started a5d76c4af88c26ca7 (opus, medium), told to go straight to the full standard.
 - 2026-12-09: fixer 2 c4-ch03-t01 done 10442614b, 3e9ca250f (problems state the task; simplers end on the doing; stepMiss form; heap boards; drives no longer throw). Third reader started ac5679fa8923d6d7c.
 - 2026-12-09: fixer 2 c4-ch04-t01 done 8cf316d81, c4252480d (A1-A3, B1-B5; s3 e3 new card key 8070; 12 picture-less cards listed with reasons, M8a). Third reader started a844e4b8d026877b5.
+- 2026-12-09 11:35 UTC: main's M9: the bar is seven modes (adds --d32, --d33, --d34, --d35). c4-ch03-t02 is NOT ready
+  yet (34/0/6/10 errors); c4-ch03-t01 45/0/3/7; c4-ch04-t01 38/0/6/24. Each needs a fixer pass on those rows (read like
+  any other; changed cards blind-solved again). ch04-t02's author told. AGENTS.md and RULINGS updated.

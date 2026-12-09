@@ -72,3 +72,15 @@ saying what every honest drawing on an existing template would show (the key, or
 merge, and one whose line does not convince goes back to a fixer. The topic is not held back by them. (b) A gated row
 that is a knock-on of an M4 row (steering 18 orderDisplaced after steering 16) goes under M4 with it, marked "knock-on of
 <row>", if the second reader finds no script cure; if it finds one, it is the script's and is fixed. S4-R5 stands.
+
+## Main's ruling M9: the bar is seven modes (main session, 2026-12-09, found by S6)
+The live six and the three worked staged scripts are also members of `D32_READY`, `D32_PICTURES_READY`, `D33_READY`,
+`D34_READY` and `D35_READY` (Learning 020 to 023), so the live standard includes them. A topic is ready when it passes
+plain, `--standard`, `--d36` AND `--d32`, `--d33`, `--d34`, `--d35` as a member (each run with `--standard`); at ready
+it joins `STANDARD_STAGED`, `D32_READY`, `D33_READY`, `D34_READY` and `D35_READY` in one commit; it joins
+`D32_PICTURES_READY` itself only if it needs no `PICTURE_NONE` entry (otherwise main enters both at the merge: so
+c4-maths-ch04-t01 stays out of that list). c4-ch03-t02, read ready after its fourth read, is NOT ready until it passes
+the four extra modes: one more fixer pass on those rows, read like any other, the changed cards solved blind again.
+Measured at 2026-12-09 ~11:35 UTC (errors in --d32 / --d33 / --d34 / --d35): c4-ch03-t02 34/0/6/10; c4-ch03-t01
+45/0/3/7; c4-ch04-t01 38/0/6/24. Note: c4-ch03-t02 and c4-ch03-t01 and c4-ch04-t01 joined `STANDARD_STAGED` early
+(for their asked steps, M1); they join the other four lists only at ready.

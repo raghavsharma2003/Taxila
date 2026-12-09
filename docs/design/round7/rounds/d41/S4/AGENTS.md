@@ -27,6 +27,10 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
 
 ## What this session's reads found (2026-12-09): authors, hold your script to these from the start
 - The live standard includes the v2.4 fields (teachback, wrap and what they switch on): RULINGS S4-R1 / M2.
+- THE BAR IS SEVEN MODES (main's M9): plain, `--standard`, `--d36`, `--d32`, `--d33`, `--d34`, `--d35`, each run with `--standard`
+  added. The four new ones hold Learning 020-023: hindi forms share at most half their content words with the card; every
+  card has a pictureBoard or a second view; a "?" board gets the result/answer board that fills it; no number stated over a
+  board that does not draw it; turn-length limits.
 - Worked examples get ASKED first steps (main's M1). A topic outside `STANDARD_STAGED` fails plain mode with asked
   steps; check it with `--standard` and with `--d36 --standard` (both treat it as a member), commit, and say so in your
   report: the session then joins it to `STANDARD_STAGED` (no agent edits `check.mjs`).
