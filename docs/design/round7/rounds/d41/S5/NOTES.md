@@ -93,3 +93,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
   Outputs in S5/m9/. Plan: each topic's next fixer pass takes its M9 rows with the reader's, so one read covers both.
 | c5-ch01-t01 | fourth reader done | a4ee86fa2bf60d21b | 2b8dc771 | third read's rows cured; 1 new A (s2.e3 "4 ke baad" graded right); ready: no |
 | c5-ch01-t01 | fixer pass 4 | a5ce2e32fd319f286 | | started: A1 + 2 C + M9 modes (d32 43, d34 1, d35 11) |
+| c5-ch03-t01 | second reader done | a707a027b5557385f | 6da2a6bf | 2 A (rule 7 s2/e2; s3 e2 hindi invites "do quarter", graded incorrect), 6 B; ready: no → third read due |
+| c5-ch03-t01 | fixer pass 2 | a72f99bbb50a9acd5 | | started: reread + M9 modes (d32 24, d33 1, d34 4, d35 8); wholes@1 shadeAt for B3 |
