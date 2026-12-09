@@ -1,0 +1,32 @@
+# Fixer report: c6-maths-ch02-t01 (c6-ch02-t01), round d41 S6
+
+Reader: `reader-c6-ch02-t01.md` (ed6cd761), 2 A, 11 B. Walk after the fixes:
+`/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t01/walk2/` (rows `<child> <row>` of its `director` array).
+
+| # | fixed / left | old → new, and where it is heard now |
+|---|---|---|
+| A1 | fixed | "sira" removed from the whole script (0 left). Meaning endpoint → "endpoint" ("ek sira matlab kiran" → "ek endpoint matlab kiran"; "Do sire, toh rekhakhand" → "Do endpoints, toh rekhakhand"). The worked simpler's rule gets its limit: "Bindu toh bas ek jagah hai; baaki ka naam endpoints ki ginti se milta hai." c2: "ek sire par dot … doosre sire par arrow" → "ek taraf dot … doosri taraf arrow" (prompt, reask, hindi, why, caption, boards "ek taraf" / "doosri taraf"); c1 "dono sire par dots" → "dono taraf dots". Steady 34-38, stuck 54-58 |
+| A2 | fixed | s1 rem0 sayAlt "Ek dhaaga socho jiske dono sire…" → "Socho ek seedhi lakeer jo dono taraf hamesha badhti rahe, kaagaz ke bahar bhi. Uska koi endpoint hi nahi, isliye naapne ke liye na shuruaat milti hai na ant." Stuck 40, offtopic 44 |
+| B1 | fixed | s1 worked board "kiran: ek endpoint / rekhakhand: do endpoints" → "inko: P, laser, darwaze ka kinaara, patri / batao: ?, ?, ?, ?". Steady 22 |
+| B2 | fixed | s3 e1 board names its corners A-D; point "…par A aur C jaise aamne-saamne ke bindu bhi jodi hain, unka rekhakhand beech se jaata hai"; close "AB, BC, CD, DA kinaare par, aur AC, BD beech se: kul 4 + 2 = 6" (steady 72, 76). Worked board hexagon → compare "A se: 5 taar / baaki stop se: ?"; own step's answer board "baaki stop se: 4 + 3 + 2 + 1", why "A se 5, baaki stop se 4 + 3 + 2 + 1: kul 15 taar" |
+| B3 | fixed, not by `add` | `mark.add` is refused by the checker (markGroundErrors: "A compare add is refused"). c1 board "rassiyan 21 / jhande ?" → "har do jhande: 1 rassi / kul rassiyan: 21"; c2 "8 jhande: ? rassiyan" → "ek aur jhanda: har do ke beech rassi"; their answer boards dropped, so no "?" is under a close (steady 94, 96) |
+| B4 | partly | "Kiran yaani ray" at s1 e3's point (steady 14). "bindu yaani point", "rekha yaani line", "rekhakhand yaani line segment" were written and refused by the checker in all modes: "one word per idea in chapter c6-maths-ch02 (line / rekha)… (point / bindu)" (main 2026-11-15, twins). Left for main: the chapter rule or a glossed-form exemption |
+| B5 | fixed | "dono endpoints M aur N barabar hain" → "koi endpoint pehla nahi: M se padho ya N se, toh NM bhi wahi rekhakhand hai" (stuck 66, offtopic 60) |
+| B6 | fixed | afterAside[0] → "Achha, ab apne paath par lautte hain."; asidePark[0]/[1] "yeh bindu aur naam wala kaam" → "yeh kaam" (steady 72, steering 28, offtopic 62) |
+| B7 | fixed | cricket hook → "Cricket pitch dono wicket par rukti hai, isliye uski lambai tay hai: 22 gaz." First turn 57/60 (steady 2) |
+| B8 | fixed | s1 rem1 sayAlt → "Tum ek jagah khade hokar seedhe aage dekhte ho: nazar tumhari aankh se shuru hoti hai…" (offtopic 22) |
+| B9 | fixed | rem1 simpler → the drawing ("torch wali jagah dot…, roshni wali taraf arrow", offtopic 24); then.simpler → "…samundar ki taraf woh kahin thamti nahi." (steady 18, offtopic 20); rem0 simpler → the ruler from one endpoint to the other (stuck 42) |
+| B10 | fixed | s2 rem0 say → "Ek gaadi A se chalkar B ke aage nikal jaati hai: kiran AB. Doosri B se chalkar A ke aage: kiran BA, ulti disha." (steady 58); sayAlt a bird flying past B; simpler "Do gaadiyan…" |
+| B11 | fixed | s3 told step (c) folded into the own step: "Isi tarah C se 3, D se 2, E se 1 aur F se koi nayi taar nahi. A ki 5 aur B ki 4 ke saath kul kitni taarein hain?" (steady 84; after the hint, steady 90) |
+
+C fixed: s1 c1 and c2 open "Socho," (imagined drawings); s2 c1 why "dono kiranein … disha mein jaati hain"; s3 hook "bijli ki ek seedhi taar" (the worked wires); s3 e2 caption "kinaaron se jude hue"; s2 bridge's easier first sentence says what s2 taught. Left: no template draws a segment, ray or line (walk order).
+
+Keys re-solved: s3 e1 (6: AB BC CD DA + AC BD), own step (5 + 4 + 3 + 2 + 1 = 15), c1 (7), c2 (28), s1 c1/c2, rem then-cards: all agree; no key or accept list changed.
+
+## Checks
+- Checker: --standard 0; plain and --d36 only the 8 M1 quick-question rows; `--all` 0.
+- Walk: matrix 0, check 1 with one gated row, steering 14 `noPictureThenBoard` (M2). Pending 15 (pointNoFit 8, thenHelpOtherBoard 6, workedNoFit 1).
+- Tests: 57 pass, 1 fail from this script: `tests/r8-picture-turn.test.mjs` "main 21:08 (director20 c6 stuck 18, steering 14)", line 318 pins `inScriptTerms("Yeh rekha hai aur yeh rekhakhand", lines) === "Yeh line hai aur yeh line segment"`, i.e. that this script says line / line segment. It now says rekha / rekhakhand, and the rule (a picture line takes the script's own term) still holds. A pinned old word; test not edited.
+
+## Rows a second reader should hear first
+Steady 22 (worked board), 34-38 (c2 with "taraf"), 58 (s2 rem0), 72-76 (s3 e1 with corners), 84-90 (own step), 94-96 (s3 c1/c2 boards); stuck 40-42 (rem0 sayAlt, simpler); offtopic 20-24 (rem1 help).
