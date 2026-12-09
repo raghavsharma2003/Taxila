@@ -1,0 +1,100 @@
+# SK report: the checker rules round d39's readers applied by hand (round d41, 2026-12-09)
+
+Branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd). Order: `../ORDER-checker.md`. Log: `NOTES.md`. Cold review:
+`review-cold.md` (an agent that built none of it) and what was done about it, at the end.
+
+All seven rules are in `scripts/lesson-scripts/check.mjs`, in the section "Round d41" above the CLI block. Each has a comment that
+names its source and the rows it was found on, and returns hits (`…Hits(s)`). `d41Errors(s)` turns rules 1–4, 6 and 7 into errors
+for every v2.3 script (it is the last entry of structureErrorsV2's v2.3 list). Rule 5 changes what `d30Errors` reads, so it has no
+gate of its own. The gate is row by row: `D41_SEEN` lists each row where a rule fires on a live script or a worked staged one. A
+listed row is skipped, and `--d41` prints it as an `N41` line. Every other row of every script is held. If a listed row stops firing,
+that is an error ("take it off the list"). I changed no script.
+
+## The rules as built
+
+| # | function | what it holds | gate | test (`tests/r8-d41-checker.test.mjs`) |
+|---|---|---|---|---|
+| 1 | `remediationCardValueHits` (with `routedCards`, `fractionsNamed`, `lowestTerms`) | A remediation's `say`, `sayAlt` and `simpler` never name, and its `board` and `sayAlt.board` never draw, a fraction or key of a card that routes to it. Routing uses compile.js's `remedy` lookup: the cards of the skill whose `targets` is the remediation's, read through `routedCards`. They also never name the own then-card's key, or that card's compared fractions in lowest terms. | d41Errors + D41_SEEN | s3 rem[1] of c6-ch07-t03 as it stood at b49c1daf fails (9/12 and 3/4: said, sayAlt, drawn). Today's script passes. |
+| 2 | `wrongIsNextKeyHits` (with `walkCards`, `keyValueOf`, `unitIn`) | A card's named wrong answers (`wrongIfMis`, `wrongAnswers[].answer` and accept forms) are never the key or an accept form of the next card the walk poses. | d41Errors + D41_SEEN | The own step of c6-ch07-t01 s2 with "7 dost" (444ccd26) fails against c1's "7 hisse". With "8 dost", as today, it passes. |
+| 3 | `answerLabelHits` | An answer board's `wholes[].title` or `bars[].label` fraction n/d sits on a whole or bar of d parts, or some whole or bar of the board has d parts. | d41Errors + D41_SEEN | c5-t03 s3 rem[1].then titled "2/7 = 4/14" over 7 parts (ee70e8f7) fails. "2/7" passes, and so does "1/4 = 2/8" beside an 8-part whole. |
+| 4 | `remediationBarsUnsaidHits`, sharing `scriptLineSays` (board-first.js) | A remediation's `say` (and a `sayAlt` with its own board) over fraction-bars@1, wholes@1 or fraction-parts@1 names every bar or whole drawn: its coloured parts of its parts, as the fraction or as the two counts, or its uncoloured count. | d41Errors + D41_SEEN | c6-ch07-t03 s1 rem[0]'s say at 34d1d7af passes `scriptBoardSpoken` (the gap) and fails here. Today's say passes. |
+| 5 | `captionViewOf`, read by `d30Errors` A.1 | A caption is held against the view `pictureTurn` lays out. Where it lays out none, it is held against the walk's own `altCall` view, which is the view say.js `viewCaptionOf` judges an authored caption by. | none needed: it can only accept a caption the old reading refused | c6-ch07-t01 s1 e2 (wholes@1 as:bar, titled strips): a circles caption passes, and a "line" caption still fails. |
+| 6 | `remediationWordNumberHits` (with `numbersSaid`, `numberWordsSaid`) | A remediation's `simpler` says no number word outside its givens (its say, as v22Errors reads them). The digits stay v22Errors'. | d41Errors + D41_SEEN | c5-t01 s1 rem[0].simpler, the live source row, reads as 2 and 3. Without those numbers it passes, and a given's ordinal counts as given. |
+| 7 | `askingNumberHits` (with `boardWrites`) | R10: the turn that asks says the numbers it needs. See the next section for what it reads. | d41Errors (no row listed) | c6-ch06-t01 at 4912d742: the triangle's sides are on the board only, so it fails. Today's card passes. All four R10 askings at 4912d742 fire (triangle, rectangle, khet, kyari). |
+
+Shared readings, each with a test:
+- `numbersSaid` reads number words: Hindi-English as the scripts write them, plus English.
+  - "do" counts only before a thing counted ("mila do", "bata do ki" are verbs).
+  - "ek" and "aadha" count only for rule 4.
+  - "the two" and "other two" are "both", not a count.
+- `fractionsNamed` reads "a/b", "b mein se a" and "a out of b".
+- `keyValueOf` returns null unless the form is a single number or fraction, so "paanch bata teen", "5 tihaai", "ten twelfths" and "2 se guna" are not values.
+
+How rule 7 reads R10 (it fires on none of the six live scripts):
+- **Which numbers count:** those the asking's posing board writes (labels, side values, items) that its answer's computation uses. A number counts if:
+  - its own reason says it (`why`/`whyShort`; for a worked problem, `why` and `answer`); or
+  - the key is the sum of the board's numbers (the khet, where the reason says only "29 m").
+- **What it leaves out:** the key itself; a constant a `mustSay` defines; the unit facts (12, 60, 90, 100, 180, 360, 1000).
+- **What counts as said in the turn:**
+  - a card: with its beat's point;
+  - a follow-up card: with its remediation's say;
+  - a check or the closing question: alone;
+  - an own step: with the worked problem and the steps told before it (R10 names "the problem");
+  - a worked problem: alone, less the numbers its steps work out.
+
+The board-first.js change is a refactor that keeps behaviour. `scriptBoardSpoken` now calls the exported `scriptLineSays`, which holds the reading it had inline. `tests/r7-board-ref.test.mjs` and `r8-learning-director27.test.mjs` still pass.
+
+## Where the rules fire (all 34 scripts)
+
+Live and worked scripts: each row below is in `D41_SEEN` and was left unchanged, as the order asks.
+
+| rule | script | row | why |
+|---|---|---|---|
+| 1 | c4-maths-ch05-t01 (live) | s2 rem[0].sayAlt | It names 1/3, which is s2 c1's key ("toh bhi uske laddoo 1/3 nahi ban jaate"). |
+| 1 | c5-maths-ch02-t03 (live) | s2 rem[0].sayAlt and .board | It names ("3 hisson mein se 1") and draws 1/3, s2 c1's own fraction (1/3 = ?/12). |
+| 1 | c5-maths-ch02-t03 (live) | s3 rem[0].sayAlt | It names 1/4 and 2/8, s3 e1's two fractions, and says they are the same ("bas naam alag hain: 1/4 aur 2/8"). That answers e1. |
+| 2 | c4-maths-ch05-t01 (live) | s2 e1 | The wrong answer "2" is s2 e2's key (2 groups). |
+| 2 | c4-maths-ch05-t01 (live) | s3 e3 | The wrong answer "2 tukde" is the key of the s3 worked step 1 (2 tukde). |
+| 2 | c6-maths-ch07-t01 (live) | s1 e3 | The wrong answer "5" is an accept form ("5", "5 hisse") of the s1 worked step 1. |
+| 3 | c5-maths-ch02-t03 (live) | s2 yourStep.answerBoard | Titled "3/5 = 6/10 = 9/15" over one whole of 5 parts. |
+| 3 | c6-maths-ch07-t03 (worked) | s1 rem[1].then, s2 c1, s2 rem[0].then, s2 rem[1].then, s3 rem[1].then | Titles "4/7 = 8/14", "4/7 = 12/21", "2/9 = 6/27", "3/7 = 6/14" and "3/4 = 15/20" each sit over 7, 9 or 4 parts. |
+| 3 | c6-maths-ch07-t03 (worked) | s2 e1.answerBoard | Label "15/20" on a bar of 4 parts with 3 shaded. |
+| 3 | c6-maths-ch07-t03 (worked) | s2 e3.answerBoard bars[0], bars[1] | "2/3" and "3/4" on bars of 12 parts. 12 is a multiple of 3 and of 4, so the thirds and quarters can be read by grouping. The order's letter makes this an error, and the d39 readers did not raise it: **main to rule** whether a label whose parts the drawn parts group into is "what it draws". |
+| 4 | c5-maths-ch02-t03 (live) | s2 rem[0].say | "Patti ka har hissa 2 mein kaato…" is said over 1/3 and 2/6 bars and names neither. This is the same fault the order cites from c6-ch07-t03. |
+| 4 | c6-maths-ch07-t03 (worked) | s1 rem[1].say | "Aadhi rangeen patti ke har hisse ko chaar mein kaato…" is said over 1/2 and 4/8, and 4/8 is not named. |
+| 6 | c5-maths-ch02-t01 (live) | s1 rem[0].simpler | The source row ("do gaps … teen gaps … do marks"). The fixer kept the field. |
+| 6 | c5-maths-ch02-t01 (live) | s2 rem[2].simpler | "do number mein bolo … do jagah … do alag number": 2, and the say has none. |
+| 6 | c6-maths-ch06-t01 (live) | s3 rem[0].simpler | "chaar bhujaon ko do jodiyon mein": 4 (and 2 in the en), and the say has none. |
+
+Rule 7 fires on no live or worked script, and rule 5 on none.
+
+Batch scripts (for S4 to S7 at the merge; I changed none of them):
+
+| rule | script | row |
+|---|---|---|
+| 2 | c6-maths-ch07-t05 | s2 c1: the wrong answer "3/8 litre" is s2 c2's key "3/8 litre". |
+| 6 | c4-maths-ch07-t01 | s2 rem[1].simpler: "teen ₹100 ke notes" (3); the say has ₹300 and no 3. |
+| 7 | c5-maths-ch13-t01 | s2 c2: the board writes "4, 8, 12"; the reason uses 8; the card says only 4, 6 and 2. |
+| 7 | c7-maths-ch05-t02 | s1 rem[0].then: the board writes "doori 3 cm aur 4 cm" and "2 cm"; the card says "Board ke dono pair dekho". |
+
+Checker before and after:
+- live `--all`: the output is byte-identical to the baseline, and the exit code is 0.
+- The three worked staged scripts: identical output in plain, `--standard` and `--d36`, and each exits 0.
+- Batch: c4-ch07-t01 plain goes from ok to FAIL (rule 6). c6-ch07-t05 gains one error in each mode (rule 2). c5-ch13-t01 and c7-ch05-t02 each gain one rule 7 error per mode.
+
+## What could not be made precise, and why
+- **Rule 7 under-reads by design.** The checker cannot see a key's computation, so it counts only the board numbers the card's own reason says, or all of them when the key is their sum. Some faults are missed: an asking whose reason recites nothing ("a reason need not recite a sum the board shows", R10) and whose key is not a plain sum. One example is the triangle's 5 at 4912d742, which a `mustSay` of the same skill defines as "5 cm". A broad reading (every number the board writes) fires 131 times on the 34 scripts. Most of those hits are scale ticks, place-value digits, numeral-reading cards whose numeral must stay on the board (`spokenKeyErrors`), the point's example strips under a card about another strip, and step results. None of these can be told from a given without the computation. So the rule leaves out:
+  - scales (number-line-scale@1, fraction-line@1, number-line-hop@1) and place-value@1;
+  - cards whose prompt asks how a numeral is read, written or named;
+  - asked steps (R10 names none).
+- **Rule 5 changes only the caption reading (A.1).** A.3 still reads `viewOf` (pictureTurn) to decide whether an answer board needs an `answerViewCaption`. Switching A.3 to `altCall` would require captions on 30 answer boards (of 48 boards where the two readings differ) that the walk never draws a view for: `pictureTurn` refuses the split at every band.
+- **For the walk order:** on such a board (c6-ch07-t01 s1 e2's titled strips), a picture request draws the held board alone, and say.js says no authored caption, because `altLine` is null and `noSecond` is false while `altCall` gives a view. The caption the checker now accepts is therefore never heard there. That is the walk's row, not the script's.
+- **Rule 2 reads numbers and fractions only.** A two-way card's word options ("kam"/"zyada", "haan"/"nahi", "dono barabar", "obtuse") are often the next card's key in the worked c4-ch01-t02 and in the batch. Naming them gives no value away, so the rule does not read them. An asked step's `wrongIfMis` is never read by the walk and its `whyAlt` never said (to-brain 052 B3, the checker's own F line), so an asked step names no option.
+- **Rule 1 small numbers.** The own then-card's key is read only when it is a fraction or a number above 10, the same reading as `remediationKeyErrors`. A whole number of 10 or less in a teaching line ("3 se 4, aur 4 se 5" before a key of "4 cm") is too common to read.
+
+## Gates run
+- `node scripts/lesson-scripts/check.mjs --all` exits 0.
+- `npx tsc -b`: 0. `node scripts/check-prompt-budget.mjs`: PASS.
+- `tests/r8-d41-checker.test.mjs`: 13/13.
+- The 58 test files that import `check.mjs` or `board-first.js`: see the end.
+- `npm run test:all` and `vite build` were not run: the order's gates are the three above, and the machine has four cores.
