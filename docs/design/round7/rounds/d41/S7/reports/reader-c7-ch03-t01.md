@@ -1,7 +1,8 @@
 # Cold read: c7-ch03-t01 (c7-maths-ch03-t01, staged, class 7), round d41 S7
 
 Script at 277674244. My walk: scratchpad `s7/reader-c7-ch03-t01/walk` (matrix rc 0, check rc 1: the one gated row is offtopic 28
-replyPointCardNext, already with main). Checker: 0 in all three modes. Hunt 4 (optional): `tests/r7-board-ref.test.mjs` 17/17 pass.
+replyPointCardNext, already with main). Checker: 0 in all three modes, and 0 in all three as a member (s7-member-check). Hunt
+4 (optional): `tests/r7-board-ref.test.mjs` 17/17 pass.
 
 ## Pass 6: every sentence against the screen
 
@@ -54,8 +55,7 @@ numbers here. For example ₹0.5 − ₹0.05 = 45 paise, with its own `ask.board
 - C3. Two pencils in successive turns: 0.23 m (s2 e1) and 0.25 m (s2 rem[0] `then`, steering 42–46).
 
 ## Pass 2: each card solved
-All keys are right. Solved: 7/10, 2.3, 3.4, 0.9, 1.4, neeli, 23/100, 8, 18, 0.47, 10, 0.49, 30, pencil, 6, 1.3, 0.09, 3.7,
-₹3 8 p, 2.07, 0.03, 54, 2.54, 40, pen, 75.
+All 26 keys are right.
 - **B6. Teach-back: the key equals a given.** Mez 0.75 m = 75 cm, and 150 − 75 = 75. A child who only converts the mez gets
   "right", and `accept` also takes "0.75 m". R7 allows new numbers. For example mez 0.68 m → 82 cm; accept "0.82 m".
 - **B7. s2 c3 (ribbon): the board does both steps.** The board says "ribbon: 3 tenths" and "1 tenth: 10 hundredths". The
@@ -85,26 +85,21 @@ Every comparison and sum was recomputed. All true.
 - B12. s2 rem[1] `sayAlt` (offtopic 50), said as help at the grid card, ends on paise and never comes back to khaane.
 
 ## The new hunts
-1. **Help wordings.** Over every screen they can be said over, all are true except those above: A1, B1, B2, B11, B12. None
-   gives the key. The helps that end "Ab tum batao" with the question unsaid are the walk's (listed below).
-2. **Whole answers.** "3 4/10 yaani 3.4", "47/100 = 0.47" and "2 m 7 cm yaani 2.07 m" are all tied with "yaani". Method words
-   are confirmed with their result.
-3. **The author's sentences, heard with the turn before.** **B13. The s3 worked close lost its reason** (steady 77→78): "Haan,
-   bilkul theek. Toh poora jawab: almaari 2 m 7 cm yaani 2.07 m oonchi hai." The walk took closeShort. The base walk said the
-   reason ("7 cm sirf 7 hundredths metre hai…"). Cut the `why` (or the `answer`) until the close says it, then walk again to
-   check.
-4. **Board-ref test.** Passes; see the head of this report.
+1. **Help wordings.** All are true of their screens except A1, B1, B2, B11 and B12. None gives the key.
+2. **Whole answers.** Each is tied to the child's form with "yaani". Method words are confirmed with their result.
+3. **The author's sentences.** **B13. The s3 worked close lost its reason** (steady 77→78): "Haan, bilkul theek. Toh poora
+   jawab: almaari 2 m 7 cm yaani 2.07 m oonchi hai." The walk took closeShort; the base walk said the reason. Cut the `why`
+   until the close says it, then walk again.
+4. **Board-ref test.** Passes.
 
 ## The author's changes
-- **Worked examples cut to one told step.** Cured: length, questionThreeRunning, reaskNoForm. The s2 board no longer gives
-  away "4 rows | 7 khaane", and the s1 shade 4 → 0 no longer draws the key. Cured by something worse at s3: the close lost its
-  reason (B13).
-- **Hindi forms, reasks, did, whyShort, whyAlt.** Cured. Heard well in stuck 10, steady 36, offtopic 32 and steering 8.
-- **Captions.** Written against the table, not against the view (B2).
-- **First turn 60/60, joints into remediations.** Cured (firstTeachLong, missRemediationJoint).
-- **Teach-back added.** The numbers coincide (B6).
+- **One told step per worked example.** Cured: length, questionThreeRunning, reaskNoForm, and the two boards that gave the
+  answer away. Worse at s3 (B13).
+- **Hindi forms, reasks, did, whyShort, whyAlt; first turn 60/60; remediation joints.** Cured.
+- **Captions.** Written against the table, not the view (B2).
+- **Teach-back.** Added; its numbers coincide (B6).
 - **Wrap.** Meets R1.
-- **Side effects, pending only.** thenHelpOtherBoard 2 → 5 and ownStepWorkedHelp 0 → 2 (walk's, below).
+- **Pending side effects.** thenHelpOtherBoard 2 → 5, ownStepWorkedHelp 0 → 2 (walk's).
 
 ## For the walk order (R4)
 - **offtopic 28 replyPointCardNext.** Gated, known. Main has it.
