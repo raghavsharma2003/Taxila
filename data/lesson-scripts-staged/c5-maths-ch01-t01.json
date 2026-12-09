@@ -434,8 +434,8 @@
       "en": "Think small: add 1 to a number of two nines and both nines become 0, and a 1 moves into a new place in front. The same happens in a big number."
      },
      "viewCaption": {
-      "hi": "Chart mein har khaane ke upar uska naam hai, aur paanchon khaanon mein 9 bhara hai.",
-      "en": "In the chart each place has its name above it, and all five places hold a 9."
+      "hi": "Chart mein har khaane ke upar uska naam hai, aur paanchon khaanon mein sabse bada ank bhara hai.",
+      "en": "In the chart each place has its name above it, and all five places hold the biggest digit."
      },
      "pointAlt": {
       "hi": "Ginti mein 99 ke baad 100 aata hai, do ank se teen ank. Waise hi sabse bade paanch ank wale number ke baad chhah ank ka pehla number aata hai, ek lakh; chaar ank ke sabse bade number ke saath bhi yahi hota hai.",
@@ -1605,14 +1605,14 @@
        "hi": "Agle 2 ank gino aur doosra comma lagao",
        "en": "Count the next 2 digits and put the second comma"
       },
-      "result": "lakh mein 6, hazaar mein 09, baaki 275",
+      "result": "agle 2 ank ke baad doosra comma",
       "why": {
        "hi": "hazaar ke do hi khaane hote hain",
        "en": "thousand has only two places"
       },
       "told": {
-       "hi": "Agle 2 ank, 0 9, hazaar ke hain, phir doosra comma, aur bacha 6 lakh ka.",
-       "en": "The next 2 digits, 0 9, are thousands, then the second comma, and the 6 left is lakhs."
+       "hi": "Phir agle 2 ank ke baad doosra comma lagta hai, kyunki hazaar ke do hi khaane hote hain.",
+       "en": "Then the second comma goes after the next 2 digits, because thousand has only two places."
       },
       "simpler": {
        "hi": "Hazaar ke ghar mein do hi ank aate hain. Unke baad jo bacha, woh lakh hai.",
@@ -1622,30 +1622,33 @@
     ],
     "yourStep": {
      "prompt": {
-      "hi": "Group hain 6, 09 aur 275. Inhe lakh, hazaar aur baaki ke naam ke saath words mein padho: kya bologe?",
-      "en": "The groups are 6, 09 and 275. Read them in words with the names lakh, thousand and the rest: what do you say?"
+      "hi": "Group hain 6, 09 aur 275. Hazaar ke saath kaunsa number bolte hain?",
+      "en": "The groups are 6, 09 and 275. Which number is said with thousand?"
      },
-     "key": "chhah lakh nau hazaar do sau pachhattar",
+     "key": "9",
      "accept": [
-      "six lakh nine thousand two hundred seventy-five",
-      "six lakh nine thousand two hundred and seventy-five",
-      "six lakh nine thousand two hundred seventy five"
+      "nau",
+      "nine",
+      "9 hazaar",
+      "nau hazaar",
+      "nine thousand",
+      "09"
      ],
      "simpler": {
-      "hi": "Har group ke baad uska naam bolo: pehle lakh wala group, phir hazaar wala, phir baaki 275. Hazaar wale 09 mein shuru ka zero nahi bolte.",
-      "en": "Say each group's name after it: first the lakh group, then the thousand group, then the rest 275. In the thousand group 09 we do not say the front zero."
+      "hi": "Teen group hain: pehla lakh ka, doosra hazaar ka, teesra baaki. Doosre group ke shuru ka 0 bola nahi jaata.",
+      "en": "There are three groups: the first lakhs, the second thousands, the third the rest. A 0 at the start of the second group is not said."
      },
      "why": {
-      "hi": "6 ke saath lakh, 09 ke saath hazaar, aur 275 baaki: chhah lakh nau hazaar do sau pachhattar",
-      "en": "lakh with 6, thousand with 09, and 275 the rest: six lakh nine thousand two hundred seventy-five"
+      "hi": "09 ka 0 khaali das-hazaar hai, toh hazaar ke saath sirf 9: chhah lakh nau hazaar do sau pachhattar",
+      "en": "09's 0 is the empty ten thousands, so just 9 with thousand: six lakh nine thousand two hundred seventy-five"
      },
      "hindi": {
-      "hi": "Group hain 6, 09 aur 275. Lakh, hazaar aur baaki ke naam lagakar yeh number bolo: kya bana?",
-      "en": "The groups are 6, 09 and 275. Say this number with the names lakh, thousand and the rest: what is it?"
+      "hi": "Group hain 6, 09 aur 275. Hazaar ka naam kis number ke saath lagta hai, aur use kaise bolte hain?",
+      "en": "The groups are 6, 09 and 275. Which number takes the name thousand, and how is it said?"
      },
      "reask": {
-      "hi": "Group 6, 09 aur 275 wali aabaadi words mein kya hai?",
-      "en": "What is the population with groups 6, 09 and 275, in words?"
+      "hi": "Group 6, 09 aur 275 wali aabaadi mein hazaar ke saath kaunsa number bola jaata hai?",
+      "en": "In the population with groups 6, 09 and 275, which number is said with thousand?"
      },
      "board": {
       "template": "compare@1",
@@ -1654,7 +1657,7 @@
         "title": "group",
         "items": [
          "6",
-         "09",
+         "?",
          "275"
         ]
        },
@@ -1669,32 +1672,34 @@
       }
      },
      "viewCaption": {
-      "hi": "Board par baayein aabaadi ke teen group hain, 6, 09 aur 275, aur daayein unke naam.",
-      "en": "On the board the population's three groups are on the left, 6, 09 and 275, with their names on the right."
+      "hi": "Board par aabaadi ke group apne naamon ke saath hain, aur hazaar wale group ki jagah khaali hai.",
+      "en": "On the board the population's groups stand with their names, and the thousand group's spot is left open."
      },
      "whyAlt": {
-      "hi": "09 ka 0 das-hazaar ka khaali khaana hai, use bolte nahi; isliye beech ka group sirf nau hazaar hai",
-      "en": "the 0 of 09 is the empty ten-thousands place and is not said; so the middle group is just nine thousand"
+      "hi": "6 lakh ka alag group hai, isliye woh hazaar mein nahi judta; hazaar ka group sirf 09 hai",
+      "en": "6 has its own lakh group, so it does not join the thousands; the thousand group is just 09"
      },
      "targets": "c5-maths-ch01-t01-m-comma-anywhere",
-     "wrongIfMis": "six hundred nine thousand two hundred seventy-five",
+     "wrongIfMis": "609",
      "wrongAnswers": [
       {
-       "answer": "chhah sau nau hazaar do sau pachhattar",
+       "answer": "six hundred nine",
        "accept": [
-        "six hundred and nine thousand two hundred seventy-five",
-        "chhah sau nau hazaar aur do sau pachhattar"
+        "chhah sau nau",
+        "609 hazaar",
+        "chhah sau nau hazaar",
+        "six hundred nine thousand"
        ],
        "why": {
-        "hi": "6 ka apna group hai, lakh ka; use hazaar mein nahi jodte. Pehle 6 ke saath lakh bolo, phir 09 ke saath hazaar.",
-        "en": "6 has its own group, the lakhs; it does not join the thousands. Say lakh with the 6 first, then thousand with 09."
+        "hi": "6 ka apna group hai, lakh ka; woh hazaar mein nahi judta. Hazaar ka group sirf 09 hai.",
+        "en": "6 has its own group, the lakhs; it does not join the thousands. The thousand group is just 09."
        }
       }
      ]
     },
     "answer": {
-     "hi": "chhah lakh nau hazaar do sau pachhattar",
-     "en": "six lakh nine thousand two hundred seventy-five"
+     "hi": "aabaadi 6,09,275 hai: hazaar ke saath 9, yaani chhah lakh nau hazaar do sau pachhattar",
+     "en": "the population is 6,09,275: 9 with thousand, that is six lakh nine thousand two hundred seventy-five"
     },
     "why": {
      "hi": "commas ne chhah ank ko teen naam diye, aur har group apne naam ke saath bola gaya",
