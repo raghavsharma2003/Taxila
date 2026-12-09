@@ -147,3 +147,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   copies rebuilt (ch05-t01 now in the real lists; copies add the other three to all six lists, and ch05-t01 to the two
   D32 lists). Measured after: ch02 0 in all seven; ch03 1 (s2 c1, M8); ch05-t01 1 (s1 c3, M8); ch05-t02 4 (M8 four).
 - ch05-t02 fixer3 done (ddcc6c9d2): third read B1–B3 + C. Fourth read queued.
+- ch05-t02 fourth reader started `a10f9a3062444c0e9`. Running: ch02 fourth, ch03 fifth, ch05-t02 fourth.
