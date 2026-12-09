@@ -714,8 +714,8 @@
           }
         ],
         "find": {
-          "hi": "protractor ka centre mark kahan aur baseline kahan",
-          "en": "where the protractor's centre mark goes and where its baseline goes"
+          "hi": "protractor kahan rakhna hai aur naap kahan padhna hai",
+          "en": "where the protractor goes and where the measure is read"
         },
         "steps": [
           {
@@ -748,8 +748,8 @@
               "en": "the baseline lies along an arm"
             },
             "simpler": {
-              "hi": "Seedhi baseline angle ki kisi ek arm ke upar bichhti hai. Board par jo arm likhi hai, use dekho.",
-              "en": "The straight baseline lies along one arm of the angle. Look at the arm named on the board."
+              "hi": "Baseline protractor ki seedhi line hai, aur angle mein seedhi cheezein uski do arms hain.",
+              "en": "The baseline is the protractor's straight line, and the straight things in an angle are its two arms."
             },
             "told": {
               "hi": "Baseline ko arm CD ke upar seedha bichhao.",
@@ -789,40 +789,36 @@
                 "on an arm"
               ],
               "right": {
-                "hi": "Theek, ek arm par: jaise board wali arm CD par.",
-                "en": "Right, along an arm: such as arm CD on the board."
+                "hi": "Theek, ek arm ke upar: CD ho ya CB, dono chalti hain.",
+                "en": "Right, along an arm: CD or CB, either will do."
               },
               "whyAlt": {
-                "hi": "Ginti ek arm se shuru hoti hai, isliye baseline ko ek arm ke saath milna hai; board par arm CD hi likhi hai.",
-                "en": "The count starts from one arm, so the baseline must lie along an arm; the board names arm CD."
+                "hi": "Ghumaav ek arm se shuru hota hai, isliye baseline ko ek arm ke saath milna hai; CD ya CB, koi bhi.",
+                "en": "The turn starts from one arm, so the baseline must lie along an arm; CD or CB, either one."
               }
             }
           }
         ],
         "yourStep": {
           "prompt": {
-            "hi": "Ab protractor ghuma kar baseline arm CB par rakh do. Kya centre mark C par hi rahega?",
-            "en": "Now turn the protractor and put the baseline on arm CB. Will the centre mark stay on C?"
+            "hi": "Centre mark C par aur baseline ek arm par aa gayi. Angle ka naap usi arm ke paas padhoge ya doosri arm ke paas?",
+            "en": "The centre mark is on C and the baseline along an arm. Will you read the angle's measure at that same arm or at the other arm?"
           },
-          "key": "haan",
+          "key": "doosri arm",
           "accept": [
-            "yes",
-            "haan, rahega",
-            "rahega",
-            "C par hi",
-            "C par hi rahega",
-            "haan, C par hi",
-            "yes, it stays on C"
-          ],
-          "targets": "c6-maths-ch02-t03-m-centre-on-arm",
-          "wrongIfMis": [
-            "nahi",
-            "nahi rahega",
-            "B par"
+            "doosri",
+            "doosri arm ke paas",
+            "doosri wali",
+            "doosri arm par",
+            "doosri wali arm",
+            "doosri arm ke paas padhenge",
+            "the other arm",
+            "the other one",
+            "at the other arm"
           ],
           "simpler": {
-            "hi": "Baseline kisi bhi arm par ho, angle ka vertex wahi rehta hai. Protractor sirf us point ke chaaron taraf ghoomta hai.",
-            "en": "Whichever arm the baseline is on, the angle's vertex stays the same. The protractor only turns about that point."
+            "hi": "Angle baseline wali arm se shuru hone wala ghumaav hai. Socho, woh ghumaav kahan jaakar poora hota hai.",
+            "en": "An angle is the turn that starts at the baseline arm. Think where that turn ends."
           },
           "answerBoard": {
             "template": "angle@1",
@@ -838,33 +834,50 @@
             }
           },
           "why": {
-            "hi": "angle BCD mein baseline kisi bhi arm par ho, centre mark vertex C par hi rehta hai",
-            "en": "in angle BCD, whichever arm the baseline is on, the centre mark stays on vertex C"
+            "hi": "angle BCD ka ghumaav baseline wali arm se shuru hokar doosri arm tak jaata hai",
+            "en": "angle BCD's turn starts at the baseline arm and goes to the other arm"
           },
           "reask": {
-            "hi": "Baseline CD se hata kar CB par rakhi: kya centre mark C par hi tika rahega?",
-            "en": "The baseline moved from CD to CB: does the centre mark stay resting on C?"
+            "hi": "Baseline ek arm par hai: angle ka naap usi arm ke paas padhoge ya doosri arm ke paas?",
+            "en": "The baseline is along one arm: will you read the measure at that arm or at the other arm?"
           },
           "hindi": {
-            "hi": "Chaande ki seedhi patti ab doosri bhuja CB par hai; kya beech wala mark ab bhi C akshar par hi rahega, haan ya nahi?",
-            "en": "The protractor's straight edge is now on the other arm CB; will its middle mark still stay on the letter C, yes or no?"
+            "hi": "Chaanda C par jam gaya aur uski seedhi patti ek bhuja par let gayi; ansh kis bhuja ke paas padhoge, usi par ya doosri par?",
+            "en": "The protractor is set on C and its straight edge lies along one arm; at which arm will you read the degrees, that same one or the other?"
           },
           "whyAlt": {
-            "hi": "Ghumane se protractor ka centre mark apni jagah par ghoomta hai; vertex C wahi rehta hai, sirf baseline doosri arm par aati hai.",
-            "en": "Turning the protractor spins it about its centre mark; vertex C stays, only the baseline moves to the other arm."
+            "hi": "Jis arm par baseline hai, wahan se ghumaav abhi shuru hi hua hai; poora khulapan doosri arm tak pahunch kar milta hai.",
+            "en": "At the baseline arm the turn has only just begun; the whole opening is reached at the other arm."
           },
           "answerViewCaption": {
-            "hi": "Is picture mein kona vertex C par hi hai; dono arms wahin se nikalti hain.",
-            "en": "In this picture the corner sits on vertex C; both arms leave from there."
-          }
+            "hi": "Is picture mein kone ka ek kinaara ek arm par hai; doosri arm us kinaare se ghoom kar alag hui hai.",
+            "en": "In this picture one edge of the corner lies on an arm; the other arm has turned away from that edge."
+          },
+          "wrongAnswers": [
+            {
+              "answer": "usi arm",
+              "accept": [
+                "usi arm ke paas",
+                "usi par",
+                "usi wali",
+                "baseline wali",
+                "baseline wali arm",
+                "same arm"
+              ],
+              "why": {
+                "hi": "Baseline wali arm par ghumaav abhi shuru hi hua hai; naap wahan padhna hai jahan woh ghumaav poora hota hai.",
+                "en": "At the baseline arm the turn has only just begun; the measure is read where that turn ends."
+              }
+            }
+          ]
         },
         "answer": {
-          "hi": "centre mark vertex C par, aur baseline ek arm par, jaise CD par",
-          "en": "the centre mark on vertex C, and the baseline along an arm, such as CD"
+          "hi": "centre mark vertex C par, baseline ek arm par, aur naap doosri arm ke paas",
+          "en": "the centre mark on vertex C, the baseline along an arm, and the measure read at the other arm"
         },
         "why": {
-          "hi": "dono arms vertex C se nikalti hain, aur ginti ek arm se shuru hoti hai",
-          "en": "both arms leave vertex C, and the count starts from one arm"
+          "hi": "dono arms vertex C se nikalti hain, aur ghumaav baseline wali arm se doosri arm tak hai",
+          "en": "both arms leave vertex C, and the turn runs from the baseline arm to the other arm"
         },
         "board": {
           "template": "angle@1",
@@ -1261,8 +1274,8 @@
           "targets": "c6-maths-ch02-t03-m-tool-size",
           "move": "two protractors of different sizes over the same angle: predict both readings, then see them match; 1 degree is a part of a full turn, not a length on the tool",
           "say": {
-            "hi": "Degree ghumaav naapti hai, arms ki lambai nahi. Arms lambi hon ya protractor bada, aadhe chakkar mein 180 degree hi hote hain.",
-            "en": "A degree measures turning, not the arms' length. Long arms or a big protractor, a half turn still holds just 180 degrees."
+            "hi": "Lambi arms sirf door tak jaati hain, ghumaav nahi badhaatin. Bada protractor bhi aadhe chakkar mein 180 degree hi rakhta hai.",
+            "en": "Long arms only reach further; they do not add turning. A big protractor too holds just 180 degrees in a half turn."
           },
           "simpler": {
             "hi": "Kaunsa angle bada hai, yeh sirf degree batati hai. Arms ki lambai ya protractor ka size usmein kuch nahi jodta.",
@@ -1385,8 +1398,8 @@
           "targets": "c6-maths-ch02-t03-m-vertex-off",
           "move": "magnified protractor centre over the vertex, a wrong placement side by side: bottom edge touching the vertex with the centre mark off it → the reading slides a few degrees; slide the protractor until the small centre mark covers the vertex and compare the two readings",
           "say": {
-            "hi": "Protractor ke numbers ek chhote point ke chaaron taraf hain; vertex par wahi point chahiye. Kinaara vertex par ho, toh doosri arm galat number par padti hai.",
-            "en": "The protractor's numbers are round one small point; that point belongs on the vertex. With the edge on the vertex, the other arm falls on a wrong number."
+            "hi": "Protractor ke numbers ek chhote point ke chaaron taraf bane hain. Naapte waqt vertex par wahi point aata hai, koi doosra hissa nahi.",
+            "en": "The protractor's numbers are drawn round one small point. When measuring, that point goes on the vertex, no other part."
           },
           "simpler": {
             "hi": "Kinaare ka koi bhi point vertex ko chhoo sakta hai, par numbers sirf ek point ke chaaron taraf bane hain.",
@@ -1805,17 +1818,17 @@
       ],
       "workedExample": {
         "problem": {
-          "hi": "Angle JKL naapna hai; board par arm KL daayein hai. Protractor rakho, toh arm KJ ke paas daayein 0 wala scale 70, baayein 0 wala 110 dikhata hai.",
-          "en": "Angle JKL is to be measured; arm KL is on the right on the board. With a protractor, at arm KJ the right-0 scale shows 70, the left-0 one 110."
+          "hi": "Angle JKL naapna hai. Protractor rakho, toh arm KJ ke paas daayein 0 wala scale 70 aur baayein 0 wala 110 dikhata hai. Angle kitna hai?",
+          "en": "Angle JKL is to be measured. Lay a protractor, and at arm KJ the right-hand-0 scale shows 70 and the left-hand-0 one 110. How big is the angle?"
         },
         "simpler": {
-          "hi": "Pehle protractor sahi jagah rakho, phir dekho ginti kis 0 se hogi. Usi scale ka number angle ka naap hai.",
-          "en": "First put the protractor in place, then see which 0 the count starts from. That scale's number is the angle's measure."
+          "hi": "Pehle protractor sahi jagah rakho. Phir board par dekho ki baseline wali arm kis taraf hai, kyunki ginti usi taraf ke 0 se hoti hai.",
+          "en": "First put the protractor in place. Then look on the board at which side the baseline arm is, because the count starts at that side's 0."
         },
         "givens": [
           {
-            "hi": "arm KL daayein; arm KJ ke paas daayein 0 wala scale 70, baayein 0 wala 110",
-            "en": "arm KL to the right; at arm KJ the right-hand-0 scale reads 70, the left-hand-0 one 110"
+            "hi": "arm KJ ke paas daayein 0 wala scale 70, baayein 0 wala 110",
+            "en": "at arm KJ the right-hand-0 scale reads 70, the left-hand-0 one 110"
           }
         ],
         "find": {
@@ -1844,62 +1857,61 @@
           },
           {
             "do": {
-              "hi": "Ginti ka 0 chuno",
-              "en": "Choose the counting 0"
+              "hi": "Arm ki disha dekho",
+              "en": "See the arm's direction"
             },
-            "result": "daayein wala",
+            "result": "KL daayein",
             "why": {
-              "hi": "KL daayein hai",
-              "en": "KL is on the right"
+              "hi": "board par aise bani hai",
+              "en": "it is drawn so on the board"
             },
             "simpler": {
-              "hi": "Baseline wali arm KL board par jis taraf padi hai, usi taraf ka 0 ginti ka shuru hai.",
-              "en": "The 0 on the side where the baseline arm KL lies on the board is where the count starts."
+              "hi": "Board par angle JKL ki jis arm ke paas KL likha hai, use dekho.",
+              "en": "On the board, look at the arm of angle JKL labelled KL."
             },
             "told": {
-              "hi": "Board par KL daayein hai, toh ginti daayein wale scale se.",
-              "en": "On the board KL is on the right, so the count is on the right-hand scale."
+              "hi": "Board par baseline wali arm KL daayein jaati hai.",
+              "en": "On the board the baseline arm KL goes to the right."
             },
             "ask": {
               "prompt": {
-                "hi": "Ginti baseline wali arm ke 0 se hoti hai. Board par dekho: kaunsa 0?",
-                "en": "The count starts at the baseline arm's 0. Look at the board: which 0?"
+                "hi": "Board par baseline wali arm KL kis taraf jaati hai, daayein ya baayein?",
+                "en": "On the board, which way does the baseline arm KL go, right or left?"
               },
               "reask": {
-                "hi": "Board par arm KL jis taraf padi hai, ginti us taraf ke 0 se: woh daayein wala hai ya baayein wala?",
-                "en": "The count starts at the 0 on the side where arm KL lies on the board: is that the right-hand one or the left-hand one?"
+                "hi": "Board ke angle JKL mein arm KL daayein taraf jaati hai ya baayein taraf?",
+                "en": "In angle JKL on the board, does arm KL go to the right or to the left?"
               },
               "hindi": {
-                "hi": "Board par KL wali bhuja jis taraf leti hai, ginti usi taraf ke 0 se hogi; toh kaunsa 0 loge?",
-                "en": "On the board, the count starts at the 0 on the side the arm KL lies; so which 0 will you take?"
+                "hi": "Vertex K se KL wali bhuja kis haath ki disha mein khinchi hai?",
+                "en": "From vertex K, towards which hand is the arm KL drawn?"
               },
-              "key": "daayein wala",
+              "key": "daayein",
               "accept": [
-                "daayein",
-                "daayein wale",
-                "daayein wala 0",
-                "daayein wale 0 se",
-                "daayein se",
-                "daayein 0",
+                "daayein taraf",
+                "daayein ki taraf",
+                "daayein jaati hai",
                 "right",
-                "the right one",
-                "the right-hand 0"
+                "to the right",
+                "the right",
+                "daayein haath ki taraf",
+                "daayein haath ki disha mein"
               ],
               "right": {
-                "hi": "Haan, daayein wala: board par KL daayein padi hai.",
-                "en": "Yes, the right-hand one: on the board KL lies to the right."
+                "hi": "Haan, daayein: board par KL daayein padi hai.",
+                "en": "Yes, right: on the board KL lies to the right."
               },
               "whyAlt": {
-                "hi": "Ghumaav baseline wali arm se shuru hota hai, aur board par KL daayein padi hai.",
-                "en": "The turn starts from the baseline arm, and on the board KL lies to the right."
+                "hi": "Board par arm KL vertex K se seedhi daayein haath ki taraf kheenchi hai.",
+                "en": "On the board arm KL is drawn straight from vertex K towards the right hand."
               }
             }
           }
         ],
         "yourStep": {
           "prompt": {
-            "hi": "Toh daayein 0 wale scale se angle JKL kitne degree ka hai?",
-            "en": "So on the right-hand-0 scale, how many degrees is angle JKL?"
+            "hi": "Ginti baseline wali arm ki taraf ke 0 se hoti hai. Toh angle JKL kitne degree ka hai?",
+            "en": "The count starts at the 0 on the baseline arm's side. So how many degrees is angle JKL?"
           },
           "key": "70°",
           "accept": [
@@ -1916,8 +1928,8 @@
             "110 degree"
           ],
           "simpler": {
-            "hi": "Problem mein do number the, har scale ka ek. Jo number daayein 0 wale scale ka hai, wahi lo.",
-            "en": "The problem had two numbers, one for each scale. Take the one that belongs to the right-hand-0 scale."
+            "hi": "Pehle socho KL wali taraf ka 0 kis scale ka hai. Phir problem mein us scale ka number yaad karo.",
+            "en": "First think which scale has its 0 on KL's side. Then recall that scale's number in the problem."
           },
           "answerBoard": {
             "template": "angle@1",
@@ -1941,12 +1953,12 @@
             "en": "the count was on KL's right-hand scale, and angle JKL is 70°"
           },
           "reask": {
-            "hi": "Daayein 0 wala scale 70 aur baayein 0 wala 110: angle JKL kitne degree?",
-            "en": "Right-hand-0 scale 70 and left-hand-0 scale 110: how many degrees is angle JKL?"
+            "hi": "Arm KL daayein ho, aur daayein 0 wala scale 70 aur baayein 0 wala 110 dikhaye: angle JKL kitne degree?",
+            "en": "With arm KL on the right, the right-hand-0 scale showing 70 and the left-hand-0 one 110: how many degrees is angle JKL?"
           },
           "hindi": {
-            "hi": "Daayein 0 wali ginti ke hisaab se JKL kitne ansh khula hai?",
-            "en": "Going by the count from the right-hand 0, how many degrees open is JKL?"
+            "hi": "KL jis taraf padi hai, usi taraf ke 0 wali ginti lo; is hisaab se JKL kitne ansh khula hai?",
+            "en": "Take the count from the 0 on the side where KL lies; by that, how many degrees open is JKL?"
           },
           "whyAlt": {
             "hi": "110 baayein se gina hua hai, jo KL ki ulti taraf hai; aur board ka angle patla bhi hai, toh 70 hi theek baithta hai.",
@@ -2527,7 +2539,7 @@
               "en": "When angle RST is finished, which one point will both arms pass through?"
             },
             "hindi": {
-              "hi": "ST bhuja bana di aur 50 par R lagaya; poore angle mein dono bhujayein kis akshar par aakar milengi?",
+              "hi": "ST bhuja bana di aur 50 par R lagaya; poore angle mein dono bhujayein kis akshar par milengi?",
               "en": "The arm ST is drawn and R marked at 50; in the finished angle, at which letter will both arms come together?"
             },
             "whyShort": {

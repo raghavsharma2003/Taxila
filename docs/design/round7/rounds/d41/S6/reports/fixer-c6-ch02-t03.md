@@ -32,3 +32,31 @@ The reader's report is reader-c6-ch02-t03.md (7375cfca, script at baecee0d). Thi
 - steady 58-60: s2 c2 as a supposition.
 - steady 68-74: s3's example and the new rem0 then-card.
 - steady 16: rem1 say.
+
+## Second pass
+
+The second reader's report is reread-c6-ch02-t03.md (a95339da: 0 A, 5 B). The walk is `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch02-t03/fix3/`.
+
+| row | fixed (fields by card id) | walk |
+|---|---|---|
+| B1 | s1 workedExample.yourStep asks something new about placement: "Angle ka naap usi arm ke paas padhoge ya doosri arm ke paas?" (key "doosri arm"; wrongAnswers "usi arm", with its own why). prompt, key, accept, simpler, why, reask, hindi, whyAlt and answerViewCaption are new; answer, why and find are updated, and the close's "ginti ek arm se" is gone (C) | steady 24, steering 38, offtopic 18 |
+| B2 | s1 steps[1].ask.right: "Theek, ek arm ke upar: CD ho ya CB, dono chalti hain." whyAlt says "CD ya CB, koi bhi". The own step no longer moves the baseline. steps[1].simpler no longer opens with the key (C) | steady 23-24 ("arm CB par") |
+| B3 | s2 workedExample: the problem no longer says KL's direction. steps[1] asks it from the board ("Board par baseline wali arm KL kis taraf jaati hai?", key daayein). The own step "Ginti baseline wali arm ki taraf ke 0 se hoti hai. Toh angle JKL kitne degree ka hai?" leaves the child to tie KL's side to its scale and to 70. simpler, reask, hindi, givens, problem and steps[1] (do/result/why/told/simpler/ask) are changed; the simpler gives the method, not the number | steady 48-54 |
+| B4 | s1 remediation[1].say: "Lambi arms sirf door tak jaati hain, ghumaav nahi badhaatin. Bada protractor bhi…" (no longer the c2 simpler's frame) | steady 16, steering 44 |
+| B5 | The new s1 own step's forms: "doosri", "doosri arm ke paas", "doosri par", "the other arm" read correct; "usi par", "usi arm ke paas", "baseline wali" are its named wrong answer. s2 step "daayein haath ki taraf" added. G4: 0 breaches | classifyFast `cls3.mjs` |
+| C | s1 remediation[2].say no longer answers the then-card ("…vertex par wahi point aata hai, koi doosra hissa nahi"); s3 e2 hindi "aakar milengi" → "milengi" (the chapter rule read "aakar" as shape). "G ko" in the s3 answer stays "point ko": the answer board does not write G alone (d35 rule 1). rem0 simpler's unlettered point stays (it is true of the board) | |
+
+**Re-solved:** s1 step (any arm), s1 own step (doosri arm), s2 step (daayein), s2 own step (70).
+
+**Checks:**
+- Checker: `--standard` and `--standard` with each of `--d32` to `--d35` exit 0; plain and `--d36` show only the 8 M1 rows. `--all` exits 0.
+- G4: 0 breaches.
+- Walk fix3: matrix 0, check 0, 0 gated rows; 16 pending (pointNoFit 7, thenHelpOtherBoard 5, returnColdAfterVerdict 3, ownStepWorkedHelp 1).
+- Four tests: 57/58. The failure is d32-lists (M14).
+
+**For the walk order (R4):** at stuck 38, the s1 own step's third help is the worked problem's simpler (ownStepWorkedHelp). Making it true at the own step would tell the step's key.
+
+**Rows a third reader should hear first:**
+- steady 22-24, stuck 30-40, offtopic 14-18: s1's example and its new own step.
+- steady 48-54: JKL with the board-decided step.
+- steady 16: rem1 say.
