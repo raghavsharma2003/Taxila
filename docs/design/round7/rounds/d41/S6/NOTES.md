@@ -149,3 +149,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r4 read ch07-t05 done (ac2ff6fabc86e5444): 86f7ee48. 0 A, 2 B (13/6 and 14/6 not tied on the right-answer path; e2 told
   reason lost the wholes). Fourth pass sent (a27e412fa337e3f69). Running: fixer ch02-t02, fixer ch07-t04 p6, fixer t05 p4.
   Next free slot: ch02-t01 M9 pass (a1c77432274d6cbb2).
+- Fixer ch07-t04 pass 6 done: e31504dd (25/30 taken via "25/30 wali" etc.; bare "25/30" in accept would trip 019 B → d35 →
+  W9; classifier marks bare 25/30 correct anyway). Checks unchanged. Started r6 read (id next line).
