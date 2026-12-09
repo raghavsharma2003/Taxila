@@ -218,3 +218,27 @@ None new.
 - Checker: six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
 - dry.sh: red only at steering 16 and 18.
 - The four tests: 58 pass.
+
+## Seventh pass (after seventh-c4-ch04-t01): accept lists by inventory
+
+For every yes/no and option card I listed the right replies and the wrong-side replies a class-4 child would say. Each card then got one drive file (`f-c4-ch04-t01/inv-<card>.json`) that sends every form, plain and after the Hindi form.
+
+| Card | Right forms added | Wrong forms named | Driven | Fail |
+|---|---|---|---|---|
+| s1 c3 (No) | fourteen (hai); eight thousand six hundred fourteen; galat (hai/bola/padha), nahi galat bola; sahi nahi; theek nahi; forty nahi | Yes; haan, sahi bola; haan, theek padha | 32 | 0 |
+| s1 rem[0].then (Yes) | haan, wahi/yahi hai; haan, 7284 (hi) hai; wahi hai; dono ek hi hain; haan, bilkul; theek likha hai… | No; theek nahi hai; nahi, theek nahi hai; galat hai; nahi, galat hai | 28 | 0 |
+| s2 c3 (No) | 500 (hai); paanch sau (hai); five hundred; galat bola; nahi, aisa nahi maan sakte; theek nahi hai; sahi nahi hai… | Yes; haan, maan sakte hain; haan, 5 hai | 24 | 0 |
+| s2 e2 (baayein) | left wale ka; 5281 wale ka; baayein wala / number ka; pehle wale ka | daayein (fifth pass); dono barabar | 20 | 0 |
+| s3 c3 (600) | 600 hoga/hai; chhe sau hoga/hai; 6 sau hoga | 60 alone: "60 hoga" and "60 milega" would hold every word of "600 milega" but the number, so I dropped them; 60-forms are now heard by value | 16 | 0 |
+
+**What the checker refuses, and how each form is still heard:**
+- s1 c3's "8614 hai" (W9: the board draws 8614) — heard by value.
+- s3 c3's "600 milega" (the Hindi form says it) — heard by value.
+- s2 c3's help named "5 sau", which equals the new "paanch sau". The help now ends "ab socho woh kitne ka hai".
+
+On the rem[0].then drives, the wrong forms are heard only when each is named exactly, so its named wrong answer lists five forms.
+
+**Checks:**
+- Checker: six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
+- dry.sh: red only at steering 16 and 18.
+- The four tests: 58 pass.
