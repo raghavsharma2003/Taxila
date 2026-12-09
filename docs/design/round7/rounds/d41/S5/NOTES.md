@@ -115,3 +115,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fixer pass 6 | a5ce2e32fd319f286 | | started: M11, d35 "2", cheap Cs → then a short read of pass 6, blind solve, lists |
 | c5-ch01-t01 | fixer pass 6 done | a5ce2e32fd319f286 | 756f619b, 4893bfdf, 66ce49e6 | M11 applied; d35 0; six modes 0, d32 19 = PICTURE_NONE; gate 0 |
 | c5-ch01-t01 | seventh reader | a60999eae5e6f065b | | started on 756f619b; blind solve after it |
+| c5-ch05-t01 | fixer pass 3 done | aeec24bdc3ab7b28c | 99244270 | six modes 0, d32 3 = PICTURE_NONE lines; gate 0; drives: skillRemediation rows remain |
+| c5-ch05-t01 | third reader | (id below) | | started on 08d5471c + 99244270; judges PICTURE_NONE and skillRemediation |
