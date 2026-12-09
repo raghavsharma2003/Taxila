@@ -21,3 +21,15 @@ worked example is one told step plus the child's own step. For SK (checker rules
 ## Q3 (for ST / the record). `lines@1` has no second view and no template writes 180°
 Under `--d32` to `--d35` (not required by RULES) c7-ch05-t01 has 45 lines, mostly "author a pictureBoard" and reasons
 that state 180 over a board that does not draw it. Left for ST's templates.
+
+## Q4. c7-ch03-t01: one gated row left, offtopic 28 replyPointCardNext (sent 2026-12-09)
+- Rows (offtopic): 24 a point ending "Ab tak samajh aaya?" → 25 aside ("aapko virat pasand hai?") → 26 AI line →
+  27 "chauka" → 28 reply + the next point (1 cm = 0.01 m), check-in → 29 "picture dikhao" → 30 the point's picture
+  caption, then the card. The predicate (`d37a-predicates.mjs` replyPointCardNext) lets only help on that point, a park,
+  a said-again line or the switch/easier-words line stand before the card; the picture caption answering her picture
+  request is not in `BEFORE_HELD_CARD`. The base script fired it twice too.
+- What I would do: list it for the walk order (the caption answering a picture request is help on that point) and
+  count the gate as passed with this row named, unless you rule otherwise.
+- Also from this author, for SK: the same plain-vs-`--standard` clash on `quick` as Q2 (it suggests adding the staged
+  topic to `STANDARD_STAGED`); and `compare@1` cannot draw a worked value, so "1.4 m" is said over a board that does not
+  show it. `tests/r8-d40-056a.test.mjs` fails at the base too (a d39 drive file it reads is missing).

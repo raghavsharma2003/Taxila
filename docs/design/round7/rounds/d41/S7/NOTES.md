@@ -27,3 +27,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - c7-ch05-t01 author done (`afa2cae990a9ee022`, last commit b8b9787be): checker 0/0/0, walk gate one gated row (steady 44
   returnLed) → QUESTIONS.md Q1, sent to main 30f56676f. Layout-only commit 2733108cd checked: same data. Cold reader
   started `ad4f5a781246521a0` (reports/reader-c7-ch05-t01.md).
+- c7-ch03-t01 author done (`a303909a3afbf563c`, last f859470f9): checker 0/0/0, gate one row (offtopic 28
+  replyPointCardNext) → QUESTIONS Q4. Cold reader started `ac0f1c67b5cc90694`.
