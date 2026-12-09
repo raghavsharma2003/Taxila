@@ -65,3 +65,8 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
   class-4 child would say (short and long, with and without "haan"/"nahi", a bare correction like "8614 hai", "paanch
   sau", "A mein") and every form its Hindi form and reask invite; then ONE drive per card sends all of them, plain and
   after the Hindi form. Reads 6 and 7 of three topics found the same gap form by form.
+- The inventory covers EVERY card the child answers (explain cards, checks, then-cards, asked steps, own steps, the
+  teach-back), not only the option cards: a bare value or correction ("50 even hai", "15 hoga", "9 odd hai"), a denial
+  ("nahi ho sakta", "galat hai"), "sab jodi mein hain". Own steps and asked steps name their wrong option too. No Hindi
+  form ends on the card's own question word for word (gated `reaskRunning`); no reason comes back near word for word in
+  the next confirm.
