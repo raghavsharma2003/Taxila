@@ -32,3 +32,25 @@ Keys re-solved: s3 e1 (6: AB BC CD DA + AC BD), own step (5 + 4 + 3 + 2 + 1 = 15
 
 ## Rows a second reader should hear first
 Steady 22 (worked board), 34-38 (c2 with "taraf"), 58 (s2 rem0), 72-76 (s3 e1 with corners), 84-90 (own step), 94-96 (s3 c1/c2 boards); stuck 40-42 (rem0 sayAlt, simpler); offtopic 20-24 (rem1 help).
+
+## Pass 1b (S3): the English names back
+- Every spoken `hi` (hooks, points, cards, reasons, help, captions, joints, wrap, greetSimpler, board titles and items)
+  says point, line segment, line, ray, endpoint again; `terms` keeps the Hindi words. Every other fix of pass 1 stays (A1
+  "sira" gone, A2, B1-B11).
+- Glosses once, at the first point: s1 e1 "Line segment, yaani rekhakhand," (steady 2) and s1 e3 "Ray, yaani kiran," (steady
+  14). "point, yaani bindu" and "line, yaani rekha" were written and refused in all three modes by the chapter rule
+  ("one word per idea in chapter c6-maths-ch02 (point / bindu)", "(line / rekha)": the twin's Hindi word counts against
+  the chapter's word even inside a gloss), so those two are not glossed. B4 is closed: the child's English answer and her
+  confirmation now use one word.
+- Keys back to English, the Hindi word in `accept`: s1 e1 point (bindu), e3 ray (kiran), worked step (b) ray, own step
+  line (rekha), c2 ray, s2 e3 line segment (rekhakhand), own step ray OB, c3 line segment MN (rekhakhand); `wrongIfMis`
+  likewise. s1 c1 stays "dots wali" (rule 10). Multi-word accept forms say the English name ("nahi, ab line hai"), so a
+  key read from them is one name (the walk's stuck 44 had said "ab rekha hai" beside "line": twinsData, gone).
+- Captions that would name "line" (refused, Learning 018 A.1, no view over a figure board) point without the name:
+  s1 e1, e2, s2 e1. Two fits: worked step (b) prompt "(b) Laser pointer se nikli roshni rukti nahi: point, line segment,
+  line ya ray?" (14 words), s3 e2 whyShort "AB aur BA dono gine: har line segment dugna aaya" (10).
+- Checks: --standard 0; plain and --d36 only the 8 M1 rows (T36 57/60); `--all` 0. Walk: matrix 0, check 1, the one gated
+  row steering 14 (M2); pending 15 (pointNoFit 8, thenHelpOtherBoard 6, workedNoFit 1). Tests of the fixer brief: 58 pass,
+  0 fail (`r8-picture-turn` "main 21:08" passes again). Turns: steady mean 46.6, over 45: 34, over 60: 6, longest 69.
+- Rows heard (steady, all four children): every teacher row, since every row changed its names; read in steady 2-104 with
+  the turn before. Keys re-solved: unchanged answers, English forms.
