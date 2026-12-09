@@ -20,3 +20,8 @@ afe1d70775fe7af32) that read only q.json. 25/25 agree with the key or an accept 
 One note: s2's own step ("which is bigger, 5/6 or 4/5") follows the told step that says 25/30 and 24/30, so its answer is
 nearly read off what was just said. That is the worked example's design (a told step, then her own last move: the
 comparison), as the M9 restructure intends; not a rewrite. Keys kept: all.
+
+## Re-solve after the fifth to seventh passes (script at de25942a)
+Packet remade from de25942a: 25 questions, 3 worked examples (scratch `S6/blind3-c6-ch07-t04/`). A fresh solver (agent
+a306f88866e2e4309), q.json only. 25/25 agree; 3/3 worked examples ok; no flags (two notes: s1/rem1's context states its rule,
+as a remediation card does; s2/we's told step does most of the comparison, by design). Keys kept: all.
