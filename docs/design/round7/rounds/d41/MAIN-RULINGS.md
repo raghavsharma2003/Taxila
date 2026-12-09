@@ -100,3 +100,11 @@
   c4-maths-ch04-t01 s2 e2 after a named wrong answer ("daayein") is order 057 A3's cause, found independently; the
   script stays, no predicate is changed in a batch session, the six drives are kept in the repo and listed in the REPORT
   as rows 057 A3 clears.
+- **M14 (from S5's first ready topic, c5-maths-ch01-t01; to all batch sessions).** Three tests pin the ready lists
+  exactly ("the nine scripts": r8-learning-director32 #27 `D33_READY`, r8-learning-director33 #47 `D34_READY` and #50
+  `D35_READY`) and r8-learning-d32-lists #10 holds `D32_READY` equal to `D32_PICTURES_READY`. So, amending M9: a ready
+  topic joins `STANDARD_STAGED`, `D33_READY`, `D34_READY` and `D35_READY` in the session; it joins `D32_READY` AND
+  `D32_PICTURES_READY` together, in the session if it needs no `PICTURE_NONE` entry, otherwise at the merge by main
+  with its entries (M8). A session edits none of those tests: they fail on its branch by the list's growth alone, it
+  names them in the REPORT, and main re-pins them at the merge (a true re-pin: the list grew by topics that passed).
+  Any OTHER failing test on a batch branch is a finding.
