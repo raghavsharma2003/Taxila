@@ -48,3 +48,39 @@ Every A and B from the reader is fixed; none is left. Row numbers are from my fi
 - steady 26: the remediation after a lakh miss
 - steady 68: s3.e1 over its new board
 - rows 2–4 of each child: the hook
+
+## Second pass (reread-c5-ch01-t01.md, commit 80c90deb)
+
+All four findings S5 assigned (A1, A2, B1, B2) are fixed. Rows below are from walk gw2. Grader results come from `classifyFast` on the script's own target.
+
+| # | Fixed: old → new | Heard at |
+|---|---|---|
+| A1 | s3.e1 was "Kaun bada hai: pehla 89,000 ya doosra 1,10,000?" over a board titled pehla / doosra. It is now "Kaun bada hai: 89,000 ya 1,10,000?" over `number [8 9 0 0 0] \| number [1 1 0 0 0 0]`. `accept` adds "doosra", "doosra wala", "doosra bada hai", "doosra number", "second", "the second" and "1,10,000 bada hai", all of which now grade correct. "89,000" grades misconception. | steady 68–69, offtopic 72–73 |
+| A2 (teach-back) | The words key "teen lakh chaar hazaar pachaas" became a group question: "2 4 5 0 3 0 … Isme Indian commas lagakar batao, hazaar ka group kaunsa number banega?" Key 45; wrongIfMis 245. Board and answer board are new. "245" and "do sau paintalis" grade misconception. "245,030" and "2,45,030" grade incorrect. | steady 82–85 |
+| A2 (s2's own step) | The key is unchanged. The international readings are now named wrong answers: wrongIfMis "six hundred nine thousand two hundred seventy-five", plus wrongAnswers "chhah sau nau hazaar do sau pachhattar". The grader reads named wrong answers before matching by value, so both grade misconception and route to the comma remediation. | offtopic 51–54 |
+| B1 | The bridge "…do bade numbers, pehla aur doosra, milakar…" → "Agle hisse mein do bade number milakar dekhenge ki kaun bada hai." W5 is satisfied: the s3.e1 board's titles are now "number". | steady 66, offtopic 68 |
+| B2 | s2.e3's yes/no card became a count, with new numbers under R7: "4 7 2 0 1 8 … lakh wala comma right se kitne ank ke baad aayega?" Key 5; wrongIfMis 6, which is what 3+3 grouping gives. Reasons, hindi, reask and board are rewritten. A flip cannot pass it: steering 53–61 heard 6, 6, then 5. | steady 48–51, steering 52–61 |
+| C | s2.c2's reask "…ke do likhe hue roop mein se…" → "Board par chaar lakh saath hazaar paanch sau do tarah likha hai: Indian commas kismein sahi hain, A ya B?" | steady 62 |
+
+These forced edits followed:
+- s1.c3's viewCaption no longer names "5", which is now s2.e3's key.
+- The teach-back's question is its own sentence. In the first try it shared s2.e2's last sentence, and authoredWhole fired at steady 82.
+
+**Left**
+- C: the hook says "das-hazaar" in the same turn as the 10,000 card.
+- The fixer's C rows from the first pass.
+- New: at s2's own step, the right numeral "6,09,275" grades misconception. The comma-blind grader reads it as equal to the named "609,275". The card asks for words, not numerals.
+
+**Keys for S5 to re-solve:** s2.e3 (new numbers, key 5), the teach-back (new, key 45), s3.e1 (accept list), s2's own step (named wrong answers).
+
+**Checks**
+- `--standard`: 0 errors.
+- Plain and `--d36`: 8 errors each, all the quick-question rule (S5-4/M1). SK's round-d41 rules: 0.
+- `--all`: 0.
+- Walk: both rc 0, gated 0. Pending: 15 (pointNoFit 7, vpcWhole 4, thenHelpOtherBoard 2, ownStepWorkedHelp 1, returnColdAfterVerdict 1).
+
+**For the walk order**
+- The grader reads a word key by its value: "three hundred four thousand fifty" equalled "teen lakh chaar hazaar pachaas". Lakh and hundred-thousand readings meet unless a card names the international reading as a wrong answer.
+- The comma-blind numeral case at s2's own step, above.
+
+**A second reader should hear first:** steady 48–51 (s2.e3), offtopic 51–56 (the own step's named wrong answer), steady 66–69 (bridge and s3.e1), steady 82–85 (the teach-back).
