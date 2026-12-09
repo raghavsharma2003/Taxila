@@ -173,3 +173,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   returnInsideWorked (author: the walk's; a reader to verify). Started blind solve at 571ecb55 (a30066ed070f8efef); read of
   the pass queued.
 - Started second reader ch02-t02 (ae58aab95d0646b52). Running: r7 t04, fixer t05 p5, reread ch02-t02 (+ blind ch02-t01).
+- Fixer ch07-t05 pass 5 done: 4d9fd526. Blind re-solve 2 at 4d9fd526 started (a63e8623438442473); r6 read queued.
+- r7 read ch07-t04 done (adb8e9254c5b29ecf): 0c88e5ff, 6c4efdb3. 0 A, 2 B. Decision: B2 = R4's ownStepWorkedHelp (listed, not
+  cured); B1 (simpler ends question-shaped, walk's reask repeats) → eighth pass sent. Running: reread ch02-t02, fixer t04 p8,
+  blind t05. Queued: read of ch02-t01 M9 pass (+ rewrite of s1 e2, s3 e2 from its blind flags); r6 read t05; authors x4.
