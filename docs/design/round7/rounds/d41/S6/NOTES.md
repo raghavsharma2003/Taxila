@@ -115,3 +115,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch07-t05 pass 2 done: 9dd1b2de. Reread B1-B3 fixed; M9 modes --d32/--d34/--d35 5/13/10 → 0; no PICTURE list; tests
   58/58; walk gate 0. Started third reader ch07-t05 (id next line). Running: author ch02-t02, m9read ch07-t04, third t05.
   Third reader ch07-t05 = a95d221b67f25e623.
+- M9 reader ch07-t04 done (a228dc19c14bc9dad): 1e1a8f2b, 1579224f. 0 A, 2 B (unreached hindi forms), agrees with the four
+  PICTURE steps; C4 ("Paanch bata chhah" spelled out to pass the d35 drawn-number test) listed for main. Fourth (small)
+  fixer pass sent; with no A and ≤3 B no further read: the orchestrator checks the fix, then blind re-solve.
