@@ -1,0 +1,59 @@
+# Fixer report: c6-maths-ch02-t02 (c6-ch02-t02), round d41 S6, pass 1
+
+This pass works from the reader's report (87cfc29c, at e8a09a1b). The walk is in
+`/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/walk2/`, and the script source is in
+`/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch02-t02/edit.py` (the "fixer pass 1" block). Row numbers refer to walk2.
+
+| finding | done |
+|---|---|
+| A1 arcs drawn alike | **Fixed.** Every arc difference is now a supposition. `s3.c2.prompt`: "K par chhota arc hai aur L par bada" → "Socho, K par chhota arc banaya aur L par bada. Ab kaunsa bada hai…" (steady 80). The same change is in its reask, hindi and whyAlt; in `rem1.then` (prompt "Socho, G par chhota arc aur H par bahut bada", reask, hindi, whyAlt); and in `e3.reask` and `e3.hindi` ("M par bada arc … banao"). |
+| B1 undrawn points | **Fixed.** `s1.e1.ask`: "Socho, upar wali arm par point B hai." (steady 2). `e2.ask`: "Upar wali arm par A se aage ek point D aur socho." (steady 10). `steps[1].simpler`: "Socho, ek rassi Ravi ki taraf jaati hai…" (stuck 20). The first turn is now 59 words (hook 14 + point 23 + card 18); e1's point dropped "Woh point". |
+| B2 s1 pictures about size | **Fixed.** All 11 s1 captions (e1, e2, worked, c1-c3, rem0.then; view and answerView) now say what is drawn at the vertex and the arms: "dono arms usi vertex se nikalti hain". None says how far the angle is open, and none uses a letter the tester view drops (C). Heard at steering 14, stuck 18, steady 18 and offtopic 26. |
+| B3 "kona" for the vertex | **Fixed.** "vertex" is used in `worked.simpler`, `yourStep.whyAlt`, `worked.why`, `problemAlt`, `c2.whyAlt`, `c3.whyAlt`, `rem0.simpler` and `rem0.then.whyAlt`. "shirsh" is used in the hindi forms (e2, c1, c2, rem0.then). `c3.hindi` and `s3.e1.hindi` now say "vertex se vertex". The s3 roti hook says "har hissa ek quarter turn ka". "kona" is now used only for the picture's corner. |
+| B4 rem0 hands c1 its addends | **Fixed** (R7). The follow-up card is now "Sui P 12 se 2 quarter turn ghoomkar 6 par ruki…", with its why, whyShort, whyAlt, reask and hindi rewritten to match (steady 50-52). Key: nahi. |
+| B5 rem1 has no result; the card answers itself | **Fixed.** The say now ends "…bada arc banao: arms apni jagah se nahi hilti." The card no longer states which angle is wider; the child reads it off the board (G 100°, H 45°). The new hindi asks about the board. `simpler` and `sayAlt` are new ways in. No child reaches this card; I solved it by hand. |
+| B6 c3 says its key | **Fixed.** "Angle S ek quarter turn khula hai" → "Angle S 3 baje ki suiyon jitna khula hai" (steady 82). The reask, hindi and why were rewritten to match. |
+| B7 teach-back repeats e2's fact | **Fixed.** The new teach-back is "Angle W 3 quarter turn khula hai… Angle Z poore chakkar se ek quarter turn kam…", with why "Poora chakkar 4 quarter turn hai, ek kam toh 3…" (steady 84-86). Its board is two 270° angles (short arms and long arms). The names W and Z replace K (C). |
+| B8 shared frame | **Fixed.** `s2.c2.whyAlt` → "X ne sirf ek quarter turn liya; Y ne pehle chaar liye, phir ek aur…". |
+| B9 wordings | **Fixed.** `teachback.simpler` now says "…dono ghumaav ki tulna karo". `teachback.did` → "do alag tarah se kahe ghumaav ki tulna ki". `s3.c2.did` → "arc ka size chhod kar arms se angle pehchaana". |
+
+**C findings.** Fixed: the vertex letters in the view captions, and "angle K" used twice. Left: "angle A/B" in both s2 e1 and s3 e2; the bridge's P and Q after the follow-up card's P and Q; the s1 own step naming its method; the s2 own step following the asked step; the labels on s2's worked answer board; and `e1.hindi` being near the answer.
+
+**Hindi forms and the classifier.** I ran every option a touched hindi form offers through `classifyFast`. Each option reaches the key, an accepted form or a named wrong answer. To get there I added `wrongAnswers` for these unnamed options: P on s3 e1, M on s3 e3, K and L on s3 c2, and W and Z on the teach-back.
+
+**Re-solved by hand:** ray OB, angle DBC, nahi (P 2 against Q 4), barabar (K = L), haan (G 100° against H 45°), 1 (3 o'clock), barabar (3 = 4 − 1).
+
+**Checks:**
+- All seven modes are 0. Plain and `--d36` show only the 8 M1 rows. `--all` is 0.
+- The four tests pass, 58 of 58.
+- Walk: matrix rc 0, check rc 1. The gated rows are steering 16, orderStays and partOnce (M4, which the reader agrees with). 12 pending.
+
+## Changed fields by card id (for the blind re-solve)
+
+| skill | card | fields |
+|---|---|---|
+| s1 | e1 | ask.prompt, answerViewCaption, viewCaption, point |
+| s1 | e2 | ask.prompt, hindi, answerViewCaption, viewCaption |
+| s1 | worked | steps[1].simpler, simpler, why, problemAlt, viewCaption, yourStep.whyAlt |
+| s1 | c1 | hindi, captions |
+| s1 | c2 | hindi, whyAlt, captions |
+| s1 | c3 | hindi, whyAlt, captions |
+| s1 | rem0 | simpler; then.hindi, whyAlt, captions |
+| s2 | rem0.then | prompt, reask, hindi, why, whyShort, whyAlt |
+| s2 | c2 | whyAlt |
+| s3 | hook | slot0 |
+| s3 | e1 | hindi, wrongAnswers |
+| s3 | e3 | reask, hindi, wrongAnswers |
+| s3 | c2 | prompt, reask, hindi, whyAlt, did, wrongAnswers |
+| s3 | c3 | prompt, reask, hindi, why |
+| s3 | rem1 | say, simpler, sayAlt; then.prompt, reask, hindi, whyAlt |
+| — | teachback | all fields, new |
+
+## Rows a second reader should hear first
+
+- **Steady 2 and 10:** the "Socho" points.
+- **Steady 50-52:** the new follow-up card.
+- **Steady 80-86:** c2, c3 and the teach-back.
+- **Stuck 18-20 and 32:** the captions and "vertex ka letter".
+- **Steering 14-16:** the M4 rows.
+- **s3 rem1:** not walked by any child; read it in the script.
