@@ -235,3 +235,30 @@ Checks:
 
 ### For the walk order (added)
 `ownStepWorkedHelp`, the worked simpler said as the second help at the s2 own step. Reader r7's drives: pn3 28, pn_25_pn 28, m45_25 28, m45_25b 28. Also my drive out8 pn25.
+
+## Ninth pass (M17): one accept form
+- **Removed** "Ravi, Neha, Imran" from s1 workedExample.yourStep.accept. With it, any order of the three names was read as correct. No other card has a name-order form.
+
+`classifyFast` after the change (the sampler's `probe.mjs`):
+
+| Child says | Read as |
+|---|---|
+| "4/11, 4/9, 4/7" | correct |
+| "4/11 < 4/9 < 4/7" | correct |
+| "4/11 phir 4/9 phir 4/7" | correct |
+| "pehle 4/11, phir 4/9, phir 4/7" | correct |
+| "4/7, 4/9, 4/11" | misconception (named wrong) |
+| "4/7 < 4/9 < 4/11" | misconception (named wrong) |
+| "4/9, 4/11, 4/7" | incorrect |
+| "4/11, 4/7, 4/9" | incorrect |
+| "4/9 phir 4/11 phir 4/7" | incorrect |
+| "Ravi, Neha, Imran", "Imran, Neha, Ravi", "Neha, Ravi, Imran" | no fast verdict (the model's); no wrong order is read as correct |
+
+The fraction-order forms stay: no wrong order is read correct. The close after a right answer is unchanged and true ("…sabne 4-4 hisse khaye…; Toh poora jawab: Kram hai 4/11, 4/9, 4/7: Ravi ne sabse kam…").
+
+Checks:
+- plain, `--standard`, `--d36`, `--d33`, `--d34`, `--d35`: 0.
+- `--d32`: 4 (PICTURE list).
+- `--all`: 0.
+- g4: ok (scripts 7, cards 206).
+- The four tests: 57 pass, 1 fail. The failure is not from this script: `r8-learning-d32-lists` "D32_READY and D32_PICTURES_READY hold the same nine topics" fails because D32_READY in check.mjs now also lists c6-maths-ch02-t02, c6-maths-ch05-t01 and c6-maths-ch07-t05 (the orchestrator's membership commits). The test is not edited.
