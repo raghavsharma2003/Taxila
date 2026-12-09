@@ -104,7 +104,8 @@ List it for the walk order: "a no-picture turn that goes on to the next point: t
 ## For the walk order (R4), seen in my walk
 - Stuck 18: the picture turn ends "Ab tum batao" with the question unsaid.
 - `ownStepWorkedHelp`: stuck 24, offtopic 26.
-- `thenHelpOtherBoard`: a `sayAlt` ending "Ab tum batao" (steady 82; stuck 36, 38, 60; steering 54).
+- `thenHelpOtherBoard`: help in the remediation's own wording at its follow-up card, three of them a `sayAlt` ending "Ab
+  tum batao" (steady 82; stuck 36, 38, 60; steering 54).
 - `pointNoFit`: 10 rows.
 
 ## Three things to fix first
