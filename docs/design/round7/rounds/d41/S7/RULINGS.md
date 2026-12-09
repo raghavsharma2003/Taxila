@@ -29,8 +29,16 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   content words from the card (Learning 020 rule 1), a second view (`pictureBoard`) for every card whose board has one,
   and Learning 020's other rules. Measured as members: c7-ch02-t01 11 S (all Hindi overlap); c7-ch03-t01 31 S (17 "no
   second view" on compare@1 / number-line-zoom@1, the rest Hindi overlap and similar); c7-ch05-t01 34 S (24 "no second
-  view" on lines@1, which has none: M3). So: c7-ch02-t01 (whose asked steps need membership for the plain mode, M2)
-  meets the member rules and joins at the end; c7-ch03-t01 and c7-ch05-t01 pass the three modes RULES asks without
-  joining and stay out (Q5 to main). Every S7 script still meets the Hindi-overlap rule (cheap, and it is the
-  standard of the live six): fixers take those rows as S7's additions.
+  view" on lines@1, which has none: M3).
+- **Main on Q5 (2026-12-09 06:09 UTC), binding:** the target is membership with asked steps (the live standard).
+  Dropping asked steps to pass without membership is an interim only where membership is blocked from outside the
+  script. (1) c7-ch02-t01: fix the Hindi overlap, join under M2. (2) c7-ch03-t01 and c7-ch05-t01: do the membership work
+  that is authoring (pictureBoards for compare@1 and number-line-zoom@1, Hindi forms under 50%, then asked steps once a
+  member); list each template-blocked error with its field (lines@1 has no second view; ST item 5). If only
+  template-blocked errors remain, the topic stays out for now, without asked steps, REPORT says "joins when lines@1 gets
+  a second view", and main brings it in after ST merges. Out of budget: stop cleanly with finished-but-unjoined topics,
+  never half-joined. c7-ch02-t01 steering 16/18 (orderParts, partOnce, orderDisplaced) go under M1.
+- **S4. How S7 does it.** The membership work goes into the fixer's first pass with the reader's A and B, so the second
+  reader hears it all. The fixer checks membership by a temporary copy-edit-restore of `check.mjs` (never committed;
+  `git diff scripts/lesson-scripts/check.mjs` empty before every commit); S7 itself makes the one commit that adds a topic.
 - **S3. The ch02 card quoting the book's English ("9 less than 45").** Left to the readers to hear; not ruled.
