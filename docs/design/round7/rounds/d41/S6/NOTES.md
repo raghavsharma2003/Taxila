@@ -83,3 +83,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch07-t05 pass 1 done (a27e412fa337e3f69): 020216ca. 3/3 A, 13/13 B fixed; std 0, plain/d36 8 M1 rows, walk both rc 0,
   tests 58/58. Started second reader ch07-t05 (id on next line).
   Second reader ch07-t05 = a63e2602962cbecdd. Running: fixer ch02-t01 pass 2, third ch07-t04, reread ch07-t05.
+- Fixer ch02-t01 pass 2 done: 5ff4cf91. B1-B5, C1-C3 fixed; "6" now a named wrong answer (driven lesson own6); std 0, tests
+  58/58, walk only steering 14 (M2); new pending ownStepWorkedHelp steady 88 (steady child "17" twice). Started third
+  reader ch02-t01 (id next line).
