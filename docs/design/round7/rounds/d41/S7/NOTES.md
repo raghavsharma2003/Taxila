@@ -30,3 +30,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - c7-ch03-t01 author done (`a303909a3afbf563c`, last f859470f9): checker 0/0/0, gate one row (offtopic 28
   replyPointCardNext) → QUESTIONS Q4. Cold reader started `ac0f1c67b5cc90694`.
 - Main ruled on Q1–Q3 (RULINGS M1–M3, S1). Q4 taken under M1.
+- c7-ch02-t01 author done (`a86008b81230fe328`, 39ae1da80 rewrite, 2576ade4f report): --standard 0; plain and --d36 7
+  each (the M2 `quick` clash: it keeps asked steps); gate 3 rows on steering 16/18, the walk's (M1, Q5). Measured
+  membership (S2): ch02 11 S, ch03 31 S, ch05 34 S → Q5 sent. ch02 author resumed to fix its 11 Hindi forms before
+  its cold read. ch05-t02 author waits for a slot (two readers + ch02 author running).
