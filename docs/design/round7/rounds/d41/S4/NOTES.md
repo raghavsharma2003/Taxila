@@ -25,9 +25,9 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 ## Stage per topic
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
-| c4-ch03-t01 | | | | | | | | |
-| c4-ch03-t02 | | | | | | | | |
-| c4-ch04-t01 | | | | | | | | |
+| c4-ch03-t01 | 888701475; v2.4 pass running (same agent) | | | | | | | |
+| c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a running | | | | | | |
+| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 running | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
 | c4-ch09-t01 | | | | | | | | |
@@ -40,3 +40,9 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: author c4-ch03-t01 (a1cad44da3889eb71) first pass done, 888701475: checker 0/0/0 in all three modes, but the
   walk gate 21 gated lines (v2.3: no teachback, so no v2.4 fields). Ruling S4-R1 (v2.4 fields are the author's stage):
   the same agent sent back for a second pass. Q1 (told step vs asked step) to main; S4-R2 holds meanwhile.
+- 2026-12-09: author c4-ch03-t02 (ae69e67a170441865) done 16fc8d43b: checker 0/0/0, v2.4 fields, gate 2 hits on steering 16
+  (judged the walk's). Author c4-ch04-t01 (ac5bca274518119b3) done c5ccb8169: checker 0/0/0, v2.4, gate 3 (steering 14,
+  steering 16, offtopic 24; judged the walk's). Readers started (opus, high): c4-ch03-t02 a4eeaca67804adb5a,
+  c4-ch04-t01 a7eb0c7fae59744e6; each also judges the author's walk-fault rows. Test failures seen by authors:
+  r8-director27-043 and r8-learning-director32 pin c4-maths-ch03-t01's old state; r8-d40-056a misses a d39 drive fixture
+  (not ours).
