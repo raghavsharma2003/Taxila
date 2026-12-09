@@ -226,3 +226,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   G100/H45, arms equal; s3 e2 60/60 arm-length card). Started blind re-solve 2 with the board's drawn facts added to the
   four by-eye questions (M15 (1); a0c57dc97ed0e37e0; scratch S6/blind2-c6-ch02-t02) and r5 read with M15 (2)
   (a2348d867754a866d). Running: author ch05-t01, fixer ch02-t01 p6, r5 ch02-t02 (+ blind).
+- ch02-t02 blind 2 (M15 facts): 22/23; s2/c1 clock card trap (two solvers wrote 5 first) → rewrite with direction (371f9a80).
+- Fixer ch02-t01 pass 6 done: 847cc507. Started r7 read (a13e17e7ff0147d45) and blind 4 (a47ae42c58c108899).
+  Running: author ch05-t01, r5 ch02-t02, r7 ch02-t01 (+ blind).
