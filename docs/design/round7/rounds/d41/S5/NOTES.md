@@ -194,3 +194,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | fixer pass 4 done | a454f819f58a5e1b2 | f78cbc5f, 97cf0cec | A1, B1, C1, C3 fixed; C4 "kya hain?" = grader's containment (walk order) |
 | c5-ch03-t02 | fifth reader done | aacf90d984cbdf422 | 4fbc32d5, a504ad72 | 1 A (s1 e3 Hindi form's answer graded wrong; 019 A.1 blocks accepting it); ready: no |
 | c5-ch03-t02 | fixer pass 5 | a454f819f58a5e1b2 | | started; ruling: prompt and Hindi form share one answer phrase, accepted |
+| c5-ch03-t02 | fixer pass 5 done | a454f819f58a5e1b2 | 5680a648, 99fe1a75 | s1 e3 prompt + Hindi form share the phrase, accepted; C2 |
+| c5-ch03-t02 | sixth reader | (agent) | | started |
