@@ -103,3 +103,28 @@ predicate 0. Pending 15 → 13 (pointNoFit 7, thenHelpOtherBoard 6).
 - "khidki" at s1 rem0.then
 
 **Commits.** This pass's script commit, and this report.
+
+## Fourth pass (fourth read 818804e9)
+
+**Checks.**
+- Seven modes: 0 each (plain and --d36 show only S5-4's 8 quick lines). `--all` 0.
+- Walk w12: rc 0/0, every gated predicate 0. Pending 13 (pointNoFit 7, thenHelpOtherBoard 6).
+- The reader's three drive files, re-run: rc 0, and check-run on each is rc 0, with 0 gated (pictureSame gone).
+
+| finding | fix | heard at |
+|---|---|---|
+| B1 s2 e2 beat simpler | Another way in: "Minute ki sui pandrah minute mein jitna ghoomti hai, utna ek quarter turn hai: board par 12 se 3 tak ka rangin hissa." | Not reached in the re-run drive: after this pass the walk answers the third "samajh nahi aaya" with the pointAlt and the reask (drive s2e2-nahi rows 22–26). |
+| B2 s2 step 1 picture | A bare twelve-part clock, `wholes@1` with nothing lit: "Yahan ghadi ka gol barah barabar hisson mein hai, har hissa ek number." It is new on screen and draws neither 6 nor a half. No PICTURE_NONE line needed. | drive s2-step1-pic, no gated flag |
+| B3 s2 e3 close | True of the one lit part: "board par bhara ek hissa hi clockwise ka 1 quarter turn hai; teen-chauthai anticlockwise bhi wahin khatam hota hai" | steady/stuck walk w12; drive s2e2-nahi 30 |
+
+**No-cost cure.** `wrongIfMis` is now a list of spoken forms:
+- s1 e2: at the side, bagal mein, ek kinaare, kinaare par
+- s1 c1: at the side, ek kinaare par, kinaare par, bagal mein
+- s1 rem0.then: the window, khidki, khidki saamne
+
+Probe: all grade misconception, and keys and accept forms still grade correct (drives hi-s1e2, hi-c4, rem0-khidki).
+
+**C.**
+- s2 e3 whyAlt is now in quarters: "wahi 3 clockwise taraf 12 ke pehle quarter ke ant par hai".
+- s1 rem1.then hindi says "deewar ghadi … haath ghadi … Kis ghadi ki sui …" (drive rem1-hi).
+- s2 e3 accepts "ek quarter" (it went to the model).
