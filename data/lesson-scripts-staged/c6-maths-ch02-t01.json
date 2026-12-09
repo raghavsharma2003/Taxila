@@ -1,586 +1,2934 @@
 {
- "topicId": "c6-maths-ch02-t01",
- "classLevel": 6,
- "version": 2.3,
- "status": "draft",
- "terms": [
-  { "hi": "bindu", "en": "point" },
-  { "hi": "rekhakhand", "en": "line segment" },
-  { "hi": "rekha", "en": "line" },
-  { "hi": "kiran", "en": "ray" },
-  { "hi": "antya bindu", "en": "endpoint" },
-  { "hi": "disha", "en": "direction" },
-  { "hi": "lambai", "en": "length" },
-  { "hi": "jodi", "en": "pair" }
- ], "greetSimpler": { "hi": "Aaj hum bindu, rekha aur kiran mein farq pehchaanenge.", "en": "Today we tell points, lines and rays apart." }, "joints": {"asidePark":[{"hi":"Yeh bindu aur naam wala kaam khatam hote hi {aside} ki baat zaroor karenge.","en":"Once we finish these points and names, we will surely talk about {aside}."},{"hi":"{aside} ki baat bhi hogi, bas yeh bindu aur naam wala kaam khatam ho jaaye.","en":"We'll talk about {aside} too, right after these points and names."},{"hi":"{aside} wali baat mujhe yaad rahegi, thodi der mein wahi poochhungi.","en":"I'll remember the {aside} bit, and I'll ask about it in a little while."}],"asideReturn":[{"hi":"{aside} mein tumhe sabse achha kya lagta hai?","en":"What do you like most about {aside}?"},{"hi":"Ab {aside} ki baari, uske baare mein thoda aur batao na?","en":"Now it's {aside}'s turn: will you tell me a bit more about it?"},{"hi":"Toh {aside} ki sabse achhi baat kya hai?","en":"So what is the best thing about {aside}?"}],"hindiSwitch":[{"hi":"Theek hai, main yeh Hindi mein bolti hoon.","en":"Sure, I'll say it in Hindi."},{"hi":"Haan, Hindi mein samjhaati hoon.","en":"Yes, I'll explain it in Hindi."},{"hi":"Achha, isko Hindi mein bolti hoon.","en":"Okay, I'll say this one in Hindi."}],"askAgain":[{"hi":"Ek baar aur batao.","en":"Tell me once more."},{"hi":"Phir se batao, aaram se.","en":"Tell me again, take your time."},{"hi":"Apna jawab dobara batao.","en":"Tell me your answer again."}],"backTo":[{"hi":"Chalo, ab pichhle sawaal par wapas chalte hain.","en":"Okay, let's go back to the earlier question."},{"hi":"Achha, ab pehle wale sawaal ko phir se dekhte hain.","en":"Okay, let's look at the earlier question again."},{"hi":"Chalo, pehle wale sawaal ki taraf wapas aate hain.","en":"Let's come back to the earlier question."}]},
- "skills": [
-  {
-   "skillId": "c6-maths-ch02-t01-s1",
-   "hook": {
-    "convey": "straight things around us differ only in where they stop: the pitch between two wickets stops at both ends, light from a star starts somewhere and never stops, a track drawn with arrows never stops either way → count the endpoints",
-    "interestSlots": [
-     {
-      "interest": "cricket",
-      "use": {
-       "hi": "Cricket pitch ek wicket se shuru hoti hai aur doosre wicket par khatam hoti hai. Iske do endpoints hain, isliye iski lambai naap sakte hain, 22 gaz.",
-       "en": "A cricket pitch starts at one wicket and ends at the other wicket. It has two endpoints, so its length can be measured: 22 yards."
-      }
-     },
-     {
-      "interest": "space",
-      "use": { "hi": "Space mein ek tare se roshni ki ek kiran nikalti hai. Woh tare se shuru hoti hai aur ek disha mein bina ruke aage jaati rehti hai, uska koi aakhri siraa nahi hai.", "en": "In space a beam of light leaves a star. It starts at the star and keeps going in one direction without stopping; it has no last end." }
-     },
-     {
-      "interest": "vehicles",
-      "use": {
-       "hi": "Naqshe par train ki seedhi patri ke dono taraf arrows bane hon, toh matlab hai ki patri dono taraf bina ruke chalti rehti hai.",
-       "en": "If a map shows a straight train track with arrows at both ends, it means the track goes on both ways without stopping."
-      }
-     }
-    ]
-   },
-   "explain": [
+  "topicId": "c6-maths-ch02-t01",
+  "classLevel": 6,
+  "version": 2.3,
+  "status": "draft",
+  "terms": [
     {
-     "id": "e1",
-     "convey": "point (bindu) = an exact position, no length, no size; line segment (rekhakhand) = straight path between 2 endpoints → it stops at both → fixed length → can be measured with a ruler",
-     "mustSay": [
-      { "hi": "bindu", "en": "point" },
-      { "hi": "rekhakhand", "en": "line segment" },
-      { "hi": "2 endpoints", "en": "2 endpoints" }
-     ],
-     "board": { "template": "compare@1", "params": {"left": {"title": "bindu", "items": ["koi lambai nahi"]}, "right": {"title": "rekhakhand", "items": ["2 endpoints"]}} },
-     "point": {
-      "hi": "Bindu yaani point sirf ek jagah batata hai, jaise kaagaz par pencil ki nok ka nishaan. Uski koi lambai nahi hoti. Line segment yaani rekhakhand ke 2 endpoints hote hain, wahin woh rukta hai, isliye uski lambai naap sakte hain.",
-      "en": "A point only marks a position, like the mark of a pencil tip on paper. It has no length. A line segment has 2 endpoints where it stops, so its length can be measured."
-     },
-     "ask": {
-      "prompt": { "hi": "Kamre ka woh kona dekho jahan do deewarein aur farsh teeno milte hain. Woh milne ki jagah bindu jaisi hai ya line segment jaisi?", "en": "Look at the corner of a room where two walls and the floor all three meet. Is that meeting spot like a point or like a line segment?" },
-      "key": "bindu",
-      "why": { "hi": "teeno sirf ek jagah par milte hain, us jagah ki koi lambai nahi, isliye woh bindu jaisi hai", "en": "all three meet at just one spot, and that spot has no length, so it is like a point" },
-      "accept": ["point", "a point", "bindu jaisi"], "answerBoard": { "template": "compare@1", "params": {"left": {"title": "bindu", "items": ["koi lambai nahi"]}, "right": {"title": "rekhakhand", "items": ["2 endpoints"]}, "mark": {"side": "left"}} }
-     },
-     "simpler": { "hi": "Socho ki jahan teeno milte hain, us jagah ko ruler se naap sakte hain ya nahi. Rekhakhand 2 endpoints ke beech lamba hota hai, use naap sakte hain.", "en": "Think whether the spot where all three meet can be measured with a ruler. A line segment stretches between 2 endpoints, and it can be measured." }
+      "hi": "bindu",
+      "en": "point"
     },
     {
-     "id": "e2",
-     "convey": "line (rekha) = 0 endpoints, goes on forever in both directions; arrows at both ends show it continues; paper shows only a part of it → a line cannot be measured, and drawing it longer does not make a different line",
-     "mustSay": [
-      { "hi": "line yaani rekha", "en": "line" },
-      { "hi": "dono taraf arrows", "en": "arrows at both ends" },
-      { "hi": "naap nahi sakte", "en": "cannot be measured" }
-     ],
-     "board": { "template": "compare@1", "params": {"left": {"title": "rekhakhand", "items": ["rukta hai"]}, "right": {"title": "line", "items": ["dono taraf arrows"]}} },
-     "point": {
-      "hi": "Rekhakhand ke 2 endpoints hote hain, par line yaani rekha ke 0, koi endpoint nahi. Line dono taraf hamesha chalti rehti hai, isliye drawing mein dono taraf arrows lagate hain. Kaagaz par hum uska sirf ek hissa banate hain, isliye line ki lambai naap nahi sakte.",
-      "en": "A line segment has 2 endpoints, but a line has 0, no endpoint at all. A line goes on forever both ways, so a drawing puts arrows at both ends. On paper we draw only a part of it, so the length of a line cannot be measured."
-     },
-     "ask": {
-      "prompt": {
-       "hi": "Copy par line MN ka jo hissa banaya, woh 5 cm ka hai, aur blackboard par 50 cm ka. Kya blackboard wali line MN zyada lambi line hai, haan ya nahi?",
-       "en": "The part of line MN drawn in a notebook is 5 cm, and the part drawn on the blackboard is 50 cm. Is the blackboard's line MN a longer line, yes or no?"
-      },
-      "key": "nahi",
-      "why": { "hi": "rekhakhand rukta hai, par line ke dono taraf arrows hain; 5 cm aur 50 cm sirf uske hisse hain", "en": "a line segment stops, but a line has arrows on both sides; 5 cm and 50 cm are only parts of it" },
-      "accept": ["no", "nahin", "same line", "ek hi line"],
-      "targets": "c6-maths-ch02-t01-m-longer-line",
-      "wrongIfMis": "haan", "answerBoard": { "template": "compare@1", "params": {"left": {"title": "rekhakhand", "items": ["rukta hai"]}, "right": {"title": "line", "items": ["dono taraf arrows"]}} }
-     },
-     "simpler": { "hi": "Rekhakhand do endpoints par rukta hai. Line ke dono taraf arrows hain, woh kabhi nahi rukti, isliye uski lambai naap nahi sakte.", "en": "Every line segment stops at two endpoints. A line has arrows on both sides and never stops, so its length cannot be measured." }
+      "hi": "rekhakhand",
+      "en": "line segment"
     },
     {
-     "id": "e3",
-     "convey": "ray (kiran) = exactly one endpoint where it starts, then forever in ONE direction; drawn with a dot at the start and an arrow on the other side; a line has arrows both ways and no endpoint",
-     "mustSay": [
-      { "hi": "ray yaani kiran", "en": "ray" },
-      { "hi": "ek endpoint", "en": "one endpoint" },
-      { "hi": "ek taraf arrow", "en": "an arrow on one side" }
-     ],
-     "board": { "template": "compare@1", "params": {"left": {"title": "ray", "items": ["ek taraf arrow"]}, "right": {"title": "line", "items": ["dono taraf arrows"]}} },
-     "point": { "hi": "Ray yaani kiran ek endpoint se shuru hoti hai, wahan shuru mein dot lagate hain. Phir woh sirf ek disha mein hamesha chalti rehti hai, isliye doosri taraf ek arrow hota hai. Line ka koi endpoint nahi hota, uske dono taraf arrows hote hain.", "en": "A ray starts at one endpoint, and we put a dot there at the start. Then it goes on forever in just one direction, so the other side has an arrow. A line has no endpoint; it has arrows at both ends." },
-     "ask": {
-      "prompt": {
-       "hi": "Suraj ki roshni suraj se nikalti hai aur ek disha mein aage badhti jaati hai. Yeh line segment, line ya ray jaisi hai?",
-       "en": "Sunlight comes out of the sun and keeps going in one direction. Is it like a line segment, a line or a ray?"
-      },
-      "key": "ray",
-      "why": { "hi": "roshni suraj se shuru hokar sirf ek taraf jaati hai, jaise ray ka ek arrow, line ke dono arrows jaise nahi", "en": "the light starts at the sun and goes one way, like a ray's single arrow, not like a line's two arrows" },
-      "accept": ["kiran", "a ray"],
-      "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-      "wrongIfMis": "line segment", "answerBoard": { "template": "compare@1", "params": {"left": {"title": "ray", "items": ["ek taraf arrow"]}, "right": {"title": "line", "items": ["dono taraf arrows"]}, "mark": {"side": "left"}} }
-     },
-     "simpler": { "hi": "Kiran ek endpoint se shuru hoti hai, wahan dot lagate hain. Phir woh sirf ek disha mein chalti rehti hai, isliye doosri taraf ek arrow hota hai.", "en": "It starts at one endpoint, marked with a dot. Then it goes on in just one direction, so the other end has an arrow." }
+      "hi": "rekha",
+      "en": "line"
+    },
+    {
+      "hi": "kiran",
+      "en": "ray"
+    },
+    {
+      "hi": "endpoint",
+      "en": "endpoint"
+    },
+    {
+      "hi": "disha",
+      "en": "direction"
+    },
+    {
+      "hi": "lambai",
+      "en": "length"
+    },
+    {
+      "hi": "jodi",
+      "en": "pair"
     }
-   ],
-   "workedExample": {
-    "problem": {
-     "hi": "Batao har ek bindu hai, line segment hai, line hai ya ray: (a) naqshe par do sadakon ke milne ki exact jagah P; (b) laser pointer ki roshni, jo pointer se shuru hokar bina ruke aage jaati hai; (c) darwaze ka kinaara, upar ke kone se neeche ke kone tak; (d) naqshe par seedhi railway track jiske dono taraf arrows hain, yaani woh dono taraf bina ruke chalti hai.",
-     "en": "Say whether each is a point, a line segment, a line or a ray: (a) the exact spot P where two roads cross on a map; (b) the beam of a laser pointer, which starts at the pointer and goes on without stopping; (c) the edge of a door from its top corner to its bottom corner; (d) a straight railway track on a map with arrows at both ends, meaning it goes on both ways without stopping."
-    }, "simpler": { "hi": "Chaar cheezein hain: do sadakon ke milne ki jagah P, laser ki roshni jo aage bina ruke jaati hai, darwaze ka kinaara upar se neeche tak, aur dono taraf bina ruke jaati railway track. Har ek ko point, line segment, line ya ray mein se naam dena hai.", "en": "There are four things: the spot P where two roads cross, a laser beam that goes on without stopping, a door edge from top to bottom, and a railway track that goes on both ways without stopping. Name each one as a point, line segment, line or ray." },
-    "givens": [{"hi": "P ek exact jagah hai, laser pointer se shuru hokar rukta nahi, darwaze ka kinaara upar ke kone se neeche ke kone tak hai, aur track ke dono taraf arrows hain", "en": "P is an exact spot, the laser starts at the pointer and never stops, the door edge runs from the top corner to the bottom corner, and the track has arrows at both ends"}],
-    "find": { "hi": "har ek ka naam: bindu, line segment, line ya ray", "en": "the name of each: point, line segment, line or ray" },
-    "steps": [
-     {
-      "do": { "hi": "(a) Jagah P ko dekho", "en": "(a) Look at the spot P" },
-      "result": "P ek bindu hai",
-      "why": { "hi": "usmein sirf ek jagah hai, koi lambai nahi", "en": "it is only a position, with no length" },
-      "simpler": { "hi": "P sirf ek jagah batata hai. Uski koi lambai nahi, isliye woh bindu hai.", "en": "P only marks a spot. It has no length, so it is a point." }
-     },
-     {
-      "do": { "hi": "(b) Laser ki roshni ke endpoints gino", "en": "(b) Count the endpoints of the laser beam" },
-      "result": "ek endpoint, toh yeh ray hai",
-      "why": { "hi": "roshni pointer se shuru hoti hai aur ek hi disha mein chalti rehti hai", "en": "the light starts at the pointer and keeps going in one direction" },
-      "simpler": { "hi": "Laser ki roshni pointer se shuru hoti hai, yeh ek endpoint hai. Phir woh ek disha mein chalti rehti hai, isliye yeh ray hai.", "en": "The laser light starts at the pointer; that is one endpoint. Then it keeps going one way, so it is a ray." }
-     },
-     {
-      "do": { "hi": "(c) Darwaze ke kinaare ke endpoints gino", "en": "(c) Count the endpoints of the door edge" },
-      "result": "do endpoints, toh yeh line segment yaani rekhakhand hai",
-      "why": { "hi": "kinaara upar ke kone se shuru hokar neeche ke kone par rukta hai, isliye uski lambai naap sakte hain", "en": "the edge starts at the top corner and stops at the bottom corner, so its length can be measured" },
-      "simpler": { "hi": "Darwaze ka kinaara upar ke kone se shuru hokar neeche ke kone par rukta hai. Do endpoints hain, isliye yeh rekhakhand hai.", "en": "The door edge starts at the top corner and stops at the bottom corner. It has two endpoints, so it is a line segment." }
-     }
-    ],
-    "yourStep": {
-     "prompt": { "hi": "(d) Railway track ke dono taraf arrows hain. Yeh line segment, line ya ray hai?", "en": "(d) The railway track has arrows at both ends. Is it a line segment, a line or a ray?" },
-     "key": "line",
-     "accept": ["rekha", "a line"],
-     "targets": "c6-maths-ch02-t01-m-longer-line",
-     "wrongIfMis": "line segment",
-     "simpler": { "hi": "Arrow ka matlab hai ki us taraf woh rukti nahi. Dono taraf arrows hain, toh socho kaunsi cheez dono taraf chalti rehti hai.", "en": "An arrow means it does not stop on that side. With arrows at both ends, think which one goes on both ways." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "ray", "items": ["ek endpoint"]}, "right": {"title": "rekhakhand", "items": ["do endpoints"]}} }, "why": { "hi": "track ke dono taraf arrows hain: ray jaisa ek endpoint nahi, rekhakhand jaise do endpoints bhi nahi", "en": "arrows at both ends: not one endpoint like a ray, nor two like a line segment, so no endpoint at all" }
-    },
-    "answer": { "hi": "(a) bindu, (b) ray, (c) line segment aur (d) line", "en": "(a) point, (b) ray, (c) line segment and (d) line" },
-    "why": {
-     "hi": "har ek ke endpoints alag hain: bindu ek jagah hai, ray ka ek endpoint, line segment ke do, line ka koi nahi",
-     "en": "each differs in endpoints: a point is just a position, a ray has one, a line segment two, a line none"
-    },
-    "board": { "template": "compare@1", "params": {"left": {"title": "ray", "items": ["ek endpoint"]}, "right": {"title": "rekhakhand", "items": ["do endpoints"]}} }
-   },
-   "checks": [
-    {
-     "id": "c1",
-     "prompt": { "hi": "Do drawings hain, dono 7 cm ki. Ek ke dono sire par dots hain, doosri ke dono taraf arrows. Kiski lambai sach mein 7 cm hai?", "en": "There are two drawings, both 7 cm. One has dots at both ends, the other has arrows at both ends. Which one's length is truly 7 cm?" },
-     "key": "line segment",
-     "why": { "hi": "dots wali rekhakhand hai aur rukti hai, toh 7 cm uski lambai hai; arrows wali line kabhi nahi rukti", "en": "the one with dots is a line segment that stops, so 7 cm is its length; the line with arrows never stops" },
-     "accept": ["rekhakhand", "segment", "dots wali", "dots wali drawing", "the one with dots", "pehli", "dots wali pehli"],
-     "targets": "c6-maths-ch02-t01-m-longer-line",
-     "wrongIfMis": "dono",
-     "board": { "template": "compare@1", "params": {"left": {"title": "dots", "items": ["7 cm"]}, "right": {"title": "arrows", "items": ["7 cm"]}} },
-     "simpler": { "hi": "Dono taraf arrows wali drawing kahin nahi rukti. Ab dots wali drawing ke sire dekho, wahan woh rukti hai.", "en": "The drawing with arrows at both ends never stops. Now look at the ends of the drawing with dots: it stops there." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "dots", "items": ["7 cm"]}, "right": {"title": "arrows", "items": ["7 cm"]}} }
-    },
-    {
-     "id": "c2",
-     "prompt": { "hi": "Ek drawing mein ek seedhi lakeer ke ek sire par dot hai aur doosre sire par arrow. Iska naam kya hai: line segment, line ya ray?", "en": "A drawing shows a straight mark with a dot at one end and an arrow at the other. What is it called: a line segment, a line or a ray?" },
-     "key": "ray",
-     "why": { "hi": "ek sire par dot uska endpoint hai; doosre sire par arrow, wahan woh rukti nahi, toh yeh ray hai", "en": "the dot on one end is its endpoint; the arrow end does not stop, so it is a ray" },
-     "accept": ["kiran", "a ray"],
-     "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-     "wrongIfMis": "line segment",
-     "board": { "template": "compare@1", "params": {"left": {"title": "ek sire par", "items": ["dot"]}, "right": {"title": "doosre sire par", "items": ["arrow"]}} },
-     "simpler": { "hi": "Dot wala sira endpoint hai. Arrow wali taraf woh rukti nahi, aage chalti rehti hai.", "en": "The end with the dot is an endpoint. On the arrow side it does not stop; it keeps going." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "ek sire par", "items": ["dot"]}, "right": {"title": "doosre sire par", "items": ["arrow"]}} }
-    }
-   ],
-   "ladder": [{"itemId": "c6-maths-ch02-t01-rl-o1", "why": "first straight use: a marking with a dot at each end and no arrows → two endpoints → segment"}, {"itemId": "c6-maths-ch02-t01-i02", "why": "a real edge (ruler) that stops at both ends → segment"}, {"itemId": "c6-maths-ch02-t01-i13", "why": "error spot: a ray drawn with dots at both ends → only one endpoint, an arrow on the other side"}, {"itemId": "c6-maths-ch02-t01-rl-h1", "why": "explain why a route with arrows at both ends has no fixed length though its drawing is 8 cm"}],
-   "remediation": [
-    {
-     "targets": "c6-maths-ch02-t01-m-longer-line",
-     "move": "zoom-out: the drawn part of a line is a window onto something that keeps going past the paper's edge; a segment stops at its two endpoints, so only the segment has a length",
-     "say": { "hi": "Line ke dono taraf ke arrows batate hain ki line kaagaz ke bahar bhi chalti rehti hai. Kaagaz par jo dikhta hai, woh line ka sirf ek hissa hai. Rekhakhand do endpoints par rukta hai, isliye sirf usi ko naap sakte hain.", "en": "The arrows at both ends of a line say it goes on beyond the paper. What we see on paper is only a part of the line. A line segment stops at two endpoints, so only it can be measured." },
-     "simpler": { "hi": "Line ke arrows batate hain ki woh aage chalti rehti hai. Jo rukta hai wahi naapa ja sakta hai, yaani rekhakhand.", "en": "A line's arrows say it goes on and on. Only what stops can be measured, and that is the segment." },
-     
-     "then": {
-      "prompt": { "hi": "Rekhakhand AB 6 cm ka hai. A aur B ke aage dono taraf arrows laga diye. Kya ab bhi uski lambai 6 cm hai, haan ya nahi?", "en": "Segment AB is 6 cm long. Arrows are now added beyond A and B on both sides. Is its length still 6 cm, yes or no?" },
-      "key": "nahi",
-      "why": { "hi": "pehle AB do dots par rukta tha; ab dono taraf arrows se woh line ban gayi, jo kahin nahi rukti", "en": "before, AB stopped at two dots; with arrows on both sides it is now a line, which never stops" },
-      "accept": ["no", "nahin", "ab woh line hai", "now it is a line"],
-      "targets": "c6-maths-ch02-t01-m-longer-line",
-      "wrongIfMis": "haan",
-      "board": { "template": "compare@1", "params": {"left": {"title": "pehle", "items": ["dots: A, B", "6 cm"]}, "right": {"title": "ab", "items": ["dono taraf arrows"]}} },
-      "simpler": { "hi": "Arrows lagne se pehle AB do dots par rukta tha. Ab dono taraf arrows hain, toh socho woh kahin rukta hai ya nahi.", "en": "Before the arrows, AB stopped at two dots. Now there are arrows on both sides, so think whether it stops anywhere." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehle", "items": ["dots: A, B", "6 cm"]}, "right": {"title": "ab", "items": ["dono taraf arrows"]}} }
-     }
-    },
-    {
-     "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-     "move": "torch beam: the torch is where the light starts (the one endpoint); ask where the light ends → no place can be named → so one dot, one arrow",
-     "say": { "hi": "Torch ki roshni torch se shuru hoti hai, wahi ray ka endpoint hai. Aage roshni kahin nahi rukti, isliye us taraf koi endpoint nahi banta.", "en": "A torch's light begins at the torch; that is the ray's endpoint. Further on, the light never stops, so there is no endpoint on that side." },
-     "simpler": { "hi": "Shuru wali jagah par endpoint hai. Jis taraf roshni chalti rehti hai, us taraf koi endpoint nahi.", "en": "At the starting place there is an endpoint. On the side where the light keeps going, there is none." },
-     
-     "then": {
-      "prompt": {
-       "hi": "Lighthouse ki roshni lighthouse se shuru hokar samundar ki taraf chalti rehti hai. Iske kitne endpoints hain?",
-       "en": "A lighthouse's light starts at the lighthouse and keeps going out over the sea. How many endpoints does it have?"
-      },
-      "key": "1",
-      "why": { "hi": "roshni sirf lighthouse par shuru hoti hai aur samundar ki taraf chalti rehti hai, kahin rukti nahi, toh 1 endpoint", "en": "the light starts only at the lighthouse and keeps going over the sea without stopping, so it has 1 endpoint" },
-      "accept": ["ek", "one", "1 endpoint", "ek endpoint"],
-      "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-      "wrongIfMis": "2",
-      "board": { "template": "compare@1", "params": { "left": { "title": "lighthouse", "items": ["roshni shuru"] }, "right": { "title": "samundar", "items": ["chalti rehti"] } } },
-      "simpler": { "hi": "Roshni jahan se shuru hoti hai, wahan endpoint hota hai. Jis taraf woh rukti nahi, us taraf koi endpoint nahi hota.", "en": "Where the light starts, there is an endpoint. On the side where it never stops, there is no endpoint." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "lighthouse", "items": ["roshni shuru"]}, "right": {"title": "samundar", "items": ["chalti rehti"]}} }
-     }
-    }
-   ],
-   "bridgeToNext": { "hi": "Ab in sabke naam letters se likhna seekhenge, jaise line segment AB aur ray AB, aur dekhenge ki ray ke naam mein pehla letter kyun itna zaroori hai.", "en": "Next we learn to name all of these with letters, like line segment AB and ray AB, and see why the first letter in a ray's name matters so much.", "simpler": {"hi": "Ab in sabke naam letters se likhna seekhenge, jaise line segment AB. Board par line segment aur line ke naam saath-saath dikhte hain.", "en": "Now we learn to write the names of all these with letters, like line segment AB. On the board the names of a line segment and a line sit side by side."} }
+  ],
+  "greetSimpler": {
+    "hi": "Aaj hum bindu, rekha aur kiran mein farq pehchaanenge.",
+    "en": "Today we tell points, lines and rays apart."
   },
-  {
-   "skillId": "c6-maths-ch02-t01-s2",
-   "hook": {
-    "convey": "a path that starts somewhere, passes a point and goes on → its name must say where it starts: the start letter comes first",
-    "interestSlots": [
-     {
-      "interest": "games",
-      "use": {
-       "hi": "Video game mein tumhara player point A se nikalta hai, B se guzarta hai aur seedha aage daudta rehta hai. Is raaste ke naam mein A pehle aayega, kyunki shuru wahin se hua.",
-       "en": "In a video game your player leaves point A, passes B and keeps running straight on. A comes first in this path's name, because that is where it started."
-      }
-     },
-     {
-      "interest": "space",
-      "use": { "hi": "Ek rocket launch pad L se uthta hai, baadal C ke beech se guzarta hai aur upar space mein chalta jaata hai. Is raaste ka naam ray LC hai, L pehle, kyunki rocket wahin se chala.", "en": "A rocket lifts off from launch pad L, passes through cloud C and keeps going up into space. This path is named ray LC, L first, because the rocket started there." }
-     }
-    ]
-   },
-   "explain": [
-    {
-     "id": "e1",
-     "convey": "a line segment is named by its two endpoints in either order: segment AB = segment BA; a line by any two points on it: line AB = line BA; for these two the order does not matter",
-     "mustSay": [
-      { "hi": "AB ya BA", "en": "AB or BA" },
-      { "hi": "do endpoints", "en": "two endpoints" }
-     ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "rekhakhand", "items": ["AB ya BA"] }, "right": { "title": "line", "items": ["AB ya BA"] } } },
-     "point": {
-      "hi": "Ek line segment ke do endpoints A aur B hain, toh uska naam line segment AB ya BA likhte hain, dono sahi hain. Line ke liye uske upar ke koi do points lete hain, toh line AB aur line BA bhi ek hi line hai. Rekhakhand aur line mein kya pehle likho, isse farak nahi padta.",
-      "en": "A line segment has two endpoints A and B, so we name it line segment AB or BA; both are right. For a line we take any two points on it, so line AB and line BA are also the same line. For a segment and a line, which letter comes first makes no difference."
-     },
-     "ask": {
-      "prompt": {
-       "hi": "Ek line segment ke endpoints M aur N hain. Uska ek naam MN hai. Uska doosra naam kya hai?",
-       "en": "A line segment has endpoints M and N. One name for it is MN. What is its other name?"
+  "joints": {
+    "asidePark": [
+      {
+        "hi": "Yeh bindu aur naam wala kaam khatam hote hi {aside} ki baat karenge.",
+        "en": "Once we finish these points and names, we will talk about {aside}."
       },
-      "key": "NM",
-      "why": { "hi": "segment ke dono endpoints M aur N hain, toh ulta likha NM bhi wahi segment hai", "en": "the segment's two endpoints are M and N, so written the other way round, NM names the same segment" },
-      "accept": ["segment NM", "line segment NM", "N M"], "answerBoard": { "template": "compare@1", "params": {"left": {"title": "rekhakhand", "items": ["AB ya BA"]}, "right": {"title": "line", "items": ["AB ya BA"]}} }
-     },
-     "simpler": { "hi": "Line segment AB ko ulta padhkar BA bhi likh sakte hain, dono sahi hain. Segment aur line mein letters ka kram badalne se kuch nahi badalta.", "en": "Line segment AB can also be written BA, read the other way; both are right. For a segment or a line, swapping the letters changes nothing." }
-    },
-    {
-     "id": "e2",
-     "convey": "a ray is named starting with its endpoint: ray AB starts at A and passes through B; ray BA starts at B and goes the other way → two different rays",
-     "mustSay": [
-      { "hi": "ray AB", "en": "ray AB" },
-      { "hi": "pehla letter endpoint", "en": "the first letter is the endpoint" }
-     ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "ray AB", "items": ["A se shuru"] }, "right": { "title": "ray BA", "items": ["B se shuru"] } } },
-     "point": {
-      "hi": "Ray ke naam mein pehla letter hamesha uska endpoint hota hai, wahin se ray shuru hoti hai. Ray AB, A se shuru hoti hai aur B se guzarkar aage jaati hai. Ray BA, B se shuru hoti hai aur ulti disha mein A ki taraf jaati hai. Isliye ray AB aur ray BA do alag rays hain.",
-      "en": "In a ray's name the first letter is always its endpoint; the ray starts there. Ray AB starts at A and goes on through B. Ray BA starts at B and goes the opposite way, towards A. So ray AB and ray BA are two different rays."
-     },
-     "ask": {
-      "prompt": { "hi": "Ray QP kis point se shuru hoti hai, P ya Q?", "en": "Which point does ray QP start from, P or Q?" },
-      "key": "Q",
-      "why": { "hi": "ray QP ke naam ka pehla letter Q hai, aur ray wahin se shuru hoti hai", "en": "the first letter of ray QP is Q, and that is where the ray starts" },
-      "accept": ["point Q", "Q se"],
-      "targets": "c6-maths-ch02-t01-m-ray-order",
-      "wrongIfMis": "P", "answerBoard": { "template": "compare@1", "params": {"left": {"title": "ray AB", "items": ["A se shuru"]}, "right": {"title": "ray BA", "items": ["B se shuru"]}} }
-     },
-     "simpler": { "hi": "Ray ke naam ka pehla letter uska endpoint hai, wahin se ray shuru hoti hai. Ray AB, A se shuru hoti hai, aur ray BA, B se.", "en": "The first letter of a ray's name is its endpoint, where the ray starts. Ray AB starts at A, and ray BA starts at B." }
-    },
-    {
-     "id": "e3",
-     "convey": "a ray's name has two letters but the ray has only ONE endpoint: the second letter is a point it passes through, not an end",
-     "mustSay": [
-      { "hi": "sirf ek endpoint", "en": "only one endpoint" },
-      { "hi": "guzarti hai", "en": "passes through" }
-     ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "A", "items": ["endpoint"] }, "right": { "title": "B", "items": ["raaste par"] } } },
-     "point": {
-      "hi": "Ray AB ke naam mein do letters hain, par uska sirf ek endpoint hai, A. Ray B se guzarti hai aur aage chalti rehti hai, B par rukti nahi. Matlab A endpoint hai aur B sirf raaste par ek point.",
-      "en": "Ray AB's name has two letters, but it has only one endpoint, A. The ray passes through B and keeps going; it does not stop at B. So A is the endpoint and B is just a point on the way."
-     },
-     "ask": {
-      "prompt": { "hi": "Ray KL ko L par rok do, aage na jaane do. Ab woh kya ban jaayegi: ray ya line segment?", "en": "Stop ray KL at L, so it goes no further. What does it become now: a ray or a line segment?" },
-      "key": "line segment",
-      "why": { "hi": "ab woh K aur L dono par rukti hai; L ab raaste ka point nahi, endpoint hai, toh yeh line segment hai", "en": "it stops at K and L now; L is an endpoint, no longer a point on the way: a line segment" },
-      "accept": ["rekhakhand", "segment", "line segment KL", "rekhakhand KL"],
-      "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-      "wrongIfMis": "ray", "answerBoard": { "template": "compare@1", "params": {"left": {"title": "A", "items": ["endpoint"]}, "right": {"title": "B", "items": ["raaste par"]}} }
-     },
-     "simpler": { "hi": "Ray AB, A se shuru hoti hai aur B se guzarkar aage chalti rehti hai. B par woh rukti nahi, isliye B endpoint nahi hai.", "en": "Ray AB starts at A, passes through B and keeps going. It does not stop at B, so B is not an endpoint." }
-    }
-   ],
-   "workedExample": {
-    "problem": {
-     "hi": "A, O aur B ek seedhi line par hain aur O beech mein hai. Un sab rays ke naam batao jo O se shuru hoti hain aur A ya B se guzarti hain.",
-     "en": "A, O and B lie on a straight line with O in the middle. Name all the rays that start at O and pass through A or B."
-    }, "simpler": { "hi": "Har ray O se shuru hogi. Socho, O se seedhe kis-kis point ki taraf ja sakte hain.", "en": "Every ray starts at O. Think which points you can go towards in a straight line from O." },
-    "givens": [{"hi": "A, O aur B ek seedhi line par hain, O beech mein hai, aur har ray O se shuru hoti hai", "en": "A, O and B are on one straight line, O is in the middle, and every ray starts at O"}],
-    "find": { "hi": "O se shuru hone wali sab rays ke naam", "en": "the names of all the rays starting at O" },
-    "steps": [
-     {
-      "do": { "hi": "Ray ka naam uske endpoint se shuru karo", "en": "Begin a ray's name with its endpoint" },
-      "result": "har naam O se shuru hoga",
-      "why": { "hi": "dono rays O se nikalti hain, isliye O hi endpoint hai", "en": "both rays come out of O, so O is the endpoint" },
-      "simpler": { "hi": "Ray ka naam hamesha uske endpoint se shuru hota hai. Dono rays O se nikalti hain, toh har naam O se shuru hoga.", "en": "A ray's name always begins with its endpoint. Both rays come out of O, so every name begins with O." }
-     },
-     {
-      "do": { "hi": "O se shuru karke A ki taraf jao", "en": "Start at O and go towards A" },
-      "result": "ray OA",
-      "why": { "hi": "yeh ray O se nikalti hai aur A se guzarti hai", "en": "this ray comes out of O and passes through A" },
-      "simpler": { "hi": "Yeh ray O se nikalti hai aur A se guzarti hai. Pehle O likho, phir A, toh ray OA bana.", "en": "This ray comes out of O and passes through A. Write O first, then A, giving ray OA." }
-     }
+      {
+        "hi": "{aside} ki baat bhi hogi, bas yeh bindu aur naam wala kaam khatam ho jaaye.",
+        "en": "We'll talk about {aside} too, right after these points and names."
+      },
+      {
+        "hi": "{aside} wali baat maine sambhaal ke rakhi hai, thodi der mein wahi poochhungi.",
+        "en": "I've kept the {aside} bit safe, and I'll ask about it in a little while."
+      }
     ],
-    "yourStep": {
-     "prompt": { "hi": "Ab O se shuru karke B ki taraf jao. Is ray ka naam kya hai?", "en": "Now start at O and go towards B. What is this ray's name?" },
-     "key": "ray OB",
-     "accept": ["OB", "O B", "kiran OB"],
-     "targets": "c6-maths-ch02-t01-m-ray-order",
-     "wrongIfMis": "ray BO",
-     "simpler": { "hi": "Naam endpoint O se shuru karo. Phir us point ka letter likho jisse ray guzarti hai.", "en": "Begin the name with the endpoint O. Then write the letter of the point the ray passes through." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "ray OA", "items": ["A ki taraf"]}, "right": {"title": "?", "items": ["B ki taraf"]}} }, "why": { "hi": "ray OA ki tarah yeh bhi O se shuru hoti hai, par B ki taraf jaati hai, isliye naam ray OB", "en": "like ray OA it starts at O, but it goes towards B, so its name is ray OB" }
-    },
-    "answer": { "hi": "O se shuru hokar A ya B se guzarne wali do alag rays hain: ray OA aur ray OB", "en": "two different rays start at O and pass through A or B: ray OA and ray OB" },
-    "why": {
-     "hi": "dono O se shuru hoti hain par ulti dishaon mein jaati hain, isliye yeh ek ray nahi, do rays hain",
-     "en": "both start at O but go in opposite directions, so they are not one ray but two"
-    },
-    "board": { "template": "compare@1", "params": {"left": {"title": "ray OA", "items": ["A ki taraf"]}, "right": {"title": "?", "items": ["B ki taraf"]}} }
-   },
-   "checks": [
-    {
-     "id": "c1",
-     "prompt": { "hi": "T, S aur R ek seedhi line par isi kram mein hain. Ek ray T se shuru hokar S aur R dono se guzarti hai. Kya ray TS aur ray TR ek hi ray hai, haan ya nahi?", "en": "T, S and R lie on a straight line in that order. A ray starts at T and passes through both S and R. Are ray TS and ray TR the same ray, yes or no?" },
-     "key": "haan",
-     "why": { "hi": "dono ray T se shuru hoti hain aur ek hi disha mein jaati hain; S aur R sirf raaste ke points hain", "en": "both rays start at T and go the same way; S and R are only points on the way" },
-     "accept": ["yes", "han", "haan, ek hi ray hai", "yes, the same ray"],
-     "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-     "wrongIfMis": "nahi",
-     "board": { "template": "compare@1", "params": {"left": {"title": "line par", "items": ["T, S, R"]}, "right": {"title": "ray", "items": ["T se shuru"]}} },
-     "simpler": { "hi": "Ray ko uska endpoint aur uski disha pehchaanti hai. Dono naamon mein shuruaat aur disha milakar dekho.", "en": "A ray is known by its endpoint and its direction. Compare the start and the direction in both names." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "line par", "items": ["T, S, R"]}, "right": {"title": "ray", "items": ["T se shuru"]}} }
-    },
-    {
-     "id": "c2",
-     "prompt": { "hi": "Neha ne ray GH banayi aur G aur H dono par dot lagaye. In mein se kaunsa point ray ka endpoint nahi hai, G ya H?", "en": "Neha drew ray GH and put dots at both G and H. Which of these points is not an endpoint of the ray, G or H?" },
-     "key": "H",
-     "why": { "hi": "ray GH, G se shuru hoti hai, toh G endpoint hai; H se woh guzarti hai, wahan rukti nahi", "en": "ray GH starts at G, so G is its endpoint; it passes through H without stopping" },
-     "accept": ["point H", "H par", "H wala"],
-     "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-     "wrongIfMis": "G",
-     "board": { "template": "compare@1", "params": {"left": {"title": "G", "items": ["dot"]}, "right": {"title": "H", "items": ["dot"]}} },
-     "simpler": { "hi": "Ray jahan se shuru hoti hai, wahi uska akela endpoint hai. Naam ka pehla letter wahi point hai.", "en": "Where the ray starts is its only endpoint. The first letter of the name is that point." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "G", "items": ["dot"]}, "right": {"title": "H", "items": ["dot"]}} }
-    },
-    {
-     "id": "c3",
-     "prompt": { "hi": "Ray MN aur ray NM, dono line MN par hain. Dono rays mein jo hissa common hai, woh kya hai?", "en": "Ray MN and ray NM both lie on line MN. What is the part the two rays share?" },
-     "key": "line segment MN",
-     "why": { "hi": "ray MN, M se shuru hoti hai aur ray NM, N se; dono sirf M aur N ke beech saath hain", "en": "ray MN starts at M and ray NM starts at N; both cover only the part between M and N" },
-     "accept": ["MN", "rekhakhand MN", "segment MN", "line segment NM", "NM", "rekhakhand"],
-     "targets": "c6-maths-ch02-t01-m-ray-order",
-     "wrongIfMis": "poori line",
-     "board": { "template": "compare@1", "params": {"left": {"title": "ray MN", "items": ["line MN par"]}, "right": {"title": "ray NM", "items": ["line MN par"]}} },
-     "simpler": { "hi": "Ray MN, M se N ki taraf jaati hai, aur ray NM, N se M ki taraf. Dono jahan saath hain, woh hissa dekho.", "en": "Ray MN goes from M towards N, and ray NM from N towards M. Look at the part where both are." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "ray MN", "items": ["line MN par"]}, "right": {"title": "ray NM", "items": ["line MN par"]}} }
-    }
-   ],
-   "ladder": [
-    { "itemId": "c6-maths-ch02-t01-rl-o2", "why": "first straight use: a ray from P through Q → name it with the start first" },
-    { "itemId": "c6-maths-ch02-t01-i04", "why": "read a name back: ray PQ starts at P" },
-    { "itemId": "c6-maths-ch02-t01-i10", "why": "name → drawing: dot at M, arrow past N" },
-    { "itemId": "c6-maths-ch02-t01-i05", "why": "error-spot: ray AB and ray BA called the same ray" },
-    { "itemId": "c6-maths-ch02-t01-rl-h2", "why": "ray BA on a number line: from 5 through 2 → towards smaller numbers" }
-   ],
-   "remediation": [
-    {
-     "targets": "c6-maths-ch02-t01-m-ray-order",
-     "move": "two torches on one line: torch at A shining through B = ray AB, torch at B shining through A = ray BA; the light covers different parts; a ray is named by where its torch stands",
-     "say": { "hi": "Socho ek line par do torch hain, A par aur B par, jo ek doosre ki taraf chamakti hain. Dono roshni alag disha mein jaati hain, toh yeh do alag rays hain. Ray ka naam wahin se shuru hota hai jahan roshni shuru hoti hai.", "en": "Picture two torches on a line, at A and at B, shining towards each other. The two lights go different ways, so these are two different rays. A ray's name begins where its light begins." },
-     "simpler": { "hi": "Do torch, do alag roshni, do alag rays. Naam us point se shuru karo jahan torch rakhi hai.", "en": "Two torches, two lights, two different rays. Begin the name with the point where the torch stands." },
-     
-     "then": {
-      "prompt": { "hi": "E aur D par do torch hain: ek E se D ki taraf chamakti hai, doosri D se E ki taraf. Ray ED kis torch ki roshni hai?", "en": "Torches stand at E and D: one shines from E towards D, the other from D towards E. Ray ED is which torch's light?" },
-      "key": "E wali",
-      "why": { "hi": "ray ED E se shuru hokar D ki taraf jaati hai, aur E wali torch ki roshni yahi karti hai", "en": "ray ED starts at E and goes towards D, and that is what the light from E does" },
-      "accept": ["E wali torch", "E par wali", "E par wali torch", "the one at E"],
-      "targets": "c6-maths-ch02-t01-m-ray-order",
-      "wrongIfMis": "dono",
-      "board": { "template": "compare@1", "params": {"left": {"title": "E par torch", "items": ["D ki taraf"]}, "right": {"title": "D par torch", "items": ["E ki taraf"]}} },
-      "simpler": { "hi": "Ray ka pehla letter batata hai ki roshni kis jagah se nikalti hai.", "en": "The first letter of a ray tells where its light comes from." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "E par torch", "items": ["D ki taraf"]}, "right": {"title": "D par torch", "items": ["E ki taraf"]}} }
-     }
-    },
-    {
-     "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-     "move": "the second letter is a point on the way, not an end: the light passes B and keeps going, so A is its only endpoint",
-     "say": {
-      "hi": "Ray AB mein A endpoint hai, matlab roshni wahin se shuru hoti hai. B sirf raaste par ek point hai: roshni B se guzarti hai, wahan rukti nahi, aage chalti rehti hai.",
-      "en": "In ray AB, A is the endpoint, meaning the light starts there. B is just a point on the way: the light passes through B, does not stop there, and keeps going."
-     },
-     "simpler": {
-      "hi": "Ray AB mein roshni A se shuru hoti hai. B raaste ka ek point hai, roshni wahan rukti nahi.",
-      "en": "In ray AB the light starts at A. B is just a point on the way; the light does not stop there."
-     },
-     
-     "then": {
-      "prompt": { "hi": "U se V ki taraf seedha chalo aur V se 2 cm aage ek point W lagao. Kya W ray UV par hai, haan ya nahi?", "en": "Go straight from U towards V and mark a point W 2 cm past V. Is W on ray UV, yes or no?" },
-      "key": "haan",
-      "why": { "hi": "ray UV, U se shuru hokar V se aage chalti rehti hai, toh V ke aage wala W bhi us par hai", "en": "ray UV starts at U and keeps going past V, so W beyond V is on it too" },
-      "accept": ["yes", "han", "haan, W ray par hai"],
-      "targets": "c6-maths-ch02-t01-m-ray-two-ends",
-      "wrongIfMis": "nahi",
-      "board": { "template": "compare@1", "params": {"left": {"title": "U", "items": ["shuru"]}, "right": {"title": "W", "items": ["V ke aage"]}} },
-      "simpler": { "hi": "Ray ka sirf ek endpoint hota hai, naam ka pehla letter. Naam ka doosra letter sirf raaste ka ek point hai.", "en": "A ray has only one endpoint, the first letter of its name. The second letter is just a point on the way." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "U", "items": ["shuru"]}, "right": {"title": "W", "items": ["V ke aage"]}} }
-     }
-    }
-   ],
-   "bridgeToNext": { "hi": "Ab tak humne do points ko jodkar ek line segment banaya. Agle hisse mein dekhenge ki bahut saare points hon, jaise 4 points, toh unhe jodne se kitne line segments bante hain.", "en": "So far we joined two points to make one line segment. In the next part we will see how many line segments we get by joining many points, like 4 points.", "simpler": {"hi": "Ab bahut saare points ko jodna dekhenge. Board par 4 points hain, aur unhe jodkar line segments banenge.", "en": "Now we look at joining many points. On the board there are 4 points, and joining them makes line segments."} }
-  },
-  {
-   "skillId": "c6-maths-ch02-t01-s3",
-   "hook": {
-    "convey": "places joined in pairs by straight paths (bus stops by roads, players by passes) → every pair gets one segment, not only the ones round the outside",
-    "interestSlots": [
-     {
-      "interest": "vehicles",
-      "use": {
-       "hi": "Ek shehar mein kuch bus stop hain, aur har do bus stop ke beech ek seedhi sadak banani hai. Har sadak ek line segment hai, aur uske do endpoints do bus stop hain.",
-       "en": "A town has some bus stops, and a straight road is to be built between every two bus stops. Each road is a line segment, and its two endpoints are two bus stops."
+    "asideReturn": [
+      {
+        "hi": "{aside} mein tumhe sabse achha kya lagta hai?",
+        "en": "What do you like most about {aside}?"
+      },
+      {
+        "hi": "Ab {aside} ki baari, uske baare mein thoda aur batao na?",
+        "en": "Now it's {aside}'s turn: will you tell me a bit more about it?"
+      },
+      {
+        "hi": "Toh {aside} ki sabse achhi baat kya hai?",
+        "en": "So what is the best thing about {aside}?"
       }
-     },
-     {
-      "interest": "football",
-      "use": {
-       "hi": "Football practice mein do players ke beech ka seedha pass ek line segment jaisa hai. Har jodi ke beech ek pass ka raasta hota hai, chahe woh players kinaare par hon ya aamne-saamne.",
-       "en": "In football practice a straight pass between two players is like a line segment. Every pair of players has one passing path, whether they stand along the edge or opposite each other."
+    ],
+    "hindiSwitch": [
+      {
+        "hi": "Theek hai, main yeh Hindi mein bolti hoon.",
+        "en": "Sure, I'll say it in Hindi."
+      },
+      {
+        "hi": "Haan, Hindi mein samjhaati hoon.",
+        "en": "Yes, I'll explain it in Hindi."
+      },
+      {
+        "hi": "Achha, isko Hindi mein bolti hoon.",
+        "en": "Okay, I'll say this one in Hindi."
       }
-     }
+    ],
+    "askAgain": [
+      {
+        "hi": "Ek baar aur batao.",
+        "en": "Tell me once more."
+      },
+      {
+        "hi": "Phir se batao, aaram se.",
+        "en": "Tell me again, take your time."
+      },
+      {
+        "hi": "Apna jawab dobara batao.",
+        "en": "Tell me your answer again."
+      }
+    ],
+    "backTo": [
+      {
+        "hi": "Chalo, ab pichhle sawaal par wapas chalte hain.",
+        "en": "Okay, let's go back to the earlier question."
+      },
+      {
+        "hi": "Achha, ab pehle wale sawaal ko phir se dekhte hain.",
+        "en": "Okay, let's look at the earlier question again."
+      },
+      {
+        "hi": "Chalo, pehle wale sawaal ki taraf wapas aate hain.",
+        "en": "Let's come back to the earlier question."
+      }
+    ],
+    "afterAiLine": [
+      {
+        "hi": "Ab apni padhai par lautte hain.",
+        "en": "Now let's return to our lesson."
+      },
+      {
+        "hi": "Achha, ab wapas apne kaam par.",
+        "en": "Okay, back to our work now."
+      },
+      {
+        "hi": "Toh ab hum wahin se aage badhte hain.",
+        "en": "So now we carry on from there."
+      }
+    ],
+    "afterKeyGoOn": [
+      {
+        "hi": "Chalo, abhi aage badhte hain.",
+        "en": "Come, let's go on for now."
+      },
+      {
+        "hi": "Theek hai, ab agli baat dekhte hain.",
+        "en": "Alright, now let's look at the next thing."
+      },
+      {
+        "hi": "Achha, ab aage chalte hain.",
+        "en": "Okay, let's go on now."
+      }
+    ],
+    "afterKeyReturn": [
+      {
+        "hi": "Aisa sawaal phir aayega; chalo, ab pichhle sawaal ko dekhte hain.",
+        "en": "A question like this will come again; come, let's look at the earlier question now."
+      },
+      {
+        "hi": "Is tarah ka hisaab phir aayega; tab tak pehle wala sawaal saath mein dekhte hain.",
+        "en": "We'll meet a sum like this again; till then, let's look at the earlier question together."
+      },
+      {
+        "hi": "Yeh baat phir aayegi; tab tak pichhla sawaal ek baar aur dekhte hain.",
+        "en": "This will come up again; till then, let's look at the earlier question once more."
+      }
+    ],
+    "afterPark": [
+      {
+        "hi": "Ab yeh kaam poora karte hain.",
+        "en": "Now let's finish this bit of work."
+      },
+      {
+        "hi": "Chalo, pehle yahan se aage badhte hain.",
+        "en": "Come, first let's carry on from here."
+      },
+      {
+        "hi": "Abhi apne kaam par wapas chalte hain.",
+        "en": "For now, let's get back to our work."
+      }
+    ],
+    "afterTryFirst": [
+      {
+        "hi": "Yeh raha sawaal.",
+        "en": "Here is the question."
+      },
+      {
+        "hi": "Toh suno, sawaal yeh hai.",
+        "en": "So listen, here is the question."
+      },
+      {
+        "hi": "Achha, ab dhyaan se suno.",
+        "en": "Okay, now listen carefully."
+      }
+    ],
+    "afterWorked": [
+      {
+        "hi": "Ab ek sawaal tum akele karo.",
+        "en": "Now one on your own."
+      },
+      {
+        "hi": "Chalo, ab tumhari apni baari.",
+        "en": "Now it is your turn."
+      },
+      {
+        "hi": "Ab agla sawaal tumhare liye.",
+        "en": "The next one is yours."
+      }
+    ],
+    "beforeRemediation": [
+      {
+        "hi": "Ise alag tareeke se dekhte hain.",
+        "en": "Let's look at this another way."
+      },
+      {
+        "hi": "Ek doosri tarah se samajhte hain.",
+        "en": "Let's understand it a different way."
+      },
+      {
+        "hi": "Isko ek naye dhang se dekhein.",
+        "en": "Come, let's see this in a new way."
+      }
+    ],
+    "beforeWorked": [
+      {
+        "hi": "Chalo, ab ek sawaal hum dono saath mein karte hain.",
+        "en": "Come on, now the two of us do one problem together."
+      },
+      {
+        "hi": "Ab ek sawaal milkar, aaram se hal karte hain.",
+        "en": "Now let us solve one problem together, slowly."
+      },
+      {
+        "hi": "Aao, agla sawaal main aur tum mil ke karenge.",
+        "en": "Come, you and I will do the next problem together."
+      }
+    ],
+    "easierWords": [
+      {
+        "hi": "Aasaan shabdon mein kehti hoon.",
+        "en": "I'll say it in easier words."
+      },
+      {
+        "hi": "Chalo, ise seedhe shabdon mein bolti hoon.",
+        "en": "Come, I'll say it in plainer words."
+      },
+      {
+        "hi": "Achha, thoda aasaan karke batati hoon.",
+        "en": "Okay, I'll put it a little more simply."
+      }
+    ],
+    "helpSpent": [
+      {
+        "hi": "Koi baat nahi, isse aasaan shabd abhi mere paas nahi hain.",
+        "en": "That's all right; I don't have easier words for this just now."
+      },
+      {
+        "hi": "Yahi sabse seedha tareeka hai jo mere paas hai, koi baat nahi.",
+        "en": "This is the plainest way I have; that's all right."
+      },
+      {
+        "hi": "Main ise aur aasaan nahi bol paa rahi, koi baat nahi.",
+        "en": "I can't put this any more simply; that's all right."
+      }
+    ],
+    "noPicture": [
+      {
+        "hi": "Iski koi aur drawing mere paas nahi hai.",
+        "en": "I have no other drawing of this."
+      },
+      {
+        "hi": "Iske liye ab koi nayi drawing nahi bachi.",
+        "en": "There is no new drawing left for this now."
+      },
+      {
+        "hi": "Is sawaal ke liye mere paas aur drawing nahi hai.",
+        "en": "I have no more drawings for this question."
+      }
+    ],
+    "startAnyway": [
+      {
+        "hi": "Chalo, main batati hoon.",
+        "en": "Okay, I'll tell you."
+      },
+      {
+        "hi": "Achha, main dikhati hoon.",
+        "en": "Okay, I'll show you."
+      },
+      {
+        "hi": "Theek hai, suno.",
+        "en": "Alright, listen."
+      }
+    ],
+    "stepMiss": [
+      {
+        "hi": "Nahi, yeh nahi hai.",
+        "en": "No, it isn't that."
+      },
+      {
+        "hi": "Yeh jawab nahi hai.",
+        "en": "That's not the answer."
+      },
+      {
+        "hi": "Nahi, kuch aur hai.",
+        "en": "No, it's something else."
+      }
+    ],
+    "tiredBye": [
+      {
+        "hi": "Thakaan ho toh aaram karna bilkul theek hai.",
+        "en": "If you feel tired, it is completely fine to rest."
+      },
+      {
+        "hi": "Thak jaana theek hai; thoda aaram karo aur paani pi lo.",
+        "en": "Getting tired is okay; rest a little and drink some water."
+      }
+    ],
+    "yourTurn": [
+      {
+        "hi": "Ab tum batao, main sun rahi hoon.",
+        "en": "Now you tell me, I am listening."
+      },
+      {
+        "hi": "Jo bhi socha hai, woh bol do.",
+        "en": "Say whatever you have thought."
+      },
+      {
+        "hi": "Apna jawab bolo, galat ho toh bhi chalega.",
+        "en": "Say your answer; it is fine even if it is wrong."
+      }
+    ],
+    "afterAside": [
+      {
+        "hi": "Achha, ab rekha aur kiran par lautte hain.",
+        "en": "Okay, now back to lines and rays."
+      },
+      {
+        "hi": "Achha, ab phir se apni padhai shuru karte hain.",
+        "en": "Okay, now let's pick our lesson up again."
+      },
+      {
+        "hi": "Theek hai, ab phir se kaam par aate hain.",
+        "en": "Alright, back to our work again."
+      }
     ]
-   },
-   "explain": [
+  },
+  "skills": [
     {
-     "id": "e1",
-     "convey": "4 points, no three on one straight line → every pair of points gives one segment; the sides round the outside are only some of the pairs; the opposite corners are pairs too and their segments go across the middle",
-     "mustSay": [
-      { "hi": "jodi", "en": "pair" },
-      { "hi": "har do points", "en": "every two points" },
-      { "hi": "beech se", "en": "across the middle" }
-     ],
-     "board": { "template": "shape@1", "params": { "shape": "quadrilateral" } },
-     "point": { "hi": "Yeh 4 points hain, aur inmein se koi teen ek seedhi line par nahi hain. Har do points ki ek jodi se ek line segment banta hai. Kinaare wale segments toh dikhte hain, par aamne-saamne ke kone bhi jodiyan banate hain, aur unke segment beech se jaate hain.", "en": "These are 4 points, and no three of them are on one straight line. Every two points make a pair, and each pair gives one line segment. The edge segments are easy to see, but opposite corners make pairs too, and their segments go across the middle." },
-     "ask": {
-      "prompt": { "hi": "In 4 points ki har jodi ko jodo, toh kul kitne line segments bante hain?", "en": "If you join every pair of these 4 points, how many line segments are there in all?" },
-      "key": "6",
-      "why": { "hi": "4 kinaare wale segments aur aamne-saamne ke konon ke 2, kul 4 + 2 = 6", "en": "4 along the edges and 2 between opposite corners, 4 + 2 = 6 in all" },
-      "accept": ["6 line segments", "chhe", "six"],
-      "targets": "c6-maths-ch02-t01-m-only-sides",
-      "wrongIfMis": "4", "answerBoard": { "template": "shape@1", "params": {"shape": "quadrilateral", "name": "6 rekhakhand"} }
-     },
-     "simpler": { "hi": "Har do points ki jodi se ek rekhakhand banta hai. Kinaare wale segments ke saath, aamne-saamne ke konon ke beech wale segments bhi gino.", "en": "Every pair of points makes one line segment. Along with the edge segments, also count the ones between opposite corners." }
+      "skillId": "c6-maths-ch02-t01-s1",
+      "hook": {
+        "convey": "straight things around us differ only in where they stop: the pitch between two wickets stops at both ends, light from a star starts somewhere and never stops, a track drawn with arrows never stops either way → count the endpoints",
+        "interestSlots": [
+          {
+            "interest": "cricket",
+            "use": {
+              "hi": "Cricket pitch ek wicket se shuru hoti hai aur doosre wicket par khatam.",
+              "en": "A cricket pitch starts at one wicket and ends at the other."
+            }
+          },
+          {
+            "interest": "space",
+            "use": {
+              "hi": "Space mein tare ki roshni tare se nikalti hai aur aage chalti jaati hai.",
+              "en": "In space a star's light leaves the star and keeps going on."
+            }
+          },
+          {
+            "interest": "vehicles",
+            "use": {
+              "hi": "Naqshe par train ki patri ke dono taraf arrow hon, toh patri kahin nahi rukti.",
+              "en": "If a map draws a train track with an arrow at both ends, the track stops nowhere."
+            }
+          }
+        ]
+      },
+      "explain": [
+        {
+          "id": "e1",
+          "convey": "point (bindu) = an exact position, no length, no size; line segment (rekhakhand) = straight path between 2 endpoints → it stops at both → fixed length → can be measured with a ruler",
+          "mustSay": [
+            {
+              "hi": "bindu",
+              "en": "point"
+            },
+            {
+              "hi": "rekhakhand",
+              "en": "line segment"
+            },
+            {
+              "hi": "endpoints",
+              "en": "endpoints"
+            }
+          ],
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "bindu",
+                "items": [
+                  "koi lambai nahi"
+                ]
+              },
+              "right": {
+                "title": "rekhakhand",
+                "items": [
+                  "2 endpoints"
+                ]
+              }
+            }
+          },
+          "point": {
+            "hi": "Pencil ki nok ka dot bindu hai: bas ek jagah, koi lambai nahi. Rekhakhand do endpoints par rukta hai, use naap sakte hain.",
+            "en": "A pencil tip's mark is a point: just a position, no length. A line segment stops at two endpoints, so it can be measured."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "Kamre ke kone mein do deewarein aur farsh milte hain. Woh jagah bindu jaisi hai ya rekhakhand jaisi?",
+              "en": "In a room's corner two walls and the floor meet. Is that spot like a point or like a line segment?"
+            },
+            "reask": {
+              "hi": "Kamre ke kone mein do deewarein aur farsh ke milne ki jagah bindu jaisi hai ya rekhakhand jaisi?",
+              "en": "Is the spot where two walls and the floor meet in a room's corner like a point or like a line segment?"
+            },
+            "hindi": {
+              "hi": "Jis kone par do deewarein aur farsh aapas mein milte hain, us jagah ko bindu kahoge ya rekhakhand?",
+              "en": "The corner where two walls and the floor meet: would you call that spot a point or a line segment?"
+            },
+            "key": "bindu",
+            "why": {
+              "hi": "teeno ek hi jagah milte hain, aur us jagah ki koi lambai nahi, isliye woh bindu jaisi hai",
+              "en": "all three meet at one spot, and that spot has no length, so it is like a point"
+            },
+            "whyAlt": {
+              "hi": "Kone ko ruler se naapne chalo toh naapne ko kuch lamba milta hi nahi: wahan bas ek jagah hai.",
+              "en": "Try to measure the corner with a ruler and there is nothing long to measure: there is only a spot."
+            },
+            "accept": [
+              "point",
+              "a point",
+              "bindu jaisi",
+              "point jaisi",
+              "bindu jaisi hai"
+            ],
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "bindu",
+                  "items": [
+                    "koi lambai nahi"
+                  ]
+                },
+                "right": {
+                  "title": "rekhakhand",
+                  "items": [
+                    "2 endpoints"
+                  ]
+                },
+                "mark": {
+                  "side": "left"
+                }
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Socho, us kone ko ruler se naap sakte ho ya nahi. Jise naap sakein, uske do sire hote hain jahan woh rukta hai.",
+            "en": "Think whether that corner can be measured with a ruler. Whatever can be measured has two ends where it stops."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein bindu hai, jiski koi lambai nahi; daayein rekhakhand, jiske do endpoints hain.",
+            "en": "On the board, on the left, is a point, with no length; on the right a segment, with two endpoints."
+          },
+          "pointAlt": {
+            "hi": "Kapde sukhane ki rassi do khambon ke beech bandhi ho, toh woh dono khambon par rukti hai: rekhakhand jaisi. Cricket ki gend jis jagah tappa khaati hai, woh bas ek bindu hai.",
+            "en": "A clothes line tied between two poles stops at both poles: like a line segment. The spot where a cricket ball bounces is just a point."
+          }
+        },
+        {
+          "id": "e2",
+          "convey": "line (rekha) = 0 endpoints, goes on forever in both directions; arrows at both ends show it continues; paper shows only a part of it → a line cannot be measured, and drawing it longer does not make a different line",
+          "mustSay": [
+            {
+              "hi": "rekha",
+              "en": "line"
+            },
+            {
+              "hi": "dono taraf arrows",
+              "en": "arrows at both ends"
+            },
+            {
+              "hi": "naap nahi sakte",
+              "en": "cannot be measured"
+            }
+          ],
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "rekhakhand",
+                "items": [
+                  "rukta hai"
+                ]
+              },
+              "right": {
+                "title": "rekha",
+                "items": [
+                  "dono taraf arrows"
+                ]
+              }
+            }
+          },
+          "point": {
+            "hi": "Rekhakhand rukta hai, par rekha ka koi endpoint nahi: woh dono taraf chalti rehti hai, isliye dono taraf arrows lagate hain. Kaagaz par uska bas ek hissa banta hai, toh use naap nahi sakte.",
+            "en": "A line segment stops, but a line has no endpoint: it goes on both ways, so we put arrows at both ends. Paper holds only a part of it, so it cannot be measured."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "Copy par rekha MN ka 5 cm hissa bana, aur blackboard par 50 cm ka. Kya blackboard wali rekha MN zyada lambi hai, haan ya nahi?",
+              "en": "A 5 cm piece of line MN is drawn in a notebook, and a 50 cm piece on the blackboard. Is the blackboard's line MN longer, yes or no?"
+            },
+            "reask": {
+              "hi": "Copy par 5 cm aur blackboard par 50 cm: kya blackboard wali rekha MN zyada lambi hai, haan ya nahi?",
+              "en": "5 cm in the notebook and 50 cm on the blackboard: is the blackboard's line MN longer, yes or no?"
+            },
+            "hindi": {
+              "hi": "Rekha MN ka 5 cm hissa copy mein bana aur 50 cm blackboard par; kya blackboard wali rekha MN lambi ho gayi, haan ya nahi?",
+              "en": "A 5 cm piece of line MN was drawn in the notebook and 50 cm on the blackboard; did the blackboard's line MN get longer, yes or no?"
+            },
+            "key": "nahi",
+            "why": {
+              "hi": "5 cm aur 50 cm sirf hisse hain; rekhakhand rukta hai, par rekha MN dono taraf chalti rehti hai",
+              "en": "5 cm and 50 cm are only pieces; a segment stops, but line MN goes on both ways"
+            },
+            "whyAlt": {
+              "hi": "Blackboard par lamba banane se rekha badalti nahi: arrows ke aage woh dono taraf wahi rekha hai.",
+              "en": "Drawing it longer on the blackboard does not change the line: past the arrows it is the same line both ways."
+            },
+            "accept": [
+              "no",
+              "nahin",
+              "ek hi rekha",
+              "same line",
+              "nahi, ek hi rekha hai",
+              "ek hi rekha hai"
+            ],
+            "targets": "c6-maths-ch02-t01-m-longer-line",
+            "wrongIfMis": "haan",
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "rekhakhand",
+                  "items": [
+                    "rukta hai"
+                  ]
+                },
+                "right": {
+                  "title": "rekha",
+                  "items": [
+                    "dono taraf arrows"
+                  ]
+                }
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Rekha ke arrows batate hain ki woh kaagaz ke bahar bhi chalti hai. Copy aur blackboard par usi rekha ke alag-alag lambe hisse dikhte hain.",
+            "en": "A line's arrows say it goes on beyond the paper. The notebook and the blackboard show pieces of different lengths of that same line."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein rekhakhand hai jo rukta hai, daayein woh jiske dono taraf arrows hain.",
+            "en": "On the board, on the left, is a segment that stops; on the right the one with arrows at both ends."
+          },
+          "pointAlt": {
+            "hi": "Ek seedhi sadak socho jo dono taraf kabhi khatam nahi hoti. Photo mein uska chhota ya bada hissa aaye, sadak wahi rehti hai; rekha bhi aisi hai, uski lambai koi nahi bata sakta.",
+            "en": "Picture a straight road that never ends either way. A photo may catch a short or a long piece of it, and the road stays the same; a line is like that, and nobody can give its length."
+          }
+        },
+        {
+          "id": "e3",
+          "convey": "ray (kiran) = exactly one endpoint where it starts, then forever in ONE direction; drawn with a dot at the start and an arrow on the other side; a line has arrows both ways and no endpoint",
+          "mustSay": [
+            {
+              "hi": "kiran",
+              "en": "ray"
+            },
+            {
+              "hi": "ek endpoint",
+              "en": "one endpoint"
+            },
+            {
+              "hi": "ek arrow",
+              "en": "an arrow"
+            }
+          ],
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "kiran",
+                "items": [
+                  "ek taraf arrow"
+                ]
+              },
+              "right": {
+                "title": "rekha",
+                "items": [
+                  "dono taraf arrows"
+                ]
+              }
+            }
+          },
+          "point": {
+            "hi": "Kiran ek endpoint se shuru hoti hai, wahan dot lagate hain. Phir woh ek hi disha mein chalti rehti hai, isliye doosri taraf ek arrow hota hai, dono taraf nahi.",
+            "en": "A ray starts at one endpoint, and we put a dot there. Then it goes on in one direction only, so the other side has an arrow, not both sides."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "Suraj ki roshni suraj se nikalti hai aur ek hi disha mein aage badhti jaati hai. Yeh roshni rekhakhand, rekha ya kiran jaisi hai?",
+              "en": "Sunlight comes out of the sun and keeps going in one direction. Is this light like a line segment, a line or a ray?"
+            },
+            "reask": {
+              "hi": "Suraj se nikal kar ek disha mein badhti roshni rekhakhand, rekha ya kiran jaisi hai?",
+              "en": "Light that leaves the sun and goes on in one direction: is it like a line segment, a line or a ray?"
+            },
+            "hindi": {
+              "hi": "Suraj se nikli roshni ek hi taraf badhti jaati hai: use rekhakhand kahoge, rekha kahoge ya kiran?",
+              "en": "Light from the sun keeps going one way: would you call it a line segment, a line or a ray?"
+            },
+            "key": "kiran",
+            "why": {
+              "hi": "roshni suraj par shuru hokar ek hi taraf badhti hai: ek endpoint, ek arrow, rekha jaise dono taraf nahi",
+              "en": "the light starts at the sun and goes one way: one endpoint, one arrow, not both ways like a line"
+            },
+            "whyShort": {
+              "hi": "roshni ka ek hi endpoint hai, toh kiran",
+              "en": "the light has one endpoint, so a ray"
+            },
+            "whyAlt": {
+              "hi": "Roshni ka ek sira suraj par hai, par aage uska koi aakhri sira nahi; do sire hote toh rekhakhand hota.",
+              "en": "The light has one end at the sun but no last end ahead; with two ends it would be a line segment."
+            },
+            "accept": [
+              "ray",
+              "a ray",
+              "kiran jaisi",
+              "ray jaisi",
+              "kiran jaisi hai"
+            ],
+            "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+            "wrongIfMis": "rekhakhand",
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "kiran",
+                  "items": [
+                    "ek taraf arrow"
+                  ]
+                },
+                "right": {
+                  "title": "rekha",
+                  "items": [
+                    "dono taraf arrows"
+                  ]
+                },
+                "mark": {
+                  "side": "left"
+                }
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Ek taraf dot aur doosri taraf arrow: aisi cheez ek jagah shuru hokar kabhi khatam nahi hoti. Ab socho, roshni kahan shuru hoti hai aur kahan khatam.",
+            "en": "A dot on one side and an arrow on the other: such a thing starts at one place and never ends. Now think where the light starts and where it ends."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein kiran hai, jiske ek taraf arrow hai; daayein woh jiske dono taraf arrows hain.",
+            "en": "On the board, on the left, is a ray, with an arrow on one side; on the right the one with arrows on both."
+          },
+          "pointAlt": {
+            "hi": "Ek chinti ek dot se chalna shuru kare aur seedhi ek hi taraf chalti hi rahe. Uska raasta kiran jaisa hai: peeche shuruaat ka dot, aage koi ant nahi.",
+            "en": "An ant starts walking from a dot and keeps going straight one way. Its path is like a ray: the starting dot behind, no end ahead."
+          }
+        }
+      ],
+      "workedExample": {
+        "problem": {
+          "hi": "Inko bindu, rekhakhand, rekha ya kiran batao: sadakon ke milne ki jagah P, laser ki roshni, darwaze ka kinaara, aur dono taraf arrow wali patri.",
+          "en": "Call each a point, segment, line or ray: the spot P where roads cross, a laser beam, a door's edge, and a track with arrows at both ends."
+        },
+        "simpler": {
+          "hi": "Har cheez ke sire dekho: kahan woh rukti hai aur kahan nahi. Sire ki ginti se hi naam milta hai.",
+          "en": "Look at each thing's ends: where it stops and where it does not. The count of ends gives the name."
+        },
+        "givens": [
+          {
+            "hi": "P ek jagah hai, laser pointer se shuru hokar rukta nahi, darwaze ka kinaara upar ke kone se neeche ke kone tak hai, aur patri ke dono taraf arrows hain",
+            "en": "P is a spot, the laser starts at the pointer and never stops, the door edge runs from the top corner to the bottom corner, and the track has arrows at both ends"
+          }
+        ],
+        "find": {
+          "hi": "har ek ka naam: bindu, rekhakhand, rekha ya kiran",
+          "en": "the name of each: point, line segment, line or ray"
+        },
+        "steps": [
+          {
+            "do": {
+              "hi": "(a) Jagah P dekho",
+              "en": "(a) Look at the spot P"
+            },
+            "result": "bindu",
+            "why": {
+              "hi": "koi lambai nahi",
+              "en": "no length"
+            },
+            "told": {
+              "hi": "(a) P sirf ek jagah hai, toh P bindu hai.",
+              "en": "(a) P is only a spot, so P is a point."
+            },
+            "simpler": {
+              "hi": "P par koi lambai nahi, bas ek jagah hai. Aisi jagah bindu kehlaati hai.",
+              "en": "P has no length, only a position. Such a spot is called a point."
+            }
+          },
+          {
+            "do": {
+              "hi": "(b) Laser ki roshni ke endpoints dekho",
+              "en": "(b) Look at the laser beam's endpoints"
+            },
+            "result": "ek endpoint, toh kiran",
+            "why": {
+              "hi": "roshni pointer se shuru hoti hai aur ek hi disha mein chalti rehti hai",
+              "en": "the light starts at the pointer and keeps going one way"
+            },
+            "told": {
+              "hi": "(b) Laser ki roshni pointer par shuru hoti hai aur rukti nahi: kiran.",
+              "en": "(b) The laser light starts at the pointer and never stops: a ray."
+            },
+            "simpler": {
+              "hi": "Roshni kahan se nikalti hai, aur aage kahin rukti hai ya nahi, yeh socho.",
+              "en": "Think where the light comes from, and whether it stops anywhere ahead."
+            },
+            "ask": {
+              "prompt": {
+                "hi": "(b) Laser ki roshni pointer se nikalkar rukti nahi: bindu, rekhakhand, rekha ya kiran?",
+                "en": "(b) The laser light leaves the pointer, never stopping: point, segment, line or ray?"
+              },
+              "reask": {
+                "hi": "Pointer se nikal kar na rukne wali laser ki roshni bindu, rekhakhand, rekha ya kiran hai?",
+                "en": "A laser beam that leaves the pointer and never stops: is it a point, a line segment, a line or a ray?"
+              },
+              "hindi": {
+                "hi": "Pointer se chali laser ki roshni aage kahin nahi thamti: use bindu, rekhakhand, rekha ya kiran kahoge?",
+                "en": "The laser light from the pointer never halts ahead: would you call it a point, a line segment, a line or a ray?"
+              },
+              "key": "kiran",
+              "accept": [
+                "ray",
+                "a ray",
+                "kiran hai"
+              ],
+              "right": {
+                "hi": "Haan, kiran: roshni ka ek hi endpoint hai, pointer par.",
+                "en": "Yes, a ray: the light has one endpoint, at the pointer."
+              },
+              "whyAlt": {
+                "hi": "Pointer wali taraf roshni ka ek sira hai, doosri taraf koi sira nahi: ek sira matlab kiran.",
+                "en": "On the pointer side the light has one end, on the other side none: one end means a ray."
+              }
+            }
+          },
+          {
+            "do": {
+              "hi": "(c) Darwaze ke kinaare ke endpoints dekho",
+              "en": "(c) Look at the door edge's endpoints"
+            },
+            "result": "do endpoints, toh rekhakhand",
+            "why": {
+              "hi": "kinaara upar ke kone se neeche ke kone tak jaakar rukta hai",
+              "en": "the edge runs from the top corner to the bottom corner and stops"
+            },
+            "told": {
+              "hi": "(c) Darwaze ka kinaara upar aur neeche, dono jagah rukta hai: rekhakhand.",
+              "en": "(c) The door edge stops at both the top and the bottom: a line segment."
+            },
+            "simpler": {
+              "hi": "Kinaara upar ke kone se shuru hota hai aur neeche ke kone par rukta hai. Do sire, toh rekhakhand.",
+              "en": "The edge starts at the top corner and stops at the bottom corner. Two ends: a line segment."
+            }
+          }
+        ],
+        "yourStep": {
+          "prompt": {
+            "hi": "(d) Patri ke dono taraf arrows hain. Woh rekhakhand, rekha ya kiran hai?",
+            "en": "(d) The track has arrows at both ends. Is it a line segment, a line or a ray?"
+          },
+          "reask": {
+            "hi": "Dono taraf arrow wali patri rekhakhand, rekha ya kiran hai?",
+            "en": "A track with arrows at both ends: is it a line segment, a line or a ray?"
+          },
+          "hindi": {
+            "hi": "Jis patri ke dono sire par arrow bane hain, use rekhakhand kahoge, rekha kahoge ya kiran?",
+            "en": "A track with an arrow drawn on both ends: would you call it a line segment, a line or a ray?"
+          },
+          "key": "rekha",
+          "accept": [
+            "line",
+            "a line",
+            "rekha hai"
+          ],
+          "targets": "c6-maths-ch02-t01-m-longer-line",
+          "wrongIfMis": "rekhakhand",
+          "simpler": {
+            "hi": "Arrow wali taraf koi endpoint nahi hota. Jiske dono taraf arrow hon, woh in teeno mein se kaun hai, yeh socho.",
+            "en": "The arrow side has no endpoint. Think which of the three has an arrow at both ends."
+          },
+          "why": {
+            "hi": "patri ke dono taraf arrows hain, uska koi endpoint nahi: kiran jaisa ek nahi, rekhakhand jaise do nahi",
+            "en": "arrows at both ends, no endpoint at all: not one like a ray, nor two like a segment"
+          },
+          "whyAlt": {
+            "hi": "Patri kisi taraf nahi rukti, toh uska koi sira hai hi nahi; bina sire wali seedhi cheez rekha hai.",
+            "en": "The track stops on neither side, so it has no end at all; a straight thing with no end is a line."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "rekhakhand",
+                "items": [
+                  "do endpoints"
+                ]
+              },
+              "right": {
+                "title": "rekha",
+                "items": [
+                  "koi endpoint nahi"
+                ]
+              },
+              "mark": {
+                "side": "right"
+              }
+            }
+          }
+        },
+        "answer": {
+          "hi": "(a) bindu, (b) kiran, (c) rekhakhand aur (d) rekha",
+          "en": "(a) point, (b) ray, (c) line segment and (d) line"
+        },
+        "why": {
+          "hi": "har ek ke endpoints alag hain: bindu bas ek jagah, kiran ka ek endpoint, rekhakhand ke do, rekha ka koi nahi",
+          "en": "each differs in endpoints: a point is just a spot, a ray has one endpoint, a line segment two, a line none"
+        },
+        "board": {
+          "template": "compare@1",
+          "params": {
+            "left": {
+              "title": "kiran",
+              "items": [
+                "ek endpoint"
+              ]
+            },
+            "right": {
+              "title": "rekhakhand",
+              "items": [
+                "do endpoints"
+              ]
+            }
+          }
+        },
+        "problemAlt": {
+          "hi": "Chaar cheezein hain: do sadakon ke kaatne ki ek jagah P, pointer se nikli laser ki roshni, darwaze ka upar se neeche tak ka kinaara, aur ek patri jo dono taraf khatam nahi hoti. Har ek ke endpoints dekh kar uska naam denge.",
+          "en": "There are four things: a place P where two roads cross, a laser beam from a pointer, a door's edge from top to bottom, and a track that ends on neither side. We name each one by its endpoints."
+        },
+        "viewCaption": {
+          "hi": "Board par baayein likha hai ki kiran ka ek endpoint hota hai, daayein ki rekhakhand ke do.",
+          "en": "The board says on the left: one endpoint for rays; on the right: two for segments."
+        }
+      },
+      "checks": [
+        {
+          "id": "c1",
+          "prompt": {
+            "hi": "Do drawings hain, dono 7 cm ki. Ek ke dono sire par dots hain, doosri ke dono taraf arrows. Kiski lambai sach mein 7 cm hai?",
+            "en": "There are two drawings, both 7 cm. One has dots at both ends, the other has arrows at both ends. Whose length is truly 7 cm?"
+          },
+          "key": "dots wali",
+          "why": {
+            "hi": "dots wali rekhakhand hai, dono sire par rukti hai, toh 7 cm uski lambai hai; arrows wali rekha nahi rukti",
+            "en": "the dots one is a segment that stops at both ends, so 7 cm is its length; the arrows one never stops"
+          },
+          "accept": [
+            "dots wali drawing",
+            "rekhakhand",
+            "line segment",
+            "segment",
+            "the one with dots",
+            "pehli",
+            "pehli wali",
+            "dots wala",
+            "dots wali pehli"
+          ],
+          "targets": "c6-maths-ch02-t01-m-longer-line",
+          "wrongIfMis": "dono",
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "dots",
+                "items": [
+                  "7 cm"
+                ]
+              },
+              "right": {
+                "title": "arrows",
+                "items": [
+                  "7 cm"
+                ]
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Dono taraf arrows wali drawing kahin nahi rukti. Ab doosri drawing ke sire dekho, jahan dots lage hain.",
+            "en": "The drawing with arrows at both ends never stops. Now look at the ends of the other drawing, where the dots are."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "dots",
+                "items": [
+                  "7 cm"
+                ]
+              },
+              "right": {
+                "title": "arrows",
+                "items": [
+                  "7 cm"
+                ]
+              }
+            }
+          },
+          "reask": {
+            "hi": "Dono sire par dots wali aur dono taraf arrows wali, dono 7 cm ki drawings mein se kiski lambai sach mein 7 cm hai?",
+            "en": "Of the two 7 cm drawings, one with dots at both ends and one with arrows at both ends, whose length is truly 7 cm?"
+          },
+          "hindi": {
+            "hi": "Dono drawing 7 cm ki dikhti hain, ek ke siron par dots aur doosri par arrows; asal mein 7 cm lambi kaunsi hai?",
+            "en": "Both drawings look 7 cm, one with dots on its ends and the other with arrows; which one is really 7 cm long?"
+          },
+          "did": {
+            "hi": "dots aur arrows wali drawings mein se naapne layak drawing chuni",
+            "en": "picked the drawing that can really be measured"
+          },
+          "whyShort": {
+            "hi": "lambai sirf dots par rukne wali ki hoti hai",
+            "en": "only the one that stops at dots has a length"
+          },
+          "whyAlt": {
+            "hi": "Arrows wali drawing kaagaz ke bahar bhi chalti hai, uske 7 cm sirf dikhne wala hissa hain; dots par rukne wali ke 7 cm hi poori lambai hai.",
+            "en": "The drawing with arrows goes on beyond the paper, its 7 cm is only the part we see; for the one that stops at dots, 7 cm is its whole length."
+          },
+          "viewCaption": {
+            "hi": "Board par dono drawings ke naam hain: baayein dots wali, daayein arrows wali, dono par ek hi lambai likhi hai.",
+            "en": "The board names both drawings: on the left the dots one, on the right the arrows one, with the same length written on both."
+          }
+        },
+        {
+          "id": "c2",
+          "prompt": {
+            "hi": "Ek drawing mein seedhi lakeer ke ek sire par dot hai, aur doosre sire par arrow. Iska naam kya hai: rekhakhand, rekha ya kiran?",
+            "en": "A drawing shows a straight mark with a dot at one end and an arrow at the other. What is it called: a line segment, a line or a ray?"
+          },
+          "key": "kiran",
+          "why": {
+            "hi": "ek sire par dot uska endpoint hai; doosre sire par arrow, wahan woh rukti nahi: toh kiran",
+            "en": "the dot at one end is its endpoint; at the other end the arrow, where it does not stop: so a ray"
+          },
+          "accept": [
+            "ray",
+            "a ray",
+            "kiran hai"
+          ],
+          "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+          "wrongIfMis": "line segment",
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "ek sire par",
+                "items": [
+                  "dot"
+                ]
+              },
+              "right": {
+                "title": "doosre sire par",
+                "items": [
+                  "arrow"
+                ]
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Dot wala sira endpoint hai. Arrow wali taraf woh rukti nahi, aage chalti rehti hai.",
+            "en": "The end with the dot is an endpoint. On the arrow side it does not stop; it keeps going."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "ek sire par",
+                "items": [
+                  "dot"
+                ]
+              },
+              "right": {
+                "title": "doosre sire par",
+                "items": [
+                  "arrow"
+                ]
+              }
+            }
+          },
+          "reask": {
+            "hi": "Ek sire par dot aur doosre par arrow wali seedhi lakeer ka naam kya hai: rekhakhand, rekha ya kiran?",
+            "en": "A straight mark with a dot at one end and an arrow at the other: is it called a line segment, a line or a ray?"
+          },
+          "hindi": {
+            "hi": "Seedhi lakeer ke ek sire par dot bana hai aur doosre par arrow: use rekhakhand kahenge, rekha ya kiran?",
+            "en": "A straight mark has a dot on one end and an arrow on the other: do we call it a line segment, a line or a ray?"
+          },
+          "did": {
+            "hi": "dot aur arrow wali lakeer ko uske endpoint se naam diya",
+            "en": "named the dot-and-arrow mark by its endpoint"
+          },
+          "whyAlt": {
+            "hi": "Do dots hote toh rekhakhand, do arrows hote toh rekha; ek dot aur ek arrow ka matlab kiran.",
+            "en": "Two dots would make a line segment, two arrows a line; one dot and one arrow means a ray."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein ek sire ka dot likha hai, aur daayein doosre sire ka arrow.",
+            "en": "The board shows on the left the dot at one end, and on the right the arrow at the other."
+          }
+        }
+      ],
+      "ladder": [
+        {
+          "itemId": "c6-maths-ch02-t01-rl-o1",
+          "why": "first straight use: a marking with a dot at each end and no arrows → two endpoints → segment"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-i02",
+          "why": "a real edge (ruler) that stops at both ends → segment"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-i13",
+          "why": "error spot: a ray drawn with dots at both ends → only one endpoint, an arrow on the other side"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-rl-h1",
+          "why": "explain why a route with arrows at both ends has no fixed length though its drawing is 8 cm"
+        }
+      ],
+      "remediation": [
+        {
+          "targets": "c6-maths-ch02-t01-m-longer-line",
+          "move": "zoom-out: the drawn part of a line is a window onto something that keeps going past the paper's edge; a segment stops at its two endpoints, so only the segment has a length",
+          "say": {
+            "hi": "Arrows ka matlab, rekha kaagaz ke aage bhi chalti hai. Naapa sirf wahi jaata hai jo dono sire par ruke.",
+            "en": "Arrows mean the line goes on past the edge of the paper. Only what stops at both ends can be measured."
+          },
+          "simpler": {
+            "hi": "Arrows matlab aage aur bhi hai. Jo do jagah ruk jaaye, usi ki lambai hoti hai.",
+            "en": "Arrows mean there is more beyond. Only what stops at two places has a length."
+          },
+          "then": {
+            "prompt": {
+              "hi": "Rekhakhand AB 6 cm ka hai. Ab A aur B ke aage dono taraf arrows lagaye. Kya uski lambai ab bhi 6 cm hai, haan ya nahi?",
+              "en": "Line segment AB is 6 cm. Now arrows are added past A and B on both sides. Is its length still 6 cm, yes or no?"
+            },
+            "reask": {
+              "hi": "6 cm ke rekhakhand AB ke dono taraf arrows lag gaye: kya uski lambai ab bhi 6 cm hai, haan ya nahi?",
+              "en": "The 6 cm line segment AB got arrows on both sides: is its length still 6 cm, yes or no?"
+            },
+            "hindi": {
+              "hi": "6 cm ke rekhakhand AB ke dono siron ke aage arrow bana diye; kya woh ab bhi 6 cm lamba hai, haan ya nahi?",
+              "en": "Arrows were drawn past both ends of the 6 cm line segment AB; is it still 6 cm long, yes or no?"
+            },
+            "key": "nahi",
+            "accept": [
+              "no",
+              "nahin",
+              "ab woh rekha hai",
+              "now it is a line",
+              "nahi, ab rekha hai"
+            ],
+            "targets": "c6-maths-ch02-t01-m-longer-line",
+            "wrongIfMis": "haan",
+            "why": {
+              "hi": "pehle AB do dots par rukta tha; ab dono taraf arrows se woh rekha ban gaya, jo kahin nahi rukti",
+              "en": "before, AB stopped at two dots; with arrows on both sides it is now a line, which never stops"
+            },
+            "whyAlt": {
+              "hi": "Arrows lagte hi A aur B endpoints nahi rahe; jiska koi endpoint nahi, uski koi tay lambai bhi nahi.",
+              "en": "Once the arrows go on, A and B are no longer endpoints; what has no endpoint has no fixed length either."
+            },
+            "board": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "pehle",
+                  "items": [
+                    "dots: A, B",
+                    "6 cm"
+                  ]
+                },
+                "right": {
+                  "title": "ab",
+                  "items": [
+                    "dono taraf arrows"
+                  ]
+                }
+              }
+            },
+            "viewCaption": {
+              "hi": "Board par baayein pehle wala AB hai, dots ke saath; daayein woh, jab dono taraf arrows lag gaye.",
+              "en": "The board shows on the left AB as it was, with dots; on the right after arrows went on both sides."
+            },
+            "simpler": {
+              "hi": "Arrows lagne se pehle AB do dots par rukta tha. Ab dono taraf arrows hain, toh socho woh kahin rukta hai ya nahi.",
+              "en": "Before the arrows, AB stopped at two dots. Now there are arrows on both sides, so think whether it stops anywhere."
+            },
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "pehle",
+                  "items": [
+                    "dots: A, B",
+                    "6 cm"
+                  ]
+                },
+                "right": {
+                  "title": "ab",
+                  "items": [
+                    "dono taraf arrows"
+                  ]
+                }
+              }
+            }
+          },
+          "sayAlt": {
+            "hi": "Ek dhaaga socho jiske dono sire kaagaz ke bahar door tak jaate hain. Naapne ke liye dhaage ko do jagah rukna chahiye.",
+            "en": "Picture a thread whose two ends run far off the paper. To be measured, the thread must stop at two places."
+          }
+        },
+        {
+          "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+          "move": "torch beam: the torch is where the light starts (the one endpoint); ask where the light ends → no place can be named → so one dot, one arrow",
+          "say": {
+            "hi": "Torch ki roshni torch se shuru hoti hai, wahi kiran ka endpoint hai. Aage roshni kahin rukti nahi, isliye us taraf koi endpoint nahi banta.",
+            "en": "A torch's light begins at the torch; that is the ray's endpoint. Further on, the light never stops, so there is no endpoint on that side."
+          },
+          "simpler": {
+            "hi": "Shuru wali jagah par endpoint hai. Jis taraf roshni chalti rehti hai, us taraf koi endpoint nahi.",
+            "en": "At the starting place there is an endpoint. On the side where the light keeps going, there is none."
+          },
+          "then": {
+            "prompt": {
+              "hi": "Lighthouse ki roshni lighthouse se shuru hokar samundar par chalti rehti hai. Iske kitne endpoints hain?",
+              "en": "A lighthouse's light starts at the lighthouse and keeps going out over the sea. How many endpoints does it have?"
+            },
+            "reask": {
+              "hi": "Lighthouse se shuru hokar samundar par chalti roshni ke kitne endpoints hain?",
+              "en": "Light that starts at the lighthouse and goes on over the sea: how many endpoints does it have?"
+            },
+            "hindi": {
+              "hi": "Lighthouse se nikal kar samundar ki taraf badhti roshni ke kitne endpoints bante hain?",
+              "en": "Light leaving the lighthouse towards the sea: how many endpoints does it make?"
+            },
+            "key": "1",
+            "accept": [
+              "ek",
+              "one",
+              "1 endpoint",
+              "ek endpoint"
+            ],
+            "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+            "wrongIfMis": "2",
+            "why": {
+              "hi": "roshni lighthouse par shuru hoti hai aur samundar par chalti rehti hai, kahin rukti nahi: toh 1 endpoint",
+              "en": "the light starts at the lighthouse and keeps going over the sea, never stopping: so 1 endpoint"
+            },
+            "whyAlt": {
+              "hi": "Samundar wali taraf roshni ka koi aakhri sira nahi; sira sirf lighthouse par hai.",
+              "en": "On the sea side the light has no last end; its only end is at the lighthouse."
+            },
+            "board": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "lighthouse",
+                  "items": [
+                    "roshni shuru"
+                  ]
+                },
+                "right": {
+                  "title": "samundar",
+                  "items": [
+                    "chalti rehti"
+                  ]
+                }
+              }
+            },
+            "viewCaption": {
+              "hi": "Board par baayein lighthouse hai jahan roshni shuru hoti hai, daayein samundar jahan woh chalti rehti hai.",
+              "en": "The board shows on the left the lighthouse where the light starts, on the right the sea where it keeps going."
+            },
+            "simpler": {
+              "hi": "Roshni jahan se shuru hoti hai, wahan endpoint hota hai. Jis taraf woh rukti nahi, us taraf koi endpoint nahi hota.",
+              "en": "Where the light starts, there is an endpoint. On the side where it never stops, there is no endpoint."
+            },
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "lighthouse",
+                  "items": [
+                    "roshni shuru"
+                  ]
+                },
+                "right": {
+                  "title": "samundar",
+                  "items": [
+                    "chalti rehti"
+                  ]
+                }
+              }
+            }
+          },
+          "sayAlt": {
+            "hi": "Ek dhaaga socho jo tumhare haath mein bandha hai aur doosri taraf kabhi khatam nahi hota. Haath wali jagah ek sira hai, aur aage koi sira nahi milta.",
+            "en": "Picture a thread tied to your hand that never ends on the other side. The hand is one end, and ahead no end is found."
+          }
+        }
+      ],
+      "bridgeToNext": {
+        "hi": "Ab in sabke naam letters se likhenge, jaise rekhakhand AB aur kiran AB, aur dekhenge ki kiran ke naam ka pehla letter kyun zaroori hai.",
+        "en": "Next we name all of these with letters, like line segment AB and ray AB, and see why the first letter of a ray's name matters.",
+        "simpler": {
+          "hi": "Rekhakhand ke do endpoints hote hain, kiran ka ek, aur rekha ka koi nahi. Agle hisse mein inhe do letters wale naam milenge.",
+          "en": "A line segment has two endpoints, a ray one, and a line none. In the next part they get names of two letters."
+        }
+      },
+      "covered": {
+        "hi": "Pehle dekha ki bindu, rekhakhand, rekha aur kiran ka farq unke endpoints mein hai.",
+        "en": "First we saw that a point, a line segment, a line and a ray differ in their endpoints."
+      }
     },
     {
-     "id": "e2",
-     "convey": "organised list with 5 points A-E: from A 4 new pairs, from B 3 new (BA is AB, already listed), from C 2, from D 1, from E 0 → add the new pairs, each pair once",
-     "mustSay": [
-      { "hi": "nayi jodi", "en": "new pair" },
-      { "hi": "BA toh AB hi hai", "en": "BA is the same as AB" }
-     ],
-     "board": { "template": "shape@1", "params": { "shape": "pentagon", "names": ["A", "B", "C", "D", "E"] } },
-     "point": { "hi": "Ab 5 points A, B, C, D aur E hain. A se 4 nayi jodiyan banti hain: AB, AC, AD, AE. B se sirf 3 nayi jodiyan, BC, BD, BE, kyunki BA toh AB hi hai. C se 2 nayi jodiyan, D se 1 nayi jodi, aur E se 0, kyunki uski saari jodiyan pehle aa chuki hain.", "en": "Now there are 5 points A, B, C, D and E. A gives 4 new pairs: AB, AC, AD, AE. B gives only 3 new pairs, BC, BD, BE, because BA is the same as AB. C gives 2 new pairs, D gives 1 new pair, and E gives 0, because all its pairs are already listed." },
-     "ask": {
-      "prompt": { "hi": "{friend} ne har point se 4 jodiyan gini aur kaha ki 5 × 4 = 20 line segments bante hain. Sahi ginti kitni hai?", "en": "{friend} counted 4 pairs from each point and said 5 × 4 = 20 line segments. What is the right count?" },
-      "key": "10",
-      "why": { "hi": "20 mein har rekhakhand do baar gina, AB aur BA; nayi jodiyan 4 + 3 + 2 + 1 = 10", "en": "20 counts each segment twice, as AB and BA; the new pairs are 4 + 3 + 2 + 1 = 10" },
-      "accept": ["10 line segments", "das", "ten"],
-      
-      "wrongIfMis": "20", "answerBoard": { "template": "shape@1", "params": {"shape": "pentagon", "name": "10 rekhakhand"} }
-     },
-     "simpler": { "hi": "A se 4 nayi jodiyan, B se 3, C se 2, D se 1, aur E se 0. Har agle point par ek nayi jodi kam hoti hai, kyunki BA aur AB ek hi hain.", "en": "A gives 4 new pairs, B gives 3, C gives 2, D gives 1, and E gives 0. Each next point has one fewer new pair, since BA and AB are the same." }
+      "skillId": "c6-maths-ch02-t01-s2",
+      "hook": {
+        "convey": "a path that starts somewhere, passes a point and goes on → its name must say where it starts: the start letter comes first",
+        "interestSlots": [
+          {
+            "interest": "games",
+            "use": {
+              "hi": "Video game mein player bindu A se nikalta hai, B se guzarta hai aur aage daudta rehta hai.",
+              "en": "In a video game the player leaves point A, passes B and keeps running on."
+            }
+          },
+          {
+            "interest": "space",
+            "use": {
+              "hi": "Rocket launch pad L se uthta hai, baadal C ke beech se guzarta hai aur upar chalta jaata hai.",
+              "en": "A rocket lifts off from launch pad L, passes through cloud C and keeps going up."
+            }
+          }
+        ]
+      },
+      "explain": [
+        {
+          "id": "e1",
+          "convey": "a line segment is named by its two endpoints in either order: segment AB = segment BA; a line by any two points on it: line AB = line BA; for these two the order does not matter",
+          "mustSay": [
+            {
+              "hi": "AB ya BA",
+              "en": "AB or BA"
+            },
+            {
+              "hi": "endpoints",
+              "en": "endpoints"
+            }
+          ],
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "rekhakhand",
+                "items": [
+                  "AB ya BA"
+                ]
+              },
+              "right": {
+                "title": "rekha",
+                "items": [
+                  "AB ya BA"
+                ]
+              }
+            }
+          },
+          "point": {
+            "hi": "Rekhakhand ke endpoints A aur B hon, toh use AB kaho ya BA, wahi rekhakhand hai. Rekha ke saath bhi aisa hi: rekha AB aur rekha BA ek hi hai.",
+            "en": "If a line segment's endpoints are A and B, call it AB or BA: it is the same segment. The same goes for a line: line AB and line BA are one line."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "Ek rekhakhand ke endpoints M aur N hain, aur uska ek naam MN hai. Uska doosra naam kya hai?",
+              "en": "A line segment has endpoints M and N, and one name for it is MN. What is its other name?"
+            },
+            "reask": {
+              "hi": "Endpoints M aur N wale rekhakhand MN ka doosra naam kya hai?",
+              "en": "What is the other name of line segment MN, whose endpoints are M and N?"
+            },
+            "hindi": {
+              "hi": "M aur N par khatam hone wale rekhakhand ko ek naam MN dete hain; use aur kis naam se bulaa sakte hain?",
+              "en": "The line segment ending at M and N is given one name, MN; by what other name can we call it?"
+            },
+            "key": "NM",
+            "accept": [
+              "rekhakhand NM",
+              "line segment NM",
+              "segment NM",
+              "N M"
+            ],
+            "why": {
+              "hi": "rekhakhand ke dono endpoints M aur N barabar hain, toh NM bhi wahi hai; rekha mein bhi aisa hi",
+              "en": "the segment's two endpoints M and N are equals, so NM is the same; it is so for a line too"
+            },
+            "whyShort": {
+              "hi": "dono endpoints barabar hain, toh NM bhi wahi hai",
+              "en": "both endpoints are equals, so NM is the same"
+            },
+            "whyAlt": {
+              "hi": "Rekhakhand ka koi shuru wala sira nahi hota; N se padho ya M se, cheez wahi hai.",
+              "en": "A segment has no starting end; read it from N or from M, it is the same thing."
+            },
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "rekhakhand",
+                  "items": [
+                    "AB ya BA"
+                  ]
+                },
+                "right": {
+                  "title": "rekha",
+                  "items": [
+                    "AB ya BA"
+                  ]
+                }
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Rekhakhand ke dono endpoints barabar ke hain, koi pehla-doosra nahi. Naam mein unhe kisi bhi taraf se likh sakte ho.",
+            "en": "A segment's two endpoints are equals; neither comes first. In the name you may write them from either side."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein rekhakhand ke do naam likhe hain, aur daayein bhi wahi do naam.",
+            "en": "The board writes the segment's two names on the left, and the same two names on the right."
+          },
+          "pointAlt": {
+            "hi": "Ghar se school ka raasta socho: school se ghar lautte waqt bhi raasta wahi rehta hai. Rekhakhand ko kis sire se padhte ho, isse woh badalta nahi.",
+            "en": "Think of the road from home to school: coming back from school it is still the same road. Which end you read a segment from does not change it."
+          }
+        },
+        {
+          "id": "e2",
+          "convey": "a ray is named starting with its endpoint: ray AB starts at A and passes through B; ray BA starts at B and goes the other way → two different rays",
+          "mustSay": [
+            {
+              "hi": "kiran AB",
+              "en": "ray AB"
+            },
+            {
+              "hi": "pehla letter",
+              "en": "the first letter"
+            }
+          ],
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "kiran AB",
+                "items": [
+                  "A se shuru"
+                ]
+              },
+              "right": {
+                "title": "kiran BA",
+                "items": [
+                  "B se shuru"
+                ]
+              }
+            }
+          },
+          "point": {
+            "hi": "Kiran ke naam ka pehla letter uska endpoint hai. Kiran AB, A se shuru hokar B ki taraf jaati hai; kiran BA, B se shuru hokar A ki taraf. Yeh do alag kiranein hain.",
+            "en": "The first letter of a ray's name is its endpoint. Ray AB starts at A and goes towards B; ray BA starts at B and goes towards A. They are two different rays."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "Kiran QP kis bindu se shuru hoti hai, P se ya Q se?",
+              "en": "Which point does ray QP start from, P or Q?"
+            },
+            "hindi": {
+              "hi": "Kiran QP kahan se chalna shuru karti hai, P se ya Q se?",
+              "en": "Where does ray QP set off from, P or Q?"
+            },
+            "key": "Q",
+            "accept": [
+              "Q se",
+              "bindu Q",
+              "point Q",
+              "Q par"
+            ],
+            "targets": "c6-maths-ch02-t01-m-ray-order",
+            "wrongIfMis": "P",
+            "why": {
+              "hi": "kiran QP ke naam ka pehla letter Q hai, aur kiran wahin se shuru hoti hai",
+              "en": "the first letter of ray QP is Q, and that is where the ray starts"
+            },
+            "whyShort": {
+              "hi": "naam ka pehla letter Q hai, wahin se shuruaat",
+              "en": "the name's first letter is Q, where it starts"
+            },
+            "whyAlt": {
+              "hi": "P toh raaste ka bindu hai jisse kiran guzarti hai; shuruaat naam ke pehle letter par hoti hai.",
+              "en": "P is a point on the way that the ray passes through; the start is at the name's first letter."
+            },
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "kiran AB",
+                  "items": [
+                    "A se shuru"
+                  ]
+                },
+                "right": {
+                  "title": "kiran BA",
+                  "items": [
+                    "B se shuru"
+                  ]
+                }
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Kiran ke naam ko shuru se padho: jo letter pehle bolte ho, kiran wahin se chalti hai.",
+            "en": "Read a ray's name from the start: the letter you say first is where the ray sets off."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein kiran AB hai jo A se shuru hoti hai, daayein kiran BA jo B se.",
+            "en": "The board shows on the left ray AB, which starts at A, on the right ray BA, which starts at B."
+          },
+          "pointAlt": {
+            "hi": "Game ka player jahan se nikalta hai, wahi letter pehle aata hai. Player A se nikal kar B ki taraf bhaage toh raasta kiran AB; B se nikal kar A ki taraf bhaage toh kiran BA, ek doosra raasta.",
+            "en": "Where the game's player sets off, that letter comes first. If the player leaves A and runs towards B, the path is ray AB; leaving B and running towards A, it is ray BA, another path."
+          }
+        },
+        {
+          "id": "e3",
+          "convey": "a ray's name has two letters but the ray has only ONE endpoint: the second letter is a point it passes through, not an end",
+          "mustSay": [
+            {
+              "hi": "sirf ek endpoint",
+              "en": "only one endpoint"
+            },
+            {
+              "hi": "guzarti hai",
+              "en": "passes through"
+            }
+          ],
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "A",
+                "items": [
+                  "endpoint"
+                ]
+              },
+              "right": {
+                "title": "B",
+                "items": [
+                  "raaste par"
+                ]
+              }
+            }
+          },
+          "point": {
+            "hi": "Kiran AB ke naam mein do letters hain, par uska sirf ek endpoint hai, A. Kiran B se guzarti hai aur aage chalti rehti hai, B par rukti nahi.",
+            "en": "Ray AB's name has two letters, but it has only one endpoint, A. The ray passes through B and keeps going; it does not stop at B."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "Kiran KL ko L par rok do, aage na jaane do. Ab woh kya ban jaayegi: kiran ya rekhakhand?",
+              "en": "Stop ray KL at L, so it goes no further. What does it become now: a ray or a line segment?"
+            },
+            "reask": {
+              "hi": "L par ruki hui kiran KL ab kiran kehlaayegi ya rekhakhand?",
+              "en": "Ray KL, stopped at L: is it now called a ray or a line segment?"
+            },
+            "hindi": {
+              "hi": "Kiran KL ko L par hi rok diya, aage nahi jaane diya: ab use kiran kahoge ya rekhakhand?",
+              "en": "Ray KL was stopped right at L and not let go further: would you call it a ray or a line segment now?"
+            },
+            "key": "rekhakhand",
+            "accept": [
+              "line segment",
+              "segment",
+              "rekhakhand KL",
+              "line segment KL",
+              "segment KL",
+              "rekhakhand ban jaayegi"
+            ],
+            "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+            "wrongIfMis": "kiran",
+            "why": {
+              "hi": "ab woh K aur L dono par rukti hai; L raaste ka bindu nahi raha, endpoint ban gaya, toh rekhakhand",
+              "en": "it now stops at K and at L; L is an endpoint now, not a point on the way: a line segment"
+            },
+            "whyShort": {
+              "hi": "ab K aur L dono endpoints hain",
+              "en": "now K and L are both endpoints"
+            },
+            "whyAlt": {
+              "hi": "Ruk jaane se aage ka arrow hat gaya; ab dono taraf sire hain, K aur L.",
+              "en": "Stopping it takes away the arrow ahead; now it has ends on both sides, K and L."
+            },
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "A",
+                  "items": [
+                    "endpoint"
+                  ]
+                },
+                "right": {
+                  "title": "B",
+                  "items": [
+                    "raaste par"
+                  ]
+                }
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Kiran ka doosra letter raaste ka bindu hai, wahan woh rukti nahi. Socho, L par rukne ke baad aise raaste ko kya kehte hain.",
+            "en": "A ray's second letter is a point on the way; it does not stop there. Think what such a path is called once it stops at L."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein A hai, jo endpoint hai; daayein B, jo raaste ka bindu hai.",
+            "en": "The board shows on the left A, the endpoint; on the right B, a point on the way."
+          },
+          "pointAlt": {
+            "hi": "Rocket L se utha aur baadal C ke beech se upar nikal gaya: uska raasta kiran LC hai. C par rocket ruka nahi, isliye endpoint akela L hai.",
+            "en": "The rocket rose from L and went up through cloud C: its path is ray LC. The rocket did not stop at C, so L is the only endpoint."
+          }
+        }
+      ],
+      "workedExample": {
+        "problem": {
+          "hi": "A, O aur B ek seedh mein hain, O beech mein. O se shuru hone wali do kiranon ke naam batao.",
+          "en": "A, O and B are in a straight row, O in the middle. Name the two rays that start at O."
+        },
+        "simpler": {
+          "hi": "Dono kiranein O se shuru hoti hain. Naam mein shuru wala bindu pehle aata hai, phir woh bindu jiski taraf kiran jaati hai.",
+          "en": "Both rays start at O. In the name the starting point comes first, then the point the ray goes towards."
+        },
+        "givens": [
+          {
+            "hi": "A, O aur B ek seedh mein hain, O beech mein hai, aur dono kiranein O se shuru hoti hain",
+            "en": "A, O and B are in a straight row, O is in the middle, and both rays start at O"
+          }
+        ],
+        "find": {
+          "hi": "O se shuru hone wali dono kiranon ke naam",
+          "en": "the names of both rays starting at O"
+        },
+        "steps": [
+          {
+            "do": {
+              "hi": "A ki taraf",
+              "en": "Towards A"
+            },
+            "result": "kiran OA",
+            "why": {
+              "hi": "shuru O se",
+              "en": "it starts at O"
+            },
+            "told": {
+              "hi": "O se A ki taraf wali kiran ka naam kiran OA hai.",
+              "en": "The ray from O towards A is named ray OA."
+            },
+            "simpler": {
+              "hi": "Pehle shuru wala bindu O likho, phir A, jiski taraf kiran jaati hai.",
+              "en": "Write the starting point O first, then A, which the ray goes towards."
+            }
+          }
+        ],
+        "yourStep": {
+          "prompt": {
+            "hi": "Ab O se B ki taraf jaane wali kiran ka naam kya hai?",
+            "en": "Now what is the name of the ray from O towards B?"
+          },
+          "hindi": {
+            "hi": "Jo kiran O se chal kar B ki taraf jaati hai, use kis naam se bulaoge?",
+            "en": "The ray that sets off from O towards B: by what name will you call it?"
+          },
+          "key": "kiran OB",
+          "accept": [
+            "OB",
+            "O B",
+            "ray OB",
+            "kiran OB hai"
+          ],
+          "targets": "c6-maths-ch02-t01-m-ray-order",
+          "wrongIfMis": "kiran BO",
+          "simpler": {
+            "hi": "Naam endpoint se shuru karo. Phir us bindu ka letter likho jiski taraf kiran jaati hai.",
+            "en": "Begin the name with the endpoint. Then write the letter of the point the ray goes towards."
+          },
+          "why": {
+            "hi": "kiran OA ki tarah yeh bhi O se shuru hoti hai, par B ki taraf jaati hai, isliye naam kiran OB",
+            "en": "like ray OA it starts at O, but it goes towards B, so its name is ray OB"
+          },
+          "whyAlt": {
+            "hi": "BO likhne se kiran B se shuru hoti; yeh O se nikalti hai, isliye O pehle.",
+            "en": "Writing BO would make the ray start at B; this one leaves O, so O comes first."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "kiran OA",
+                "items": [
+                  "A ki taraf"
+                ]
+              },
+              "right": {
+                "title": "kiran OB",
+                "items": [
+                  "B ki taraf"
+                ]
+              },
+              "mark": {
+                "side": "right"
+              }
+            }
+          }
+        },
+        "answer": {
+          "hi": "O se do kiranein nikalti hain: kiran OA aur kiran OB",
+          "en": "two rays start at O: ray OA and ray OB"
+        },
+        "why": {
+          "hi": "dono O se shuru hoti hain par ulti dishaon mein jaati hain, isliye do alag kiranein hain",
+          "en": "both start at O but go opposite ways, so they are two different rays"
+        },
+        "board": {
+          "template": "compare@1",
+          "params": {
+            "left": {
+              "title": "kiran OA",
+              "items": [
+                "A ki taraf"
+              ]
+            },
+            "right": {
+              "title": "?",
+              "items": [
+                "B ki taraf"
+              ]
+            }
+          }
+        },
+        "problemAlt": {
+          "hi": "Ek seedhi sadak par A, O aur B teen ghar hain, O beech wala. O se do bachche ulti taraf daudte hain, ek A ki taraf, ek B ki taraf; dono raaston ko kiran ke naam dene hain.",
+          "en": "Three houses A, O and B stand on a straight road, O in the middle. Two children run from O in opposite ways, one towards A, one towards B; both paths get ray names."
+        },
+        "viewCaption": {
+          "hi": "Board par baayein O se A ki taraf wali kiran ka naam hai; daayein B ki taraf wali ka naam abhi khaali hai.",
+          "en": "The board names on the left the ray from O towards A; on the right the name of the one towards B is still blank."
+        }
+      },
+      "checks": [
+        {
+          "id": "c1",
+          "prompt": {
+            "hi": "Ek seedh mein pehle T, phir S, phir R hai. Ek kiran T se shuru hokar S aur R dono se guzarti hai. Kya kiran TS aur kiran TR ek hi kiran hai, haan ya nahi?",
+            "en": "In a straight row come T, then S, then R. A ray starts at T and passes through both S and R. Are ray TS and ray TR the same ray, yes or no?"
+          },
+          "key": "haan",
+          "why": {
+            "hi": "dono naam T se shuru hokar ek hi seedh mein ek hi disha jaate hain; S aur R raaste ke bindu",
+            "en": "both names start at T and go the same way along the row; S and R are points on the way"
+          },
+          "accept": [
+            "yes",
+            "han",
+            "haan, ek hi kiran hai",
+            "yes, the same ray",
+            "ek hi hai"
+          ],
+          "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+          "wrongIfMis": "nahi",
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "seedh mein",
+                "items": [
+                  "T, S, R"
+                ]
+              },
+              "right": {
+                "title": "kiran",
+                "items": [
+                  "T se shuru"
+                ]
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Kiran ko uska endpoint aur uski disha pehchaanti hai. Dono naamon mein shuruaat aur disha milakar dekho.",
+            "en": "A ray is known by its endpoint and its direction. Compare the start and the direction in both names."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "seedh mein",
+                "items": [
+                  "T, S, R"
+                ]
+              },
+              "right": {
+                "title": "kiran",
+                "items": [
+                  "T se shuru"
+                ]
+              }
+            }
+          },
+          "reask": {
+            "hi": "T se shuru hokar S aur R se guzarne wali kiran ke liye, kya kiran TS aur kiran TR ek hi hain, haan ya nahi?",
+            "en": "For the ray that starts at T and passes S and R, are ray TS and ray TR the same, yes or no?"
+          },
+          "hindi": {
+            "hi": "T se chali kiran pehle S se aur phir R se guzarti hai; kiran TS aur kiran TR ek hi kiran hui, haan ya nahi?",
+            "en": "The ray from T passes S first and then R; are ray TS and ray TR one ray, yes or no?"
+          },
+          "did": {
+            "hi": "do naamon wali kiran ko uske endpoint aur disha se pehchaana",
+            "en": "recognised one ray with two names by its endpoint and direction"
+          },
+          "whyAlt": {
+            "hi": "Kiran ko uska shuru ka bindu aur uski disha pehchaanti hai; doosra letter koi bhi raaste ka bindu ho sakta hai.",
+            "en": "A ray is known by its starting point and its direction; the second letter can be any point on the way."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein T, S aur R ka kram likha hai, daayein ki kiran T se shuru hoti hai.",
+            "en": "The board writes on the left the order T, S, R, and on the right that the ray starts at T."
+          }
+        },
+        {
+          "id": "c2",
+          "prompt": {
+            "hi": "Neha ne kiran GH banayi aur G aur H dono par dot lagaye. Inmein se kaunsa bindu kiran ka endpoint nahi hai, G ya H?",
+            "en": "Neha drew ray GH and put dots at both G and H. Which of these points is not an endpoint of the ray, G or H?"
+          },
+          "key": "H",
+          "why": {
+            "hi": "kiran GH, G se shuru hoti hai, toh G endpoint hai; H se woh guzarti hai, wahan rukti nahi",
+            "en": "ray GH starts at G, so G is its endpoint; it passes through H without stopping"
+          },
+          "accept": [
+            "bindu H",
+            "point H",
+            "H par",
+            "H wala",
+            "H wala bindu"
+          ],
+          "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+          "wrongIfMis": "G",
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "G",
+                "items": [
+                  "dot"
+                ]
+              },
+              "right": {
+                "title": "H",
+                "items": [
+                  "dot"
+                ]
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Kiran jahan se shuru hoti hai, wahi uska akela endpoint hai. Naam ka pehla letter wahi bindu hai.",
+            "en": "Where the ray starts is its only endpoint. The first letter of the name is that point."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "G",
+                "items": [
+                  "dot"
+                ]
+              },
+              "right": {
+                "title": "H",
+                "items": [
+                  "dot"
+                ]
+              },
+              "mark": {
+                "side": "right"
+              }
+            }
+          },
+          "reask": {
+            "hi": "Kiran GH mein G aur H mein se kaunsa bindu endpoint nahi hai?",
+            "en": "In ray GH, which of G and H is not an endpoint?"
+          },
+          "hindi": {
+            "hi": "Neha ki kiran GH par G aur H dono jagah dot hain; inmein se kis bindu par kiran khatam nahi hoti, G ya H?",
+            "en": "Neha's ray GH has dots at both G and H; at which of these points does the ray not end, G or H?"
+          },
+          "did": {
+            "hi": "kiran GH ke do dots mein se asli endpoint pehchaana",
+            "en": "told the real endpoint of ray GH from its two dots"
+          },
+          "whyAlt": {
+            "hi": "H par dot lagane se kiran wahan ruk nahi jaati; H ke aage bhi woh chalti rehti hai.",
+            "en": "Putting a dot at H does not make the ray stop there; it goes on past H too."
+          },
+          "viewCaption": {
+            "hi": "Board par G aur H dono ke neeche dot likha hai.",
+            "en": "The board writes dot under both G and H."
+          }
+        },
+        {
+          "id": "c3",
+          "prompt": {
+            "hi": "Kiran MN, M se shuru hoti hai aur kiran NM, N se; dono rekha MN par hain. Dono kiranon ka saajha hissa kya hai?",
+            "en": "Ray MN starts at M and ray NM at N; both lie on line MN. What part do the two rays share?"
+          },
+          "key": "rekhakhand MN",
+          "why": {
+            "hi": "kiran MN, M se shuru hoti hai, NM, N se; dono saath sirf M aur N ke beech, yaani rekhakhand MN",
+            "en": "ray MN starts at M, NM at N; they are together only between M and N, that is segment MN"
+          },
+          "accept": [
+            "MN",
+            "line segment MN",
+            "segment MN",
+            "rekhakhand NM",
+            "line segment NM",
+            "NM",
+            "rekhakhand",
+            "line segment"
+          ],
+          "targets": "c6-maths-ch02-t01-m-ray-order",
+          "wrongIfMis": "poori rekha",
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "kiran MN",
+                "items": [
+                  "M se shuru"
+                ]
+              },
+              "right": {
+                "title": "kiran NM",
+                "items": [
+                  "N se shuru"
+                ]
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Kiran MN, M se N ki taraf jaati hai, aur kiran NM, N se M ki taraf. Dono jahan saath hain, woh hissa dekho.",
+            "en": "Ray MN goes from M towards N, and ray NM from N towards M. Look at the part where both are."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "kiran MN",
+                "items": [
+                  "M se shuru"
+                ]
+              },
+              "right": {
+                "title": "kiran NM",
+                "items": [
+                  "N se shuru"
+                ]
+              }
+            }
+          },
+          "reask": {
+            "hi": "Rekha MN par kiran MN aur kiran NM ka saajha hissa kya hai?",
+            "en": "On line MN, what part do ray MN and ray NM share?"
+          },
+          "hindi": {
+            "hi": "Rekha MN par ek kiran M se aur ek N se chalti hai, ek doosre ki taraf; dono jahan saath hain, woh hissa kya kehlaata hai?",
+            "en": "On line MN one ray sets off from M and one from N, towards each other; what is the part where both are together called?"
+          },
+          "did": {
+            "hi": "do ulti kiranon ka saajha hissa dhoondha",
+            "en": "found the part two opposite rays share"
+          },
+          "whyAlt": {
+            "hi": "Socho do log aamne-saamne se ek doosre ki taraf chalte hain: jahan dono ke raaste ek saath padte hain, wahi saajha hissa hai, ek hissa jo dono taraf rukta hai.",
+            "en": "Picture two people walking towards each other: where both their paths overlap is the shared part, a piece that stops at both sides."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein kiran MN hai jo M se shuru hoti hai, daayein kiran NM jo N se.",
+            "en": "The board shows on the left ray MN, starting at M, on the right ray NM, starting at N."
+          }
+        }
+      ],
+      "ladder": [
+        {
+          "itemId": "c6-maths-ch02-t01-rl-o2",
+          "why": "first straight use: a ray from P through Q → name it with the start first"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-i04",
+          "why": "read a name back: ray PQ starts at P"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-i10",
+          "why": "name → drawing: dot at M, arrow past N"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-i05",
+          "why": "error-spot: ray AB and ray BA called the same ray"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-rl-h2",
+          "why": "ray BA on a number line: from 5 through 2 → towards smaller numbers"
+        }
+      ],
+      "remediation": [
+        {
+          "targets": "c6-maths-ch02-t01-m-ray-order",
+          "move": "two torches on one line: torch at A shining through B = ray AB, torch at B shining through A = ray BA; the light covers different parts; a ray is named by where its torch stands",
+          "say": {
+            "hi": "A aur B par khade do bachche ek doosre ki taraf daudte hain. Kiran AB, A se shuru hoti hai, kiran BA, B se.",
+            "en": "Two children standing at A and B run towards each other. Ray AB starts at A, ray BA at B."
+          },
+          "simpler": {
+            "hi": "Do bachche, do shuruaat, do alag kiranein. Naam us bindu se shuru karo jahan bachcha khada hai.",
+            "en": "Two children, two starts, two different rays. Begin the name with the point where the child stands."
+          },
+          "then": {
+            "prompt": {
+              "hi": "E aur D par torch hain, ek doosre ki taraf chamakti. Kiran ED kis torch ki roshni hai, E wali ya D wali?",
+              "en": "Torches stand at E and D, shining towards each other. Ray ED is which torch's light, the one at E or at D?"
+            },
+            "hindi": {
+              "hi": "E aur D, dono jagah ek-ek torch hai jo aamne-saamne chamakti hai; kiran ED kis torch se aati hai, E wali ya D wali?",
+              "en": "There is a torch at E and one at D, shining face to face; which torch does ray ED come from, the one at E or at D?"
+            },
+            "key": "E wali",
+            "accept": [
+              "E wali torch",
+              "E par wali",
+              "E par wali torch",
+              "the one at E",
+              "E",
+              "E par"
+            ],
+            "targets": "c6-maths-ch02-t01-m-ray-order",
+            "wrongIfMis": "dono",
+            "why": {
+              "hi": "kiran ED, E se shuru hokar D ki taraf jaati hai, aur E wali torch ki roshni yahi karti hai",
+              "en": "ray ED starts at E and goes towards D, and that is what the light from E does"
+            },
+            "whyAlt": {
+              "hi": "D wali torch ki roshni D se shuru hoti hai, uska naam kiran DE hoga; ED ka pehla letter E hai.",
+              "en": "The light from the torch at D starts at D and would be named ray DE; ED begins with E."
+            },
+            "board": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "E par torch",
+                  "items": [
+                    "D ki taraf"
+                  ]
+                },
+                "right": {
+                  "title": "D par torch",
+                  "items": [
+                    "E ki taraf"
+                  ]
+                }
+              }
+            },
+            "viewCaption": {
+              "hi": "Board par baayein E wali torch hai jo D ki taraf chamakti hai, daayein D wali jo E ki taraf.",
+              "en": "The board shows on the left the torch at E shining towards D, on the right the one at D shining towards E."
+            },
+            "simpler": {
+              "hi": "Kiran ka pehla letter batata hai ki roshni kis jagah se nikalti hai.",
+              "en": "The first letter of a ray tells where its light comes from."
+            },
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "E par torch",
+                  "items": [
+                    "D ki taraf"
+                  ]
+                },
+                "right": {
+                  "title": "D par torch",
+                  "items": [
+                    "E ki taraf"
+                  ]
+                },
+                "mark": {
+                  "side": "left"
+                }
+              }
+            }
+          },
+          "sayAlt": {
+            "hi": "Ek seedh par do darwaze hain, A aur B. A se B ki taraf chalo toh kiran AB; B se A ki taraf, toh kiran BA.",
+            "en": "Two doors stand on one straight row, A and B. Walk from A towards B: ray AB; from B towards A: ray BA."
+          }
+        },
+        {
+          "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+          "move": "the second letter is a point on the way, not an end: the light passes B and keeps going, so A is its only endpoint",
+          "say": {
+            "hi": "Kiran AB ka akela endpoint A hai. B par pahunch kar woh rukti nahi, wahan se bhi aage badhti jaati hai.",
+            "en": "Ray AB's only endpoint is A. Reaching B it does not stop; it keeps going on from there."
+          },
+          "simpler": {
+            "hi": "Kiran AB mein shuru A se hota hai. B raaste ka ek bindu hai, kiran wahan rukti nahi.",
+            "en": "In ray AB the start is at A. B is just a point on the way; the ray does not stop there."
+          },
+          "then": {
+            "prompt": {
+              "hi": "U se V ki taraf seedha chalo aur V se 2 cm aage ek bindu W lagao. Kya W kiran UV par hai, haan ya nahi?",
+              "en": "Go straight from U towards V and mark a point W 2 cm past V. Is W on ray UV, yes or no?"
+            },
+            "reask": {
+              "hi": "V se 2 cm aage, U se V wali seedh mein lagaya bindu W kya kiran UV par hai, haan ya nahi?",
+              "en": "Is point W, marked 2 cm past V on the straight way from U through V, on ray UV, yes or no?"
+            },
+            "hindi": {
+              "hi": "U se chal kar V tak aao aur usi seedh mein V se 2 cm aage W lagao; kya W kiran UV par aata hai, haan ya nahi?",
+              "en": "Walk from U to V and put W 2 cm past V in the same straight way; does W fall on ray UV, yes or no?"
+            },
+            "key": "haan",
+            "accept": [
+              "yes",
+              "han",
+              "haan, W kiran par hai",
+              "haan, hai"
+            ],
+            "targets": "c6-maths-ch02-t01-m-ray-two-ends",
+            "wrongIfMis": "nahi",
+            "why": {
+              "hi": "kiran UV, U se shuru hokar V ke aage bhi chalti rehti hai, toh V se aage wala W us par hai",
+              "en": "ray UV starts at U and keeps going past V, so W beyond V is on it too"
+            },
+            "whyAlt": {
+              "hi": "V kiran ka aakhri sira nahi, sirf raaste ka bindu hai; uske aage ki seedh bhi kiran UV ki hai.",
+              "en": "V is not the ray's last end, only a point on the way; the straight way past it belongs to ray UV too."
+            },
+            "board": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "U",
+                  "items": [
+                    "shuru"
+                  ]
+                },
+                "right": {
+                  "title": "W",
+                  "items": [
+                    "V ke aage"
+                  ]
+                }
+              }
+            },
+            "viewCaption": {
+              "hi": "Board par baayein U hai jahan se kiran shuru hoti hai, daayein W jo V ke aage hai.",
+              "en": "The board shows on the left U, where the ray starts, on the right W, which is past V."
+            },
+            "simpler": {
+              "hi": "Kiran ka sirf ek endpoint hota hai, naam ka pehla letter. Naam ka doosra letter sirf raaste ka ek bindu hai.",
+              "en": "A ray has only one endpoint, the first letter of its name. The second letter is just a point on the way."
+            },
+            "answerBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "U",
+                  "items": [
+                    "shuru"
+                  ]
+                },
+                "right": {
+                  "title": "W",
+                  "items": [
+                    "V ke aage"
+                  ]
+                }
+              }
+            }
+          },
+          "sayAlt": {
+            "hi": "Ek railgaadi A station se chali aur B station se bina ruke nikal gayi. Uski shuruaat A thi; B raaste mein aaya, bas.",
+            "en": "Picture a train that left station A and went through station B without stopping. Its start was A; B just came on its way."
+          }
+        }
+      ],
+      "bridgeToNext": {
+        "hi": "Ab dekhenge ki bahut saare bindu hon, jaise 4 bindu, toh har jodi ko jodne se kitne rekhakhand bante hain.",
+        "en": "Next we see how many line segments come from joining every pair when there are many points, like 4 points.",
+        "simpler": {
+          "hi": "Do bindu ko jodne se ek rekhakhand banta hai. Aage chaar ya zyada binduon ki har jodi jod kar ginti karenge.",
+          "en": "Joining two points makes one line segment. Next we join every pair of four or more points and count."
+        }
+      },
+      "covered": {
+        "hi": "Phir dekha ki rekhakhand AB aur BA ek hain, par kiran AB aur kiran BA alag hain.",
+        "en": "Then we saw that segment AB and BA are one, but ray AB and ray BA differ."
+      }
+    },
+    {
+      "skillId": "c6-maths-ch02-t01-s3",
+      "hook": {
+        "convey": "places joined in pairs by straight paths (bus stops by roads, players by passes) → every pair gets one segment, not only the ones round the outside",
+        "interestSlots": [
+          {
+            "interest": "vehicles",
+            "use": {
+              "hi": "Ek shehar mein har do bus stop ke beech ek seedhi sadak banani hai.",
+              "en": "In a town a straight road is to be built between every two bus stops."
+            }
+          },
+          {
+            "interest": "football",
+            "use": {
+              "hi": "Football practice mein har do players ke beech ek seedha pass jaata hai.",
+              "en": "At football practice a straight pass goes between every two players."
+            }
+          }
+        ]
+      },
+      "explain": [
+        {
+          "id": "e1",
+          "convey": "4 points, no three on one straight line → every pair of points gives one segment; the sides round the outside are only some of the pairs; the opposite corners are pairs too and their segments go across the middle",
+          "mustSay": [
+            {
+              "hi": "jodi",
+              "en": "pair"
+            },
+            {
+              "hi": "har do binduon",
+              "en": "every two points"
+            },
+            {
+              "hi": "beech se",
+              "en": "across the middle"
+            }
+          ],
+          "board": {
+            "template": "shape@1",
+            "params": {
+              "shape": "quadrilateral"
+            }
+          },
+          "point": {
+            "hi": "Yahan 4 bindu hain, aur koi teen ek seedh mein nahi. Har do binduon ki jodi se ek rekhakhand banta hai, chahe woh kinaare par ho ya beech se jaaye.",
+            "en": "Here are 4 points, and no three are in a straight row. Every two points make a pair, and each pair gives one line segment, along the edge or across the middle."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "In 4 binduon ki har jodi ko jodo, toh kul kitne rekhakhand bante hain?",
+              "en": "If you join every pair of these 4 points, how many line segments are there in all?"
+            },
+            "hindi": {
+              "hi": "Inn 4 binduon mein har do ko aapas mein jodne par kul kitne rekhakhand banenge?",
+              "en": "Joining every two of these 4 points to each other, how many line segments will there be?"
+            },
+            "key": "6",
+            "accept": [
+              "6 rekhakhand",
+              "6 line segments",
+              "chhe",
+              "chhah",
+              "six"
+            ],
+            "targets": "c6-maths-ch02-t01-m-only-sides",
+            "wrongIfMis": "4",
+            "why": {
+              "hi": "4 kinaare wale rekhakhand aur aamne-saamne ke binduon ke beech 2, kul 4 + 2 = 6",
+              "en": "4 along the edges and 2 between opposite points, 4 + 2 = 6 in all"
+            },
+            "whyShort": {
+              "hi": "aamne-saamne ke 2 bhi jode, toh 4 + 2 = 6",
+              "en": "the 2 across were joined too: 4 + 2 = 6"
+            },
+            "whyAlt": {
+              "hi": "Kinaare toh 4 hi hain, par aamne-saamne ke bindu bhi jodi hain; unke 2 rekhakhand beech se jaate hain.",
+              "en": "There are only 4 edges, but opposite points are pairs too; their 2 segments go across the middle."
+            },
+            "answerBoard": {
+              "template": "shape@1",
+              "params": {
+                "shape": "quadrilateral",
+                "name": "6 rekhakhand"
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Ek bindu chuno aur use baaki teeno se jodo. Phir agle bindu se sirf nayi jodiyan jodo, jab tak koi jodi na bache.",
+            "en": "Pick a point and join it to the other three. Then from the next point join only the new pairs, until no pair is left."
+          },
+          "viewCaption": {
+            "hi": "Board par chaar bindu hain, kinaaron se jude hue.",
+            "en": "The board shows four points, joined along the edges."
+          },
+          "pointAlt": {
+            "hi": "Football ke 4 players socho, koi teen ek seedh mein nahi. Har player baaki teeno ko pass de sakta hai, aur har jodi ke beech pass ka ek hi raasta hai.",
+            "en": "Picture 4 football players, no three in a straight row. Each player can pass to the other three, and each pair has just one passing path."
+          }
+        },
+        {
+          "id": "e2",
+          "convey": "organised list with 5 points A-E: from A 4 new pairs, from B 3 new (BA is AB, already listed), from C 2, from D 1, from E 0 → add the new pairs, each pair once",
+          "mustSay": [
+            {
+              "hi": "nayi jodi",
+              "en": "new pair"
+            },
+            {
+              "hi": "BA toh AB hi hai",
+              "en": "BA is the same as AB"
+            }
+          ],
+          "board": {
+            "template": "shape@1",
+            "params": {
+              "shape": "pentagon",
+              "names": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ]
+            }
+          },
+          "point": {
+            "hi": "Ab 5 bindu A se E tak hain. A se 4 nayi jodiyan banti hain, B se 3, kyunki BA toh AB hi hai; C se 2, D se 1 nayi jodi, aur E se koi nayi nahi.",
+            "en": "Now there are 5 points, A to E. A gives 4 new pairs, B gives 3, because BA is the same as AB; C gives 2, D gives 1 new pair, and E none."
+          },
+          "ask": {
+            "prompt": {
+              "hi": "{friend} ne har bindu se 4 jodiyan gini aur kaha ki 5 × 4 = 20 rekhakhand bante hain. Sahi ginti kitni hai?",
+              "en": "{friend} counted 4 pairs from each point and said 5 × 4 = 20 line segments. What is the right count?"
+            },
+            "reask": {
+              "hi": "5 binduon ki har jodi ka ek rekhakhand ho, toh sahi ginti kitni hai, 20 ya kuch aur?",
+              "en": "If each pair of 5 points has one line segment, what is the right count, 20 or something else?"
+            },
+            "hindi": {
+              "hi": "{friend} ne 5 binduon mein har ek se 4 jodiyan maan kar 5 × 4 = 20 rekhakhand bataye; asal mein kitne rekhakhand hain?",
+              "en": "{friend} took 4 pairs from each of 5 points and said 5 × 4 = 20 segments; how many segments are there really?"
+            },
+            "key": "10",
+            "accept": [
+              "10 rekhakhand",
+              "10 line segments",
+              "das",
+              "ten"
+            ],
+            "wrongIfMis": "20",
+            "why": {
+              "hi": "20 mein har rekhakhand do baar gina gaya; nayi jodiyan 4 + 3 + 2 + 1 = 10",
+              "en": "20 counts each segment twice; the new pairs are 4 + 3 + 2 + 1 = 10"
+            },
+            "whyShort": {
+              "hi": "AB aur BA dono gine, toh har rekhakhand dugna aaya",
+              "en": "AB and BA were both counted: each segment came twice"
+            },
+            "whyAlt": {
+              "hi": "AB aur BA ek hi rekhakhand hai, par 5 × 4 mein dono gine gaye; isliye 20 ka aadha hi sahi hai.",
+              "en": "AB and BA are one segment, but 5 × 4 counts both; so only half of 20 is right."
+            },
+            "answerBoard": {
+              "template": "shape@1",
+              "params": {
+                "shape": "pentagon",
+                "name": "10 rekhakhand"
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Har agle bindu par ek nayi jodi kam hoti hai, kyunki pichhle binduon ke saath uski jodi pehle hi gin li gayi.",
+            "en": "Each next point has one fewer new pair, because its pairs with the earlier points are already counted."
+          },
+          "viewCaption": {
+            "hi": "Board par paanch bindu A, B, C, D aur E hain, ek ghere mein.",
+            "en": "The board shows five points A, B, C, D and E, in a ring."
+          },
+          "pointAlt": {
+            "hi": "5 players hain aur har jodi ek hi pass ka raasta banati hai. Pehla player 4 ko pass deta hai, doosra sirf 3 naye players ko, phir 2, phir 1, aur aakhri ke liye koi naya nahi bachta.",
+            "en": "There are 5 players and each pair makes just one passing path. The first passes to 4, the second to only 3 new players, then 2, then 1, and for the last no new one is left."
+          }
+        }
+      ],
+      "workedExample": {
+        "problem": {
+          "hi": "Naqshe par 6 bus stop A se F tak hain, koi teen ek seedh mein nahi. Har do stop ke beech ek seedhi taar hai. Kul taarein ginni hain.",
+          "en": "A map shows 6 bus stops, A to F, no three in a straight row. A straight wire joins every two stops. We count all the wires."
+        },
+        "simpler": {
+          "hi": "Har taar do stop ki ek jodi hai. Ek stop se shuru karo, phir agle stop se sirf nayi taarein gino.",
+          "en": "Each wire is a pair of two stops. Start at one stop, then from the next count only the new wires."
+        },
+        "givens": [
+          {
+            "hi": "6 bus stop A, B, C, D, E aur F hain, koi teen ek seedh mein nahi, aur har jodi ke beech ek taar hai",
+            "en": "there are 6 bus stops A, B, C, D, E and F, no three in a straight row, and one wire for every pair"
+          }
+        ],
+        "find": {
+          "hi": "kul taarein yaani rekhakhand kitne hain",
+          "en": "how many wires, that is line segments, in all"
+        },
+        "steps": [
+          {
+            "do": {
+              "hi": "A se",
+              "en": "From A"
+            },
+            "result": "5 taarein",
+            "why": {
+              "hi": "baaki 5 stop hain",
+              "en": "there are 5 other stops"
+            },
+            "told": {
+              "hi": "A se 5 taarein jaati hain: AB, AC, AD, AE, AF.",
+              "en": "5 wires go from A: AB, AC, AD, AE, AF."
+            },
+            "simpler": {
+              "hi": "A ko baaki har stop se jodo: AB, AC, AD, AE, AF. Yeh 5 taarein hain.",
+              "en": "Join A to every other stop: AB, AC, AD, AE, AF. That is 5 wires."
+            }
+          },
+          {
+            "do": {
+              "hi": "B se sirf nayi taarein gino",
+              "en": "From B count only the new wires"
+            },
+            "result": "B se 4 nayi: BC, BD, BE, BF",
+            "why": {
+              "hi": "BA toh AB hi hai, woh pehle gin chuke hain",
+              "en": "BA is the same as AB, which is already counted"
+            },
+            "told": {
+              "hi": "B se 4 nayi taarein: BC, BD, BE, BF, kyunki BA toh AB hi hai.",
+              "en": "B gives 4 new wires: BC, BD, BE, BF, because BA is AB."
+            },
+            "simpler": {
+              "hi": "B ki saari taarein socho, phir dekho unmein se kaunsi A wali ginti mein pehle aa chuki hai.",
+              "en": "Think of all of B's wires, then see which of them already came in A's count."
+            },
+            "ask": {
+              "prompt": {
+                "hi": "B se kitni nayi taarein jaayengi?",
+                "en": "How many new wires will go from B?"
+              },
+              "reask": {
+                "hi": "A ki 5 taarein gin li; ab B se kitni nayi taarein jaayengi?",
+                "en": "A's 5 wires are counted; now how many new wires go from B?"
+              },
+              "hindi": {
+                "hi": "A wali taarein ho gayi; B se aur kitni nayi taarein nikalengi?",
+                "en": "A's wires are done; how many more new wires come out of B?"
+              },
+              "key": "4",
+              "accept": [
+                "chaar",
+                "four",
+                "4 nayi",
+                "4 taarein",
+                "4 nayi taarein",
+                "BC, BD, BE, BF"
+              ],
+              "right": {
+                "hi": "Sahi, 4: BC, BD, BE, BF; BA toh AB hi hai.",
+                "en": "Right, 4: BC, BD, BE, BF; BA is just AB."
+              },
+              "whyAlt": {
+                "hi": "B ki 5 taarein hain, par unmein se BA wahi AB hai jo A ke saath gini gayi; nayi bachi 5 mein se ek kam.",
+                "en": "B has 5 wires, but BA among them is the same AB counted with A; the new ones are one fewer than 5."
+              }
+            }
+          },
+          {
+            "do": {
+              "hi": "Baaki stop se nayi taarein",
+              "en": "New wires from the other stops"
+            },
+            "result": "C se 3, D se 2, E se 1, F se 0",
+            "why": {
+              "hi": "har baar ek kam",
+              "en": "one fewer each time"
+            },
+            "told": {
+              "hi": "Isi tarah C se 3, D se 2, E se 1 aur F se koi nayi nahi.",
+              "en": "In the same way C gives 3, D 2, E 1 and F none."
+            },
+            "simpler": {
+              "hi": "Har agle stop par ek nayi taar kam bachti hai. Toh C se 3, D se 2, E se 1 aur F se koi nahi.",
+              "en": "Each next stop has one fewer new wire left. So C gives 3, D 2, E 1 and F none."
+            }
+          }
+        ],
+        "yourStep": {
+          "prompt": {
+            "hi": "A ki 5 aur B ki 4 taaron mein yeh nayi taarein bhi jodo. Kul kitni taarein hain?",
+            "en": "Add these new wires to A's 5 and B's 4. How many wires are there in all?"
+          },
+          "reask": {
+            "hi": "A se 5, B se 4, C se 3, D se 2 aur E se 1 nayi taar: kul kitni taarein hain?",
+            "en": "5 new wires from A, 4 from B, 3 from C, 2 from D and 1 from E: how many wires in all?"
+          },
+          "hindi": {
+            "hi": "A ki 5 aur B ki 4 taaron mein C, D, E ki nayi taarein bhi milao; kul kitni taarein hui?",
+            "en": "Put C, D and E's new wires with A's 5 and B's 4; how many wires is that in all?"
+          },
+          "key": "15",
+          "accept": [
+            "15 rekhakhand",
+            "15 line segments",
+            "15 taarein",
+            "pandrah",
+            "fifteen"
+          ],
+          "targets": "c6-maths-ch02-t01-m-only-sides",
+          "wrongIfMis": "6",
+          "simpler": {
+            "hi": "Ek-ek karke jodo: pehle A aur B ki taarein, phir usmein C ki, phir D ki, phir E ki.",
+            "en": "Add one at a time: first A's and B's wires, then add C's, then D's, then E's."
+          },
+          "why": {
+            "hi": "5 + 4 + 3 + 2 + 1 = 15, har jodi ki ek taar",
+            "en": "5 + 4 + 3 + 2 + 1 = 15, one wire for each pair"
+          },
+          "whyAlt": {
+            "hi": "Sirf kinaare ginne se 6 aate, par har stop baaki sab se juda hai; nayi taarein jodne par 15 aati hain.",
+            "en": "Counting only the edges gives 6, but every stop is joined to all the rest; adding the new wires gives 15."
+          },
+          "answerBoard": {
+            "template": "shape@1",
+            "params": {
+              "shape": "hexagon",
+              "name": "15 taar"
+            }
+          }
+        },
+        "answer": {
+          "hi": "6 bus stop ko jodne ke liye 15 taarein yaani 15 rekhakhand banenge",
+          "en": "15 wires, that is 15 line segments, join the 6 bus stops"
+        },
+        "why": {
+          "hi": "har jodi ki ek hi taar hai, koi jodi do baar nahi gini, aur koi teen stop ek seedh mein nahi",
+          "en": "each pair has exactly one wire, no pair was counted twice, and no three stops are in a straight row"
+        },
+        "board": {
+          "template": "shape@1",
+          "params": {
+            "shape": "hexagon",
+            "names": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ]
+          }
+        },
+        "problemAlt": {
+          "hi": "Ek mele mein 6 jhoole hain, koi teen ek seedh mein nahi, aur har do jhoolon ke beech roshni ki ek seedhi ladi lagani hai. Ginti karenge ki kul kitni ladiyan lagengi.",
+          "en": "A fair has 6 rides, no three in a straight row, and a straight string of lights goes between every two rides. We count how many strings go up in all."
+        },
+        "viewCaption": {
+          "hi": "Board par chhah bus stop A se F tak, ek ghere mein bane hain.",
+          "en": "The board shows the six bus stops A to F, drawn in a ring."
+        }
+      },
+      "checks": [
+        {
+          "id": "c1",
+          "prompt": {
+            "hi": "Ek maidan mein kuch jhande hain, koi teen ek seedh mein nahi. Har do jhandon ke beech ek seedhi rassi bandhi, aur kul 21 rassiyan lagin. Kitne jhande hain?",
+            "en": "Some flags stand on a ground, no three in a straight row. A straight rope is tied between every two flags, and 21 ropes are used in all. How many flags are there?"
+          },
+          "key": "7",
+          "why": {
+            "hi": "7 jhande hon toh 6 + 5 + 4 + 3 + 2 + 1 = 21 rassiyan",
+            "en": "with 7 flags there are 6 + 5 + 4 + 3 + 2 + 1 = 21 ropes"
+          },
+          "accept": [
+            "7 jhande",
+            "7 flags",
+            "saat",
+            "seven"
+          ],
+          "targets": "c6-maths-ch02-t01-m-only-sides",
+          "wrongIfMis": "21",
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "rassiyan",
+                "items": [
+                  "21"
+                ]
+              },
+              "right": {
+                "title": "jhande",
+                "items": [
+                  "?"
+                ]
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Ek-ek jhanda badhao aur har baar nayi rassiyan jodte jao, jab tak kul 21 na ho jaaye.",
+            "en": "Add one flag at a time and keep adding the new ropes, until the total reaches 21."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "rassiyan",
+                "items": [
+                  "21"
+                ]
+              },
+              "right": {
+                "title": "jhande",
+                "items": [
+                  "?"
+                ]
+              }
+            }
+          },
+          "reask": {
+            "hi": "Har do jhandon ke beech ek rassi, aur kul 21 rassiyan: kitne jhande hain?",
+            "en": "One rope between every two flags, and 21 ropes in all: how many flags are there?"
+          },
+          "hindi": {
+            "hi": "Maidan mein har do jhandon ke beech ek seedhi rassi bandhi hai aur kul 21 rassiyan lagi hain; jhande kitne hain?",
+            "en": "On the ground a straight rope joins every two flags, and 21 ropes are up in all; how many flags are there?"
+          },
+          "did": {
+            "hi": "21 rassiyon se ulta chal kar jhandon ki ginti nikali",
+            "en": "worked back from 21 ropes to the number of flags"
+          },
+          "whyAlt": {
+            "hi": "Jhande badhate jao aur nayi rassiyan jodte jao: 1, 3, 6, 10, 15, 21; 21 par pahunchne tak 7 jhande lag chuke.",
+            "en": "Keep adding flags and their new ropes: 1, 3, 6, 10, 15, 21; by the time it reaches 21, 7 flags are up."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein rassiyon ki ginti likhi hai, aur daayein jhandon ki ginti abhi khaali hai.",
+            "en": "The board writes the count of ropes on the left, and a question mark for the flags on the right."
+          }
+        },
+        {
+          "id": "c2",
+          "prompt": {
+            "hi": "7 jhandon ke beech 21 rassiyan thin. Ek aur jhanda laga, woh bhi kisi do ki seedh mein nahi. Har do jhandon ke beech rassi chahiye: ab kul kitni rassiyan hongi?",
+            "en": "7 flags had 21 ropes between them. One more flag goes up, not in line with any two. Every two flags need a rope: how many ropes will there be in all now?"
+          },
+          "key": "28",
+          "why": {
+            "hi": "naya jhanda 7 purane jhande se ek-ek rassi laata hai: 7 nayi rassiyan, toh 21 + 7 = 28",
+            "en": "the new flag brings one rope from each of the 7 old flags: 7 new ropes, so 21 + 7 = 28"
+          },
+          "accept": [
+            "28 rassiyan",
+            "attaais",
+            "twenty-eight",
+            "28 ropes"
+          ],
+          "targets": "c6-maths-ch02-t01-m-only-sides",
+          "wrongIfMis": "22",
+          "board": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "7 jhande",
+                "items": [
+                  "21 rassiyan"
+                ]
+              },
+              "right": {
+                "title": "8 jhande",
+                "items": [
+                  "? rassiyan"
+                ]
+              }
+            }
+          },
+          "simpler": {
+            "hi": "Naya jhanda kis-kis jhande ke saath jodi banata hai, unhe gino, sirf paas wale nahi.",
+            "en": "Count every flag the new one pairs with, not only the ones next to it."
+          },
+          "answerBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "7 jhande",
+                "items": [
+                  "21 rassiyan"
+                ]
+              },
+              "right": {
+                "title": "8 jhande",
+                "items": [
+                  "? rassiyan"
+                ]
+              }
+            }
+          },
+          "reask": {
+            "hi": "7 jhandon ki 21 rassiyan thin, aur ek naya jhanda laga: ab kul kitni rassiyan hongi?",
+            "en": "7 flags had 21 ropes, and one new flag went up: how many ropes in all now?"
+          },
+          "hindi": {
+            "hi": "7 jhandon mein 21 rassiyan bandhi thin; ek naya jhanda aaya jo kisi do ki seedh mein nahi, toh ab kitni rassiyan hongi?",
+            "en": "21 ropes were tied among 7 flags; a new flag came, in line with no two, so how many ropes will there be now?"
+          },
+          "did": {
+            "hi": "naye jhande ki nayi rassiyan purani ginti mein jodi",
+            "en": "added the new flag's ropes to the old count"
+          },
+          "whyAlt": {
+            "hi": "Naya jhanda sirf paas wale se nahi, har purane jhande se judta hai; purane 7 hain, toh rassiyan bhi 7 badhti hain.",
+            "en": "The new flag is joined not only to its neighbour but to every old flag; there are 7 old ones, so the ropes grow by 7."
+          },
+          "viewCaption": {
+            "hi": "Board par baayein purane jhandon ki rassiyan likhi hain, aur daayein naye jhande ke baad ki ginti abhi khaali hai.",
+            "en": "The board writes the old flags' ropes on the left, and on the right a question mark for the count after the new flag."
+          }
+        }
+      ],
+      "ladder": [
+        {
+          "itemId": "c6-maths-ch02-t01-i08",
+          "why": "first straight use: 3 points not on one line → name and count the pairs"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-i09",
+          "why": "far transfer: villages joined pairwise by roads → count every pair once (kit change proposed: a count not taught)"
+        },
+        {
+          "itemId": "c6-maths-ch02-t01-rl-h3",
+          "why": "10 players on a kabaddi diagram → every pair once, 9 + 8 + ... + 1 = 45, no pair counted twice"
+        }
+      ],
+      "remediation": [
+        {
+          "targets": "c6-maths-ch02-t01-m-only-sides",
+          "move": "child's sides-only count → 'is A joined to C' → list pairs from A, then only the new ones from B, then from C → sides plus the segments across the middle",
+          "say": {
+            "hi": "Sirf kinaare ginna kaafi nahi: jo bindu bagal mein nahi, unki bhi jodi hoti hai, aur unka rekhakhand beech se jaata hai.",
+            "en": "Counting only the edges is not enough: points that are not next to each other also make a pair, and their segment goes across the middle."
+          },
+          "simpler": {
+            "hi": "Kinaare ke saath beech wale rekhakhand bhi gino. Har bindu se baaki har bindu tak ek rekhakhand jaata hai.",
+            "en": "Count the segments across the middle as well as the edges. A segment goes from each point to every other point."
+          },
+          "then": {
+            "prompt": {
+              "hi": "PQRST ke paanch binduon mein P ko baaki har bindu se jodo. Kitne rekhakhand kinaare par nahi, beech se jaate hain?",
+              "en": "In five-pointed PQRST, join P to every other point. How many of these segments go across the middle, not along an edge?"
+            },
+            "reask": {
+              "hi": "PQRST mein P se baaki binduon tak ke rekhakhandon mein se kitne beech se jaate hain?",
+              "en": "In PQRST, of the segments from P to the other points, how many go across the middle?"
+            },
+            "hindi": {
+              "hi": "PQRST ke paanch binduon mein P ko baaki sab se jodne par kitne rekhakhand andar se guzarte hain, kinaare se nahi?",
+              "en": "Joining P to all the others among PQRST's five points, how many segments pass inside, not along the edge?"
+            },
+            "key": "2",
+            "accept": [
+              "do",
+              "two",
+              "2 rekhakhand",
+              "PR aur PS",
+              "PR and PS"
+            ],
+            "targets": "c6-maths-ch02-t01-m-only-sides",
+            "wrongIfMis": "0",
+            "why": {
+              "hi": "P se PQ, PR, PS, PT bante hain; PQ aur PT kinaare hain, toh PR aur PS, 2 beech se jaate hain",
+              "en": "P gives PQ, PR, PS, PT; PQ and PT are edges, so PR and PS, 2, go across"
+            },
+            "whyAlt": {
+              "hi": "P ke bagal wale Q aur T tak ke rekhakhand kinaare hain; R aur S door hain, unke rekhakhand andar se jaate hain.",
+              "en": "The segments to Q and T, next to P, are edges; R and S are far, and their segments go inside."
+            },
+            "board": {
+              "template": "shape@1",
+              "params": {
+                "shape": "pentagon",
+                "names": [
+                  "P",
+                  "Q",
+                  "R",
+                  "S",
+                  "T"
+                ]
+              }
+            },
+            "viewCaption": {
+              "hi": "Board par paanch bindu P, Q, R, S aur T hain, kinaaron se jude hue.",
+              "en": "The board shows five points P, Q, R, S and T, joined along the edges."
+            },
+            "simpler": {
+              "hi": "P ke bagal wale binduon tak ke rekhakhand kinaare hain. Baaki rekhakhand beech se jaate hain.",
+              "en": "The segments to the points next to P are edges. The other segments go across the middle."
+            },
+            "answerBoard": {
+              "template": "shape@1",
+              "params": {
+                "shape": "pentagon",
+                "names": [
+                  "P",
+                  "Q",
+                  "R",
+                  "S",
+                  "T"
+                ]
+              }
+            }
+          },
+          "sayAlt": {
+            "hi": "Ghar ke kamre socho: bagal wale kamron ke beech darwaza hai, par door wale kamre tak bhi beech se ek seedha raasta banta hai.",
+            "en": "Picture the rooms of a house: rooms side by side share a door, but a straight way across the middle reaches a far room too."
+          }
+        }
+      ],
+      "bridgeToNext": null,
+      "covered": {
+        "hi": "Aakhir mein dekha ki binduon ki har jodi se ek rekhakhand banta hai, ek hi baar.",
+        "en": "Last we saw that every pair of points gives one line segment, just once."
+      }
     }
-   ],
-   "workedExample": {
-    "problem": {
-     "hi": "Naqshe par 6 bus stops A, B, C, D, E aur F hain, aur inmein se koi teen ek seedhi line par nahi. Har do bus stops ko ek seedhi taar se joda jaata hai. Kul kitni taarein, yaani line segments, banengi?",
-     "en": "A map shows 6 bus stops A, B, C, D, E and F, and no three of them are on one straight line. Every two bus stops are joined by one straight wire. How many wires, that is line segments, are drawn in all?"
-    }, "simpler": { "hi": "6 bus stops hain, aur koi teen ek seedhi line par nahi. Har do stops ko ek seedhi taar se joda gaya hai. Taaron ki kul ginti chahiye.", "en": "There are 6 bus stops, and no three are on one straight line. Every two stops are joined by one straight wire. We need the total number of wires." },
-    "givens": [{"hi": "6 bus stops A, B, C, D, E aur F hain, koi teen ek seedhi line par nahi, aur har jodi ke beech ek taar hai", "en": "there are 6 bus stops A, B, C, D, E and F, no three on one straight line, and one wire for every pair"}],
-    "find": { "hi": "kul line segments kitne hain", "en": "the number of line segments" },
-    "steps": [
-     {
-      "do": { "hi": "A se baaki sab bus stops tak taar gino", "en": "Count the wires from A to all the other bus stops" },
-      "result": "A se 5 taarein: AB, AC, AD, AE, AF",
-      "why": { "hi": "A ki jodi baaki paanchon bus stops ke saath banti hai", "en": "A pairs with each of the other five bus stops" },
-      "simpler": { "hi": "A ko baaki har bus stop se jodo: AB, AC, AD, AE, AF. Yeh 5 taarein hain.", "en": "Join A to every other bus stop: AB, AC, AD, AE, AF. That is 5 wires." }
-     },
-     {
-      "do": { "hi": "B se sirf nayi taarein gino", "en": "From B count only the new wires" },
-      "result": "B se 4 nayi: BC, BD, BE, BF",
-      "why": { "hi": "BA toh AB hi hai, woh pehle gin chuke hain", "en": "BA is the same as AB, which is already counted" },
-      "simpler": { "hi": "BA toh AB hi hai, woh pehle gin chuke hain. Isliye B se sirf 4 nayi taarein: BC, BD, BE, BF.", "en": "BA is the same as AB, already counted. So B gives only 4 new wires: BC, BD, BE, BF." }
-     },
-     {
-      "do": { "hi": "Isi tarah C, D, E aur F se nayi taarein gino", "en": "In the same way count the new wires from C, D, E and F" },
-      "result": "C se 3, D se 2, E se 1 aur F se 0",
-      "why": { "hi": "har agle bus stop ke liye ek nayi jodi kam bachti hai", "en": "each next bus stop has one fewer new pair left" },
-      "simpler": { "hi": "Har agle bus stop par ek nayi taar kam bachti hai. Toh C se 3, D se 2, E se 1 aur F se 0.", "en": "Each next bus stop has one fewer new wire left. So C gives 3, D gives 2, E gives 1 and F gives 0." }
-     }
+  ],
+  "teachback": {
+    "prompt": {
+      "hi": "Ek rekhakhand, ek kiran aur ek rekha hai. Teeno ke endpoints milakar kitne hain?",
+      "en": "There is a line segment, a ray and a line. How many endpoints do the three have together?"
+    },
+    "reask": {
+      "hi": "Rekhakhand, kiran aur rekha ke endpoints milakar kitne hain?",
+      "en": "How many endpoints do a line segment, a ray and a line have together?"
+    },
+    "hindi": {
+      "hi": "Rekhakhand, kiran aur rekha, teeno ke endpoints jodo toh kul kitne bante hain?",
+      "en": "Add up the endpoints of a line segment, a ray and a line: how many in all?"
+    },
+    "key": "3",
+    "accept": [
+      "teen",
+      "three",
+      "3 endpoints",
+      "teen endpoints",
+      "kul 3"
     ],
-    "yourStep": {
-     "prompt": { "hi": "Ab saari nayi taarein jodo. 5 + 4 + 3 + 2 + 1 kitna hota hai?", "en": "Now add all the new wires. What is 5 + 4 + 3 + 2 + 1?" },
-     "key": "15",
-     "accept": ["15 line segments", "15 taarein", "pandrah", "fifteen"],
-     "targets": "c6-maths-ch02-t01-m-only-sides",
-     "wrongIfMis": "6",
-     "simpler": { "hi": "Ek-ek karke jodo: pehle 5 aur 4, phir usmein 3, phir 2, phir 1.", "en": "Add one at a time: first 5 and 4, then add 3, then 2, then 1." }, "why": { "hi": "5 + 4 + 3 + 2 + 1 = 15, har jodi ki ek taar", "en": "5 + 4 + 3 + 2 + 1 = 15, one wire for each pair" }, "answerBoard": { "template": "shape@1", "params": {"shape": "hexagon", "name": "15 taar"} }
+    "did": {
+      "hi": "rekhakhand, kiran aur rekha ke endpoints gin kar jode",
+      "en": "added up the endpoints of a segment, a ray and a line"
     },
-    "answer": { "hi": "6 bus stops ko jodne ke liye 15 taarein yaani 15 line segments banenge", "en": "15 wires, that is 15 line segments, join the 6 bus stops" },
     "why": {
-     "hi": "har jodi ki ek hi taar hai, koi jodi do baar nahi gini, aur koi teen bus stops ek seedh mein nahi",
-     "en": "each pair has exactly one wire, no pair was counted twice, and no three bus stops are on one straight line"
+      "hi": "Rekhakhand ke 2 endpoints hote hain, kiran ka 1 aur rekha ka koi nahi: 2 + 1 + 0 = 3.",
+      "en": "A segment has 2 endpoints, a ray 1 and a line none: 2 + 1 + 0 = 3."
     },
-    "board": { "template": "shape@1", "params": {"shape": "hexagon", "names": ["A", "B", "C", "D", "E", "F"]} }
-   },
-   "checks": [
-    {
-     "id": "c1",
-     "prompt": { "hi": "Ek maidan mein kuch jhande lage hain, koi teen ek seedhi line mein nahi. Har do jhandon ke beech ek seedhi rassi bandhi, aur kul 21 rassiyan lagin. Kitne jhande hain?", "en": "Some flags stand on a ground, no three in one straight line. A straight rope is tied between every two flags, and 21 ropes are used in all. How many flags are there?" },
-     "key": "7",
-     "why": { "hi": "6 + 5 + 4 + 3 + 2 + 1 = 21, toh 7 jhande: pehla 6 nayi rassiyan deta hai", "en": "6 + 5 + 4 + 3 + 2 + 1 = 21, so 7 flags: the first gives 6 new ropes" },
-     "accept": ["7 jhande", "7 flags", "saat", "seven"],
-     "targets": "c6-maths-ch02-t01-m-only-sides",
-     "wrongIfMis": "21",
-     "board": { "template": "compare@1", "params": {"left": {"title": "rassiyan", "items": ["21"]}, "right": {"title": "jhande", "items": ["?"]}} },
-     "simpler": { "hi": "Ek-ek jhanda badhao aur har baar nayi rassiyan jodte jao, jab tak kul 21 na ho jaaye.", "en": "Add one flag at a time and keep adding the new ropes, until the total reaches 21." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "rassiyan", "items": ["21"]}, "right": {"title": "jhande", "items": ["?"]}} }
+    "whyAlt": {
+      "hi": "Rekha ke dono taraf arrows hain, toh woh kuch nahi jodti; bache rekhakhand ke do aur kiran ka ek.",
+      "en": "A line has arrows at both ends, so it adds nothing; what is left is the segment's two and the ray's one."
     },
-    {
-     "id": "c2",
-     "prompt": { "hi": "7 jhandon ke beech 21 rassiyan thin. Ek aur jhanda laga, woh bhi kisi do jhandon ki seedh mein nahi. Har do jhandon ke beech rassi chahiye, toh ab kul kitni rassiyan hongi?", "en": "7 flags had 21 ropes between them. One more flag goes up, not in line with any two. Every two flags need a rope, so how many ropes will there be in all now?" },
-     "key": "28",
-     "why": { "hi": "naya jhanda 7 purane jhande ke saath 7 nayi rassiyan laata hai, toh 21 + 7 = 28", "en": "the new flag brings 7 new ropes, one to each of the 7 old flags, so 21 + 7 = 28" },
-     "accept": ["28 rassiyan", "attaais", "twenty-eight", "28 ropes"],
-     "targets": "c6-maths-ch02-t01-m-only-sides",
-     "wrongIfMis": "22",
-     "board": { "template": "compare@1", "params": {"left": {"title": "7 jhande", "items": ["21 rassiyan"]}, "right": {"title": "8 jhande", "items": ["? rassiyan"]}} },
-     "simpler": { "hi": "Naya jhanda kis-kis jhande ke saath jodi banata hai, unhe gino, sirf paas wale nahi.", "en": "Count every flag the new one pairs with, not only the ones next to it." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "7 jhande", "items": ["21 rassiyan"]}, "right": {"title": "8 jhande", "items": ["? rassiyan"]}} }
+    "simpler": {
+      "hi": "Har ek ke endpoints alag se gino: dot endpoint hai, arrow nahi. Phir teeno ko jodo.",
+      "en": "Count each one's endpoints on its own: a dot is an endpoint, an arrow is not. Then add the three."
+    },
+    "leadIn": [
+      {
+        "hi": "Chalo, ab poore paath se ek aakhri sawaal.",
+        "en": "Now, one last question from the whole lesson."
+      },
+      {
+        "hi": "Aaj ki saari baatein ek saath laane wala ek aakhri sawaal aa raha hai.",
+        "en": "One last question is coming that brings together everything from today."
+      },
+      {
+        "hi": "Bas ek sawaal aur bacha hai, aur woh poore paath par hai.",
+        "en": "Just one more question is left, and it is about the whole lesson."
+      }
+    ],
+    "board": {
+      "template": "compare@1",
+      "params": {
+        "left": {
+          "title": "cheez",
+          "items": [
+            "rekhakhand",
+            "kiran",
+            "rekha"
+          ]
+        },
+        "right": {
+          "title": "endpoints",
+          "items": [
+            "?",
+            "?",
+            "?"
+          ]
+        }
+      }
+    },
+    "viewCaption": {
+      "hi": "Board par teeno cheezon ke naam hain, aur har ek ke endpoints abhi khaali hain.",
+      "en": "The board names the three things, with a question mark for each one's endpoints."
+    },
+    "answerBoard": {
+      "template": "compare@1",
+      "params": {
+        "left": {
+          "title": "cheez",
+          "items": [
+            "rekhakhand",
+            "kiran",
+            "rekha"
+          ]
+        },
+        "right": {
+          "title": "endpoints",
+          "items": [
+            "2",
+            "1",
+            "0"
+          ]
+        }
+      }
     }
-   ],
-   "ladder": [
-    { "itemId": "c6-maths-ch02-t01-i08", "why": "first straight use: 3 points not on one line → name and count the pairs" },
-    { "itemId": "c6-maths-ch02-t01-i09", "why": "far transfer: villages joined pairwise by roads → count every pair once (kit change proposed: a count not taught)" },
-    { "itemId": "c6-maths-ch02-t01-rl-h3", "why": "10 players on a kabaddi diagram → every pair once, 9 + 8 + ... + 1 = 45, no pair counted twice" }
-   ],
-   "remediation": [
-    {
-     "targets": "c6-maths-ch02-t01-m-only-sides",
-     "move": "child's sides-only count → 'is A joined to C' → list pairs from A, then only the new ones from B, then from C → sides plus the segments across the middle",
-     "say": { "hi": "Sirf kinaare ginna kaafi nahi hai. Jo kone bagal mein nahi hain, unki jodiyan bhi hoti hain, aur unke rekhakhand beech se jaate hain. Pehle ek kone ki saari jodiyan likho, phir agle kone ki sirf nayi.", "en": "Counting only the edges is not enough. Corners that are not next to each other make pairs too, and their segments go across the middle. First list all the pairs of one corner, then only the new ones of the next." },
-     "simpler": { "hi": "Kinaare ke saath beech wale rekhakhand bhi gino. Har kone se baaki har kone tak ek rekhakhand jaata hai.", "en": "Count the segments across the middle as well as the edges. A segment goes from each corner to every other corner." },
-     
-     "then": {
-      "prompt": { "hi": "Paanch kone wale PQRST mein P ko baaki har kone se jodo. Inmein se kitne rekhakhand kinaare nahi, beech se jaate hain?", "en": "In five-cornered PQRST, join P to every other corner. How many of these go across the middle, not along an edge?" },
-      "key": "2",
-      "why": { "hi": "P se PQ, PR, PS, PT bante hain; PQ aur PT kinaare hain, toh PR aur PS, 2 beech se jaate hain", "en": "P gives PQ, PR, PS, PT; PQ and PT are edges, so PR and PS, 2, go across" },
-      "accept": ["do", "two", "2 rekhakhand", "PR aur PS", "PR and PS"],
-      "targets": "c6-maths-ch02-t01-m-only-sides",
-      "wrongIfMis": "0",
-      "board": { "template": "shape@1", "params": {"shape": "pentagon", "names": ["P", "Q", "R", "S", "T"]} },
-      "simpler": { "hi": "P ke bagal wale konon tak ke rekhakhand kinaare hain. Baaki rekhakhand beech se jaate hain.", "en": "The segments to the corners next to P are edges. The other segments go across the middle." }, "answerBoard": { "template": "shape@1", "params": {"shape": "pentagon", "names": ["P", "Q", "R", "S", "T"]} }
-     }
-    }
-   ],
-   "bridgeToNext": null
+  },
+  "wrap": {
+    "covered": {
+      "hi": "Aaj bindu, rekhakhand, rekha aur kiran ka farq unke endpoints se dekha, aur unke naam letters se likhe. Phir binduon ki har jodi ka ek rekhakhand gina.",
+      "en": "Today we told points, line segments, lines and rays apart by their endpoints, and named them with letters. Then we counted one line segment for every pair of points."
+    },
+    "goodbye": {
+      "hi": "Aaj ke liye itna hi, phir milte hain.",
+      "en": "That's all for today, see you again soon."
+    },
+    "ask": [
+      {
+        "hi": "Aaj ka paath kaisa laga?",
+        "en": "How did today's lesson feel?"
+      },
+      {
+        "hi": "Aaj ki padhai mein kuch aisa tha jo achha laga?",
+        "en": "Was there something in today's lesson you liked?"
+      },
+      {
+        "hi": "Aaj ka kaam aasaan laga ya thoda mushkil?",
+        "en": "Did today's work feel easy or a little hard?"
+      }
+    ],
+    "ack": [
+      {
+        "hi": "Theek hai, batane ke liye shukriya.",
+        "en": "Alright, thanks for telling me."
+      },
+      {
+        "hi": "Achha, samajh gayi.",
+        "en": "Okay, I understand."
+      },
+      {
+        "hi": "Achha, maine sun liya.",
+        "en": "Okay, I've heard you."
+      }
+    ],
+    "didFrames": [
+      {
+        "hi": "Aaj tumne {did}.",
+        "en": "Today you {did}."
+      },
+      {
+        "hi": "Aaj ek kaam tumne khud karke dikhaya: {did}.",
+        "en": "Today you showed one thing yourself: you {did}."
+      },
+      {
+        "hi": "Aaj rekha aur kiran wale paath mein tumne {did}.",
+        "en": "In today's lines and rays lesson you {did}."
+      }
+    ]
   }
- ]
 }
