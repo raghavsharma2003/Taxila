@@ -44,3 +44,24 @@ C fixed: C1 (the s3 remediation's line is 0-1000, middle 500), C2 ("Baayein"), C
 Checks: seven modes 0 errors, `--all` 0, `dry.sh` gated 0 (pending as before), tests 58 pass.
 
 Second reader, hear first: inv drives for s1 c3 and s3 c2; steady 76-82; rr rm2 and ys3p.
+
+## Second pass, part 2 (inventory of the remaining cards, S4-R9 / M16)
+
+Drives `/tmp/claude-0/s/270297527662/scratchpad/d41/f-c4-ch04-t02/inv2/` (one file per card; 286 lessons, plain and after the Hindi form); walk `…/walk5/`.
+
+| Card | Done |
+|---|---|
+| s2 e1-e3, own step, c1, c2, follow-up (order cards) | accept: the key with "hai"/"hoga", spaces, "… aur …", and the point's own phrasing "pehle A, phir B, (aur aakhir mein) C". All taken. |
+| s2 e1 | the reversed and the as-said orders named in `wrongAnswers`, each with its reason (a marked `whyAlt` there left stuck 74 unhelped after the key: plainNoUnhelped). |
+| s3 e1 | asked two questions ("…kahan aayega? 0 ke baad kaunsa nishaan, batao."): now one. Accept: "7 hai/hoga", "saatvaan nishaan", "saatvein par", the Hindi form's "…banega". Wrong "8", "aathvaan", "70" named with a reason. |
+| s3 asked step | accept "100 hai/hoga", "sau ki", "100 lambi" (Hindi form). "1000", "10" hear the told step. |
+| s3 own step | accept "2 hai/hoga", "do hain", "do lagti hain", "2 lagengi" (reask, Hindi form). Wrong "8", "aath", "4" named, with a reason that does not say 2. |
+| s2 asked step | accept "sau hai/hoga", "sau se", "sau ki jagah se" (Hindi form). |
+
+Every right form taken; every named wrong form hears a verdict and its reason. No Hindi form ends on its card's question; no reason is repeated by the next confirm. No accept form is a given or a bare "haan".
+
+Cannot be added: s2 asked step's "dahaai", "ekai" — the walk reads no named wrong answer at an asked step (re-asked, no verdict); listed, not bent.
+
+Replies the grader marks wrong (Q7): none found inside S4-R9's (a) and (b). Method and several-number replies ("hazaar dekh kar 1890 pehle…", "0 se gino toh saat") were not chased.
+
+Checks: seven modes 0, `--all` 0, `dry.sh` gated 0, tests 58 pass.
