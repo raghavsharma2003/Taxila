@@ -77,3 +77,8 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: reread c4-ch03-t02 done 3d66adc50: A1 s1 asked step's key (5) said and drawn in its own turn; A2 s3
   asked step's help and reask lead to 6 (refused); B1 s3 step repeats its turn; B2 s3 close's reason not from her
   answer; B3 rem[1].simpler untrue of its board. Fixer 2 started (same agent ae69e67a170441865). Third read due (A found).
+- 2026-12-09 ~11:20 UTC: merged origin/claude/r8-d41-checker (SK's seven rules) as main asked: c0fc703a6. Committed states
+  under the new rules: c4-ch03-t02 (532d81fae) and c4-ch04-t01 (c5ccb8169) pass all three modes; c4-ch03-t01 (1ab3c11bd)
+  fails rule 6 (s2 rem[1].simpler says 2 outside its givens; a member, so CI is red on this branch until its fixer
+  commits); c4-ch07-t01 (untouched, not a member) fails rule 6 twice. The three running agents were told to hold to the
+  new rules.
