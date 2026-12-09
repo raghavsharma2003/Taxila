@@ -241,3 +241,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
   failures seen: r8-d40-056a, r8-d40-056d (they read docs/design/round7/rounds/d39/drives/*.json, absent at base 186ddcdd:
   only README.md there) and the guard "no gate test or fixture reads from docs/" (the same two files): pre-existing, not
   S5's. Pinned-list tests as named in REPORT. test:all to run again when no agent runs.
+| c5-ch01-t01 | M20 read | ac5df5017eb2f011b | 67ca0d7fc, fca598c7f | 2 A (laal/neela not drawn; truck "pehla" = then-card key), 1 B (ordinals as labels in an ordering task); sample 96, 0 misses → pass 9 |
+| c5-ch01-t01 | fixer pass 9 | a5ce2e32fd319f286 | | started: names written on boards |
