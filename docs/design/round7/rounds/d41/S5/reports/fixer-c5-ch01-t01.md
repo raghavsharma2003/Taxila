@@ -268,3 +268,25 @@ All single-letter labels are now words a child says aloud. Each skill uses one n
 - Modes: `--d32` 19 (PICTURE_NONE); every other mode 0.
 - Walk gate: 0.
 - Heard in the walk: steady 60–62, 72–75 and 80–81.
+
+## Ninth pass (M20 read)
+
+| Card | Old → new labels, written on the board and said in every field | Key |
+|---|---|---|
+| s2.c2 | laal / neela → "Sonu ki copy" / "Neha ki copy" | "Neha ki"; wrongIfMis "Sonu ki" |
+| s3 worked example | pehli / doosri / teesri train → Rajdhani / Duronto / Shatabdi | step 0 "Shatabdi" (wrong "Rajdhani"); own step "Duronto ki" (wrong "Shatabdi") |
+| s3.c3 | pehla / doosra / teesra truck → Ramu / Shyam / Gopal ka | "Shyam ka"; wrongIfMis "Ramu ka" |
+
+- **Ordinals.** s3 now uses ordinal words only for positions and for the follow-up card's own pehle/doosre mela.
+- **C1.** Fixed: "blue", "neele wala", "second" and "third" are gone.
+- **C2, left.** "2,84,060" and "98,500" in `accept` fail W9.no_reveal, since the boards draw them.
+- **Probes** (`classifyFast`):
+  - Every name form above grades correct: "Neha", "Duronto", "Shatabdi train", "Shyam ki".
+  - Each named wrong answer grades misconception.
+  - "Sonu ki copy", "Duronto" (at step 0) and "Gopal ka" go to the model.
+- **Checks.**
+  - Keys stand.
+  - G4 copy: no row.
+  - Modes: `--d32` 19; every other mode 0.
+  - Walk gate: 0.
+  - Heard at steady 60–62, 72–75 and 80–81, and at offtopic 62–63.
