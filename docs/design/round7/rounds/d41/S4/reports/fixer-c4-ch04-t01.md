@@ -260,3 +260,42 @@ I drove all 26 remaining answerable cards: 18 explain cards, checks and own step
 - The script is unchanged from e45cf0857: no form needed adding.
 
 **Checks:** six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0; dry.sh is red only at steering 16 and 18; the four tests: 58 pass.
+
+## Eighth pass (after eighth-c4-ch04-t01; S4-R9 / M16)
+
+| # | Status | What changed |
+|---|---|---|
+| A1 | fixed | s1 rem[0].then accepts "yeh sahi hai", "haan, yeh sahi hai", "usne sahi likha", "haanji", "sahi likha hai" and their kin. Its named wrong answer adds "galat likha" and "usne galat likha". |
+| A2 | fixed | s3 c3 accepts "pehla", "pehla wala", "pehle wala"; "doosra wala" and "doosra" are named wrong, beside 60. |
+| A3 | fixed | s2 rem[0].then asks one question, the one its key answers: "Board par likhe number ka 4 kitne ka hai?". Its Hindi form: "Is ginti ke 4 ki keemat kitni hai?". |
+| B1 | fixed | s2 e2 accepts "200 wala", "200 wale ka", "left number ka", "pehle number ka", "baayein wale ka 2". Its named wrong answer adds "daayein wale ka 2", "doosre wale ka", "right number ka". |
+| C1 | fixed | s1 c3 accepts "theek nahi bola", "usne galat bola", "chaudah", "nahi, chaudah", "usne sahi nahi bola". s2 c3 accepts "galat baat hai", "value 500 hai", "5 ki value 500 hai", "nahi, yeh baat galat hai", "5 sau hai"; "haan, theek baat hai" is named wrong. |
+| C2 | in part | rem[0].then: "galat likha" named; "sahi nahi likha" and "wahi nahi hai" cannot be (below). |
+
+**Drives:** the reader's 312 drives and my 394 inventory drives were re-run.
+- Of the 706, 64 failed before these edits.
+- I re-drove the 242 on the changed cards: 34 still fail, all in the table below.
+
+**Checks:**
+- Six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
+- dry.sh: red only at steering 16 and 18.
+- The four tests: 58 pass.
+
+### Replies the grader marks wrong (M16; dry walk: no evidence and a re-ask unless stated)
+| Card | Reply | Why it is not in the script |
+|---|---|---|
+| s1 rem[0].then | "theek hai" | The Hindi form asks "Kya yeh theek hai?", and the checker refuses an accept form the Hindi form says. A bare ack too: "Ab phir se socho". |
+| s1 rem[0].then | "sahi nahi likha", "theek nahi likha", "wahi nahi hai", "nahi, sahi nahi hai" (wrong) | Each holds every word of a right form ("sahi likha", "theek likha", "wahi hai", "sahi hai"), so naming it would send the right form to the model. |
+| s1 rem[0].then | "nahi, 7284 nahi hai" (wrong) | A given number. |
+| s1 c3 | "nahi, 8614 hai" | A given number; W9 refuses it. |
+| s1 c3 | "nahi, fourteen hona chahiye" | A long reason. |
+| s1 c3 | "galat nahi padha" (wrong) | Holds every word of "galat padha". |
+| s1 c3 | "fourteen nahi, forty" (wrong) | Two numbers. |
+| s2 e2 | "5281 ka 2", "8125 ka 2" (wrong) | Given numbers. |
+| s2 c3 | "theek hai" (wrong) | A bare ack: "Ab phir se socho". |
+| s2 c3 | "500 nahi, 5" (wrong) | Two numbers. |
+| s2 c3 | "nahi, 50 hai" (wrong) | Holds "nahi", a right form. |
+| s3 c3 | "60 nahi, 600", "600 nahi, 60" | Two numbers. |
+| s1 c1 | "4 7 1 5" | Several numbers. |
+| s2 c1 | "5 dahai yaani 50" | Several numbers. |
+| s2 asked step | "ank", "number" (wrong) | Words of the question; the walk reads no named wrong answer at an asked step. |
