@@ -25,23 +25,12 @@ What I changed:
 - After: matrix 0, check 1. One gated row is left, offtopic 28 replyPointCardNext (Question 2).
 
 ## Blind solve
-S7's solver does this. I solved every card I changed:
-- s1 c2: 1.4 m
-- s2 c1: 10 baar
-- s3 e1: 1.3 m
-- s3 e2: 0.09 m
-- the own steps: 3.4 cm, 0.47, 2.07 m
-- the teach-back: 75 cm
+S7's solver does this. I solved every card I changed: s1 c2 1.4 m; s2 c1 10 baar; s3 e1 1.3 m; s3 e2 0.09 m; own steps 3.4 cm, 0.47, 2.07 m; teach-back 75 cm.
 
 The only key that changed is s2 c1, from "10" to "10 baar".
 
 ## Measures (teacher turns, before → after)
-| child | turns over 60 | longest |
-|---|---|---|
-| steady | 7 → 3 | 82 → 73 |
-| stuck | 6 → 3 | 86 → 72 |
-| offtopic | 6 → 2 | 82 → 72 |
-| steering | 6 → 2 | 88 → 73 |
+Turns over 60: steady 7 → 3, stuck 6 → 3, offtopic 6 → 2, steering 6 → 2. Longest: 82/86/82/88 → 73/72/72/73.
 
 - Turns over 45 changed by about one each way. The mean is unchanged at about 40.
 - Pending predicates: 36 → 17.
@@ -73,12 +62,7 @@ The only key that changed is s2 c1, from "10" to "10 baar".
 - No test pins this script.
 
 ## Boards (R5)
-- s1 worked board: shade 4 → 0.
-- s2 worked board: now "47 khaane".
-- s3 worked board: now "1 m / 100 cm".
-- s2 and s3 own-step answer boards: removed.
-- s1 c2 boards: say "hisse".
-- Teach-back boards: new.
+Worked boards: s1 shade 4 → 0; s2 now "47 khaane"; s3 now "1 m / 100 cm". The s2 and s3 own-step answer boards are gone, the s1 c2 boards say "hisse", and the teach-back boards are new.
 
 ## Rows a cold reader should hear first
 - steady 2: the first turn
