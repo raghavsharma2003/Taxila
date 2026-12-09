@@ -1687,7 +1687,7 @@ export const STANDARD_STAGED = ["c4-maths-ch01-t02",
   // (2026-11-23, main: the two new staged scripts written to Learning 021, read cold in two passes and fixed)
   "c4-maths-ch06-t01", "c6-maths-ch07-t03",
   // (round d41 S4, 2026-12-09: brought to the standard, read loop under way)
-  "c4-maths-ch03-t02", "c4-maths-ch04-t01", "c4-maths-ch03-t01", "c4-maths-ch04-t02"];
+  "c4-maths-ch03-t02", "c4-maths-ch04-t01", "c4-maths-ch03-t01", "c4-maths-ch04-t02", "c4-maths-ch07-t01"];
 /** English words that have a plain Hindi word a child uses at home (Learning 019 A.1): never in a `hindi` form's hi. */
 export const HINDI_FORM_ENGLISH = /\b(and|or|but|so|the|are|was|were|of|what|which|who|how|many|much|equal|equally|part|parts|piece|pieces|colou?r|colou?red|shaded?|same|total|left|count|whole|half|bigger|smaller|biggest|smallest|more|less|than|answer|find|first|second|third|then|now|yes|right|wrong|side|sides|length|breadth|width|cost|times|each|every|between|after|before|top|bottom|distance|share|shared|divide|divided|add|subtract|multiply|correct|think|tell|cut|eat|ate|eaten|take|took|give|gave|walk|walked|run|ran|fence|wire|round|rounds)\b/i;
 /** Every card the child answers, with where it is (A.1). */
