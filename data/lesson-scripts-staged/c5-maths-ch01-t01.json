@@ -1046,8 +1046,8 @@
       "en": "the zeros at the start of 06 and 070 are empty places, not said, but they are why the 5 gets the name lakh"
      },
      "viewCaption": {
-      "hi": "Board par baayein teen group hain, 5, 06 aur 070, aur daayein unke naam: lakh, hazaar, baaki.",
-      "en": "On the board are three groups on the left, 5, 06 and 070, and their names on the right: lakh, thousand, the rest."
+      "hi": "Board par baayein number ke teen group hain, aur daayein unke naam: lakh, hazaar, baaki.",
+      "en": "On the board, the number's three groups are on the left, and their names on the right: lakh, thousand, the rest."
      }
     }
    ],
@@ -1451,21 +1451,23 @@
      },
      "ask": {
       "prompt": {
-       "hi": "Board par naya number hai: 4 5 2 0 1 8. Isme Indian commas lagao: kya 4 aur 5 ke beech comma aayega?",
-       "en": "A new number is on the board: 4 5 2 0 1 8. Put Indian commas in it: does a comma come between 4 and 5?"
+       "hi": "Board par naya number hai: 4 7 2 0 1 8. Isme Indian commas lagao: lakh wala comma right se kitne ank ke baad aayega?",
+       "en": "A new number is on the board: 4 7 2 0 1 8. Put Indian commas in it: after how many digits from the right does the lakh comma go?"
       },
-      "key": "haan",
+      "key": "5",
       "accept": [
-       "haan aayega",
-       "haan, aayega",
-       "yes",
-       "ha",
-       "haan ji",
-       "aayega"
+       "paanch",
+       "five",
+       "5 ank",
+       "paanch ank",
+       "5 ke baad",
+       "paanch ke baad",
+       "5 ank ke baad",
+       "paanch ank ke baad"
       ],
       "why": {
-       "hi": "right se 018 ke teen ank, phir 52 ke do, aur bacha 4 lakh ka: haan, 4 ke baad comma, 4,52,018",
-       "en": "from the right 018, then the two digits 52, and 4 is lakhs: yes, a comma after 4, 4,52,018"
+       "hi": "right se 018 ke teen ank, phir 72 ke do: 5 ank ke baad lakh wala comma, 4,72,018",
+       "en": "from the right the three digits 018, then the two of 72: the lakh comma comes after 5 digits, 4,72,018"
       },
       "board": {
        "template": "compare@1",
@@ -1481,37 +1483,37 @@
         "right": {
          "title": "naya number",
          "items": [
-          "4 5 2 0 1 8"
+          "4 7 2 0 1 8"
          ]
         }
        }
       },
       "hindi": {
-       "hi": "Board par ank hain 4 5 2 0 1 8. Indian comma lagao toh 4 aur 5 ke beech comma lagega ya nahi?",
-       "en": "The digits on the board are 4 5 2 0 1 8. Putting Indian commas, does a comma go between 4 and 5 or not?"
+       "hi": "Board par ank hain 4 7 2 0 1 8. Indian comma lagao: lakh wala comma daayein se kitne ankon ke baad lagega?",
+       "en": "The digits on the board are 4 7 2 0 1 8. Put Indian commas: after how many digits from the right does the lakh comma go?"
       },
       "reask": {
-       "hi": "4 5 2 0 1 8 mein Indian commas lagao toh kya 4 aur 5 ke beech comma aata hai?",
-       "en": "Putting Indian commas in 4 5 2 0 1 8, does a comma come between 4 and 5?"
+       "hi": "4 7 2 0 1 8 mein Indian commas lagao toh lakh wala comma right se kitne ank ke baad aata hai?",
+       "en": "Putting Indian commas in 4 7 2 0 1 8, after how many digits from the right does the lakh comma come?"
       },
       "whyShort": {
-       "hi": "018 aur 52 ke baad 4 lakh ka bacha",
-       "en": "after 018 and 52, the 4 left is lakhs"
+       "hi": "teen ank baaki ke, do hazaar ke: 5",
+       "en": "three digits for the rest, two for thousand: 5"
       },
       "whyAlt": {
-       "hi": "hazaar ke group mein do hi ank hote hain, 5 aur 2; isliye lakh wala comma unse pehle, 4 ke theek baad aata hai",
-       "en": "the thousand group holds only two digits, 5 and 2; so the lakh comma comes before them, right after 4"
+       "hi": "hazaar ke group mein teen nahi, do hi ank hote hain; isliye lakh wala comma 6 ke baad nahi, usse pehle aata hai",
+       "en": "the thousand group holds two digits, not three; so the lakh comma comes before the sixth digit, not after it"
       },
       "viewCaption": {
        "hi": "Baayein 7,30,060 apne naamon ke saath hai, aur daayein naya number bina comma ke.",
        "en": "On the left is 7,30,060 with its names, and on the right the new number with no comma."
       },
       "simpler": {
-       "hi": "Right se pehle teen ank, phir do ank chhodo; jo ank bacha, lakh wala comma uske theek baad lagta hai, aur woh ank lakh ka hai.",
-       "en": "Leave three digits from the right, then two; the lakh comma goes right after the digit that is left, and that digit is lakhs."
+       "hi": "Pehla comma right se teen ank ke baad aata hai, aur hazaar ke group mein sirf do ank hote hain; dono ko jodkar lakh wale comma ki jagah milti hai.",
+       "en": "The first comma comes after three digits from the right, and the thousand group holds only two digits; together they give the lakh comma's place."
       },
       "targets": "c5-maths-ch01-t01-m-comma-anywhere",
-      "wrongIfMis": "nahi"
+      "wrongIfMis": "6"
      },
      "simpler": {
       "hi": "Har comma par ruko aur us group ka naam bolo: pehle par lakh, doosre par hazaar. Aakhri group, baaki, akela bolte hain.",
@@ -1673,7 +1675,22 @@
      "whyAlt": {
       "hi": "09 ka 0 das-hazaar ka khaali khaana hai, use bolte nahi; isliye beech ka group sirf nau hazaar hai",
       "en": "the 0 of 09 is the empty ten-thousands place and is not said; so the middle group is just nine thousand"
-     }
+     },
+     "targets": "c5-maths-ch01-t01-m-comma-anywhere",
+     "wrongIfMis": "six hundred nine thousand two hundred seventy-five",
+     "wrongAnswers": [
+      {
+       "answer": "chhah sau nau hazaar do sau pachhattar",
+       "accept": [
+        "six hundred and nine thousand two hundred seventy-five",
+        "chhah sau nau hazaar aur do sau pachhattar"
+       ],
+       "why": {
+        "hi": "6 ka apna group hai, lakh ka; use hazaar mein nahi jodte. Pehle 6 ke saath lakh bolo, phir 09 ke saath hazaar.",
+        "en": "6 has its own group, the lakhs; it does not join the thousands. Say lakh with the 6 first, then thousand with 09."
+       }
+      }
+     ]
     },
     "answer": {
      "hi": "chhah lakh nau hazaar do sau pachhattar",
@@ -1829,8 +1846,8 @@
       "en": "Four lakh sixty thousand five hundred is written two ways on the board, in A and in B. In which are the Indian commas placed correctly, A or B?"
      },
      "reask": {
-      "hi": "Chaar lakh saath hazaar paanch sau ke do likhe hue roop mein se Indian commas kismein sahi hain, A ya B?",
-      "en": "Of the two written forms of four lakh sixty thousand five hundred, which has the Indian commas right, A or B?"
+      "hi": "Board par chaar lakh saath hazaar paanch sau do tarah likha hai: Indian commas kismein sahi hain, A ya B?",
+      "en": "Four lakh sixty thousand five hundred is written two ways on the board: which has the Indian commas right, A or B?"
      },
      "did": {
       "hi": "dekha ki hazaar ke group mein do hi ank aate hain",
@@ -2044,8 +2061,8 @@
     }
    ],
    "bridgeToNext": {
-    "hi": "Commas se bada number turant padha jaata hai. Agle hisse mein do bade numbers, pehla aur doosra, milakar dekhenge ki kaun bada hai.",
-    "en": "With commas a big number can be read at once. Next we put two big numbers, a first and a second, side by side and see which is bigger.",
+    "hi": "Commas se bada number turant padha jaata hai. Agle hisse mein do bade number milakar dekhenge ki kaun bada hai.",
+    "en": "With commas a big number can be read at once. Next we put two big numbers side by side and see which is bigger.",
     "simpler": {
      "hi": "Comma batata hai ki kahan hazaar shuru hota hai aur kahan lakh. Iske baad do numbers mein se bada dhoondhna hai.",
      "en": "A comma shows where thousand begins and where lakh begins. After this we find the bigger of two numbers."
@@ -2114,14 +2131,21 @@
      },
      "ask": {
       "prompt": {
-       "hi": "Isi tarah ank gino. Kaun bada hai: pehla 89,000 ya doosra 1,10,000?",
-       "en": "Count the digits the same way. Which is bigger: the first, 89,000, or the second, 1,10,000?"
+       "hi": "Isi tarah ank gino. Kaun bada hai: 89,000 ya 1,10,000?",
+       "en": "Count the digits the same way. Which is bigger: 89,000 or 1,10,000?"
       },
       "key": "1,10,000",
       "accept": [
        "110000",
        "ek lakh das hazaar",
-       "one lakh ten thousand"
+       "one lakh ten thousand",
+       "1,10,000 bada hai",
+       "doosra",
+       "doosra wala",
+       "doosra bada hai",
+       "doosra number",
+       "second",
+       "the second"
       ],
       "targets": "c5-maths-ch01-t01-m-first-digit-compare",
       "wrongIfMis": "89,000",
@@ -2133,13 +2157,13 @@
        "template": "compare@1",
        "params": {
         "left": {
-         "title": "pehla",
+         "title": "number",
          "items": [
           "8 9 0 0 0"
          ]
         },
         "right": {
-         "title": "doosra",
+         "title": "number",
          "items": [
           "1 1 0 0 0 0"
          ]
@@ -2857,44 +2881,49 @@
  ],
  "teachback": {
   "prompt": {
-   "hi": "Ek number ke ank hain 3 0 4 0 5 0, bina commas ke. Indian commas lagakar ise words mein kaise padhoge?",
-   "en": "A number has the digits 3 0 4 0 5 0, with no commas. Putting in Indian commas, how will you read it in words?"
+   "hi": "Ek number ke ank hain 2 4 5 0 3 0, bina commas ke. Isme Indian commas lagakar batao, hazaar ka group kaunsa number banega?",
+   "en": "A number has the digits 2 4 5 0 3 0, with no commas. Put Indian commas in it and tell me: which number makes the thousand group?"
   },
   "hindi": {
-   "hi": "Ank hain 3 0 4 0 5 0, bina comma ke. Indian comma lagakar is number ko bolo: kya padhoge?",
-   "en": "The digits are 3 0 4 0 5 0, with no comma. Put in Indian commas and say this number: what do you read?"
+   "hi": "Ank hain 2 4 5 0 3 0, bina comma ke. Indian comma lagakar hazaar wale group mein kaunsa number aata hai?",
+   "en": "The digits are 2 4 5 0 3 0, with no comma. With Indian commas, which number comes in the thousand group?"
   },
   "reask": {
-   "hi": "3 0 4 0 5 0 mein Indian commas lagakar yeh number words mein kya hai?",
-   "en": "With Indian commas in 3 0 4 0 5 0, what is this number in words?"
+   "hi": "2 4 5 0 3 0 mein Indian commas lagane par hazaar ka group kaunsa number banta hai?",
+   "en": "With Indian commas in 2 4 5 0 3 0, which number makes the thousand group?"
   },
-  "key": "teen lakh chaar hazaar pachaas",
+  "key": "45",
   "accept": [
-   "three lakh four thousand fifty",
-   "three lakh four thousand and fifty",
-   "teen lakh chaar hazaar aur pachaas"
+   "paintalis",
+   "paintalees",
+   "paintaalis",
+   "forty-five",
+   "forty five",
+   "45 hazaar",
+   "paintalis hazaar",
+   "forty-five thousand"
   ],
   "did": {
-   "hi": "bina commas ke ankon mein commas lagakar unhe naam se padha",
-   "en": "put commas into bare digits and read them by name"
+   "hi": "bina commas ke ankon mein commas lagakar hazaar ka group dhoondha",
+   "en": "put commas into bare digits and found the thousand group"
   },
   "why": {
-   "hi": "Right se 050 baaki ke teen ank, phir 04 hazaar ke do ank, aur 3 lakh: 3,04,050, yaani teen lakh chaar hazaar pachaas.",
-   "en": "From the right, 050 is the rest's three digits, then 04 the two thousand digits, and 3 lakh: 3,04,050, that is three lakh four thousand fifty."
+   "hi": "Right se 030 baaki ke teen ank, phir sirf do ank 45 hazaar ke, aur 2 lakh: 2,45,030, do lakh paintalis hazaar tees.",
+   "en": "From the right, 030 is the rest's three digits, then only two digits, 45, for thousand, and 2 lakh: 2,45,030, two lakh forty-five thousand thirty."
   },
   "simpler": {
-   "hi": "Pehle right se teen ank alag karo, phir do ank. Ab har group ko uske naam ke saath bolo, aur shuru ke zero mat bolo.",
-   "en": "First set apart three digits from the right, then two. Now say each group with its name, and don't say leading zeros."
+   "hi": "Pehle right se teen ank alag karo, phir unke pehle ke sirf do ank lo; wahi hazaar ka group hai.",
+   "en": "First set apart three digits from the right, then take only the two digits before them; that is the thousand group."
   },
   "answerBoard": {
    "template": "compare@1",
    "params": {
     "left": {
-     "title": "3,04,050",
+     "title": "2,45,030",
      "items": [
-      "3",
-      "04",
-      "050"
+      "2",
+      "45",
+      "030"
      ]
     },
     "right": {
@@ -2927,7 +2956,7 @@
     "left": {
      "title": "ank",
      "items": [
-      "3 0 4 0 5 0"
+      "2 4 5 0 3 0"
      ]
     },
     "right": {
@@ -2943,7 +2972,8 @@
   "viewCaption": {
    "hi": "Board par baayein number ke ank hain, bina comma ke, aur daayein lakh, hazaar aur baaki ke naam.",
    "en": "On the board the number's digits are on the left, with no comma, and the names lakh, thousand and the rest on the right."
-  }
+  },
+  "wrongIfMis": "245"
  },
  "wrap": {
   "covered": {
