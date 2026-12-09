@@ -167,3 +167,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   "kahani A"/"story A" from ch02 s3 e2 accept (a bare "kahani" was read correct). W3 (050): three rows on the key-"A"
   card, the key itself with fillers (canon("A") empty) → Q7 to main. One-card fresh blind solve running.
 - Worker restarted; main's M20 (relabel letter options) → RULINGS S12; scan done; fixers for ch02 (author id) and ch05-t02 (author id) resumed in parallel.
+- M20 relabels: ch02 8f8b7e7ca (Meenu/Golu, Bablu/Pinki), blind 2/2 (`aeb363d3f6df238df`), relabel read
+  (`ab38aab7b416b49db`, 519819284) 0 A, 1 B (the why no longer says which story) → fixer5 (author id).
+  ch05-t02 61329a5df (pehli/doosri jodi, crossing), blind 2/2 (`a16d1b768e733f3ed`), relabel read (`af399b80b7d9255ce`,
+  93a3f7708) 1 A (Hindi form "jagah"), 1 B (prompt's colons break optionsIn) → fixer6 (author id).
