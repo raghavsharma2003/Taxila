@@ -134,3 +134,16 @@ and #50 (D35_READY); `r8-learning-d32-lists` #10 holds D32_READY equal to D32_PI
 TOGETHER, here only if it needs no PICTURE_NONE entry, otherwise at the merge by main with its entries. Edit none of
 those tests: they fail on this branch by the lists' growth alone; name them in the REPORT (main re-pins at the merge).
 Any other failing test is a finding.
+
+## S4-R8. How far a picture's numbers must keep off other keys; yes/no cards (2026-12-09, from sixth-c4-ch03-t02)
+- A picture (own-number or another example) never draws: the key of its own card or step (main's condition 1); the key
+  of the next card the walk poses; a key of any card that routes to the same remediation, or of the card a then-card
+  returns to (d39 R6). Those are faults (A or B). A number that is the key of some other card far off in the lesson,
+  drawn in another relation, is not heard as that card's answer: a C, fixed where it costs nothing, never at the price of
+  a worse picture.
+- A picture that leans to a wrong answer is a fault (R5). On a yes/no card, every other example either copies to the
+  key or leans to the wrong side: such a card goes on the M8a list ("every honest drawing on an existing template copies
+  to the key or leans to the wrong answer"), as S4-R6 already said for "a yes/no card whose reason is the drawing itself".
+- Every option card (two or more named choices, yes/no included) names each other option as a wrong answer with a
+  reason that hears the pick (R6; found on c4-ch03-t01 and c4-ch04-t01 too).
+What would reverse it: main ruling that no picture may draw any key of the lesson.

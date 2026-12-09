@@ -49,3 +49,8 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
 - A compare answer board does not `mark.add` its key (S4-R5).
 - The checker now carries round d41's seven rules (SK) and five new templates (ST: `equal-groups@1` heap, `wholes@1`
   shadeAt, `shape@1` oval, `number-line-scale@1` spans, `lines@1` cross straight; spec in LESSON-SCRIPTS-SPEC.md).
+- Every option card (two or more named choices, yes/no included) names each other option as a wrong answer with a
+  reason that hears the pick: a wrong pick hears a verdict, never a bare reask or a false "pichhle sawaal par wapas".
+- Pictures: S4-R6 (another example; main's two conditions), S4-R7 (own numbers, keyless), S4-R8 (which keys a picture
+  must never draw; a lean to a wrong answer is a fault; yes/no cards with no honest picture go on the M8a list).
+- A Hindi form keeps the card's whole question and the board's nouns, and its accept list takes the words it invites.
