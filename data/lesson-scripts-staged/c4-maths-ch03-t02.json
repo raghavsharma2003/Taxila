@@ -684,6 +684,44 @@
        "right": {
         "hi": "Haan, 8: teeno kadam 8 ke hain.",
         "en": "Yes, 8: all three steps are 8."
+       },
+       "pictureBoard": {
+        "template": "compare@1",
+        "params": {
+         "left": {
+          "title": "Pattern",
+          "items": [
+           "5, 8, 11, 14"
+          ]
+         },
+         "right": {
+          "title": "Kadam",
+          "items": [
+           "+3, +3, +3"
+          ]
+         }
+        }
+       },
+       "pictureCaption": {
+        "hi": "Ek aur Pattern dekho: har do numbers ke beech ka Kadam likha hai.",
+        "en": "Look at another pattern: the step between each two numbers is written."
+       }
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Pattern",
+         "items": [
+          "6, 14, 22, 30"
+         ]
+        },
+        "right": {
+         "title": "Har kadam",
+         "items": [
+          "8"
+         ]
+        }
        }
       }
      }
@@ -707,24 +745,26 @@
       "en": "Take from 30 the same step that came every time; the number you reach is the next one."
      },
      "why": {
-      "hi": "6, 14, 22, 30 mein har baar 8 juda, toh 30 + 8 = 38",
-      "en": "6, 14, 22, 30 adds 8 each time, so 30 + 8 = 38"
+      "hi": "22 se 30 jitna hi aage jaao, toh 30 ke baad 38",
+      "en": "go on as far as 22 to 30, so 38 comes after 30"
      },
      "answerBoard": {
-      "template": "compare@1",
+      "template": "number-line-scale@1",
       "params": {
-       "left": {
-        "title": "Pattern",
-        "items": [
-         "6, 14, 22, 30, 38"
-        ]
-       },
-       "right": {
-        "title": "Har baar",
-        "items": [
-         "8 juda"
-        ]
-       }
+       "from": 0,
+       "to": 40,
+       "step": 5,
+       "marks": [
+        {
+         "value": 22
+        },
+        {
+         "value": 30
+        },
+        {
+         "value": 38
+        }
+       ]
       }
      },
      "reask": {
@@ -732,12 +772,53 @@
       "en": "Which number comes after 6, 14, 22, 30?"
      },
      "hindi": {
-      "hi": "Har baar 8 jodna hai. 30 ke baad kaunsi ginti aayegi?",
-      "en": "We add 8 each time. Which number comes after 30?"
+      "hi": "30 mein 8 milao. Kya milta hai?",
+      "en": "Put 8 with 30. What do you get?"
      },
      "whyAlt": {
       "hi": "pattern ka har number pichhle se 8 zyada hai, toh 30 ke baad wala bhi 30 se 8 zyada",
       "en": "each number of the pattern is 8 more than the one before, so the one after 30 is 8 more than 30"
+     },
+     "board": {
+      "template": "number-line-scale@1",
+      "params": {
+       "from": 0,
+       "to": 40,
+       "step": 5,
+       "marks": [
+        {
+         "value": 22
+        },
+        {
+         "value": 30
+        }
+       ]
+      }
+     },
+     "viewCaption": {
+      "hi": "Board par 0 se 40 tak ka scale hai, aur pattern ke aakhri do numbers par nishaan hain.",
+      "en": "The board shows a scale from 0 to 40, with marks at the pattern's last two numbers."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pattern",
+        "items": [
+         "5, 8, 11, 14"
+        ]
+       },
+       "right": {
+        "title": "Agla",
+        "items": [
+         "14 + 3"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur Pattern dekho: uska Agla number aakhri number mein kadam jodkar banta hai.",
+      "en": "Look at another pattern: its next number is made by adding the step to the last one."
      }
     },
     "answer": {
@@ -840,8 +921,8 @@
       "en": "Of A: 5, 9, 13, 17 and B: 5, 9, 14, 20, which adds the same number each time: A, B, or both?"
      },
      "hindi": {
-      "hi": "A hai 5, 9, 13, 17 aur B hai 5, 9, 14, 20. Kismein har baar barabar ginti judti hai: A mein, B mein, ya dono mein?",
-      "en": "A is 5, 9, 13, 17 and B is 5, 9, 14, 20. In which does an equal number get added each time: A, B, or both?"
+      "hi": "A hai 5, 9, 13, 17 aur B hai 5, 9, 14, 20. Kis kataar mein ginti ek jaisi badhti hai: A mein, B mein, ya donon mein?",
+      "en": "A is 5, 9, 13, 17 and B is 5, 9, 14, 20. In which row do the numbers grow evenly: A, B, or both?"
      },
      "did": {
       "hi": "do patternon ke saare kadam check karke sahi pattern chuna",
@@ -858,6 +939,27 @@
      "viewCaption": {
       "hi": "Board par do pattern hain, A aur B, aur dono ke numbers likhe hain.",
       "en": "The board shows two patterns, A and B, with the numbers of both written."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pattern",
+        "items": [
+         "3, 8, 13, 18"
+        ]
+       },
+       "right": {
+        "title": "Kadam",
+        "items": [
+         "+5, +5, +5"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur pattern dekho: Pattern ke saath uske saare kadam likhe hain.",
+      "en": "Look at another pattern: all its steps are written beside it."
      }
     },
     {
@@ -926,8 +1028,8 @@
       "en": "In 4, 10, 16, 23, 29, which step is different from all the other steps?"
      },
      "hindi": {
-      "hi": "4, 10, 16, 23, 29 mein har baar ginti badhti hai. Kaunsa kadam baaki se alag hai: pehla, doosra, teesra, chautha, ya koi nahi?",
-      "en": "In 4, 10, 16, 23, 29 the number grows each time. Which step is unlike the rest: the first, second, third, fourth, or none?"
+      "hi": "4, 10, 16, 23, 29 mein ek jagah badhat baaki jagahon jaisi nahi hai. Woh kaunsi jagah hai?",
+      "en": "In 4, 10, 16, 23, 29 the growth at one place is unlike the other places. Which place is it?"
      },
      "did": {
       "hi": "paanch numberon ke kadam mein alag kadam pakda",
@@ -944,6 +1046,27 @@
      "viewCaption": {
       "hi": "Board par pattern likha hai, aur uske kadam ke naam bhi.",
       "en": "The board shows the pattern, with the names of its steps."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pattern",
+        "items": [
+         "2, 6, 11, 15"
+        ]
+       },
+       "right": {
+        "title": "Kadam",
+        "items": [
+         "+4, +5, +4"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur pattern dekho: Pattern ke kadam ek-ek karke likhe hain.",
+      "en": "Look at another pattern: its steps are written one by one."
      }
     }
    ],
@@ -1039,8 +1162,8 @@
        "en": "Is the rule of 33, 39, 45, 52 'add 6 each time', yes or no?"
       },
       "hindi": {
-       "hi": "33, 39, 45, 52 mein kya har baar 6 judta hai? Haan ya nahi?",
-       "en": "In 33, 39, 45, 52, is 6 added each time? Yes or no?"
+       "hi": "33, 39, 45, 52 mein kya hamesha 6 hi judta raha? Haan bolo ya nahi?",
+       "en": "In 33, 39, 45, 52, did 6 always get added? Say yes or no?"
       },
       "whyShort": {
        "hi": "45 se 52 tak 7 juda",
@@ -1053,6 +1176,27 @@
       "viewCaption": {
        "hi": "Board par ek pattern hai, aur uske saamne ek niyam likha hai jise parakhna hai.",
        "en": "The board shows a pattern, with a rule beside it that is to be tested."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Pattern",
+         "items": [
+          "10, 15, 20, 26"
+         ]
+        },
+        "right": {
+         "title": "Kadam",
+         "items": [
+          "+5, +5, +6"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ek aur pattern dekho: Pattern ke saath uske kadam likhe hain, aur ek kadam baaki se alag hai.",
+       "en": "Look at another pattern: its steps are written beside it, and one step is unlike the rest."
       }
      },
      "sayAlt": {
@@ -1502,6 +1646,23 @@
         "hi": "Haan, aadha: 96 ka aadha 48, aur 48 ka aadha 24.",
         "en": "Yes, half: half of 96 is 48, and half of 48 is 24."
        }
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Pattern",
+         "items": [
+          "96, 48, 24, 12"
+         ]
+        },
+        "right": {
+         "title": "Har baar",
+         "items": [
+          "aadha"
+         ]
+        }
+       }
       }
      }
     ],
@@ -1523,16 +1684,67 @@
       "en": "The rule is halve each time; do that to 12."
      },
      "why": {
-      "hi": "96 se har baar aadha hota aaya, toh 12 ka aadha 6",
-      "en": "from 96 it halved each time, so half of 12 is 6"
+      "hi": "24 ka aadha 12, toh 12 ka aadha 6",
+      "en": "half of 24 is 12, so half of 12 is 6"
      },
      "answerBoard": {
+      "template": "number-line-scale@1",
+      "params": {
+       "from": 0,
+       "to": 24,
+       "step": 4,
+       "marks": [
+        {
+         "value": 24
+        },
+        {
+         "value": 12
+        },
+        {
+         "value": 6
+        }
+       ]
+      }
+     },
+     "reask": {
+      "hi": "96, 48, 24, 12 ke baad kaunsa number aayega?",
+      "en": "Which number comes after 96, 48, 24, 12?"
+     },
+     "hindi": {
+      "hi": "12 ko aadha kar do. Kitna bachta hai?",
+      "en": "Halve 12. How much is left?"
+     },
+     "whyAlt": {
+      "hi": "pattern har baar chhota hota hai, toh 12 ke baad wala 12 se chhota hoga, 24 nahi",
+      "en": "the pattern gets smaller each time, so the one after 12 is smaller than 12, not 24"
+     },
+     "board": {
+      "template": "number-line-scale@1",
+      "params": {
+       "from": 0,
+       "to": 24,
+       "step": 4,
+       "marks": [
+        {
+         "value": 24
+        },
+        {
+         "value": 12
+        }
+       ]
+      }
+     },
+     "viewCaption": {
+      "hi": "Board par 0 se 24 tak ka scale hai, aur pattern ke aakhri do numbers par nishaan hain.",
+      "en": "The board shows a scale from 0 to 24, with marks at the pattern's last two numbers."
+     },
+     "pictureBoard": {
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "Pattern",
+        "title": "Number",
         "items": [
-         "96, 48, 24, 12, 6"
+         "80, 40, 20, 10"
         ]
        },
        "right": {
@@ -1543,17 +1755,9 @@
        }
       }
      },
-     "reask": {
-      "hi": "96, 48, 24, 12 ke baad kaunsa number aayega?",
-      "en": "Which number comes after 96, 48, 24, 12?"
-     },
-     "hindi": {
-      "hi": "Har baar aadha karna hai. 12 ke baad kaunsi ginti aayegi?",
-      "en": "We halve each time. Which number comes after 12?"
-     },
-     "whyAlt": {
-      "hi": "pattern har baar chhota hota hai, toh 12 ke baad wala 12 se chhota hoga, 24 nahi",
-      "en": "the pattern gets smaller each time, so the one after 12 is smaller than 12, not 24"
+     "pictureCaption": {
+      "hi": "Ek aur Number ki kataar dekho: Har baar aadha hota hai.",
+      "en": "Look at another row of numbers: it halves each time."
      }
     },
     "answer": {
@@ -1561,8 +1765,8 @@
      "en": "the next number is 6"
     },
     "why": {
-     "hi": "pattern ka har number pichhle ka aadha hai, aur 6 + 6 = 12",
-     "en": "each number of the pattern is half the one before, and 6 + 6 = 12"
+     "hi": "12 ka bhi aadha hi agla number hai",
+     "en": "half of 12 is the next number too"
     },
     "board": {
      "template": "compare@1",
@@ -1655,8 +1859,8 @@
       "en": "Which number comes after the countdown 50, 44, 38, 32?"
      },
      "hindi": {
-      "hi": "Rocket ki ulti ginti 50, 44, 38, 32 tak aa gayi. Ab kaunsi ginti aayegi?",
-      "en": "The rocket's countdown has reached 50, 44, 38, 32. Which number comes now?"
+      "hi": "Udaan se pehle 50, 44, 38, 32 bole gaye. Ab kaunsi ginti bolenge?",
+      "en": "Before take-off 50, 44, 38, 32 were called. Which number is called now?"
      },
      "did": {
       "hi": "rocket ki ulti ginti ka agla number nikala",
@@ -1673,6 +1877,27 @@
      "viewCaption": {
       "hi": "Board par 20 se 50 tak ka scale hai, aur ulti ginti ke 44, 38 aur 32 par nishaan hain.",
       "en": "The board shows a scale from 20 to 50, with marks at the countdown's 44, 38 and 32."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Ginti",
+        "items": [
+         "40, 35, 30, 25"
+        ]
+       },
+       "right": {
+        "title": "Kadam",
+        "items": [
+         "−5, −5, −5"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur ulti Ginti dekho: har Kadam peeche ki taraf hai, ek jaisa.",
+      "en": "Look at another countdown: every step goes back, the same each time."
      }
     },
     {
@@ -1739,8 +1964,8 @@
       "en": "After coins of 4, 8, 16, 32, how many coins at the next level?"
      },
      "hindi": {
-      "hi": "Game mein sikke 4, 8, 16, 32 hue. Agle level par kitne sikke honge?",
-      "en": "In the game the coins went 4, 8, 16, 32. How many coins at the next level?"
+      "hi": "Khel mein sikke 4, 8, 16, 32 hote gaye. Iske baad kitne sikke milenge?",
+      "en": "In the game the coins went 4, 8, 16, 32. How many coins come after that?"
      },
      "did": {
       "hi": "game ke coins mein dugna hone ka niyam pakda",
@@ -1757,6 +1982,28 @@
      "viewCaption": {
       "hi": "Board par scale hai, aur pichhle teen level ke coins par nishaan hain.",
       "en": "The board shows a scale, with marks at the last three levels' coins."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Number",
+        "items": [
+         "7, 14, 28"
+        ]
+       },
+       "right": {
+        "title": "Dugna",
+        "items": [
+         "7 ka dugna 14",
+         "14 ka dugna 28"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur Number ki kataar dekho: har Number pichhle ka Dugna hai.",
+      "en": "Look at another row of numbers: each number is double the one before."
      }
     },
     {
@@ -1841,6 +2088,27 @@
      "viewCaption": {
       "hi": "Board par scale hai, aur pattern ke aakhri teen numbers par nishaan hain.",
       "en": "The board shows a scale, with marks at the pattern's last three numbers."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pattern",
+        "items": [
+         "10, 11, 13, 16"
+        ]
+       },
+       "right": {
+        "title": "Kadam",
+        "items": [
+         "+1, +2, +3"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur Pattern dekho: har Kadam pichhle kadam se ek bada hai.",
+      "en": "Look at another pattern: each step is one bigger than the one before."
      }
     }
    ],
@@ -1955,6 +2223,27 @@
       "viewCaption": {
        "hi": "Board par 40 se 70 tak ka scale hai, aur 63, 56 aur 49 par nishaan hain.",
        "en": "The board shows a scale from 40 to 70, with marks at 63, 56 and 49."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Pattern",
+         "items": [
+          "30, 26, 22, 18"
+         ]
+        },
+        "right": {
+         "title": "Kadam",
+         "items": [
+          "−4, −4, −4"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ek aur ghat-ta Pattern dekho: har Kadam peeche ki taraf hai.",
+       "en": "Look at another falling pattern: every step goes back."
       }
      },
      "sayAlt": {
@@ -2051,6 +2340,27 @@
       "viewCaption": {
        "hi": "Board par scale hai, aur pattern ke pichhle teen numbers par nishaan hain.",
        "en": "The board shows a scale, with marks at the pattern's last three numbers."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Pattern",
+         "items": [
+          "5, 7, 10, 14"
+         ]
+        },
+        "right": {
+         "title": "Kadam",
+         "items": [
+          "+2, +3, +4"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ek aur Pattern dekho: har Kadam pichhle kadam se bada hai.",
+       "en": "Look at another pattern: each step is bigger than the one before."
       }
      },
      "sayAlt": {
@@ -2226,8 +2536,8 @@
       }
      },
      "point": {
-      "hi": "Calendar ke ek column mein ek hi din hota hai, jaise saare Monday. Ek Monday se agla Monday poore ek hafte baad aata hai, aur hafte mein 7 din hote hain. Isliye column mein neeche jaane par har baar 7 judta hai: 4, 11, 18, 25.",
-      "en": "One calendar column holds the same day, like all the Mondays. One Monday comes a whole week after the last, and a week has 7 days. So going down a column adds 7 each time: 4, 11, 18, 25."
+      "hi": "Calendar ke ek column mein ek hi din hota hai, jaise saare Monday. Agla Monday poore ek hafte baad aata hai, aur hafte mein 7 din hote hain. Isliye column mein neeche jaane par har baar 7 judta hai: 4, 11, 18, 25.",
+      "en": "One column of a calendar holds one day, like all the Mondays. The next Monday comes a whole week later, and a week has 7 days. So going down a column adds 7 each time: 4, 11, 18, 25."
      },
      "ask": {
       "prompt": {
@@ -2263,8 +2573,8 @@
        "en": "On the calendar, which date is right below Tuesday the 12th?"
       },
       "hindi": {
-       "hi": "Isi mahine 12 tareekh ko Mangalvaar hai. Calendar mein uske theek neeche kaunsi tareekh padegi?",
-       "en": "In this month the 12th is a Tuesday. Which date falls right below it on the calendar?"
+       "hi": "12 tareekh ko Mangalvaar hai. Calendar mein seedha niche wala khaana kaunsi tareekh ka hoga?",
+       "en": "The 12th is a Tuesday. On the calendar, which date is the box straight below?"
       },
       "whyShort": {
        "hi": "12 + 7 = 19",
@@ -2339,7 +2649,7 @@
        "hi": "2 se agla Tuesday nikalo",
        "en": "Find the next Tuesday after the 2nd"
       },
-      "result": "9 tareekh",
+      "result": "9 tareekh; Tuesday 2, 9, 16, 23; hafta 7 din, mahina 31 din",
       "why": {
        "hi": "agla Tuesday 7 din baad aata hai: 2 + 7 = 9",
        "en": "the next Tuesday comes 7 days later: 2 + 7 = 9"
@@ -2349,8 +2659,8 @@
        "en": "The next Tuesday comes a whole week later; go a week on from the 2nd."
       },
       "told": {
-       "hi": "Agla Tuesday 7 din baad, 9 tareekh ko aata hai; aise hi 16 aur 23.",
-       "en": "The next Tuesday comes 7 days later, on the 9th; then the 16th and the 23rd."
+       "hi": "Hafta 7 din ka hai, toh agla Tuesday 9 tareekh ko aata hai; aise hi 16 aur 23.",
+       "en": "A week is 7 days, so the next Tuesday comes on the 9th; then the 16th and the 23rd."
       },
       "ask": {
        "prompt": {
@@ -2358,8 +2668,8 @@
         "en": "After the 2nd, on which date does the next Tuesday come?"
        },
        "hindi": {
-        "hi": "2 tareekh ke Mangalvaar ke baad agla Mangalvaar kis tareekh ko padega?",
-        "en": "After Tuesday the 2nd, on which date does the next Tuesday fall?"
+        "hi": "Pehla Mangalvaar 2 tareekh ko hai. Doosra Mangalvaar kaunsi tareekh ko padega?",
+        "en": "The first Tuesday is on the 2nd. On which date does the second Tuesday fall?"
        },
        "reask": {
         "hi": "2 tareekh wale Tuesday ke baad agla Tuesday kis tareekh ko hai?",
@@ -2376,11 +2686,50 @@
         "2 + 7 = 9"
        ],
        "right": {
-        "hi": "Haan, 9 tareekh; aise hi 7-7 jodkar Tuesday hain 2, 9, 16, 23.",
-        "en": "Yes, the 9th; adding 7 each time, the Tuesdays are 2, 9, 16, 23."
+        "hi": "Haan, 9 tareekh; hafta 7 din ka, toh Tuesday hain 2, 9, 16, 23.",
+        "en": "Yes, the 9th; a week is 7 days, so Tuesdays: 2, 9, 16, 23."
        },
        "targets": "c4-maths-ch03-t02-m-calendar-plus-one",
-       "wrongIfMis": "3"
+       "wrongIfMis": "3",
+       "pictureBoard": {
+        "template": "compare@1",
+        "params": {
+         "left": {
+          "title": "Friday",
+          "items": [
+           "1 tareekh"
+          ]
+         },
+         "right": {
+          "title": "Agla Friday",
+          "items": [
+           "8 tareekh"
+          ]
+         }
+        }
+       },
+       "pictureCaption": {
+        "hi": "Ek aur din dekho: ek Friday aur Agla Friday kis tareekh ko hai.",
+        "en": "Look at another day: one Friday and the date of the next Friday."
+       }
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Tuesday",
+         "items": [
+          "2, 9, 16, 23"
+         ]
+        },
+        "right": {
+         "title": "Din",
+         "items": [
+          "hafta: 7",
+          "mahina: 31"
+         ]
+        }
+       }
       }
      }
     ],
@@ -2403,16 +2752,70 @@
       "en": "The next Tuesday is one week later. So go a week on from the 23rd, and check that it comes within the 31 days."
      },
      "why": {
-      "hi": "Tuesday 2, 9, 16, 23 ke baad 23 + 7 = 30 aata hai, jo mahine ke 31 din mein hai",
-      "en": "after 2, 9, 16, 23 comes 23 + 7 = 30, and 30 is within the month's 31 days"
+      "hi": "23 ke baad hafte bhar mein 30 aata hai, jo 31 se pehle hai",
+      "en": "a week after the 23rd comes the 30th, which is before the 31st"
      },
      "answerBoard": {
+      "template": "number-line-scale@1",
+      "params": {
+       "from": 0,
+       "to": 32,
+       "step": 4,
+       "marks": [
+        {
+         "value": 23
+        },
+        {
+         "value": 30
+        },
+        {
+         "value": 31
+        }
+       ]
+      }
+     },
+     "reask": {
+      "hi": "2, 9, 16, 23 tareekh wale Tuesday ke baad agla Tuesday kis tareekh ko hai?",
+      "en": "After the Tuesdays on the 2nd, 9th, 16th and 23rd, on which date is the next Tuesday?"
+     },
+     "hindi": {
+      "hi": "23 tareekh wale Mangalvaar se hafte bhar aage kaunsi tareekh padegi?",
+      "en": "Which date falls a week on from Tuesday the 23rd?"
+     },
+     "whyAlt": {
+      "hi": "agla Tuesday agle din nahi, poore hafte baad aata hai",
+      "en": "the next Tuesday comes not the next day but a whole week later"
+     },
+     "board": {
+      "template": "number-line-scale@1",
+      "params": {
+       "from": 0,
+       "to": 32,
+       "step": 4,
+       "marks": [
+        {
+         "value": 16
+        },
+        {
+         "value": 23
+        },
+        {
+         "value": 31
+        }
+       ]
+      }
+     },
+     "viewCaption": {
+      "hi": "Board par 0 se 32 tak ka scale hai, aur do Tuesday aur mahine ke aakhri din par nishaan hain.",
+      "en": "The board shows a scale from 0 to 32, with marks at two Tuesdays and the month's last day."
+     },
+     "pictureBoard": {
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "Tuesday",
+        "title": "Friday",
         "items": [
-         "2, 9, 16, 23, 30"
+         "1, 8, 15, 22, 29"
         ]
        },
        "right": {
@@ -2423,26 +2826,18 @@
        }
       }
      },
-     "reask": {
-      "hi": "2, 9, 16, 23 tareekh wale Tuesday ke baad agla Tuesday kis tareekh ko hai?",
-      "en": "After the Tuesdays on the 2nd, 9th, 16th and 23rd, on which date is the next Tuesday?"
-     },
-     "hindi": {
-      "hi": "23 tareekh ke baad agla Mangalvaar kis tareekh ko padega?",
-      "en": "After the 23rd, on which date does the next Tuesday fall?"
-     },
-     "whyAlt": {
-      "hi": "agla Tuesday agle din nahi, poore hafte baad aata hai",
-      "en": "the next Tuesday comes not the next day but a whole week later"
+     "pictureCaption": {
+      "hi": "Ek aur mahina dekho: Mahine mein saare Friday ki tareekhein.",
+      "en": "Look at another month: the dates of all its Fridays."
      }
     },
     "answer": {
-     "hi": "Tuesday ki tareekhein hain 2, 9, 16, 23 aur 30",
-     "en": "the Tuesdays are on 2, 9, 16, 23 and 30"
+     "hi": "aakhri Tuesday 30 tareekh ko hai",
+     "en": "the last Tuesday is on the 30th"
     },
     "why": {
-     "hi": "30 + 7 = 37 hota, aur 37 tareekh is mahine mein nahi aati",
-     "en": "30 + 7 would be 37, and there is no 37th in this month"
+     "hi": "uske baad agla Tuesday mahine ke 31 din se aage padta",
+     "en": "the Tuesday after that would fall past the month's 31 days"
     },
     "board": {
      "template": "compare@1",
@@ -2492,20 +2887,20 @@
        "left": {
         "title": "Friday",
         "items": [
-         "8"
+         "8 tareekh"
         ]
        },
        "right": {
         "title": "Theek neeche",
         "items": [
-         "?"
+         "agla Friday"
         ]
        }
       }
      },
      "why": {
-      "hi": "theek neeche wali tareekh 7 din baad aati hai: 8 + 7 = 15",
-      "en": "the date just below comes 7 days later: 8 + 7 = 15"
+      "hi": "theek neeche agle hafte ka Friday hai, 15 tareekh",
+      "en": "right below is next week's Friday, the 15th"
      },
      "simpler": {
       "hi": "Column mein ek line neeche jaana matlab poora ek hafta aage jaana; 8 tareekh se ek hafta aage chalo.",
@@ -2516,24 +2911,45 @@
       "en": "On the calendar, which date is right below Friday the 8th?"
      },
      "hindi": {
-      "hi": "Calendar mein 8 tareekh ko Shukravaar hai. Uske theek neeche agla Shukravaar kis tareekh ko padega?",
-      "en": "On the calendar the 8th is a Friday. On which date does the next Friday, right below it, fall?"
+      "hi": "8 tareekh ko Shukravaar hai. Agle hafte ka Shukravaar kaunsi tareekh ko aayega?",
+      "en": "The 8th is a Friday. On which date does next week's Friday come?"
      },
      "did": {
       "hi": "calendar mein ek tareekh ke theek neeche ki tareekh nikali",
       "en": "found the date right below another on a calendar"
      },
      "whyShort": {
-      "hi": "8 + 7 = 15",
-      "en": "8 + 7 = 15"
+      "hi": "theek neeche agle hafte ka Friday",
+      "en": "right below is next week's Friday"
      },
      "whyAlt": {
       "hi": "neeche wala din agle hafte ka wahi din hai, toh 8 ke saath 1 nahi, poore 7 din judte hain",
       "en": "the day below is the same day next week, so not 1 but a full 7 days are added to 8"
      },
      "viewCaption": {
-      "hi": "Board par Friday ki tareekh hai, aur uske theek neeche wali tareekh ki jagah khaali hai.",
-      "en": "The board shows Friday's date, and the place of the date right below it is empty."
+      "hi": "Board par Friday ki tareekh hai, aur uske theek neeche agle Friday ki jagah.",
+      "en": "The board shows Friday's date, and below it the place of the next Friday."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Wednesday",
+        "items": [
+         "4 tareekh"
+        ]
+       },
+       "right": {
+        "title": "Theek neeche",
+        "items": [
+         "11 tareekh"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur din dekho: Wednesday ki tareekh aur uske Theek neeche wali tareekh.",
+      "en": "Look at another day: a Wednesday's date and the date right below it."
      }
     },
     {
@@ -2555,22 +2971,22 @@
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "Ek hafta pehle",
+        "title": "Sunday",
         "items": [
-         "?"
+         "14 tareekh"
         ]
        },
        "right": {
-        "title": "Sunday",
+        "title": "Hafta pehle",
         "items": [
-         "14"
+         "wala Sunday"
         ]
        }
       }
      },
      "why": {
-      "hi": "ek hafta pehle matlab 7 din pehle: 14 − 7 = 7",
-      "en": "one week before means 7 days earlier: 14 − 7 = 7"
+      "hi": "hafta pehle wala Sunday pichhle hafte ka hai, 7 tareekh",
+      "en": "the Sunday a week before is last week's, the 7th"
      },
      "simpler": {
       "hi": "Ek hafta pehle matlab ek hafte ke din peeche jaana; 14 se utne din peeche chalo.",
@@ -2581,24 +2997,45 @@
       "en": "A week before Sunday the 14th, on which date was the Sunday?"
      },
      "hindi": {
-      "hi": "{friend} ka janamdin 14 tareekh, Ravivaar ko hai. Usse ek hafta pehle wala Ravivaar kis tareekh ko tha?",
-      "en": "{friend}'s birthday is on the 14th, a Sunday. On which date was the Sunday a week before?"
+      "hi": "{friend} ka janamdin 14 tareekh ko Ravivaar hai. Pichhle hafte ka Ravivaar kaunsi tareekh ko pada tha?",
+      "en": "{friend}'s birthday is on the 14th, a Sunday. On which date was the Sunday of the week before?"
      },
      "did": {
       "hi": "ek hafta peeche jaakar tareekh nikali",
       "en": "went back a week to find a date"
      },
      "whyShort": {
-      "hi": "14 − 7 = 7",
-      "en": "14 − 7 = 7"
+      "hi": "pichhle hafte ka Sunday",
+      "en": "last week's Sunday"
      },
      "whyAlt": {
       "hi": "ek hafta peeche matlab poore 7 din peeche, sirf ek din nahi",
       "en": "a week back means a full 7 days back, not just one day"
      },
      "viewCaption": {
-      "hi": "Board par Sunday ki tareekh hai, aur ek hafta pehle wali tareekh ki jagah khaali hai.",
-      "en": "The board shows Sunday's date, and the place of the date a week before is empty."
+      "hi": "Board par Sunday ki tareekh hai, aur hafta pehle wale Sunday ki jagah.",
+      "en": "The board shows Sunday's date, and the place of the Sunday a week before."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Saturday",
+        "items": [
+         "20 tareekh"
+        ]
+       },
+       "right": {
+        "title": "Hafta pehle",
+        "items": [
+         "13 tareekh"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur din dekho: Saturday ki tareekh aur Hafta pehle wali tareekh.",
+      "en": "Look at another day: a Saturday's date and the date a week before."
      }
     },
     {
@@ -2664,8 +3101,8 @@
       "en": "Is the rule of 6, 12, 24 'add 6 each time', yes or no?"
      },
      "hindi": {
-      "hi": "{friend} ka kehna hai ki 6, 12, 24 mein har baar 6 judta hai. Kya yeh theek hai, haan ya nahi?",
-      "en": "{friend} says that in 6, 12, 24, 6 is added each time. Is that right, yes or no?"
+      "hi": "{friend} ki raay mein 6, 12, 24 mein hamesha 6 judta hai; kya yeh theek hai, haan ya nahi?",
+      "en": "In {friend}'s view, 6 is always added in 6, 12, 24; is that right, yes or no?"
      },
      "did": {
       "hi": "dost ke bataye niyam ko har kadam pe parkha",
@@ -2682,6 +3119,27 @@
      "viewCaption": {
       "hi": "Board par pattern 6, 12, 24 hai, aur uske saamne niyam 'har baar 6 jodo' likha hai.",
       "en": "The board shows the pattern 6, 12, 24, with the rule 'add 6 each time' beside it."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pattern",
+        "items": [
+         "5, 10, 15"
+        ]
+       },
+       "right": {
+        "title": "Kadam",
+        "items": [
+         "+5, +5"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek aur Pattern dekho: Pattern ke saath uske Kadam likhe hain.",
+      "en": "Look at another pattern: its steps are written beside it."
      }
     }
    ],
@@ -2739,20 +3197,20 @@
         "left": {
          "title": "Thursday",
          "items": [
-          "20"
+          "20 tareekh"
          ]
         },
         "right": {
          "title": "Theek neeche",
          "items": [
-          "?"
+          "wali tareekh"
          ]
         }
        }
       },
       "why": {
-       "hi": "theek neeche wali tareekh 7 din baad hai: 20 + 7 = 27",
-       "en": "the date just below is 7 days later: 20 + 7 = 27"
+       "hi": "theek neeche agle hafte ka Thursday hai, 27 tareekh",
+       "en": "right below is next week's Thursday, the 27th"
       },
       "simpler": {
        "hi": "Thursday se agla Thursday poore hafte baad aata hai; utne din 20 mein jodo.",
@@ -2763,20 +3221,41 @@
        "en": "On the calendar, which date is right below Thursday the 20th?"
       },
       "hindi": {
-       "hi": "Calendar mein 20 tareekh ko Guruvaar hai. Uske theek neeche kaunsi tareekh hai?",
-       "en": "On the calendar the 20th is a Thursday. Which date is right below it?"
+       "hi": "20 tareekh ko Guruvaar hai. Agle hafte ka Guruvaar kaunsi tareekh ko padega?",
+       "en": "The 20th is a Thursday. On which date does next week's Thursday fall?"
       },
       "whyShort": {
-       "hi": "20 + 7 = 27",
-       "en": "20 + 7 = 27"
+       "hi": "theek neeche agle hafte ka Thursday",
+       "en": "right below is next week's Thursday"
       },
       "whyAlt": {
        "hi": "neeche wali tareekh agle hafte ki hai, toh beech mein poore 7 din hain",
        "en": "the date below is in the next week, so a full 7 days lie between"
       },
       "viewCaption": {
-       "hi": "Board par Thursday ki tareekh hai, aur uske theek neeche wali tareekh ki jagah khaali hai.",
-       "en": "The board shows Thursday's date, and the place of the date right below it is empty."
+       "hi": "Board par Thursday ki tareekh hai, aur uske theek neeche wali tareekh ki jagah.",
+       "en": "The board shows Thursday's date, and the place of the date right below it."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Monday",
+         "items": [
+          "3 tareekh"
+         ]
+        },
+        "right": {
+         "title": "Theek neeche",
+         "items": [
+          "10 tareekh"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ek aur din dekho: Monday ki tareekh aur uske Theek neeche wali tareekh.",
+       "en": "Look at another day: a Monday's date and the date right below it."
       }
      },
      "sayAlt": {
@@ -2872,6 +3351,28 @@
       "viewCaption": {
        "hi": "Board par scale hai, aur pattern ke 10, 20 aur 40 par nishaan hain.",
        "en": "The board shows a scale, with marks at the pattern's 10, 20 and 40."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Number",
+         "items": [
+          "3, 6, 12"
+         ]
+        },
+        "right": {
+         "title": "Dugna",
+         "items": [
+          "3 ka dugna 6",
+          "6 ka dugna 12"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ek aur Number ki kataar dekho: har Number pichhle ka Dugna hai.",
+       "en": "Look at another row of numbers: each number is double the one before."
       }
      },
      "sayAlt": {
