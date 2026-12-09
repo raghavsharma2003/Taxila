@@ -128,4 +128,4 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   reasons to be rewritten. Fixer 4 (ac5bca274518119b3) started.
 - 2026-12-09: fixer 4 c4-ch03-t01 done a7ca95059, 187cfa83c (A1, A2, B1, B3-B5 fixed; B2 s1 c2 to M8a: four M8a rows).
   Fifth reader started a3ecd086d4b7e465e. Queue: ch04-t02 cold read; authors ch07-t01, ch09-t01, ch14-t01.
-- 2026-12-09: fifth read c4-ch03-t02 (aab934958be1f306c) fef2369f4: A1 s3 own-step picture draws c1's key; B1 11 of 18 S4-R6 pictures copyable; B2 no caption names its example; B3 M8a line does not convince; B4 s1 c2 hindi loses answers. Fixer 5 queued (next slot). Cold read c4-ch04-t02 started.
+- 2026-12-09: fifth read c4-ch03-t02 (aab934958be1f306c) fef2369f4: A1 s3 own-step picture draws c1's key; B1 11 of 18 S4-R6 pictures copyable; B2 no caption names its example; B3 M8a line does not convince; B4 s1 c2 hindi loses answers. Fixer 5 queued (next slot). Cold read c4-ch04-t02 started a02aeeb71a7cb3d27.
