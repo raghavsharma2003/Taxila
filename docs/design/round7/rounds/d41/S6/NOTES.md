@@ -268,3 +268,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch05-t01 pass 1 done: 0c79f743 (all A, B; s1 c3 on the M8 list). Q5 (M16 vs rule 10, not blocking) written.
   Started second reader ch05-t01 (id next line). Running: author ch08-t01, reader ch02-t03, reread ch05-t01.
 - 13:52 main's M17 (reply-form tail closes on a 100-form sample with ≤2 misses; G4 wall) recorded with the S6 plan.
+- 14:05 main's M18 (G4 wall) recorded; tool S6/tools/g4.sh. Ran on ch07-t04, ch07-t05, ch02-t01, ch02-t02, ch05-t01,
+  ch02-t03, ch08-t01: ONE breach, ch02-t02 s2 step 1 (key "12 se 4 tak": "4, 12" read correct). Sent to the ch02-t02 fixer
+  (a752e4747e546bef3). All others pass.
+- Author ch08-t01 done (abd906106b69c8c63): 9199b99e. Five --standard modes 0 (plain/d36 8 M1 rows); walk 28→4 gated, all
+  steering 16/18 (M4 kind a, evidence in report); no PICTURE list. Cold read queued.

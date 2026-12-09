@@ -131,3 +131,9 @@ exactly this? if so, removed). REPORT gives per topic the count of forms added i
 Method-phrased and multi-number replies are not chased (the grader changes on main's side, to-brain 058).
 S6 plan: each topic, once its read loop says yes, gets one M16/M17 sample-and-audit agent (adds missing in-scope forms,
 G4 wall, a 100-form sample); ≤2 misses fixed and listed; the topic then closes.
+
+## M18 (main, 2026-12-09). The G4 wall on this round's topics
+`tests/r8-script-cards-hear.test.mjs` "048 G4" reads only its own STAGED list, which holds none of this round's topics. Run
+it on a scratch copy with the topic added (S6 tool: `bash /tmp/claude-0/s/046805458998/scratchpad/S6/tools/g4.sh <topic>[,…]`;
+never edit the test). A reply read correct that a child with the wrong answer could say is a G4 breach: always an A,
+always removed; re-solve the card. REPORT says the wall was run and what it found. Main adds merged topics to the list.
