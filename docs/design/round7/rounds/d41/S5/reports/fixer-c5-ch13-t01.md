@@ -100,3 +100,33 @@ So the topic joins D32_PICTURES_READY at main's merge.
 - Gate: the five walk rows only. Pending rows: 12.
 
 **Blind solve (S5):** s3 e1 (reworded) and s2 rem0.then (reworded).
+
+## Third pass (third read eeed3b4d)
+Rows: walk `…/a-c5-ch13-t01/f3/m`; the reader's three drive files re-run into `p3d1`–`p3d3`. I changed only the fields below.
+
+| # | Fixed | Heard |
+|---|---|---|
+| A1' | s3 e1 now accepts the ordinal forms "chaubeesve minute par", "24th", "24th minute" and "chaubeesve". Under M16 it also accepts the invited "24 minute par" and "24ve minute par". All probe correct; "12th" and "barahve minute par" grade incorrect. | p3d3 |
+| B3 | s2 rem0.simpler is another way in, from the product downwards: "Guna se neeche bhi jaancho: 4 × 6 ka aadha 12 hai, aur 12 tak 4 bhi pahunchta hai aur 6 bhi." | p3d1/s2rem0b 35, after `sayAlt` at 33 |
+| B7 | The s2 rem0.then picture is now 9 and 15: Laal 9…45, Hari 15, 30, 45. Its caption says "…dono 45 par milte hain, 9 × 15 se kaafi pehle". The pair meets before its product and shares no 2 with 6 and 14. | p3d1/s2rem0 33 |
+
+**C findings fixed:**
+- The "hara" caption is gone, replaced by the new caption.
+- s1 c1's picture now has "6 ke multiples" on the left and "6 ko baantne wale" on the right, the opposite side from List B. (p3d1/s1c2-pic 15)
+- s3 e1.simpler now carries the lists past 12 with no new numbers: "12 ke baad ghanti A ki list mein 4-4 aur ghanti B ki list mein 6-6 jodte jao, …" Naming 16, 20 and 18 fails the checker. (p3d3/e1c13 41)
+
+**Probes:**
+- s1 c1: "B" and "List B" grade correct; "A" grades as the misconception.
+- s2 rem0.then: "42" grades correct; "84" grades as the misconception.
+
+**Replies the grader marks wrong (M16):**
+- s3 e1: "aur 12 minute baad", which counts from 12 and so answers another question. "24 minute baad" goes to the model.
+
+**Checks:**
+- --standard, --d33, --d34 and --d35 show 0 errors.
+- --d32 shows only the four PICTURE_NONE cards.
+- Plain and --d36 show only the 7 quick-question lines.
+- `--all` exits 0.
+- Walk gate: only the five walk rows.
+
+**Blind solve (S5):** no key changed.
