@@ -87,3 +87,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   58/58, walk only steering 14 (M2); new pending ownStepWorkedHelp steady 88 (steady child "17" twice). Started third
   reader ch02-t01 (id next line).
   Third reader ch02-t01 = ab2ddc7d45fdb726c. Running: third ch07-t04, reread ch07-t05, third ch02-t01.
+- Third reader ch07-t04 done (ac0357ffcba89db1a): cb766086, 459ebdf0. All second-reader rows cured, no A/B, 3 C.
+  **Ready for a judged run: yes.** Blind packet made from 7bcef086 (25 questions, 3 worked) in scratch
+  S6/blind-c6-ch07-t04/; blind solver (sonnet, medium; reads only q.json) started.
