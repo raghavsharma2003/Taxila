@@ -164,3 +164,25 @@ No key, accept list or board changed.
 **Left (C):**
 - own11 ("1 1/6 km"): the why opens on the whole in 7/6 (as before).
 - The ownpic caption, said over a split screen whose left panel still shows the line. The caption is true of the view.
+
+## Fifth pass (fifth reader, r5)
+
+**Walk:** `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch07-t05/fix5-walk1/`. Both rc 0, every gated predicate 0, pending rows unchanged.
+
+**Drives:** `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch07-t05/drv5/`, built from the reader's `rem0imp` drive.
+
+| # | fix | drive result |
+|---|---|---|
+| B1 | **s3 rem0 then `why`** → "rassi 3 7/6 mein se 1 5/6 lagi: 2 2/6 bachi, jo 2 1/3 m; chhathe mein 14/6, tihai mein 7/3." The method's result (2 2/6) comes first; each other form is tied in a short clause of its own | r213, r146, r226 and r73 (child says "2 1/3", "14/6", "2 2/6", "7/3"; row 41 each) all hear this line. True for each |
+| C | **s3 worked step 0 `prompt`** "1 ruka rahe" → "1 km ruka rahe; …". Its **`hindi`** carries the question: "Sunita ke raaste mein 1 km alag rakho; bache 2/3 km aur 1/2 km, dono ko kaunse barabar bhaagon mein likh sakte hain?" **steps[1] `told`** → "Phir chhathe hisse jode: 7/6 km hue." **s3 worked `answer`** → "chhathe hisson mein 13/6 km, yaani Sunita ghar se market tak 2 1/6 km paidal chali", so "kyunki" now follows "paidal chali" | steady 76 and 78; drv5 ownhi; steady 80 |
+
+**Changed fields by card id:**
+- **s3 rem0 then:** why.
+- **s3 worked example:** steps[0].ask.prompt; steps[0].ask.hindi; steps[1].told; answer.
+
+No key, accept list or board changed.
+
+**Checks:**
+- Plain 8 and `--d36` 8: only the M1 `quick` rows.
+- `--standard`, and `--standard` with `--d32`, `--d33`, `--d34`, `--d35` or `--d36`: 0 each.
+- `--all` exits 0. The four tests: 58 pass.
