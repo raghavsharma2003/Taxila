@@ -98,3 +98,60 @@ steady 34 and 62 (the asked worked steps), steady 42 (s1 c3), steady 66 (s2 c3),
 | s3 rem[0].then | Eight thousand three in places writes 8, 0, 0, 3, which is the key. |
 | s3 rem[1].then | Five thousand seventy in four boxes writes 5, 0, 7, 0, which is the key. |
 | teach-back | Four thousand six hundred eight in places writes 4, 6, 0, 8, which is the key. |
+
+## Third pass (after third-c4-ch04-t01; M9 seven modes; S4-R6 with main's two conditions)
+
+| # | Status | What changed (drive `f-c4-ch04-t01/drv3`, walk `walk7`) |
+|---|---|---|
+| B1 | fixed | s3 e3's why now gives the zeros' reason without re-saying the point: "8000 + 70 mein sau aur ikai ka koi hissa nahi, isliye un dono jagahon par 0: 8070" (e3giveup, e3w8700). To let that why pass the board gate, its answer board (the point's 6305/6035 board) is dropped. |
+| C | fixed | The 8700 help (pointAlt) now reads 6305 backwards and ends "Ab dekho, 70 kis jagah ka hissa hai." The accept list drops "eight thousand seventy". |
+| C | left | "das guna" in the s2 close; s3 e3 being like s3 c2's task. |
+
+### M9 rows by kind (errors before → after; every mode run with `--standard`)
+| Mode | Before | After | Kinds cleared |
+|---|---|---|---|
+| plain, `--standard`, `--d36` | 0 / 0 / 0 | 0 / 0 / 0 | |
+| `--d32` | 38 | 1 | <ul><li>14 Hindi forms that shared more than half the card's words, rewritten</li><li>2 cards ending on the same sentence as another card</li><li>6 point turns over 62 words, fixed with short reasons on the cards before them and s2 e2's point cut</li><li>15 of 16 cards without a picture now have pictures</li></ul> Left: s1 c3's picture (below). |
+| `--d33` | 0 | 0 | |
+| `--d34` | 6 | 0 | The turn after a right answer: the same short reasons. |
+| `--d35` | 24 | 0 | <ul><li>14 re-asks added</li><li>10 worked statements over boards that did not draw them, fixed so each step's value is stated over a board that draws it: s1 and s2 answer boards that draw the values; s1 and s3 step confirmations in words ("chaar khaane", "shunya"); the s2 worked board draws 3: 3000 and 4: 400</li></ul> |
+
+`--all` exits 0. **dry.sh:** red only at steering 16 and steering 18. Offtopic 24 no longer fires.
+
+A new row, steering 54 `longTwoPart` (91 words: the s1 bridge, a park, then s2 e1's point), appeared. I cured it by cutting the bridge and s2 e1's point. Both are still facts, under R2.
+
+**Drives:** pictures asked at cards 0 to 19, plus the reader's s3 e3 paths: no gated flag. Every new caption is heard.
+
+**Tests:** the four tests, 58 pass.
+
+### Pictures (S4-R6, conditions 1 and 2)
+Each picture is another number, named in its caption. None puts the card's asked digit in the asked place, and none draws the value of the asked place.
+
+| Card | Number shown |
+|---|---|
+| s1 c1 | 6128 |
+| s1 c2 | 2513 |
+| s1 rem[0].then | 5361 |
+| s1 rem[1].then | 5274 |
+| s1 worked step | 27 (two boxes, not the four asked) |
+| s1 own step | 2513 |
+| s2 c2 | 2351 |
+| s2 rem[1].then | 5027 |
+| s2 worked step | 5281, thousands value 5000 (the step asks what to look at, not a place) |
+| s3 rem[0].then | 4250 |
+| s3 rem[1].then | 3406 |
+| s3 c1 | 7340 |
+| s3 c2 | 3406 |
+| s3 worked step | 3406 (its 0 is in the tens, not the hundreds asked) |
+| s3 own step | 3406 |
+
+### Cards still without an honest picture (M8a)
+- **s1 c3:** a yes/no card whose reason is how a teen ending reads. Any other number that shows the method puts 1 in the tens, which is the asked digit in the asked place. Its own number draws the reason for "No".
+- **teach-back:** no rule asks it for a picture. Its own number draws the key, 4, 6, 0, 8; another number with an empty tens would draw the asked 0.
+
+### Gated rows that are the walk's
+- **steering 16** (orderParts, partOnce, pictureDrawn): M4.
+- **steering 18** (orderDisplaced): knock-on of steering 16 (M8b).
+
+### Questions for main
+None new.
