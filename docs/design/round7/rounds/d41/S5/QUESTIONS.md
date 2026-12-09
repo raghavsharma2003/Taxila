@@ -15,3 +15,9 @@ its only errors are those membership lifts (RULINGS S5-4).
 ## Note, no answer needed: c5-maths-ch05-t01 had no teachback set
 Its missRemediationJoint rows need `joints.beforeRemediation`, legal only with the v2.4 set (isV24). S5 rules it gets
 the whole set as the live six have it (RULINGS S5-3), no checker change.
+
+## Q2 (2026-12-09, no rush): a clock face board
+c5-maths-ch03-t01 (s2, s3) teaches turns by a clock hand ("sui 2 par… 5 par") over plain circles cut in four that draw no
+numbers; --d36 counts 8 card reasons that state such numbers. No clock template exists and order ST has none. The author
+kept the circles (the sentences say "socho" and are true of the quarters drawn). Ask: a clock face (12 numbers, one or
+two hands) for a later ST order? S5 keeps the circles meanwhile.

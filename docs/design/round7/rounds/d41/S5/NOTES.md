@@ -29,3 +29,5 @@ All six topics, base commit: `/tmp/claude-0/s/045955851473/scratchpad/d41/before
 | c5-ch05-t01 | author | aeec24bdc3ab7b28c | 3db7b81c, 66542703, 72bd92ea | checker 0/0/0; gate: 14 missRemediationJoint (no seam joints without teachback) → sent back for the v2.4 set (S5-3) |
 | c5-ch01-t01 | author | a5ce2e32fd319f286 | | started 2026-12-09 |
 | c5-ch03-t01 | author | a72f99bbb50a9acd5 | | started 2026-12-09 |
+| c5-ch03-t01 | author done | a72f99bbb50a9acd5 | bdd0383c, 77076cce, cea0b547 | --standard 0; plain/d36 8 each, all quick (S5-4); gate 0; asks a clock board (to main at the end, ST) |
+| c5-ch03-t01 | cold reader | a586a3d862b119880 | | started |
