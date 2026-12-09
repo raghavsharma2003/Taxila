@@ -34,3 +34,9 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   each (the M2 `quick` clash: it keeps asked steps); gate 3 rows on steering 16/18, the walk's (M1, Q5). Measured
   membership (S2): ch02 11 S, ch03 31 S, ch05 34 S → Q5 sent. ch02 author resumed to fix its 11 Hindi forms before
   its cold read. ch05-t02 author waits for a slot (two readers + ch02 author running).
+- ch02 author's Hindi fix 026440d11: 0/0/0 as a member. Q5 corrected (my sed hit six lists; ch03 and ch05 pass as
+  members with 0), main told. Member checker: untracked `scripts/lesson-scripts/s7-member-check.mjs` (git-excluded; S7
+  recreates it from check.mjs + the four topics on line 1604 if the container is replaced).
+- ch05-t01 cold read (`ad4f5a781246521a0`, 9b734438c): 2 A, 15 B, not ready. All stand. Fixer = author
+  `afa2cae990a9ee022` resumed, with asked steps for membership.
+- ch05-t02 author started `ae42cb6a3dd90c0ac` (target: membership). ch02 cold read waits for a slot.
