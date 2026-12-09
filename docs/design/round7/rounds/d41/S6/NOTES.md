@@ -58,3 +58,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - 11:15 UTC: merged origin/claude/r8-d41-checker (SK's seven rules; main's instruction). After merge: ch02-t01, ch07-t04
   (in flight), ch07-t05 all --standard 0; plain/--d36 only M1 quick rows. SK's rule-2 row on ch07-t05 (s2 c1 "3/8 litre")
   was already cured by the author's new numbers (9fef098b). Every topic is held to the merged checker before "ready".
+- Reader c6-ch07-t05 done (a4f4f5751a9af384b, resumed after the stop): 9efc79f7, c5c93a9b. 3 A (captions untrue of their
+  views), 13 B, not ready. All stand. Sent to the author as fixer (a27e412fa337e3f69).
