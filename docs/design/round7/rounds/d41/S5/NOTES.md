@@ -111,3 +111,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
   pass applies M11 (after the sixth read). ch05-t01 --d35 3 (its M9 pass, queued). ch13-t01 --d35 0.
 | c5-ch03-t01 | fixer pass 3 done | a72f99bbb50a9acd5 | f9078366, d69c9484 | third read's A1-A2, B1-B4 fixed; seven modes 0; gate 0 → fourth read queued |
 | c5-ch05-t01 | fixer pass 3 | aeec24bdc3ab7b28c | | started: M9 modes (d32 21, d34 2, d35 3) before its third read |
+| c5-ch01-t01 | sixth reader done | a39c43355d268c1da | b01ed7dd, 60b23c8f | READY: YES (no A/B; 4 C) — but M11 and a third --d35 line (from SK's merge) to apply |
+| c5-ch01-t01 | fixer pass 6 | a5ce2e32fd319f286 | | started: M11, d35 "2", cheap Cs → then a short read of pass 6, blind solve, lists |
