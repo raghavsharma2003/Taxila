@@ -146,3 +146,19 @@
   is called ready (and again for those already called ready), fixes any breach, and says so in the REPORT. A session
   does not edit the test; main adds every merged topic to its `STAGED` list at the merge, and a topic that fails there
   goes back to a fixer.
+- **M19 (S5 Q6, on SK's findings).** The refusal of a `wrongIfMis` that starts with the key's first number is not a
+  checker rule and guards no grading: it is the walk's script validator (`server/director/script.js`, near 93 and 218;
+  commit 450890c4b, the first schema check that a card's mix-up is not its own key, read cheaply by the first number).
+  SK measured that no wrong factor list is graded right at c5-maths-ch13-t02 s1 c3 and the right list is right in every
+  form. Ruled: where a check's key holds two or more comma-separated values, `wrongIfMis` equals the key only when it
+  is the same list by the grader's one reader (any order); every other key keeps the first-number reading. SK builds
+  it, tested both ways, proved on a scratch copy of S5's script with three driven lessons at the card (the mix-up read
+  as the mix-up and its remediation said; another wrong list incorrect; gated 0), or it is reverted. Until it stands a
+  wrong list can be carried as a `wrongAnswers` entry with its own reason (no remediation).
+- **M20 (S7's G4 run; to all batch sessions).** S7's c7-maths-ch02-t01 s3 e2 (key "A"): accept forms "kahani A" and
+  "story A" canonicalised to "kahani" because the grader drops "a" as an English article, so a bare "kahani" was read
+  correct; canon("A") is empty. Ruled: a single letter is not an option label in a voice lesson (the grader cannot hold
+  it and a spoken "A" is heard as "ye"); the two cards are relabelled by something a child says aloud and the grader
+  keeps, read once, solved blind again, and run through the seven modes and the G4 and W3 walls. SK adds a checker rule
+  refusing a key or accept form whose `canon` is empty, and an accept form whose canon is a word of the card's own
+  prompt that is not the key (info only if it fires on honest forms), and lists every hit across all scripts.
