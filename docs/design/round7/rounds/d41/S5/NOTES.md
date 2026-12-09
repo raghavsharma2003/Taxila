@@ -178,3 +178,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | fourth reader | a53b5b8b51f0f26bf | | started |
 | c5-ch13-t02 | fixer pass 3 done | ac0d4ba39047f7e7e | 9c5f787f | B1, B2, Cs, M16 accepts; modes ok; gate 6 walk rows |
 | c5-ch13-t02 | fourth reader | a010c0f2bd210b559 | | started |
+| c5-ch13-t01 | fourth reader done | a4c9f4b2223e8225c | 7242ac99, 83b8e270 | all 3rd-read rows cured but B3' (halving shortcut in rem0 simpler); ready: no |
+| c5-ch13-t01 | fixer pass 4 | add0e5aa92990247f | | started (B3' + 2 accept forms) |
