@@ -99,3 +99,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fifth reader | a78ceae12f49d3c89 | | started on 57c7d7fb (also judges each PICTURE_NONE line) |
 | c5-ch03-t01 | fixer pass 2 done | a72f99bbb50a9acd5 | eb13e8e8, 2cda4cda | reread A1-A2, B1-B6 fixed; all seven modes pass (but quick lines); no PICTURE_NONE; gate 0 |
 | c5-ch03-t01 | third reader | a29531e931cf6afd4 | | started on eb13e8e8 |
+| c5-ch01-t01 | fifth reader done | a78ceae12f49d3c89 | a337f644 | 4th read's rows cured; 1 A (Hindi forms say "jodkar"), 6 B; agrees 19/20 PICTURE_NONE (s1.c2 takes an M8 picture) |
+| c5-ch01-t01 | fixer pass 5 | a5ce2e32fd319f286 | | started |
