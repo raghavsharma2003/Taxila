@@ -185,3 +185,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   fixer ch02-t02 p2. Queued: r8 read ch07-t04; authors ch02-t03, ch02-t04, ch05-t01, ch08-t01.
 - r6 read ch07-t05 done (a285742026e6c3a0f): f3f8653d, fa7e5592. 0 A, 1 B (rope why says 3 7/6 without tying it to the held
   4 1/6). Sixth pass sent. Running: m9read ch02-t01, fixer ch02-t02 p2, fixer t05 p6. Queued: r8 read t04.
+- m9 read ch02-t01 done (a00ae9c1ad1d11fa2): de3d39af, 8907860a. 2 A (s1 worked board pairs wrong names; s1/e2 picture and
+  hindi lean to "haan"), 4 B; agrees with 16 of 17 PICTURE cards; stuck 52 returnInsideWorked = walk's (state.js
+  boundary/thenDone). Fourth pass sent (incl. blind flags s1/e2, s3/e2). Running: fixer ch02-t02 p2, fixer t05 p6, fixer
+  ch02-t01 p4. Queued: r8 read t04.
