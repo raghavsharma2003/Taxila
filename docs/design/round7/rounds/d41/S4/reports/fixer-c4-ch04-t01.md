@@ -284,7 +284,6 @@ I drove all 26 remaining answerable cards: 18 explain cards, checks and own step
 ### Replies the grader marks wrong (M16; dry walk: no evidence and a re-ask unless stated)
 | Card | Reply | Why it is not in the script |
 |---|---|---|
-| s1 rem[0].then | "theek hai" | The Hindi form asks "Kya yeh theek hai?", and the checker refuses an accept form the Hindi form says. A bare ack too: "Ab phir se socho". |
 | s1 rem[0].then | "sahi nahi likha", "theek nahi likha", "wahi nahi hai", "nahi, sahi nahi hai" (wrong) | Each holds every word of a right form ("sahi likha", "theek likha", "wahi hai", "sahi hai"), so naming it would send the right form to the model. |
 | s1 rem[0].then | "nahi, 7284 nahi hai" (wrong) | A given number. |
 | s1 c3 | "nahi, 8614 hai" | A given number; W9 refuses it. |
@@ -299,3 +298,5 @@ I drove all 26 remaining answerable cards: 18 explain cards, checks and own step
 | s1 c1 | "4 7 1 5" | Several numbers. |
 | s2 c1 | "5 dahai yaani 50" | Several numbers. |
 | s2 asked step | "ank", "number" (wrong) | Words of the question; the walk reads no named wrong answer at an asked step. |
+
+**Addition:** s1 rem[0].then's Hindi form now ends "…Kya yeh sach hai?". "theek hai" and "haan, theek hai" are taken, plain and after the Hindi form (80 drives on the card; only the grader rows above fail). The seven modes are as before, and dry.sh is red only at steering 16 and 18.
