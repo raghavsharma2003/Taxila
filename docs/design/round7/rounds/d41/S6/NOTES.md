@@ -159,3 +159,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   Queued: reread ch02-t02; authors ch02-t03, ch02-t04, ch05-t01, ch08-t01.
 - Fixer ch07-t05 pass 4 done: ad959da3 (ties on the right-answer path, e2 told reason; no key/accept/board change → blind
   at 2a465e55 stands). Started r5 read (id next line). Running: r6 t04, fixer ch02-t01 p3, r5 t05.
+  r5 reader ch07-t05 = a4ab508db7659ea06.
