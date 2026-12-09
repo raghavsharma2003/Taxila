@@ -107,3 +107,7 @@ final walk `…/a-c5-ch13-t02/w11/`, with the turns before and after it.
 - `--standard`, `--d32`, `--d33`, `--d34` and `--d35`: 0.
 - Plain and `--d36`: the 8 quick-question lines only.
 - Walk w14: matrix rc 0. Only the six M4 rows are gated.
+
+## Fourth pass (the blind solve's flag on the teach-back)
+- `teachback.prompt`, `hindi` and `reask` now say that all the laddoos in a single box counts ("saare laddoo akele dabbe mein jaayein, toh woh bhi ginta hai"). No factor is named, and the key and accept list are unchanged.
+- Checks: the probe is unchanged ("1, 2, 4, 44" reads as the mix-up), the seven modes are as before, and walk w15 gates only the six M4 rows. The new prompt is heard in steady.
