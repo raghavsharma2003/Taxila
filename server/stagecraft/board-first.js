@@ -115,15 +115,20 @@ export function scriptBoardSpoken(ask) {
     const x = r.ok ? expand(r.call) : null;
     if (!x?.ok) return true;          // (a ref that does not render is the ladder's to replace, not this guard's)
     const line = String(ask?.line?.text ?? "");
-    const said = new Set((line.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/g) ?? []).map((n) => n.replace(/\s+/g, "")));
     const nums = screenOf({ template: r.call.template }, x.facts, x.script).numbers.filter((n) => n !== "0" && n !== "1");
-    // (a written fraction a/b is spoken as "a/b" or as its two counts: "4 barabar tukde … 1 tukda rangin" under 1/4)
-    const spoken = (n) => said.has(n) || (/^\d+\/\d+$/.test(n) && n.split("/").every((k) => said.has(k)));
-    if (nums.length) return nums.every(spoken);
+    if (nums.length) return scriptLineSays(line, nums);
     const words = new Set((line.toLowerCase().match(/\p{L}{4,}/gu) ?? []));
     const shown = [...new Set((x.script.ops ?? []).flatMap((o) => (o.op === "text" || o.op === "label" ? String(o.text ?? "").toLowerCase().match(/\p{L}{4,}/gu) ?? [] : [])))];
     return shown.length < 2 || shown.filter((w) => words.has(w)).length >= 2;
   } catch { return true; }
+}
+/** SC2's reading of a line against numbers: every number is said as itself, a written fraction a/b as "a/b" or as its two counts
+ *  ("4 barabar tukde … 1 tukda rangin" under 1/4). Digits only. Shared with the checker (round d41 rule 4, scripts/lesson-scripts/
+ *  check.mjs remediationBarsUnsaidHits, which hands it a bars board's counts and her line's numbers, words read as digits). PURE. */
+export function scriptLineSays(line, nums) {
+  const said = new Set((String(line ?? "").match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/g) ?? []).map((n) => n.replace(/\s+/g, "")));
+  const spoken = (n) => said.has(n) || (/^\d+\/\d+$/.test(n) && n.split("/").every((k) => said.has(k)));
+  return nums.every(spoken);
 }
 /** A script ref's own facts as a line ("shape triangle. sides 6, 5, 4 cm"), or null when it does not render. */
 function scriptRefFacts(ref, kit, ask) {
