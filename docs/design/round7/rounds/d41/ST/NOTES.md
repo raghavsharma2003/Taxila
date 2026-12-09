@@ -32,3 +32,6 @@ identical.
   names the place ("doosra tukda rangin"); BOARD_REFS text; checker RANGE "wholes@1" new (the template's own range: all
   110 live and staged wholes boards pass it), answerOnBoard counts shadeAt, drawn numbers take shadeAt). Second view:
   the existing circles <-> strips, carrying shadeAt. Baseline identical. Tests 9 pass; tsc 0; nearest 12 files pass.
+- 3. Oval with no written radii built (`shape@1` `oval`, `radii` absent or []: 3 : 2, nothing written but name and centre;
+  one radius alone still refused). Second view: the existing radii view, its places for an unlabelled oval the longest
+  (0°), the shortest (90°) and one between (225°), unlabelled. Baseline identical. Tests 12 pass; nearest files pass.

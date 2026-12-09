@@ -3,10 +3,12 @@
 // (shared/whiteboard.js), its second view decided in altCall, its parameters ranged in the checker.
 //   1. equal-groups@1 `heap`: N things in one heap, no groups (the c4 pencil worked example).
 //   2. wholes@1 `shadeAt`: which pieces of a whole are coloured, by place (the middle piece of three, c6-ch07-t01).
+//   3. shape@1 `oval` with no written radii (c4-ch01-t02's egg: the labels answered the card).
 // Every drawing is true of its parameters; out-of-range parameters are refused; the checker's figure rules run on a script
 // that uses it.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
 import { expand } from "../server/forge/explainer/templates.js";
 import { resolveBoardRef, certifyBoardRef } from "../server/forge/explainer/board-ref.js";
 import { altCall } from "../server/stagecraft/board-first.js";
@@ -20,11 +22,14 @@ const refused = (call, why) => { const x = expand(call); assert.equal(x.ok, fals
 const texts = (sc) => sc.ops.filter((o) => o.op === "text" || o.op === "label").map((o) => String(o.text));
 const inBoard = (sc) => sc.ops.every((o) => !o.c || (o.c[0] - (o.r ?? 0) >= 0 && o.c[0] + (o.r ?? 0) <= sc.board.w && o.c[1] - (o.r ?? 0) >= 0 && o.c[1] + (o.r ?? 0) <= sc.board.h));
 /** The checker's error lines a script gains when one of its boards is replaced (structure, boards and captions, all in memory). */
+/** A live script, else a staged one (read as the checker reads them). */
+const scriptAt = (topic) => { const live = new URL(`../data/lesson-scripts/${topic}.json`, import.meta.url);
+  return JSON.parse(readFileSync(existsSync(live) ? live : new URL(`../data/lesson-scripts-staged/${topic}.json`, import.meta.url), "utf8")); };
 async function errorsGained(topic, edit) {
   const kit = C.kitTopic(topic);
   const all = async (s) => [...C.structureErrors(s, kit), ...(await C.boardErrors(s, kit)).errors, ...C.d30Errors(s)];
-  const before = await all(C.scriptOf(topic));
-  const s = C.scriptOf(topic);
+  const before = await all(scriptAt(topic));
+  const s = scriptAt(topic);
   edit(s);
   return (await all(s)).filter((e) => !before.includes(e));
 }
@@ -157,4 +162,50 @@ test("shadeAt: the checker on a script that uses it — c6-ch07-t01's answer str
   const posed = C.scriptOf("c6-maths-ch07-t01");
   posed.skills[0].explain[1].ask.board = { template: "wholes@1", params: { as: "bar", wholes: [{ parts: 3, shadeAt: [1] }, { parts: 3, shadeAt: [2] }] } };
   assert.ok(C.answerOnBoardErrors(posed).length > C.answerOnBoardErrors(C.scriptOf("c6-maths-ch07-t01")).length);
+});
+
+// ───────────────────────────── 3. an oval with no written radii ─────────────────────────────
+
+test("oval with no radii: one closed outline, 3 : 2 across and up, nothing written on it but its name; not a circle", () => {
+  for (const params of [{}, { radii: [] }, { name: "anda" }, { name: "anda", centre: "centre" }]) {
+    const sc = ok({ template: "shape@1", shape: "oval", ...params }).script;
+    const o = sc.ops.find((x) => x.id === "o"), c0 = sc.ops.find((x) => x.id === "ctr").c;
+    assert.equal(o.op, "stroke");
+    assert.equal(sc.ops.filter((x) => x.op === "circle" && x.r > 10).length, 0, "no circle op");
+    assert.equal(sc.ops.filter((x) => /^rad/.test(x.id)).length, 0, "no radius drawn");
+    assert.deepEqual(texts(sc).filter((t) => /\d/.test(t)), [], "no length written");
+    assert.deepEqual(texts(sc).sort(), [params.centre, params.name].filter(Boolean).sort());
+    const xs = o.points.map((p) => p[0] - c0[0]), ys = o.points.map((p) => p[1] - c0[1]);
+    const across = (Math.max(...xs) - Math.min(...xs)) / 2, up = (Math.max(...ys) - Math.min(...ys)) / 2;
+    assert.ok(Math.abs(across / up - 1.5) < 0.02, `across ${across} : up ${up}`);
+    const ds = o.points.map((p) => Math.hypot(p[0] - c0[0], p[1] - c0[1]));
+    assert.ok(Math.max(...ds) / Math.min(...ds) > 1.45, "its radius differs round it");
+  }
+  // one written radius still cannot say which oval; two equal ones are a circle
+  refused({ template: "shape@1", shape: "oval", radii: ["3 cm"] }, "oval_radii");
+  refused({ template: "shape@1", shape: "oval", radii: ["3 cm", "3 cm"] }, "oval_is_circle");
+  // the written forms draw as before
+  assert.deepEqual(texts(ok({ template: "shape@1", shape: "oval", radii: ["3 cm", "2 cm"], name: "anda" }).script).sort(), ["2 cm", "3 cm", "anda"]);
+});
+
+test("oval with no radii: its second view is the radii view — three radii unlabelled, the longest, the shortest and one between", () => {
+  const ref = { template: "shape@1", params: { shape: "oval", centre: "centre", name: "anda" } };
+  const alt = altCall(ref, {});
+  assert.deepEqual(alt, { template: "shape@1", shape: "oval", centre: "centre", name: "anda", threeRadii: true, view: "radii" });
+  const sc = ok(alt).script, rads = sc.ops.filter((x) => /^rad\d$/.test(x.id)), o = sc.ops.find((x) => x.id === "o");
+  assert.equal(rads.length, 3);
+  const L = rads.map((r) => Math.hypot(r.to[0] - r.from[0], r.to[1] - r.from[1]));
+  assert.ok(Math.abs(L[0] / L[1] - 1.5) < 0.02 && L[2] < L[0] && L[2] > L[1], `three different lengths ${L}`);
+  for (const r of rads) assert.ok(o.points.some((p) => Math.hypot(p[0] - r.to[0], p[1] - r.to[1]) < 6), "each radius ends on the outline");
+  assert.deepEqual(texts(sc).sort(), ["anda", "centre"], "no length written in the view either");
+  assert.equal(C.viewOf(ref)?.view, "radii");
+});
+
+test("oval with no radii: the checker on a script that uses it — c4-ch01-t02's egg without its 3 cm / 2 cm gains no error", async () => {
+  const egg = (s) => s.skills[2].checks[2].board;
+  assert.deepEqual(egg(scriptAt("c4-maths-ch01-t02")).params, { shape: "oval", centre: "centre", radii: ["3 cm", "2 cm"], name: "anda" }, "the board the third reader named");
+  assert.deepEqual(await errorsGained("c4-maths-ch01-t02", (s) => { delete egg(s).params.radii; }), []);
+  const one = await errorsGained("c4-maths-ch01-t02", (s) => { egg(s).params.radii = ["3 cm"]; });
+  assert.ok(one.some((e) => /oval_radii/.test(e)), one.join("\n"));
+  assert.equal(boardWords({ template: "shape@1", params: { shape: "oval", name: "anda" } }), "Screen par ek anda hai.");
 });

@@ -1881,6 +1881,13 @@ function roundOutline(c) {
   const ls = labels.map(radiusOf);
   if (ls.some((x) => !x || !(x.n > 0)) || new Set(ls.map((x) => x.unit)).size > 1) return { error: "round_radii_numbers" };
   if (c.shape === "oval") {
+    // (round d41, ST: an oval with NO written radii — c4-ch01-t02's egg, to compare with a circle: the labels answered the card —
+    // is drawn 3 : 2, nothing written on it; its radii view draws three radii unlabelled, the longest, the shortest and one
+    // between, so they are seen to differ. One radius alone still cannot say which oval)
+    if (!ls.length) {
+      const a = 3, b = 2, r = (deg) => { const t = rad(deg); return (a * b) / Math.hypot(b * Math.cos(t), a * Math.sin(t)); };
+      return { r, radii: [], more: [0, 90, 225].map((deg) => ({ deg })), unit: "", facts: { shape: "oval, not a circle", radii: "none" } };
+    }
     const ns = ls.map((x) => x.n), a = Math.max(...ns), b = Math.min(...ns);
     if (ns.length < 2) return { error: "oval_radii" };
     if (a === b) return { error: "oval_is_circle" };
