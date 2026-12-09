@@ -90,3 +90,13 @@
   that the walk's gated predicates read 0 at that card, right and missed. If not, reverted. S4 keeps its present cure.
   Also: joining `STANDARD_STAGED` before the read loop (c4-maths-ch04-t02) is tolerated where the topic passes as a
   member, but "ready" is said only after the read loop and the blind solve.
+  **M12 stands (2026-12-09 12:20 UTC):** SK built `filledSlotFigure` (869757647; checker-only, nothing in server/
+  reads it), proved on S4's c4-maths-ch03-t02 with s3 c1 back on "?" (three drives at the card, gated 0, rows true of
+  the held board). **M11 stands** (ead22d3f): a place-value@1 answer board with no mark and exactly the key, at an own
+  step posed on compare@1; proved on S5's c5-maths-ch01-t01. Both are in `claude/r8-d41-tools`.
+- **M13 (S4 Q5, Q6).** Q5: the span label of `number-line-scale@1` reads a number before khaane, spaces or gaps as the
+  count; ST adds "chhalaang", "chhalaangein", "jump", "jumps" as count words (one list, tested both ways), because
+  c4-maths-ch04-t02 counts the same spaces as jumps. Q6: `skillRemediation` firing on six driven rows of
+  c4-maths-ch04-t01 s2 e2 after a named wrong answer ("daayein") is order 057 A3's cause, found independently; the
+  script stays, no predicate is changed in a batch session, the six drives are kept in the repo and listed in the REPORT
+  as rows 057 A3 clears.
