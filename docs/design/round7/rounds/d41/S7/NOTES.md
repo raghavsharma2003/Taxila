@@ -115,3 +115,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   removed; member 1 line, that card). Fourth read queued. ch02 third reader started `abee6ee1827d5821d`. Running: ch05-t02
   fixer2, ch05-t01 fourth, ch02 third.
   Queue: ch03 fourth read.
+- ch05-t02 fixer2 done (f8cbb3c88): reread A1, B1–B4, B7–B10 fixed; M8-listed (pictures removed, no PICTURE_NONE):
+  s2 remediation[0].then, s3 c1, s2 c2, s3 e3. Third read queued. ch03 fourth reader started `adaf6bf032b20a751`. Running:
+  ch05-t01 fourth, ch02 third, ch03 fourth. Queue: ch05-t02 third read.
