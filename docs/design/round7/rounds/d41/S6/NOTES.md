@@ -336,3 +336,9 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - M17 resample ch02-t01 = ab7739ecc2d83f4da. Fixer ch02-t03 third pass done: 324be95a (B1, B2, C; g4 0; walk 0 gated).
   Started read of the third pass + M17 sample (one agent). Running: reader ch02-t04, fixer ch08-t01 p2, r4+m17 ch02-t03
   (+ resample ch02-t01).
+- M17 resample ch02-t01 (ab7739ecc2d83f4da): 11882bad, b7071a19. 176 forms, 3 misses — two A the G4 wall does not test:
+  spaced two-letter accept forms ("N M", "O B") match the reversed (wrong) name. Swept all S6 scripts: also ch02-t02 s1 own
+  step "angle S T R" lets "angle R T S" (the given name) read correct (probe tool S6/tools/probe.mjs); ch08-t01 "R S" is a
+  chord (reverse is the same chord: fine). Fixes sent to ch02-t01 (a1c77432274d6cbb2) and ch02-t02 (a752e4747e546bef3).
+  To main: the G4 wall's gap (reversed spaced letters).
+- Fixer ch08-t01 pass 2 done: 156495bf (A1, A2, B1-B7; s2 e3 on the M8 list). Third read + blind queued.
