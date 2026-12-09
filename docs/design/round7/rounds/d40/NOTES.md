@@ -49,3 +49,14 @@
   topic when it passes all three modes, in its own commit, then gets asked steps; S4-R1 confirmed (add the v2.4 fields);
   SK Q1, the checker reads the view the walk would HOLD (altCall and pictureTurn through the walk's functions), a
   caption where no view is laid out is dead text (info, not error), `018 A.1` stands.
+- 2026-12-09 06:16 to 06:30 UTC: the weekly usage limit stopped everything: the six cloud sessions (each on its
+  "weekly limit" error) and, with a machine restart, the three local agents (the reviewer, the analyst, the second
+  reader of the rewrite), none of which had written its report. Fixer-tb had already committed (9741bf3dc). Rulings M4
+  applied and M7 were written and pushed just before (ff445810b).
+- 2026-12-09 11:00 UTC: the owner reset the limit and said to continue. All six cloud sessions were sent a resume
+  message (commit and push sound uncommitted work, relaunch dead agents, the new rulings). Relaunched locally, each
+  fresh: the cold reviewer (a838b09f5e2ab039e, in taxila-d39, `reports/review.md`), the analyst of the 52 known-red
+  rows (a32bb3f4fee2c27a8, in taxila-d40a detached at ff445810b so two walks never share a worktree,
+  `reports/analysis-known-red.md`), the second reader of c5-maths-ch02-t02's rewrite (afc8582d66012a78e, in taxila-rw2,
+  `d39b/reports/reread-c5-ch02-t02.md`). Session branch tips at the stop: c4 ee54e954c, c5 0f1f40e4e, c6 ff4a793ed,
+  c7 85402a6f4, checker 300928283, templates 3ef8552da.
