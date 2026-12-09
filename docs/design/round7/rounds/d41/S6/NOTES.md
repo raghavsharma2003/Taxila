@@ -209,3 +209,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r5 read ch02-t01 done (a0bb1de54d3cc4837): 1d9f2f40, 7f35530c, 415d935a. 0 A, 2 B (s2/c1 hindi gives the key; "line"
   at s1/c2 reaches nothing). Agrees: all three gated rows the walk's; PICTURE list 18. Fifth pass sent (+ s1/rem1 rewrite
   from the blind flags). Running: author ch05-t01, fixer ch02-t02 p3, fixer ch02-t01 p5.
+- Fixer ch02-t02 pass 3 done: 1127877e (A1, B1 via a named "2", C1/C2/C4; C3 the walk's). Its one failing test is
+  r8-learning-d32-lists (list growth from ch07-t05, M14). Started r4 read (ab4d926bae668ca80) and first blind solve of
+  ch02-t02 at 1127877e (a431535ceb199300e). Running: author ch05-t01, fixer ch02-t01 p5, r4 ch02-t02 (+ blind).
