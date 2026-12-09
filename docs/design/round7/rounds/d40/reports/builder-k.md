@@ -58,3 +58,5 @@ Nothing.
 
 ## Commits
 0fa988975 (A5 pins), 80ccd9830 (A1, A2), dd3fbac17 (A3), 8e6283985 (A4), and this report.
+
+Correction (d40 builder R2, RULING R14): "live rows carry `wrongNamed`" (Least sure, 2) is untrue: only code-graded rows at a card with `wrongAnswers` do (`classify.js:859`); a model-graded row carries none, so a row with a grade record and no `wrongNamed` now counts as 0 and its words excuse nothing (`help-predicates.mjs` `namedOfRow`).

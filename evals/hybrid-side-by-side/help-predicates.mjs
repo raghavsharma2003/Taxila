@@ -273,9 +273,14 @@ export function namedOfText(named, text) {
   const R = canon(String(text ?? ""));
   return named.find((x) => x.answers.some((a) => normSentence(a) === normSentence(text) || sameAnswer(canon(a), R)))?.n ?? null;
 }
-/** to-brain 057 A1: which named answer a child row is at a card node — the grader's record (wrongNamed) where the row carries it, else its words. */
+/** to-brain 057 A1: which named answer a child row is at a card node — the grader's record (wrongNamed) where the row carries it, else its words.
+ *  (d40 RULING R14, review-2 A2: exempt only on a positive match, never on an absence. A row that carries a grade record — the harness writes
+ *  `misconceptionId` on every graded wrong answer — is decided by it: a missing wrongNamed beside it counts as 0, the card's own wrongIfMis,
+ *  so a line graded as the card's mix-up is never excused by its words. classify.js writes wrongNamed only for a code-graded answer at a card
+ *  with wrongAnswers; a model-graded one carries none. The words are read only for a row with NO grade record, a run recorded before 057) */
 export function namedOfRow(c, node) {
   if (Number.isInteger(c?.wrongNamed)) return c.wrongNamed;
+  if (c && Object.hasOwn(c, "misconceptionId")) return 0;
   return namedOfText(namedAnswersOf(node), c?.text);
 }
 /** to-brain 057 A2 (requestHelped): the reason of the child's last answer at a card where that answer was another named answer (n ≥ 1, a
