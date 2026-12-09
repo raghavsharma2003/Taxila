@@ -43,3 +43,9 @@
 - What I do meanwhile (S6 RULINGS S5): as M7, the figure stays on the card's held board, the prompt points at it, a reader
   checks the held board decides the answer, and s3 e3's prompt is rewritten to point at the board. If you rule these must
   be answerable by ear, the cards need another design (say what).
+
+## Q5 (2026-12-09; not blocking). M16 against checker rule 10 (an accepted form the reask states)
+- c6-maths-ch05-t01 s1 c2 (key Yes; reask "…7 se … bant jaata hai?"): M16 wants the forms the script invites accepted,
+  and the reask invites "bant jaata hai"; the checker's rule 10 refuses an accept form the reask itself states. The fixer
+  left the bare "bant jaata hai" out (graded wrong by code). Listed in REPORT under "Replies the grader marks wrong".
+  What I would do: leave it so; main decides whether M16 or rule 10 gives way for a yes/no card.

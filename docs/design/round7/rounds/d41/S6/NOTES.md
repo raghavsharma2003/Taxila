@@ -265,3 +265,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Author ch02-t03 done (a5760dca5eb7a63b2): baecee0d. All seven modes 0 (plain/d36 8 M1 rows); walk gate 27→0; no PICTURE
   list; by-eye card s2 c2 (one angle@1 35°). Questions: s1 c3's remediation names its key; s2 worked example now a clock.
   Started cold reader ch02-t03 (id next line). Running: author ch08-t01, fixer ch05-t01, reader ch02-t03.
+- Fixer ch05-t01 pass 1 done: 0c79f743 (all A, B; s1 c3 on the M8 list). Q5 (M16 vs rule 10, not blocking) written.
+  Started second reader ch05-t01 (id next line). Running: author ch08-t01, reader ch02-t03, reread ch05-t01.
