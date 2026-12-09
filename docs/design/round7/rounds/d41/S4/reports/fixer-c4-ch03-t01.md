@@ -202,3 +202,35 @@ For the walk order:
 - Drives: all rc 0.
 - Four tests: 58 pass, 0 fail.
 - Keys unchanged; at most one named wrong answer per card (cap 3).
+
+## Seventh pass (after `seventh-c4-ch03-t01.md`, S4-R9)
+
+Inventory drives cover all 25 answered cards plus the three asked steps, the five then-cards and the teach-back: 458 lessons, plain and after the Hindi form. They are built from the reader's `mk.py` plus my additions, in scratch `f-c4-ch03-t01/inv/` (`an.py` checks each reply). Walk: `walk12/`.
+
+| # | fixed |
+|---|---|
+| A1, A2 | Accept lists by inventory on every card (S4-R9): bare value, "N hai/hoga", correction ("50 even hai", "9 odd hai"), denial ("galat hai", "nahi ho sakta", "theek nahi hai"), restatement ("haan, rahega", "sab jodi mein hain", "nahi raha"), and the Hindi forms' and reasks' own words. wrongIfMis became lists of the wrong side's forms on the yes/no and odd/even cards and the teach-back. Every right form is taken except the three below |
+| A3 | Named wrong answers: the three own steps ("even") and the s3 asked step ("odd"). s1 e3 and s2 c3 route "in mein se koi bhi nahi" and "dono nahi" as Neither |
+| B1 | The Hindi forms of s1 e2, s2 e3 and both own steps end "…ko odd kahenge ya even?", not on the card's question. The s3 c1 form ends "kya yeh sach hai?" and its reask "kya {friend} ki baat maan lein?", so a bare "theek hai" is taken |
+| B2 | s3 e2's confirm is now "odd + even ka jod hamesha odd hota hai, aur 14 even hai…". The s2 c3 and s2 e2 wrong-pick reasons are reworded away from their confirms |
+
+No wrong form holds every content word of a right one, and each card has at most one `wrongAnswers` entry.
+
+## Forms that still fail, and why
+- s3 e2 "15 hoga" and "nahi, 15 hoga": the checker refuses 15 in the accept list ("its key 15 is already said, with its prompt's 14, in s1/c2"). "15 hoga" gets the card's wrong path; "nahi, 15 hoga" gets a bare reask, and after the Hindi form a false return (reaskReturn).
+- Asked steps: a named wrong pick ("sau" at s2's step, "odd" at s3's) gets a bare reask. The walk reads no named wrong answer at an asked step (as the ch04 fixer found). This is the walk's.
+
+## For the walk order (drive rows)
+- `skillRemediation` ×24 and `whyAltNoMiss` ×2 at named picks (M13).
+- Teach-back after a Hindi request: hindiNoFormNoLine, requestHelped, teachbackKeyBoard (tb-hr-even). The teach-back has a `hindi` form, which the walk does not read.
+- A teach-back miss ends on "Yahan tak saaf hai?" (waitSecondNotReask).
+
+## For the grader (Q7)
+None chased: method-phrased replies ("6 aur 9 jodke 15", "do-do karke 8 jodiyan").
+
+## Checks
+- Modes: six 0; `--d32 --standard` 3 (the M8a rows).
+- `--all` 0.
+- Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4); pending 15.
+- Four tests: 58 pass, 0 fail.
+- Keys unchanged.
