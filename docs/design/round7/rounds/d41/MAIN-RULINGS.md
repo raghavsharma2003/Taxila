@@ -127,3 +127,13 @@
   repo; they do not hold a topic back, and readers fault only misses inside the script's part. Cautions: no accept form
   that a wrong answer could also be said with; a two-question card is the script's. The grader's side (a right answer
   marked wrong) is being diagnosed for order 057.
+- **M17 (S4 Q8; to all batch sessions): when the reply-form tail stops.** Since M16 every A or B the class 4 reads find
+  is a reply form inside the script's part that is not taken (the question's own verb, a restatement, a correction):
+  each reader drives 200 to 960 fresh lessons and finds 2 to 44, each fixer adds them and their kin, and the tail
+  shrinks without ending (c4-maths-ch04-t01 is on its tenth read). Ruled: a topic closes when its last read finds no A
+  or B outside reply forms AND a fresh reader sample of at least 100 in-scope forms finds at most 2 misses; those are
+  fixed and listed with no further read. Conditions: every accept form added in the tail is held against the wrong side
+  (`tests/r8-script-cards-hear.test.mjs`, the G4 wall, run with the script; a reader asks of each new form whether a
+  child with the WRONG answer could say exactly this; a form that fails is removed); the REPORT gives the count of
+  forms added in the tail and the last sample's numbers; method-phrased and multi-number replies are not chased (order
+  058 changes the grader). Unstarted topics are started now rather than waiting for the tail.
