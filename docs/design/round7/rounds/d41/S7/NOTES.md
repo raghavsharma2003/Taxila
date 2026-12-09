@@ -65,4 +65,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t01 straight pass done (73c392b8b): 14 answer boards `straight: true`; checks pass; gate clean. Second reader
   started `ad8e159a930d835be`. Running: ch05-t01 reread, ch05-t02 author, ch02 reader. Queue: ch03 reread.
 - ch02-t01 cold read (`a52ea5fd0ba48ae00`, fb2cc9589): 0 A, 11 B, not ready; all stand; S3 ruled (keep the English).
-  ch03 second reader started (see id below). Queue: ch02 fixer (= author `a86008b81230fe328`).
+  ch03 second reader started `a1bbef985ff0969b7`. Queue: ch02 fixer (= author `a86008b81230fe328`).
