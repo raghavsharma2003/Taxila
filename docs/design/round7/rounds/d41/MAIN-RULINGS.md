@@ -117,3 +117,13 @@
 - **Open (S5 Q6, not ruled):** the checker refuses a `wrongIfMis` that starts with the key's first number, which
   shuts out every honest wrong factor list on c5-maths-ch13-t02 (key "1, 3, 9, 27"). SK is asked for the rule's order
   and reason and for how the offline grader grades right and wrong lists there, before anything changes.
+- **M16 (S4 Q7; S4-R9 confirmed; to all batch sessions).** At a card with a short key, a reply matching no accept form
+  is graded by code, and code marks WRONG three families that reads keep finding (about 2,000 driven replies in S4):
+  a right answer said with its method ("dugna karke 32", "54 mein se 9 ghatao toh 45"), a yes-side reply without
+  "haan" ("yeh sahi hai"), a correction ("18 nahi, 17"). A child's phrasing is open, so accept lists do not converge.
+  Ruled: the accept list holds every form the script itself invites (options, Hindi form, reask, a help's ending), the
+  bare value, the short yes/no forms with and without haan/nahi, and the bare correction. Method-phrased answers, long
+  reasons and multi-number replies are the grader's: listed per topic with card, reply and read, drives kept in the
+  repo; they do not hold a topic back, and readers fault only misses inside the script's part. Cautions: no accept form
+  that a wrong answer could also be said with; a two-question card is the script's. The grader's side (a right answer
+  marked wrong) is being diagnosed for order 057.
