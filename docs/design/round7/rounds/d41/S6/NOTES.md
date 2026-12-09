@@ -191,3 +191,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   ch02-t01 p4. Queued: r8 read t04.
 - Fixer ch02-t02 pass 2 done: 2020e1b4 (A1 teach-back on a four-part circle, answer board the 270° pair; A2, B1-B4). Third
   read queued. Started r8 read ch07-t04. Running: fixer t05 p6, fixer ch02-t01 p4, r8 t04.
+- Fixer ch07-t05 pass 6 done: 01dff0af (rope why opens on 4 1/6 = 3 7/6; no key/accept/board change). r7 read queued.
+  Started third reader ch02-t02. Running: fixer ch02-t01 p4, r8 t04, third ch02-t02.
