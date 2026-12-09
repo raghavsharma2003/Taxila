@@ -29,3 +29,9 @@ Brief `d39/BRIEF-reread.md` (third read: its last section), paths read as d41/S5
 `LESSON_SCRIPTS_DIR=data/lesson-scripts-staged node scripts/lesson-scripts/check.mjs TOPIC --blind q.json --keys k.json`
 into `<scratch>/d41/b-SHORT/`; a separate agent reads q.json only, solves every item, checks every worked example, flags
 ambiguous / undescribed-picture / gives-away. S5 compares with k.json (SCRIPT-PIPELINE step 4).
+
+## Added later (2026-12-09)
+- Every task line now also names: the merged tools branch (SK's seven round-d41 checker rules, ST's five boards), rulings
+  S5-5 (grader probes with classifyFast) and M7, and M9's seven modes (`check.mjs --standard --d32|--d33|--d34|--d35`).
+- Fixer passes after the first: "Second pass" / "Third pass" sections appended to `S5/reports/fixer-SHORT.md`; commits
+  "d41 S5 fixer SHORT pass N: …". Reads after the third: `S5/reports/fourth-SHORT.md` (third-read section of BRIEF-reread).
