@@ -178,3 +178,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   cured); B1 (simpler ends question-shaped, walk's reask repeats) → eighth pass sent. Running: reread ch02-t02, fixer t04 p8,
   blind t05. Queued: read of ch02-t01 M9 pass (+ rewrite of s1 e2, s3 e2 from its blind flags); r6 read t05; authors x4.
   Started m9 read ch02-t01 (id next turn). Running: reread ch02-t02, fixer t04 p8, m9read ch02-t01 (+ blind t05).
+- Fixer ch07-t04 pass 8 done: f9280191 (own-step simpler ends on a statement; B2 listed as R4). r8 read queued.
+  Started r6 read ch07-t05. Running: reread ch02-t02, m9read ch02-t01, r6 t05.
