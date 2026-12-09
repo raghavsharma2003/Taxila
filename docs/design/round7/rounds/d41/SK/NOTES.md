@@ -44,3 +44,14 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
 - 11:10 UTC, after the usage stop: nothing was uncommitted (0b15a9c4 was pushed before it). Main's M7 (MAIN-RULINGS on claude/r8-d40,
   ff445810b) is built: read-aloud and place-value cards are measured, and their misses are R41 info lines, never errors. Gates:
   `--all` byte-identical; the worked scripts the same in every mode; tsc 0; the d41, director29, d10 and d36 test files 40/40.
+- 11:45 UTC: main's S5 Q5 order. Merged origin/claude/r8-d41-tools (fast-forward d8edfeb0). (1) `ungroupDigits`, the checker's
+  existing Indian-aware reading named once, now used by statedValues, drawnValues and the d41 readers. `--all` is byte-identical,
+  the worked scripts are the same in all modes, and only batch c5-ch01-t01's d35/d36 lines change. (2) Investigated in a scratch
+  copy of S5's script: the live own steps use `yourStep.answerBoard`; place-value@1 there is refused by director10 cause #2 (same
+  figure); proposal in REPORT.md.
+- 12:20 UTC: M11 built (the director10 cause #2 exception: own step, compare@1 posing, place-value@1 answer = key). Condition proved on
+  a scratch worktree with S5's script: dry.sh with four children and three driven lessons, all gated 0, rows true of the held chart
+  (REPORT.md). The worktree is removed. 60 test files: 703 pass; tsc 0.
+- 12:40 UTC: M12 built (`filledSlotFigure`, the "?" slot filled is the same compare@1 figure). Condition proved on a scratch worktree
+  with S4's script (33ddd5745), s3 c1 on "?": the drives are gated 0; the children's s3 c1 rows are gated 0; two gated flags at steering
+  row 16 also fire on S4's own branch unchanged (S4's, not M12's). The rows are true of the held pages. Worktrees removed.

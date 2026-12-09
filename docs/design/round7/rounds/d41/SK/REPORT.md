@@ -101,7 +101,7 @@ Checker before and after:
 - `node scripts/lesson-scripts/check.mjs --all` exits 0. Its output is byte-identical to the baseline at 186ddcdd.
 - The three worked staged scripts exit 0 in plain, `--standard` and `--d36`, with output identical to the baseline.
 - `npx tsc -b`: 0. `node scripts/check-prompt-budget.mjs`: PASS.
-- `tests/r8-d41-checker.test.mjs`: 18/18 (after M7).
+- `tests/r8-d41-checker.test.mjs`: 21/21 (after M7, S5 Q5, M11 and M12). The 60 checker test files: 704 pass, 0 fail; tsc 0. tsc 0.
 - The 59 test files that import `check.mjs` or `board-first.js`, the new one included, ran four at a time: 681 pass, 0 fail.
 - `npm run test:all` and `vite build` were not run: the order's gates are the ones above, and the machine has four cores.
 - Tests that pin old words or counts of my scripts: none. I changed no script.
@@ -119,6 +119,132 @@ lines, all batch:
 - c5-ch01-t01 s2 c3 (6).
 
 Each is the number read, so none is a missed other given. Rule 7's errors are unchanged. Test: `d41 rule 7 (M7)`, 18/18 in the file.
+
+## After the stop: S5 Q5 (c5-maths-ch01-t01, s1's own step, key 1,07,040)
+This branch merges `origin/claude/r8-d41-tools` (d8edfeb0, a fast-forward: SK's rules and ST's boards).
+
+**(1) One number reader.** The checker has no named reader, but one reading recurs inline in about 15 places
+(`spokenKeyErrors`, `earlierKeyErrors`, `ladderRepeatErrors`, `keyValueOf`…): `(\d),(?=\d{2,3}\b)` → `"$1"`. It reads Indian
+grouping and western grouping both. The `--d35` pair used the western `,(?=\d{3}\b)`, which turns "1,07,040" into "1" and "07040".
+- I named the existing reading once, `ungroupDigits`.
+- I routed through it the `--d35` pair, `statedValues` and `drawnValues`, and my own d41 readers (`numbersSaid`,
+  `remediationWordNumberHits`, `boardWrites`, `keyValueOf`).
+- Other inline copies are untouched: `pointKeyErrors` (594), `ladderRepeatErrors`' sort (3564), and the v22 simpler rule (866,
+  already Indian).
+- Tests in `tests/r8-d41-checker.test.mjs`:
+  - "1,07,040" → 107040 and "12,34,567" → 1234567, each one value;
+  - "4,815" → 4815;
+  - "3, 4 aur 5" → three values;
+  - a `place-value@1` board of 107040 draws 107040.
+- Nothing changed in the live or worked scripts: `--all` is byte-identical, and the three worked scripts are the same in plain,
+  `--standard`, `--d36`, and `--standard --d35 --rules --d41`.
+- The only changed lines are in batch c5-ch01-t01: its `--d35` and `--d36` lines now name whole values ("107040", "609275",
+  "205400" …) where they named western fragments ("07040", "09275", "05400" …). The lines for s3 c1 and s3 rem[0].then.why
+  ("04500", "09000") go away, because 1,04,500 and 1,09,000 are now drawn.
+
+**(2) The clash, with no rule changed.**
+- **How the live scripts satisfy `--d35` rule 1 at an own step whose value is the key: `workedExample.yourStep.answerBoard`.** Rule 1
+  (`statedSentences`) reads `workedExample.answer` and `yourStep.why` over `yourStep.answerBoard ?? yourStep.board ??
+  workedExample.board`. All 27 own steps of the six live and three worked scripts carry an `answerBoard`, and each draws the key.
+  Example: `data/lesson-scripts/c4-maths-ch05-t01.json` `skills[0].workedExample.yourStep`, key 2/5: the posing `board` is
+  fraction-parts@1 with 5 parts unshaded, and the `answerBoard` is fraction-parts@1 with 5 parts, 2 shaded.
+- **Is `place-value@1` accepted in that field today?** The template is (rule 1 reads 107040 as drawn on `{ value: 107040 }`), but
+  not at this step. I tried it on S5's script (57c7d7fb) in a scratch copy:
+  - **A `place-value@1` answerBoard, with the step's own `compare@1` board kept.** It cures `workedExample.answer`, but
+    `structureErrorsV2` refuses it with "director10 cause #2" (main 2026-11-08, check.mjs ~814): an own step with a board of its own
+    keeps its answerBoard on the same figure (`figureOf`: `compare@1{…}` ≠ `place-value@1{…}`).
+  - **The same, with the step's own board removed.** Learning 024 rule 1 (`ownStepBoardHits`, `--d36`) refuses it: an own step
+    states its board where a step has a `resultBoard`, and s1's two steps do. Taking the board away would also pose the step on step
+    2's resultBoard, which lists every digit by place: the key.
+  - **A `compare@1` answerBoard ringing an item.** `markGroundErrors` (main on the 361 ungrounded marks) refuses a mark the key does
+    not name. Adding an item "1,07,040" changes the figure, which director10 cause #2 refuses.
+  - **A `place-value@1` posing board.** It has no parameter to hide its number (`board-ref.js`: `value`, `mark` on answer boards
+    only), so W9 (a posing board never draws the key) refuses it.
+- **Remaining in every variant:** `yourStep.why` says the groups "07" and "040"; a place-value chart draws digits, not groups. That is
+  S5's wording to change (for example "hazaar mein 7, dahai mein 4"). It is not a rule.
+- **Proposed smallest change, for main to rule on:** in director10 cause #2, accept an own step's `place-value@1` answerBoard whose
+  `value` is the step's key (`keyValueOf`) over a `compare@1` posing board. The chart shows the number the compared parts compose,
+  which is the step's answer, and is no other figure's reveal. One condition in the `shown` loop. With it, S5's own step can be cured
+  in its script: an answerBoard `{ template: "place-value@1", params: { value: 107040 } }` plus a why worded by digits. Until main
+  rules, S5 lists its two lines.
+
+## MAIN-RULINGS M11 (S5 Q5 follow-up): built, and the walk's condition proved
+**The exception.** In director10 cause #2 (`structureErrorsV2`, the `shown` loop), an own step (`workedExample.yourStep`) posed on a
+`compare@1` board may answer on a `place-value@1` board with no `mark` whose `value` is exactly the step's key (`keyValueOf`, so
+"1,07,040" is 107040). Nothing wider.
+
+Tests (`d41 M11`):
+- the pair is accepted;
+- another value (170040) is refused;
+- a marked chart is refused;
+- another cross-figure pair (number-line-hop@1) is refused;
+- an explain card (not an own step) with the same pair is refused.
+
+`--all` is byte-identical to before.
+
+**The condition.** I ran it on a scratch git worktree: this branch, plus S5's c5-maths-ch01-t01 (57c7d7fb) with
+`yourStep.answerBoard = { template: "place-value@1", params: { value: 107040 } }`. The worktree is removed. The drives are kept in
+`m11-drives.json`.
+- **The offline walk** (`d41/dry.sh`, four children): matrix rc 0, check rc 0, every gated predicate 0. Pending only: pointNoFit 7,
+  thenHelpOtherBoard 2, ownStepWorkedHelp 1, returnColdAfterVerdict 1, as on the script without the change.
+- **Three driven lessons at s1's own step** (right; missed to the told answer by "pata nahi"; a wrong "1,70,040" then told): every
+  gated predicate 0, including `boardChange`, `boardOfSaidPart`, `orderStays` and `keyAnswerBoard`. Pending: vpcWhole at row 4 (the
+  e1 card, before the step), and ownStepWorkedHelp at row 14 (the second help, as without the change).
+- **Rows read against `held`:**
+  - Right, row 12: chars 0–228 are said over the chart (L TTh Th H T O; 1 0 7 0 4 0; "1,07,040"): "Bilkul sahi. Toh poora jawab:
+    … numerals mein 1,07,040 hai, kyunki ek lakh chhah ank ka hota hai, toh das-hazaar, sau aur ikai ke khaali khaane 0 se bharte
+    hain: 1,07,040." True of the chart. The page switches to c1's board at char 228, at the card.
+  - Told and wrong-told, rows 16, 18 and 20, all over the chart (row 16 newly drawn, rows 18 and 20 kept):
+    - "Lakh ka 1, hazaar ka group 07, aur baaki 040: 1,07,040.";
+    - "Chhahon khaanon mein se teen khaali the, aur teeno mein 0 likha gaya…";
+    - "Ek lakh chhah ank ka hota hai, toh das-hazaar, sau aur ikai ke khaali khaane 0 se bharte hain: 1,07,040."
+
+    Each is true of the chart. The second is true only of the chart: the posing word list draws no six boxes.
+  - Row 22: the page switches to c1's board at char 38, at the card.
+  - The posing word list stays up through both help turns (rows 13 and 14), so the figure changes only with the told answer or the
+    close.
+- **One term note, not a fault:** the chart writes its columns as L/TTh/Th/H/T/O while she says lakh, das-hazaar…; nothing she says
+  is untrue of it.
+
+The exception stands.
+
+## MAIN-RULINGS M12 (S4 Q4): built, and the walk's condition proved
+**The reading.** `filledSlotFigure(answer, posing)`, beside `figureOf` and read by director10 cause #2. A compare@1 answer board is its
+posing board's figure where:
+- the titles and every other parameter are equal (a ring, `mark`, aside);
+- each column has the same number of items;
+- every item is equal except the asked slots: a posing item that is "?" or ends in "?", filled on the answer board by the same words
+  with a value in place of the "?".
+
+`figureOf` and this function are the checker's only (no file under `server/` reads them), so the walk holds no copy.
+
+Tests (`d41 M12`):
+- the filled slot is accepted;
+- a changed non-slot item, an added item, a changed title and another figure are each refused;
+- "Theek neeche ?" filled as "Theek neeche 15 tareekh" is accepted;
+- an unfilled "?" is no fill.
+
+`--all` is byte-identical.
+
+**The condition.** I ran it on a scratch worktree: this branch, plus S4's c4-maths-ch03-t02 (33ddd5745) with s3 c1 back on "?":
+`board` compare@1 Friday ["8 tareekh"] | Theek neeche ["?"], and `answerBoard` the same with ["15 tareekh"]. The worktrees are removed.
+The drives are kept in `m12-drives.json` (right; "pata nahi" to told; a wrong "9" then told; all reach `script:…-s3:c1`).
+- **The offline walk with four children:** matrix rc 0, check rc 1. The only gated flags are two at steering row 16
+  (`noPictureThenBoard`, `pictureDrawn`: "Iski aur koi drawing mere paas nahi hai…", s2). They are not M12's: the same two fire on S4's
+  script unchanged in this tree, and on S4's own branch at 33ddd5745 walked as it is. They are S4's, in progress. On every s3 c1 row
+  of the four children, the gated predicates are 0.
+- **The three driven lessons:** every gated predicate 0, including `boardChange`, `boardOfSaidPart`, `orderStays` and
+  `keyAnswerBoard`. Pending only: thenHelpOtherBoard at wrong-told rows 48 and 50 (the remediation's then-card, not c1).
+- **Rows read against the held pages:**
+  - The card and its help ("Column mein ek line neeche jaana … kaunsi tareekh hai?") are said over the "?" board.
+  - The told answer "Theek neeche agle hafte ka Friday hai, 15 tareekh." and the reteach "… 8 ke saath 1 nahi, poore 7 din judte hain"
+    are said over the filled board (8 tareekh | 15 tareekh). Both are true of it.
+  - The right close "Sahi jawab, kyunki theek neeche agle hafte ka Friday hai, 15 tareekh." (chars 0–70) is said over the filled board.
+    The page switches to c2's board at its card. The same holds at steady row 74.
+  - A wrong "9" hears its verdict over the "?" board. The page goes to the remediation's board at its own part. The return to c1
+    switches to c1's board at its card.
+
+The exception stands.
 
 ## The cold review and what was done (`review-cold.md`)
 An agent that built none of this reviewed HEAD 9a949773 at high effort. Each rule caught its source row as the reader found it, and CI
