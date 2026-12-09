@@ -187,3 +187,28 @@ No letter labels remain. Labels are colours, one scheme per skill: A/P → laal 
 - Modes: plain, --standard, --d36, --d33, --d34, --d35 at 0; --d32 4 (PICTURE_NONE). `--all` exits 0.
 - Gate: steering 16 and stuck 52 only.
 - Heard: steady 10–82, stuck 40–48, offtopic 34–78, steering 26–48.
+
+## Ninth pass (M20 read 19a02086b)
+**A1:** angles are now named by people's names. The board writes the name as the label, and the child says it ("Meena wala"). Every name is used for one angle only within its skill (B1), and none is from the friend pool.
+
+| Card | Old → new |
+|---|---|
+| s1 rem0.then | laal/hara/neela → Raju/Meena/Seema; key Meena |
+| s2 e1 | → Sonu/Gita |
+| s2 e2 | → Ravi/Neha |
+| s2 c2 | → Amit/Pooja; key Amit |
+| s2 rem1.then | → Kiran/Mohan; key Kiran |
+| s3 e1, e2, e3 | → Rani, Bablu, Chintu |
+| s3 c1 | → Dev/Isha |
+| s3 c2 | → Anu/Lata; key Lata |
+| s3 rem0.then | → Golu |
+| s3 rem1.then | → Pinki/Sunny |
+
+- **B2:** s2 e1's reason keeps "doosri bhuja bhi andar rahi"; e2's reason is in its own words. Both now carry a whyShort.
+- **B3:** the s1 bridge names no angle; s2 e1's point names Sonu and Gita.
+- **B4:** s3 e3's card no longer repeats its point.
+- **C1:** s3 c1's reason now gives the why.
+- **C2:** s1 rem0.then accepts "Meena wala angle", "Meena ka kona".
+- **Checks:** probe clean on both sides; G4 copy 24/24; plain, --standard, --d36, --d33, --d34 and --d35 at 0, --d32 4; `--all` exits 0.
+- **Gate:** steering 16 and stuck 52 only.
+- **Drives:** d1's ten, with replies renamed; every changed card heard.
