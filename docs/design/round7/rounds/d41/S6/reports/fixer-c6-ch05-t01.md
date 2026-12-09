@@ -68,3 +68,17 @@ Walk: `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch05-t01/w3/`. The se
 - steady 80, 92, 110, 241
 - stuck 195
 - drives s1c3-pic 56-74, s2rem0-pic 101-119, s1c2-hindi 50
+
+## Third pass (reply forms), after the third read 2a88482f ("Ready: yes")
+- **s1 c2 `accept` added (M16):** "haan, bhar jaayenge", "haan, poore bhar jaayenge", "haan, bharenge", "uski baat sahi hai". `classifyFast` grades each correct. The wrong side ("galat", "nahi", "nahi bharenge") stays wrong or goes to the model.
+- **`hindi`:** "uski baat sahi hai ya galat?" → "uski yeh baat sahi hai ya galat?", so that the accepted "uski baat sahi hai" is not read as the hindi naming its answer (Learning 019 A.1).
+- **Not added:** the bare "poore bhar jaayenge" and "bhar jaayenge". The hindi says those exact words, and 019 A.1 refuses an accept form the hindi states that the card does not. Code grades them incorrect. This is a clash between M16 and 019 A.1, left to main.
+- **C1:** s3 steps[0] `told` → "Yeh pahade ka kaam hai: dono ka saath aana common multiple se milega."
+- **C6:** the worked `why` → "factors gine-chune hote hain, par multiples ki list kabhi khatam nahi hoti". It is still said in all four children (steady 80, stuck 113, steering 116, offtopic 62).
+- **No other change.**
+
+**Checks:**
+- Checker: the five `--standard` modes 0; plain and `--d36` show only the 8 M1 rows; `--all` 0.
+- G4 wall: ok, 0 breaches.
+- Walk: rc 0/0, gated 0, 12 pending.
+- Tests: 57/58. The failure is `r8-learning-d32-lists` (M14).
