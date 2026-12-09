@@ -234,3 +234,27 @@ None chased: method-phrased replies ("6 aur 9 jodke 15", "do-do karke 8 jodiyan"
 - Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4); pending 15.
 - Four tests: 58 pass, 0 fail.
 - Keys unchanged.
+
+## Eighth pass (after `eighth-c4-ch03-t01.md`, M16 to M18)
+
+Drives: the reader's `d`, `d2` and my `p8/mine.json` (89 lessons on every changed card, plain and after the Hindi form), in scratch `f-c4-ch03-t01/p8/`. Walk: `walk13/`.
+
+| # | fixed (heard at) |
+|---|---|
+| A1 | Each yes/no card's forms are built from its own predicate, with and without haan/nahi. s1 e1 "haan, ek bachcha akela rahega", "akela rahega"; s3 e1 "nahi bacha", "koi nahi bacha", "koi bhi nahi raha", "nahi, ek bhi dot nahi raha"; s3 e2 "sahi nahi hai", "nahi, sahi nahi ho sakta"; s1 rem1.then "poori banengi", "theek hai"; s1 rem0.then "nahi, sahi nahi hai"; s1 c3 and s3 rem0.then "koi nahi bachegi/bachega"; s2 c1 "nahi, 50 odd nahi hai". The s1 rem1.then Hindi form now ends "kya yeh sahi hai?" (the card's own word). s3 c1's reask is "kya {friend} ki baat sach hai?", so it no longer invites "maan lein". All are taken (mine, d, d2) |
+| A2 | Wrong forms named (wrongIfMis lists): s1 e1 "nahi rahega", "koi akela nahi rahega"; s3 c1 "nahi, theek nahi hai", "sach nahi hai", "nahi, even nahi hai"; s3 e2 "haan, sahi ho sakta hai", "ho sakta hai". Each gets "Nahi, yeh jawab nahi hai." and its reason |
+| A3 | s3 e2 on new numbers (R7): "Tokriyon mein 5 aur 8 aam hain. {friend} ne kul 12 gine. Kya 12 sahi ho sakta hai?". Key unchanged (No); accept takes "13 hoga" and "nahi, 13 hoga"; why, whyAlt, simpler, board, answer board (now drawn, 13), picture `[5,8]` and Hindi form are all rewritten. Blind solve: by the session |
+| B1 | s1 e3 asks one question: "Board ki khaali plate mein 0 laddoo hain. 0 odd hai, even hai, ya dono mein se koi nahi?" ("koi nahi bachega" is taken; a bare "koi nahi" is the named Neither) |
+| C1 | The s2 asked step names "sau". The walk does not read it at an asked step (`scriptStepAskItem`) |
+
+M17: 56 accept forms were added in this pass (3 removed: the old 14 forms). I checked each new form against the wrong side by hand; none is a form the wrong answer is said with. The G4 wall `tests/r8-script-cards-hear.test.mjs` was run on a scratch copy of `tests/`, `scripts/`, `server/`, `shared/`, `src/` and `data/` with c4-maths-ch03-t01 added to its STAGED list (M18): 24 pass, 0 fail.
+
+## Still failing, and why
+- Asked steps: named picks ("sau", "odd") get a bare reask. This is the walk's.
+- Old-number forms from the reader's drives ("15 hoga", "14 nahi, 15") are now wrong answers.
+
+## Checks
+- Modes: six 0; `--d32 --standard` 3 (the M8a rows).
+- `--all` 0.
+- Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4); pending 15.
+- Four tests: 58 pass, 0 fail.
