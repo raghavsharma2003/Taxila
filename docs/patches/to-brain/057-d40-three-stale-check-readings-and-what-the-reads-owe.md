@@ -92,6 +92,18 @@ words, and only then propose a change. A clash with a gated check is read FIRST 
    check reads it.
 8. **"Hindi mein bolo" at a card with no `hindi` form** (c5-maths-ch02-t02 s3 c3, drv s3c3-ask 60): "Yeh hissa sach
    mein thoda mushkil hai. Ab tum batao."
+9. **A throw, first in line for diagnosis.** A second "picture dikhao" at the closing question throws at
+   `server/director/propose.js:746` ("help (end:teachback, picture) said over compare@1 … not the board up") on
+   c7-maths-ch02-t01 and, with the same drive, on the worked staged c6-maths-ch07-t03 (session S7, ch02 third read).
+   Whether a live lesson's closing question can reach it, and what a child hears when the live path meets that throw,
+   is not known: find out before anything else in this part.
+10. **Session S7's list** (`rounds/d41/S7/REPORT.md`, "For the walk order"; the other sessions' reports carry theirs):
+    help turns that end "Ab tum batao." with the question unsaid; `thenHelpOtherBoard` (a remediation's sayAlt said as
+    help at its follow-up card); `ownStepWorkedHelp`; `returnColdAfterVerdict` (an aside's return straight after a
+    verdict); `pointNoFit` (park, start and aside lines push a card out of its point's turn); a pointAlt said both at
+    the point's check-in and as the card's help; the picture caption taken from a remediation while the next card's
+    board is held (`viewCaptionOf`); a wrap reply that hears "mushkil" by name; the walk's go-on line stacked on a
+    script's afterAside.
 
 ## Not the walk's
 - A `wrongAnswers` entry cannot name a mix-up, so "750" and "30 m" at c6-maths-ch06-t01 never reach the
