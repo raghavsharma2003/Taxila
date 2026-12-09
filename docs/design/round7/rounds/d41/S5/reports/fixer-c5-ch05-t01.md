@@ -124,3 +124,20 @@ Structure errors per mode, before → after (the 8 quick-question lines are not 
 - steady 10, 42, 52, 62, 68
 - stuck 8, 56
 - offtopic 50, 78
+
+## Fourth pass (third read 20f77691)
+- **B5** (s1 e2):
+  - The named reason for "2000 cm" now stops at what her answer shows: "2000 cm toh 20 m ho jaate, 2 m nahi."
+  - The simpler is another way in: "School ki metre wali scale socho: us par 100 cm ke nishaan hote hain. Kapda aisi do scale jitna lamba hai."
+  - Drive e2cm2000: row 6 reason, row 8 pointAlt, row 10 scale, row 11 "200 cm" right. "1 m = 100 cm" is now said once, in the point (row 4).
+- **C:**
+  - s2 c3 now asks "…Woh kitne km ki hai?", so the road is named once.
+  - s1 c2's Hindi form says "parda".
+  - s3 c1's Hindi form says "ped".
+  - **Left:** "kuch secondon ka" into accept. The probe sends it to the model, but adding it trips Learning 019 A.1 ("names the answer the question does not state"). That would be a fifth error in --standard; I reverted it, so S5 or main decides.
+- **Probes (classifyFast):**
+  - s1 e2 and s1 c2: right forms grade correct, the named wrong answers misconception.
+  - s2 c3: right forms grade correct.
+  - s3 c1: the accepted forms grade correct; "kai minute" grades misconception.
+- **Modes:** as before. plain and --d36: the 8 quick-question lines. --standard, --d33, --d34, --d35: 0. --d32: 3, the PICTURE_NONE lines. `--all` 0.
+- **Walk** (`…/fx4/`): matrix rc=0, check rc=0, gated 0.
