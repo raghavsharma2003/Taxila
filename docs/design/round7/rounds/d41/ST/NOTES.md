@@ -59,3 +59,6 @@ identical.
 - Main's optional item 5 (message 06:02, S7 Q3): `lines@1` cross `straight: true | "?"`, the straight angle above line 1
   written 180°; no second view (lines@1 has none); clears c7-ch05-t01 s1 e1's d35 "states 180" line. Tests 19 pass;
   lines tests pass; baseline identical; shots added.
+- After the stop (main's message 12:23): S4 Q5 / M13. Merged origin/claude/r8-d41-tools (fast-forward to 86975764).
+  SPAN_COUNT_WORDS (one list: the label reader and ownWordsOf) gains chhalaang / chhalaangein / chhalaangon and jump /
+  jumps; tests 20 pass; board refs identical; nearest tests and tsc pass. REPORT "After the stop: S4 Q5".

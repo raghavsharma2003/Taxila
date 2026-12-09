@@ -136,13 +136,19 @@ export const BOARD_WORDS = Object.freeze([...new Set([...Object.values(LEGEND).f
 /** round d41: number-line-scale@1's span label by default — its count of spaces, "6 khaane" / "6 spaces" (one, many). */
 const SPAN_WORD = { hi: ["khaana", "khaane"], en: ["space", "spaces"] };
 /**
- * round d41 (ST review B2): the words a template writes of its own for THIS call only — a scale's span with no label writes
- * its count of spaces in the board's language — so a gate takes them as the template's words on that board, never on every
- * board as BOARD_WORDS. A ref ({ template, params }) or a call. → [] for anything else.
+ * round d41: the words that COUNT a span's spaces — the one list the span label's reader (spanLabelTrue) and the template's own
+ * words (ownWordsOf) both use. A number before one of them is the count of spaces; any other number is the length. After the
+ * stop, S4 Q5 (main M13): c4-ch04-t02 counts the same spaces as jumps, "6 chhalaang".
+ */
+export const SPAN_COUNT_WORDS = Object.freeze([...SPAN_WORD.hi, "khaanon", "chhalaang", "chhalaangein", "chhalaangon", ...SPAN_WORD.en, "gap", "gaps", "jump", "jumps"]);
+/**
+ * round d41 (ST review B2): the words a template writes of its own for THIS call only — a scale with a span writes, or is
+ * labelled with, its count of spaces — so a gate takes them as the template's words on that board, never on every board as
+ * BOARD_WORDS. A ref ({ template, params }) or a call. → [] for anything else.
  */
 export function ownWordsOf(ref) {
   const p = { ...(ref ?? {}), ...(ref?.params && typeof ref.params === "object" ? ref.params : {}) };
-  if (ref?.template === "number-line-scale@1" && Array.isArray(p.spans) && p.spans.some((sp) => sp && typeof sp === "object" && sp.label === undefined)) return Object.values(SPAN_WORD).flat();
+  if (ref?.template === "number-line-scale@1" && Array.isArray(p.spans) && p.spans.some((sp) => sp && typeof sp === "object")) return [...SPAN_COUNT_WORDS];
   return [];
 }
 /** The board's language: "hi" and "hinglish" write Hinglish (as every template's own words do), anything else English. */
@@ -2464,10 +2470,11 @@ function placesBoard(c, tl) {
  * the asked one (a slot), or a short label whose every number is that count or the span's length (to − from): "6 cm",
  * "40 m". Both ends lie on ticks of the scale. A second span is drawn under the first.
  */
-/** A span label's numbers, each by the word after it: a count of spaces (khaane, spaces, gaps) is `n`, any other number `len`. */
+/** A span label's numbers, each by the word after it: a count of spaces (SPAN_COUNT_WORDS: khaane, chhalaang, spaces, jumps …)
+ *  is `n`, any other number `len`. */
 export function spanLabelTrue(label, n, len) {
   for (const m of String(label).matchAll(/(\d+(?:\.\d+)?)\s*(\p{L}*)/gu)) {
-    const v = Number(m[1]), counted = /^(?:khaan\p{L}*|spaces?|gaps?)$/iu.test(m[2]);
+    const v = Number(m[1]), counted = SPAN_COUNT_WORDS.includes(m[2].toLowerCase());
     if (v !== (counted ? n : len)) return false;
   }
   return true;
