@@ -57,3 +57,12 @@
 - **Where:** `reports/reader-c4-ch04-t02.md`, C2 and "Questions for main"; ST's `number-line-scale@1` spans.
 - **What S4 does meanwhile:** leaves the board as it is (C, not a fault the script can cure).
 - **What S4 would do:** ask ST to accept the lesson's own count word on a span (a template change; not S4's).
+
+## Q6 (2026-12-09). `skillRemediation` fires on a driven row where a named wrong answer gets its own reason
+- **What:** c4-maths-ch04-t01 s2 e2 now names "daayein wale ka" as a wrong answer (`wrongAnswers`, with its own reason).
+  On six drives that give it, the predicate `skillRemediation` fires: it looks up the card's misconception and expects
+  that remediation said, while the walk records a named wrong answer with no misconception id and uses its reason as the
+  help (which is what R6 asked for). The four children of `dry.sh` never reach it: the gate is 0 apart from M4 rows.
+- **Where:** `reports/fixer-c4-ch04-t01.md`, "Fifth pass"; drives in scratch `f-c4-ch04-t01/drv5*`; commit 75186a5b3.
+- **What S4 would do:** leave the script; the predicate skips a row where `cell.wrongNamed` ≥ 1 (a predicate change for
+  main / to-brain; S4 does not edit predicates). Listed in each REPORT under the walk order.
