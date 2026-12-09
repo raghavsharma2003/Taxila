@@ -13,3 +13,18 @@ the kit under `docs/design/round7/learning/SCRIPT-PIPELINE.md`, said in the auth
 ## S5-2. The blind solve is run by S5, once per topic, after the last change to any card
 Authors and fixers do not start agents. Each fixer leaves `check.mjs <topic> --blind q.json --keys k.json` to S5, which
 runs a separate solver after the last pass and rewrites what it disagrees with or flags (then a fresh solver).
+
+## S5-3. A script without the teachback set gets it (2026-12-09)
+The standard of the live six includes the v2.4 set on a v2.3 script: `teachback`, `wrap`, second wordings, reasks and the
+four seam joints (`isV24` in check.mjs switches on with a teachback). c4-maths-ch01-t02, c4-maths-ch06-t01 and
+c6-maths-ch07-t03 carry it, and so do c5-maths-ch01-t01 and c5-maths-ch03-t01. A script of ours that lacks it (c5-maths-ch05-t01,
+and any other found so) is given the whole set, written to the live scripts' pattern, so `joints.beforeRemediation` is
+legal and the walk's missRemediationJoint rows can be cured. Not by moving the version to 2.4, and not by a checker change.
+Reversal: main rules the batch stays without it this round.
+
+## S5-4. Plain mode and STANDARD_STAGED (provisional, asked of main: QUESTIONS.md Q1)
+A script brought to the standard is checked in plain mode as the three worked ones are: inside `STANDARD_STAGED`
+(where plain mode no longer asks a quick question on every beat, director27, and the pilots' rules hold instead). Until
+main answers, an agent reads plain mode as passing when its only errors are the `isD29` ones that membership lifts
+("every explain beat has a quick question"), and says so in its report; it never adds quicks --standard refuses. S5 alone
+edits `STANDARD_STAGED`, if main says so.
