@@ -58,3 +58,6 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
 - 12:50 UTC: main read M12 from the branch (86975764), merged it into claude/r8-d41-tools and relayed it to S4. From here on, results
   go to REPORT.md and NOTES.md and are pushed; send_message only for a question that blocks work. Nothing further is asked. Last
   commit after this note: the report typo fix 708775a1 and this log line.
+- 13:10 UTC: S5 Q6 investigated (nothing built): the refusal is script.js's validator (T-schema 450890c4b), not a grader guard. No wrong
+  list grades right (classifyFast and the offline walk, scratch worktree removed). wrongAnswers can hold the list (no remediation);
+  smallest change proposed in REPORT.md "After the stop: S5 Q6".

@@ -246,6 +246,66 @@ The drives are kept in `m12-drives.json` (right; "pata nahi" to told; a wrong "9
 
 The exception stands.
 
+## After the stop: S5 Q6 (c5-maths-ch13-t02, factor-list cards; findings only, nothing built)
+**First, plainly: no wrong list is graded right.** At s1 c3 (key "1, 3, 9, 27") I tried two graders on scratch copies of S5's script
+(e24ec0919):
+- the code grader (`classifyFast`, `server/director/classify.js`, as the walk calls it);
+- the offline walk itself: seven driven lessons that reach `script:c5-maths-ch13-t02-s1:c3`, with no model.
+
+| reply | as authored (wrongIfMis "the list without 9: 1, 3, 27") | wrongIfMis "1, 3, 27" (grader only) | offline walk, as authored |
+|---|---|---|---|
+| 1, 3, 9, 27 | correct | correct | correct |
+| 1, 3, 27 | **incorrect** | misconception (miss-pairs) | incorrect |
+| 1, 3, 9 | incorrect | incorrect | incorrect |
+| 3, 9, 27 | incorrect | incorrect | incorrect |
+| 1 3 9 27 | correct | correct | correct |
+| ek, teen, nau, sattaees | correct | correct | correct |
+| 1, 3, 9, 27, 81 | to the model | to the model | no_evidence (offline, no model) |
+
+"27, 9, 3, 1" and "1, 3, 9, 27 hain" are correct too, and "9, 27" goes to the model. The right list is right in every form. Every wrong
+list is incorrect, or the model's. With the honest list as `wrongIfMis`, "1, 3, 27" is read as the mix-up.
+
+**1. The rule, its source and its fault.** It is not a checker rule and it does not guard the grader. It is the walk's own script
+validator, `server/director/script.js`:
+- line 218, `validateSkillScriptV2`, and its v1 twin at line 93;
+- `if (firstNum(c?.wrongIfMis) && firstNum(c?.wrongIfMis) === firstNum(c?.key)) err("checks[i]: wrongIfMis equals the key")`.
+
+It came with the first script validator: commit 450890c4b, "r7 brain: lesson-script schema + validator (T-schema)", 2026-11-05.
+Its comment is "checks: 2-3, keyed, a real misconception with its wrong answer, the key never inside the question". The spec's
+words (LESSON-SCRIPTS-SPEC rule 2) are "`wrongIfMis` is the answer that misconception produces". The rule is a schema sanity check
+that a card's named mix-up is not its own key, read cheaply by the first number ("15 cm" against "15"). No order and no grader
+fault is named for it.
+- It reaches the checker through the V gate (`runtimeErrors`).
+- It also acts at runtime: `validateTopicScript` makes a skill that fails it unwalkable. A script with `wrongIfMis: "1, 3, 27"`
+  would lose skill s1 in the live walk, not just fail the checker. Measured: the validator gives "s1: checks[2]: wrongIfMis equals
+  the key".
+- It reads checks only. The own steps and the closing question of this script already carry honest lists ("2, 4, 8",
+  "1, 2, 4, 28", "1, 2, 4, 44").
+- The grader itself already tells the right list from a wrong one, by the whole list (048 G7, `sameAnswer` on a list in its
+  order). The rule protects nothing the grader needs.
+
+**3. `wrongAnswers` (053 F).** Yes, it can hold the list with its own reason, and the refusal does not apply: the validator and the
+checker read `wrongIfMis` only. Measured with `wrongAnswers: [{ answer: "1, 3, 27", accept: ["1 3 27"], why }]`: no error, and
+"1, 3, 27" grades `misconception` with `wrongNamed: 1` and no misconception id. By 053 F and 051 C6, that named answer's help is its
+own reason (`help.js namedReasonOf`), not the card's remediation. So it cures the grading and gives the child a reason, but not the
+miss-pairs remediation. That needs `wrongIfMis`.
+
+**4. The smallest change, if main wants the remediation.**
+- **What:** in `script.js`, at both lines, judge a list key as a whole list. Where the key holds two or more comma-separated
+  values, a check's `wrongIfMis` equals the key only when it is the same list: the same values, by the grader's one reader
+  (`canon` / `sameAnswer` of `server/grading/script-answer.js`, in any order, since the key's accept forms take any order). Any
+  other key keeps the first-number reading.
+- **Where it lives:** this is walk code, since the validator is the walk's. It would run as M11 and M12 did:
+  - both-ways tests (an honest wrong list accepted; the key's own list, reordered, refused; a non-list key read as before);
+  - `--all` byte-identical;
+  - three driven lessons at s1 c3 on a scratch copy (right list; "1, 3, 27"; "3, 9, 27"), every gated predicate 0, and the
+    remediation said after the mix-up.
+- **Nothing built**, as ordered.
+- **S5's in-progress walk (not this question):** the children's walk of S5's script raises gated flags at steering 16 and 18
+  (orderParts, orderStays, partOnce, orderDisplaced: s1 e2), offtopic 12 (returnLed) and steady 54 and 56 (skillRemediation and
+  orderRemediation: miss-pairs at s2 c1, whose skill has no remediation for it). These are S5's rows. No driven lesson raised a
+  gated flag.
+
 ## The cold review and what was done (`review-cold.md`)
 An agent that built none of this reviewed HEAD 9a949773 at high effort. Each rule caught its source row as the reader found it, and CI
 stayed green. Fixed at the next commit:
