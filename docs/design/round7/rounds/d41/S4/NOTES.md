@@ -28,7 +28,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 | c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 984150b21, 037b162f6, 163ba96cc | a8268bb926bd9cfb7 955f00d12: no (A1, B1-B3) | a1cad44da3889eb71 running | needed (A found) | | | | | | |
 | c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a 3d66adc50: no (A1, A2, B1-B3) | ae69e67a170441865 925269a35, fcda0df32 | a2ce6a88995ca3cae ac18b727d/c96291e11: no (A1, B1, B2); fixer 3 b40fb662b/5eaeb4696; 4th read 5e4d3342a: YES | 27/27, 3 worked ok | yes | | | | | | |
 | c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 fc4e99069, 3842f7910 | a98310c9b425d5640 6a2418f9d/75f375cc1: no (A1-A3, B1-B5) | ac5bca274518119b3 running | needed (A found) | | | | | | |
-| c4-ch04-t02 | | | | | | | | |
+| c4-ch04-t02 | a5d76c4af88c26ca7 running | | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
 | c4-ch09-t01 | | | | | | | | |
 | c4-ch14-t01 | | | | | | | | |
@@ -110,3 +110,4 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   (ac54e8fa28c9bec60), worked 3/3 ok: reports/blind-c4-ch03-t02.md. c4-ch03-t02 DONE (gate red only at steering 16, M4).
   Told main of the live c4-maths-ch05-t01 stepMiss form (B3 of reread-c4-ch03-t01). AGENTS.md gained this session's
   lessons for later authors. Supplement builder: scratch tools/supp.mjs.
+- 2026-12-09: author c4-ch04-t02 started a5d76c4af88c26ca7 (opus, medium), told to go straight to the full standard.
