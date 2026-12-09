@@ -304,3 +304,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch08-t01 pass 1 done: cf0006ee (A1, A2 via a closing compass on a slack board, B1-B11; g4 0). Started second reader
   (a843171b4e659449b) and blind solve at cf0006ee (a923fe0e82b7423aa). M17 sample ch05-t01 = ab9830f3fb492949d.
   Running: author ch02-t04, fixer ch02-t03 p2, reread ch08-t01 (+ m17, blind light).
+- M17 sample ch05-t01 (ab9830f3fb492949d): 0cd6d26d. 222 forms, 0 misses, G4 ok → **M17 closes**. Model-graded right forms
+  noted (four bare corrections etc.; not misses). The worked why changed in the reply-form pass → blind re-solve 2 of the
+  packet at 14029c0a started (add12aa9af68d54f8); then ch05-t01 joins the lists.
