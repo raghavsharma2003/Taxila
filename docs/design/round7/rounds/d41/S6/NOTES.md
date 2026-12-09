@@ -296,3 +296,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   are the walk's. Fixer sent (abd906106b69c8c63). Running: author ch02-t04, reread ch02-t03, fixer ch08-t01.
 - Reread ch02-t03 done (a02d12fb99f80fe4e): 578ef78e, a95339da. 0 A, 5 B (>3 → third read after the fixer). Fixer pass 2
   queued (next slot). Started third reader ch05-t01. Running: author ch02-t04, fixer ch08-t01, third ch05-t01.
+- Third reader ch05-t01 done (a73589a73798cf771): 2a88482f. **Ready: yes.** Reply-form pass sent (s1 c2 invited forms, C1);
+  then an M17 sample (≥100 forms) before it joins the lists.
