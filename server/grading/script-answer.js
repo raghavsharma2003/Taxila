@@ -11,7 +11,7 @@
 //   - operators are kept as operators (G7: a sum is not a bag of numbers), a denial is kept where it stands (G7: "nahi,
 //     right angle hai" is not "right angle nahi hai"), and numbers keep their order (G7: "4/9, 4/7, 4/5" is not its reverse).
 // PURE. No model, no network.
-import { numberPhrases, spokenNumber, READER_TABLES as T } from "./spoken-number.js";
+import { numberPhrases, spokenNumber, readWorking, applyOp, READER_TABLES as T } from "./spoken-number.js";
 
 const DEVA = /[ऀ-ॿ]/;
 const fold = (w) => (DEVA.test(w) ? T.devKey(w) : w);
@@ -309,6 +309,47 @@ export function sameAnswer(a, b) {
   if (unitsContradict(a, b)) return false;
   // the words as a set; the numbers in their order (G7: a list of values is ordered)
   return setEq(a.words, b.words) && a.nums.join(" ") === b.nums.join(" ");
+}
+
+/**
+ * 050: is the arithmetic a reply shows true? "35 - 31 = 4", "35 minus 31 barabar 4", "6 × 5 = 30", "35 minus 31, 4" (a working
+ * then its result). true / false where the reply shows one sum and its result; null where it shows none the code can read.
+ * 058 A2 (moved here from classify.js, beside the reader it uses): the Hinglish word orders — "A ko B se guna (karke) C", "A mein B
+ * jodo (toh) C", "A mein se B ghatao (toh) C", "A aur B jod ke C", "A ko B se bhaag (karke) C", "A ka dugna C" — are read by
+ * spoken-number.js readWorking, with "karke" and "toh" as "=": every such sum said with its result must be true. PURE.
+ */
+export function workingTrue(text) {
+  const w = readWorking(text);
+  const said = (w?.sums ?? []).filter((s) => s.c != null);
+  if (said.length) return said.every((s) => Math.abs(applyOp(s.a, s.op, s.b) - s.c) < 1e-9);
+  const seq = canon(text).seq.filter((x) => x.k !== "unit");
+  const val = (t) => { const v = t.slice(1); if (v.includes("/")) { const [a, b] = v.split("/").map(Number); return b ? a / b : NaN; } return Number(v); };
+  const toks = [];
+  for (const x of seq) {
+    if (x.k === "num") toks.push({ n: val(x.t) });
+    else if (x.k === "op") toks.push({ o: x.t });
+    else if (x.k === "w" && (x.t === "barabar" || x.t === "toh") && toks.length) toks.push({ o: "=" });
+  }
+  let eq = toks.findIndex((x) => x.o === "=");
+  if (eq < 0) {
+    // "35 minus 31, 4": two numbers in a row at the end, the last the result
+    const k = toks.length - 1;
+    if (k >= 3 && toks[k].n != null && toks[k - 1].n != null && toks.slice(0, k).some((x) => x.o)) { toks.splice(k, 0, { o: "=" }); eq = k; } else return null;
+  }
+  const left = toks.slice(0, eq), right = toks.slice(eq + 1);
+  if (right.some((x) => x.o === "=")) return null;
+  const evalOf = (ts) => {
+    if (!ts.length || ts.length % 2 === 0 || !ts.every((x, i) => (i % 2 ? x.o && x.o !== "=" : x.n != null && Number.isFinite(x.n)))) return null;
+    const terms = [ts[0].n], ops = [];
+    for (let i = 1; i < ts.length; i += 2) {
+      const o = ts[i].o, n = ts[i + 1].n;
+      if (o === "×") terms.push(terms.pop() * n); else if (o === "÷") terms.push(n ? terms.pop() / n : NaN); else { ops.push(o); terms.push(n); }
+    }
+    return ops.reduce((acc, o, i) => (o === "+" ? acc + terms[i + 1] : acc - terms[i + 1]), terms[0]);
+  };
+  const a = evalOf(left), b = evalOf(right);
+  if (a == null || b == null || !left.some((x) => x.o)) return null;
+  return Math.abs(a - b) < 1e-9;
 }
 
 /** 050: the normal form with its denial words taken out ("2 se guna nahi" → "2 se guna"), to see whether a reply denies a right form. */

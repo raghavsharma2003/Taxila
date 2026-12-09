@@ -131,18 +131,182 @@ export function statedResults(raw) {
   if (!WORKING_ALOUD.test(text)) return null;
   const chunks = text.split(OPERATOR);
   if (chunks.length < 2) { const all = numberPhrases(text, { split: true }) ?? []; return { results: all, all }; }
-  const results = [], all = [];
+  const all = [], result = [];
   chunks.forEach((c, i) => {
     const ph = numberPhrases(c, { split: true }) ?? [];
     all.push(...ph);
     ph.forEach((v, j) => {
       const operandBefore = j === ph.length - 1 && i < chunks.length - 1;   // "6" in "6 times"
       const operandAfter = j === 0 && i > 0;                                // "4" in "times 4"
-      if (!operandBefore && !operandAfter) results.push(v);
+      result.push(!operandBefore && !operandAfter);
     });
   });
-  return { results, all };
+  // 058 A1 (the grader credited "6 ko 2 se guna karke 12" at key 6 and "11 mein se 1 ghatao toh 10" at key 11: the key was the FIRST
+  // operand, read as a stated result): where the working reader below reads the same numbers, its roles decide — a number joined to an
+  // operation by "ko … se", "mein", "mein se", "aur" is an operand, and one that follows a result word ("karke", "toh", "=", …) is a
+  // stated result. Anything it does not name keeps the reading above ("24 cm hoga… 6 times 4", working with the answer last)
+  const w = readWorking(text);
+  if (w && w.nums.length === all.length && w.nums.every((v, k) => Math.abs(v - all[k]) < 1e-9)) w.roles.forEach((r, k) => { result[k] = r === "result"; });
+  return { results: all.filter((_, k) => result[k]), all };
 }
+
+// ───────────── working said aloud, as a child says it (to-brain 058) ─────────────
+// The ONE reader of a child's working: which numbers are operands, which are stated results, and the sums she states. It reads the
+// Hinglish word orders — "A ko B se guna (karke) C", "A mein B jodo (toh) C", "A mein se B ghatao (toh) C", "A aur B jod ke C",
+// "A ko B se bhaag (karke) C", "A ka dugna / aadha / N guna C" — and a method said with no operand of its own ("4 se guna karke 44",
+// "dugna karke 28", "aadha karke 6", "1 ghatake 11", "chaar guna 44"). statedResults takes its roles; workingTrue (script-answer.js)
+// checks its sums; classify.js asks it what a method reply applies. PURE.
+const WK_OP = { times: "×", into: "×", multiplied: "×", multiply: "×", guna: "×", gunaa: "×", "गुणा": "×", "गुना": "×", "टाइम्स": "×", "इंटू": "×",
+  plus: "+", jod: "+", jodo: "+", "जोड़": "+", "जोड": "+", "जोड़ो": "+", "जोडो": "+", "प्लस": "+",
+  minus: "-", ghatao: "-", ghata: "-", "घटा": "-", "घटाओ": "-", "माइनस": "-",
+  divided: "÷", bhag: "÷", bhaag: "÷", "भाग": "÷", "×": "×", "*": "×", "+": "+", "÷": "÷" };
+/** an operation and its result marker in one word ("jodke": having added) */
+const WK_FUSED = { jodke: "+", jodkar: "+", jodkr: "+", ghatake: "-", ghatakar: "-", ghatakr: "-", gunakar: "×", gunake: "×",
+  "जोड़के": "+", "जोड़कर": "+", "जोडके": "+", "जोडकर": "+", "घटाके": "-", "घटाकर": "-" };
+/** a multiplier said as one word ("dugna": twice) */
+const WK_MULT = { dugna: 2, duguna: 2, doguna: 2, dugni: 2, dugne: 2, double: 2, tigna: 3, tiguna: 3, chaugna: 4, chauguna: 4, aadha: 0.5, adha: 0.5, aadhi: 0.5,
+  "दुगना": 2, "दोगुना": 2, "डबल": 2, "आधा": 0.5, "आधी": 0.5 };
+/** a word after which the next number is a stated result (058 A1: "karke", "toh", "barabar", "=", "hoga", "aaya", "bana") */
+const WK_RES = new Set(["karke", "krke", "karkar", "toh", "barabar", "equals", "=", "hoga", "hogi", "aaya", "aayi", "bana", "bani", "करके", "तो", "बराबर", "होगा", "होगी", "आया", "बना"]);
+/** the verb said after an operation word, before its result ("guna kiya toh 44", "guna karo toh 15") */
+const WK_VERB = new Set(["kar", "kiya", "kiye", "kari", "karo", "karna", "karne", "karte", "karenge", "karein", "karu", "karun", "diya", "dena", "lo", "liya", "किया", "करो", "कर", "करना"]);
+const WK_JOIN = { ko: "ko", "को": "ko", mein: "mein", me: "mein", "में": "mein", aur: "aur", and: "aur", "और": "aur", ka: "ka", ki: "ka", "का": "ka", "की": "ka" };
+const WK_SE = new Set(["se", "से"]);
+const isUnitTok = (t) => { const w = sing(t.replace(/\.$/, "")); return !!(LEN[w] || OTHER[w]) || ["sq", "square", "वर्ग", "सेंटीमीटर", "मीटर", "सेमी"].includes(t); };
+/** The items of a reply: numbers (`n`), operations (`op`, `fop` fused, `mult`), result words, joiners, "se", verbs, units, other words. */
+function workItems(raw) {
+  const s = fuseHundreds(String(raw ?? "").toLowerCase().normalize("NFC")).replace(/[०-९]/g, (d) => String("०१२३४५६७८९".indexOf(d)))
+    .replace(/[−–—]/g, "-").replace(/(?<=\d),(?=\d)/g, "").replace(/₹/g, " ");
+  const toks = s.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+)?|[\p{L}\p{M}]+|[=×*+÷\-]|[,;.?!।…]+/gu) ?? [];
+  const numeric = (t) => /^\d/.test(t) || wordNum(t) != null || t in SCALE || (t in SPECIAL && !(t in WK_MULT)) || t in PREFIX || t === "point";
+  const it = [];
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i], prev = it.at(-1);
+    if (t === "-") {
+      const n = toks[i + 1];
+      if (n && /^\d/.test(n) && !(prev && (prev.k === "num" || prev.k === "unit"))) { it.push({ k: "num", t: `-${n}` }); i++; continue; }
+      it.push({ k: "op", o: "-" }); continue;
+    }
+    if (t === "x" && prev?.k === "num" && /^\d/.test(toks[i + 1] ?? "")) { it.push({ k: "op", o: "×" }); continue; }
+    if (t in WK_OP) { it.push({ k: "op", o: WK_OP[t] }); continue; }
+    if (t in WK_FUSED) { it.push({ k: "fop", o: WK_FUSED[t] }); continue; }
+    if (t in WK_MULT) { it.push({ k: "mult", m: WK_MULT[t] }); continue; }
+    if (WK_RES.has(t) || (t === "to" && prev && (prev.k === "op" || prev.k === "verb"))) { it.push({ k: "res" }); continue; }
+    // "jod ke 7", "guna kar ke 44": a "ke" right after the operation or its verb is the result marker
+    if ((t === "ke" || t === "के") && prev && (prev.k === "op" || prev.k === "verb")) { it.push({ k: "res" }); continue; }
+    if (/^[,;.?!।…]+$/.test(t)) { it.push({ k: "p", t }); continue; }
+    if (prev && (prev.k === "num") && isUnitTok(t)) { it.push({ k: "unit" }); continue; }
+    if (t in WK_JOIN) {
+      // "mein se" is one joiner
+      if (WK_JOIN[t] === "mein" && WK_SE.has(toks[i + 1] ?? "")) { it.push({ k: "join", j: "meinse" }); i++; continue; }
+      it.push({ k: "join", j: WK_JOIN[t] }); continue;
+    }
+    if (WK_SE.has(t)) { it.push({ k: "se" }); continue; }
+    if (WEAK.has(t)) {
+      // "do", "das", … are numbers beside the working ("2 ko do se guna"), the verb after an operation ("jod do")
+      const next = toks[i + 1];
+      const verb = !prev || prev.k === "op" || prev.k === "fop" || prev.k === "verb" || DO_VERB_STEMS.has(toks[i - 1]);
+      const beside = (prev && (prev.k === "num" || prev.k === "res" || prev.k === "join")) || (next && (WK_SE.has(next) || next in WK_JOIN || next in WK_OP || numeric(next)));
+      if (!verb && beside) { it.push({ k: "num", t }); continue; }
+      it.push({ k: "w", t }); continue;
+    }
+    if (WK_VERB.has(t)) { it.push({ k: "verb" }); continue; }
+    if (numeric(t) || (OVER.has(t) && prev?.k === "num" && numeric(toks[i + 1] ?? ""))) { it.push({ k: "num", t }); continue; }
+    it.push({ k: "w", t });
+  }
+  // runs of number tokens → numbers, read by the one reader
+  const out = [];
+  for (let i = 0; i < it.length; i++) {
+    if (it[i].k !== "num") { out.push(it[i]); continue; }
+    let j = i;
+    while (it[j + 1]?.k === "num") j++;
+    const vals = numberPhrases(it.slice(i, j + 1).map((x) => x.t).join(" "), { split: true });
+    if (!vals || !vals.length) return null;
+    for (const v of vals) out.push({ k: "n", v });
+    i = j;
+  }
+  return out;
+}
+/**
+ * 058: the working a reply says. → { nums: number[] (every number, in order), roles: Map<index into nums, "operand" | "result"> (only the
+ * numbers the word orders place), sums: { a, op, b, c }[] (c null when no result is said), unary: { op, b, c, bare }[] (a method with no
+ * operand of its own; b the multiplier / the number added, c its result), open: boolean (an operation said without both operands) }, or
+ * null when a number cannot be read. PURE.
+ */
+export function readWorking(raw) {
+  const all = workItems(raw);
+  if (!all) return null;
+  const xs = all.filter((x) => x.k !== "unit");
+  const nums = [], at = new Map();
+  xs.forEach((x, i) => { if (x.k === "n") { at.set(i, nums.length); nums.push(x.v); } });
+  const roles = new Map(), sums = [], unary = [];
+  let open = false;
+  const isN = (i) => xs[i]?.k === "n";
+  const role = (i, r) => { if (isN(i)) roles.set(at.get(i), r); };
+  // the result after an operation: its verb, a result word or a comma, then a number (→ index, or -1)
+  const resultAfter = (o, direct) => {
+    let k = o + 1, marked = false;
+    while (xs[k]?.k === "verb") k++;
+    if (xs[k]?.k === "res" || (xs[k]?.k === "p" && xs[k].t === ",")) { marked = true; k++; }
+    while (xs[k]?.k === "verb" || xs[k]?.k === "res") { marked = true; k++; }
+    return isN(k) && (marked || direct) ? k : -1;
+  };
+  for (let o = 0; o < xs.length; o++) {
+    const x = xs[o];
+    if (x.k !== "op" && x.k !== "fop" && x.k !== "mult") continue;
+    if (x.k === "mult") {
+      // "12 ka dugna 6": a sum, A × the multiplier; "dugna karke 28": a method with no operand
+      const c = resultAfter(o, true);
+      if (xs[o - 1]?.k === "join" && xs[o - 1].j === "ka" && isN(o - 2)) { role(o - 2, "operand"); if (c >= 0) role(c, "result"); sums.push({ a: xs[o - 2].v, op: "×", b: x.m, c: c >= 0 ? xs[c].v : null }); }
+      else { open = true; if (c >= 0) role(c, "result"); unary.push({ op: "×", b: x.m, c: c >= 0 ? xs[c].v : null, bare: false }); }
+      continue;
+    }
+    // the operand(s) before it: "B se op", "B ko op", or "A <ko|mein|mein se|aur|ka> B (se) op"
+    let L = o - 1, se = false;
+    if (xs[L]?.k === "se" || (xs[L]?.k === "join" && xs[L].j === "ko" && x.k === "op")) { se = xs[L].k === "se"; L--; }
+    const J = xs[L - 1], hasA = isN(L) && J?.k === "join" && isN(L - 2) && (J.j !== "ko" || se) && (J.j !== "ka" || x.o === "×");
+    if (hasA) {
+      // a sum in the Hinglish order: both operands before the operation, the number after it is its result
+      const c = x.k === "fop" ? (isN(o + 1) ? o + 1 : -1) : resultAfter(o, true);
+      role(L - 2, "operand"); role(L, "operand"); if (c >= 0) role(c, "result");
+      sums.push({ a: xs[L - 2].v, op: x.o, b: xs[L].v, c: c >= 0 ? xs[c].v : null });
+      continue;
+    }
+    if (x.k === "fop") {
+      // "1 ghatake 11", "4 jodke 6": the number added or taken away, then the result
+      open = true;
+      const c = isN(o + 1) ? o + 1 : -1;
+      if (isN(o - 1)) role(o - 1, "operand");
+      if (c >= 0) role(c, "result");
+      unary.push({ op: x.o, b: isN(o - 1) ? xs[o - 1].v : null, c: c >= 0 ? xs[c].v : null, bare: false });
+      continue;
+    }
+    if (isN(L) && se) {
+      // "4 se guna karke 44": one operand, then the result
+      open = true;
+      const c = resultAfter(o, true);
+      role(L, "operand"); if (c >= 0) role(c, "result");
+      unary.push({ op: x.o, b: xs[L].v, c: c >= 0 ? xs[c].v : null, bare: false });
+      continue;
+    }
+    if (isN(o - 1) && isN(o + 1)) {
+      // "6 times 4", "11 into 4, 44": both operands about it (today's reading); "chaar guna 44" said alone may also be a method: four-fold, 44
+      if (x.o === "×" && !isN(o - 2) && !(xs[o - 2]?.k === "join") && o + 1 === xs.length - 1 - (xs.at(-1)?.k === "p" ? 1 : 0)) unary.push({ op: "×", b: xs[o - 1].v, c: xs[o + 1].v, bare: true });
+      continue;
+    }
+    // an operation short of an operand: "4 guna karke 44", "guna karke 44", "minus 180"
+    open = true;
+    const c = resultAfter(o, false);
+    if (isN(o - 1)) role(o - 1, "operand");
+    if (c >= 0) role(c, "result");
+    if (c >= 0) unary.push({ op: x.o, b: isN(o - 1) ? xs[o - 1].v : null, c: xs[c].v, bare: false });
+  }
+  // A1: a number that follows a result word is a stated result
+  xs.forEach((x, i) => { if (x.k === "n" && !roles.has(at.get(i)) && xs[i - 1]?.k === "res") roles.set(at.get(i), "result"); });
+  return { nums, roles, sums, unary, open };
+}
+/** 058: the value of "a op b". */
+export function applyOp(a, op, b) { return op === "+" ? a + b : op === "-" ? a - b : op === "×" ? a * b : op === "÷" ? (b ? a / b : NaN) : NaN; }
 
 /**
  * Every number phrase in a reply, in order (a self-correction or a hedge gives two), or null when a number phrase cannot

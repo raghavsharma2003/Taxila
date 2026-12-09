@@ -2,7 +2,7 @@
 // answers that carry their working, and tells right answers wrong. Pins of Parts A to E on the REAL lesson-script cards, written
 // before any change: a pin red on the tree it was written on carries `todo` until the commit that turns it green.
 // The rule of the order: a wrong answer credited is worse than a right answer asked again.
-// A model-path pin replays what code does to a model's label (the post-label lines of classify.js) on a supposed "correct";
+// A model-path pin replays what code does to a model's label (classify.js settleModelLabel) on a supposed "correct";
 // how a real model labels is not known offline. Pure: no model, no network, no database.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,12 +10,11 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as C from "../server/director/classify.js";
-import { corroborate } from "../server/grading/corroborate.js";
 import { scriptAskItem, scriptCheckItem, scriptThenItem } from "../server/director/script.js";
 import { fillFriendDeep } from "../server/director/friend.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const { classifyFast, signMismatch } = C;
+const { classifyFast } = C;
 
 /** A keyed card of a live (or staged) script, as the walk builds it. `id` is "c3", "ask:e1", "ask:worked". */
 function card(topic, skill, id, { staged = false } = {}) {
@@ -34,16 +33,8 @@ function card(topic, skill, id, { staged = false } = {}) {
   return { mode: "item", item, key: item.answer, also: item.acceptable || [], ideas: [], misconceptions: [], open: false };
 }
 const fast = (target, text) => classifyFast({ target, childText: text, typed: false, asrConfidence: 0.95, heard: target.item.prompt_hi, lang: "hinglish" });
-/** What code makes of a model's label (classify.js classifyModel `labelled`): the settle function the order adds, else today's lines. */
-function afterModel(target, text, f, outcome) {
-  if (typeof C.settleModelLabel === "function") return C.settleModelLabel({ target, text, fast: f, label: { outcome, confidence: 0.9 } }).outcome;
-  const label = { outcome, confidence: 0.9 };
-  if (f.numericMismatch && label.outcome === "correct") label.outcome = "incorrect";
-  if (f.unitMismatch && label.outcome === "correct") label.outcome = "incorrect";
-  if (f.bareDecisive && label.outcome === "correct") label.outcome = "partial";
-  const out = corroborate({ target, text, result: { ...label, source: "model", flags: {} } });
-  return signMismatch(out, target, text).outcome;
-}
+/** What code makes of a model's label (classify.js settleModelLabel: the lines classifyModel applies after the model labels). */
+const afterModel = (target, text, f, outcome) => C.settleModelLabel({ target, text, fast: f, label: { outcome, confidence: 0.9 } }).outcome;
 /** The read a reply ends with when a model calls it `outcome`: code's own read where code decides. */
 const read = (target, text, outcome = "correct") => { const f = fast(target, text); return f.result ? f.result.outcome : afterModel(target, text, f, outcome); };
 /** Code's read alone ("model" where code hands the reply to a model). */
@@ -75,12 +66,12 @@ const FALSE16 = [
 // the same shape, found by the verifier's hunt beside the sixteen (false.mjs)
 const FALSE_MORE = [["c2_6", "6 aur 2 ko guna karo"], ["w_9", "9 ko 5 se guna karo"], ["w_5", "5 ko 3 se guna karo toh 15 aata hai"]];
 
-test("058 A pins: the sixteen false credits of verify-grader section 3 are never correct, in code or after a model's `correct`", { todo: "Part A" }, () => {
+test("058 A pins: the sixteen false credits of verify-grader section 3 are never correct, in code or after a model's `correct`", () => {
   const bad = [...FALSE16, ...FALSE_MORE].map(([c, s]) => [c, s, read(T[c](), s)]).filter(([, , g]) => g === "correct");
   assert.deepEqual(bad, []);
 });
 
-test("058 A1: an operand is not a stated result; the forms pinned by r5-spoken-numbers stay", { todo: "Part A" }, async () => {
+test("058 A1: an operand is not a stated result; the forms pinned by r5-spoken-numbers stay", async () => {
   const { statedResults } = await import("../server/grading/spoken-number.js");
   // "A ko B se guna karke C": A and B are operands, C (after "karke") is the stated result
   assert.deepEqual(statedResults("6 ko 2 se guna karke 12").results, [12]);
@@ -93,7 +84,7 @@ test("058 A1: an operand is not a stated result; the forms pinned by r5-spoken-n
   assert.ok(statedResults("तीस टाइम्स चालीस है, तीन टाइम्स चार बारह, दो जीरो बारह सौ").results.includes(1200));
 });
 
-test("058 A2: workingTrue reads the Hinglish word orders; false working is never correct, whatever a model says", { todo: "Part A" }, () => {
+test("058 A2: workingTrue reads the Hinglish word orders; false working is never correct, whatever a model says", () => {
   const { workingTrue } = C;
   for (const [s, v] of [["11 ko 4 se guna karke 44", true], ["11 ko 3 se guna karke 44", false], ["12 mein 6 jodo toh 18", true], ["12 mein 6 jodo toh 6", false],
     ["12 mein se 1 ghatao toh 11", true], ["11 mein se 1 ghatao toh 11", false], ["4 aur 3 jod ke 7", true], ["4 aur 3 jod ke 8", false],
@@ -103,11 +94,11 @@ test("058 A2: workingTrue reads the Hinglish word orders; false working is never
   for (const [c, s] of [["c3_44", "11 ko 3 se guna karke 44"], ["e1_6", "12 mein 6 jodo toh 6"], ["c2_6", "4 ka dugna 6"], ["e1_6", "12 ka dugna 6"]]) assert.notEqual(read(T[c](), s), "correct", s);
 });
 
-test("058 A3: working with no stated result is no evidence at a number key", { todo: "Part A" }, () => {
+test("058 A3: working with no stated result is no evidence at a number key", () => {
   for (const [c, s] of [["c2_6", "6 ko 2 se guna karo"], ["c3_44", "44 cm ko 4 se guna kiya"], ["c1_4", "4 ko 3 se guna karo"], ["c3_44", "11 ko 4 se guna karo"]]) assert.equal(code(T[c](), s), "no_evidence", s);
 });
 
-test("058 A4: a question read back at a yes / no card is no evidence, never correct", { todo: "Part A" }, () => {
+test("058 A4: a question read back at a yes / no card is no evidence, never correct", () => {
   for (const s of ["kya yeh sahi hai", "sahi hai kya", "sahi hai kya?", "kya woh sahi hai?"]) { assert.equal(code(T.yes(), s), "no_evidence", s); assert.equal(code(T.no(), s), "no_evidence", s); }
 });
 
@@ -179,7 +170,7 @@ test("058 E: \"theek hai\" and \"ok\" at a yes card are never a yes", () => {
   for (const s of ["theek hai", "ok", "okay", "theek"]) assert.notEqual(read(T.yes(), s), "correct", s);
 });
 
-test("058 E: the sixteen false credits, the wall (code alone)", { todo: "Part A" }, () => {
+test("058 E: the sixteen false credits, the wall (code alone)", () => {
   const bad = FALSE16.map(([c, s]) => [c, s, code(T[c](), s)]).filter(([, , g]) => g === "correct");
   assert.deepEqual(bad, []);
 });

@@ -10,7 +10,7 @@ import { whyKey, norm as normAnswer, posesItem, revealsAnswer } from "./items.js
 import { INTEREST_IDS } from "../../shared/interests.js";
 import { partsOf } from "../content/parts.js";
 import { corroborate, reasonHead, reasonTakesBack } from "../grading/corroborate.js";
-import { plainNumberKey, numberPhrases, statedResults, selfCorrected, unitsAfterNumbers, tailAgrees, signConflict, bareOfDecisive } from "../grading/spoken-number.js";
+import { plainNumberKey, numberPhrases, statedResults, readWorking, applyOp, selfCorrected, unitsAfterNumbers, tailAgrees, signConflict, bareOfDecisive } from "../grading/spoken-number.js";
 import { requestOf, FLOW_REQUESTS, offerAgreed } from "./requests.js";
 import { readIntent, sexualAsk } from "../conversation/lexicon.js";
 import { requestFromReading } from "../conversation/policy.js";
@@ -19,7 +19,7 @@ import { itemSetAside, itemSetAsideMode } from "./itemSetAside.js";
 import { isSteerChip, steerRequest, laterChipId } from "./steer.js";
 import { canonReading } from "../safety/fine.js";
 import { lessonIdiom, scoldOnly, lessonHyperbole, lessonBurn } from "../safety/idioms.js";
-import { canon, sameAnswer, numberOf, wrongList, optionsIn, pickOption, RISK, undenied, unitKind, NO_ANSWER_WORDS, withoutWords } from "../grading/script-answer.js";
+import { canon, sameAnswer, numberOf, wrongList, optionsIn, pickOption, RISK, undenied, unitKind, NO_ANSWER_WORDS, withoutWords, workingTrue, untag } from "../grading/script-answer.js";
 import { toDevanagari } from "../voice/translit/index.js";
 export { lessonIdiom } from "../safety/idioms.js";
 
@@ -166,41 +166,12 @@ export function correctedTail(text) {
   return tail && tail.split(/\s+/).length <= 8 ? (hedgeCore(tail) ?? tail) : null;
 }
 
-/**
- * 050: is the arithmetic a reply shows true? "35 - 31 = 4", "35 minus 31 barabar 4", "6 × 5 = 30", "35 minus 31, 4" (a working
- * then its result). true / false where the reply shows one sum and its result; null where it shows none the code can read.
- * PURE.
- */
-export function workingTrue(text) {
-  const seq = canon(text).seq.filter((x) => x.k !== "unit");
-  const val = (t) => { const v = t.slice(1); if (v.includes("/")) { const [a, b] = v.split("/").map(Number); return b ? a / b : NaN; } return Number(v); };
-  const toks = [];
-  for (const x of seq) {
-    if (x.k === "num") toks.push({ n: val(x.t) });
-    else if (x.k === "op") toks.push({ o: x.t });
-    else if (x.k === "w" && (x.t === "barabar" || x.t === "toh") && toks.length) toks.push({ o: "=" });
-  }
-  let eq = toks.findIndex((x) => x.o === "=");
-  if (eq < 0) {
-    // "35 minus 31, 4": two numbers in a row at the end, the last the result
-    const k = toks.length - 1;
-    if (k >= 3 && toks[k].n != null && toks[k - 1].n != null && toks.slice(0, k).some((x) => x.o)) { toks.splice(k, 0, { o: "=" }); eq = k; } else return null;
-  }
-  const left = toks.slice(0, eq), right = toks.slice(eq + 1);
-  if (right.some((x) => x.o === "=")) return null;
-  const evalOf = (ts) => {
-    if (!ts.length || ts.length % 2 === 0 || !ts.every((x, i) => (i % 2 ? x.o && x.o !== "=" : x.n != null && Number.isFinite(x.n)))) return null;
-    const terms = [ts[0].n], ops = [];
-    for (let i = 1; i < ts.length; i += 2) {
-      const o = ts[i].o, n = ts[i + 1].n;
-      if (o === "×") terms.push(terms.pop() * n); else if (o === "÷") terms.push(n ? terms.pop() / n : NaN); else { ops.push(o); terms.push(n); }
-    }
-    return ops.reduce((acc, o, i) => (o === "+" ? acc + terms[i + 1] : acc - terms[i + 1]), terms[0]);
-  };
-  const a = evalOf(left), b = evalOf(right);
-  if (a == null || b == null || !left.some((x) => x.o)) return null;
-  return Math.abs(a - b) < 1e-9;
-}
+// 050 workingTrue lives in server/grading/script-answer.js beside the reader of working (058 A2); exported here as before
+export { workingTrue };
+/** A normal form made only of yes / no ("haan", "nahi"). */
+const yesNoOnly = (c) => c.seq.length > 0 && c.seq.every((x) => x.t === "haan" || x.t === "nahi");
+/** 058 A4: a reply said as a question ("kya yeh sahi hai", "sahi hai kya", "…?"). */
+const QUESTION_BACK = /[?？]\s*$|(?:^|[^\p{L}\p{M}])(?:kya|kyaa|क्या)(?![\p{L}\p{M}])/iu;
 
 /** Map an option ("key" | "mN" | "other_wrong" …) to an outcome. */
 function fromMatch(match, target) {
@@ -779,6 +750,11 @@ export function classifyFast({ target, childText, asrConfidence, typed, chipId, 
     // picking one is a real answer, so it goes to the model (no exact match after another question).
     if (n && nums(lastQ).includes(n) && !isChoiceQuestion(lastQ)) return done("no_evidence", "echo");
   }
+  // 058 A4 (verify-grader: "kya yeh sahi hai" reached the model at a yes card and corroborate let its credit stand): at a card keyed yes or
+  // no, the question read back — "kya yeh sahi hai", "sahi hai kya", a reply ending in "?" — is no answer: no evidence, never correct.
+  // (d32's wall, tests/r8-script-cards-hear "048 probe table": a closing tag after the answer — "nahi, right?", "No hai na?" — asks for
+  // agreement and is never part of the answer, so it is taken off first, by d32's own `untag`)
+  if (target.mode === "item" && !other && yesNoOnly(canon(String(target.key ?? ""))) && QUESTION_BACK.test(untag(text))) return done("no_evidence", "question_back");
   if (target.mode === "item" && !other) {
     const t = norm(text);
     // review v1: norm() drops apostrophes, so "soldiers'" equalled "soldier's" on an apostrophe-placement item and was
@@ -1075,6 +1051,8 @@ export function classifyFast({ target, childText, asrConfidence, typed, chipId, 
   // on the LAST stated result; the operands said on the way are never the answer and never make it wrong
   const working = kv != null && !denies ? statedResults(text) : null;
   if (working && working.all.length >= 2) {
+    // 058 A3: working with no stated result ("6 ko 2 se guna karo", "44 cm ko 4 se guna kiya") says no answer: no evidence, never credited
+    if (!working.results.length) return done("no_evidence", "number_working_open");
     // the key among the numbers they STATE (not an operand of the working) is the answer; else the last stated result is
     const hit = working.results.some((v) => Math.abs(v - kv) < 1e-9);
     const last = working.results.at(-1) ?? working.all.at(-1);
@@ -1086,7 +1064,11 @@ export function classifyFast({ target, childText, asrConfidence, typed, chipId, 
     const saidV = said ? numberPhrases(said)?.[0] : null;
     const back = !hit ? null : saidV != null && Math.abs(saidV - kv) >= 1e-9 ? "other_answer" : reasonTakesBack(text, "", [kv], new Set(), promptN, { negation: false, cues: false });
     // (050: working said with its result is right by that value only when the arithmetic shown is true — "35 - 18 = 4" is the model's)
-    if (hit && (!back || back === "question") && workingTrue(text) === false) return { result: null, flags, text, scriptUnsure: "working_untrue" };
+    // (058 A2: and the Hinglish word orders are read too — "11 ko 3 se guna karke 44" is false working; a model's "correct" on it does not
+    // stand: `workingFalse`, applied in settleModelLabel)
+    if (hit && (!back || back === "question") && workingTrue(text) === false) return { result: null, flags, text, scriptUnsure: "working_untrue", workingFalse: true };
+    // 058 A1: a result said after a method with no operand of its own ("4 se guna karke 44") is not checked by the sum: never credited here
+    if (hit && (!back || back === "question") && readWorking(text)?.open) return done("no_evidence", "number_working_unchecked");
     if (hit && (!back || back === "question")) return done("correct", "number_working");
     if (hit) return done("no_evidence", "number_taken_back");
     if (last != null) return { result: null, flags, text, numericMismatch: true };
@@ -1200,6 +1182,29 @@ async function classifyRead(args, fast) {
   return classifyModel(args, target, text, flags, trace, done, fast);
 }
 
+/**
+ * What code does to a model's label (058: one function, so the pins and the probes replay the real lines): the overrides code holds over
+ * a model's "correct" (a number not the key's, a unit not the key's, the bare number of a decisive key, working shown false), then
+ * corroborate, then the sign. `label` is the model's { outcome, … }; `extra` rides on the result (flags, signals, fallback). PURE.
+ */
+export function settleModelLabel({ target, text, fast = {}, label, extra = {} }) {
+  const l = { ...label };
+  // a number that is not the key's value is never the key, whatever the model read (V1.1)
+  if (fast.numericMismatch && l.outcome === "correct") { l.outcome = "incorrect"; l.overridden = "numeric_mismatch"; }
+  // review v1: the right number in a different unit ("5 dm" for "5 cm") is never the full key either
+  if (fast.unitMismatch && l.outcome === "correct") { l.outcome = "incorrect"; l.overridden = "unit_mismatch"; }
+  // review v1: "21" for "21 June" names the number but not what it is: partial, never the full key
+  if (fast.bareDecisive && l.outcome === "correct") { l.outcome = "partial"; l.overridden = "bare_number_of_decisive_key"; }
+  // 058 A2: working shown false is never correct ("12 mein 6 jodo toh 6", "11 ko 3 se guna karke 44"): no evidence, a re-ask — her last
+  // number may be the key, so she is not told she is wrong
+  if (l.outcome === "correct" && target?.mode === "item" && (fast.workingFalse || workingTrue(text) === false)) { l.outcome = "no_evidence"; l.overridden = "working_untrue"; }
+  // round2 truth (grading/corroborate.js): the label is a proposal; a credit the child's words cannot carry, or a fail of
+  // words that ARE the key, becomes no evidence (a re-ask the Director grades in code), never a wrong grade
+  const out = corroborate({ target, text, result: { ...l, source: "model", ...extra } });
+  // v6.8 G1: the model's credit is held to the sign too — an answer said negative is never right for a key that is not
+  return signMismatch(out, target, text);
+}
+
 /** The model call of classify() (with its content-filter fail-closed path and its fallback deployment). */
 // review v1: `fast` is classifyFast's result. V1-02 as written read it as a free variable that W2-E's split of classify()
 // into classifyModel() left undefined, so EVERY model call threw "fast is not defined" and the child's answer earned
@@ -1217,17 +1222,13 @@ async function classifyModel(args, target, text, flags, trace, done, fast = {}) 
     effort: target.mode === "none" ? "none" : "low", maxTokens: target.mode === "none" ? 120 : 900, timeoutMs: 7000, trace, quotaLane: "hot" };
   const labelled = (json, viaFallback = false) => {
     const { modelFlags, ...label } = parseClassification(json, target);
-    // a number that is not the key's value is never the key, whatever the model read (V1.1)
-    if (fast.numericMismatch && label.outcome === "correct") { label.outcome = "incorrect"; label.overridden = "numeric_mismatch"; }
-    // review v1: the right number in a different unit ("5 dm" for "5 cm") is never the full key either
-    if (fast.unitMismatch && label.outcome === "correct") { label.outcome = "incorrect"; label.overridden = "unit_mismatch"; }
-    // review v1: "21" for "21 June" names the number but not what it is: partial, never the full key
-    if (fast.bareDecisive && label.outcome === "correct") { label.outcome = "partial"; label.overridden = "bare_number_of_decisive_key"; }
     // round3 truth (prod w1c-reteach 7/13): a reply that is only a number, not the key's value, is a wrong answer decided in
     // code. The model may still name the misconception it shows, but its abstention is not a reading of a bare number
     // ("999" for "1/4" read as off-topic or unclear: grok-4-1-fast-non-reasoning, prod's classifier, 3 of 32 isolated calls
     // and the first try on an item inside a lesson; taxila-fast 0 of 32): the answer earned no evidence, the hint ladder did
     // not move, and the re-teach trigger (two fails past rung 3) never accrued.
+    // (058: read here, before the overrides of settleModelLabel, as it reads the model's flags; it acts only on "no_evidence", they only
+    // on "correct", so the order between them changes nothing)
     if (fast.bareWrongNumber && label.outcome === "no_evidence" && !modelFlags.distress && !modelFlags.wantsToStop && numberFloorOn()) {
       label.outcome = "incorrect"; label.overridden = "bare_wrong_number"; modelFlags.offTopic = false; modelFlags.dontKnow = false;
     }
@@ -1239,11 +1240,7 @@ async function classifyModel(args, target, text, flags, trace, done, fast = {}) 
     const signals = signalsOn() ? parseSignals(json) : null;
     if (signals) Object.assign(flags, signalFlags(signals));
     // `fallback`: the fallback deployment answered (brain_trace cls_source.fallback); the label is a model label either way
-    // round2 truth (grading/corroborate.js): the label is a proposal; a credit the child's words cannot carry, or a fail of
-    // words that ARE the key, becomes no evidence (a re-ask the Director grades in code), never a wrong grade
-    const out = corroborate({ target, text, result: { ...label, source: "model", flags, ...(signals ? { signals } : {}), ...(viaFallback ? { fallback: true } : {}) } });
-    // v6.8 G1: the model's credit is held to the sign too — an answer said negative is never right for a key that is not
-    return signMismatch(out, target, text);
+    return settleModelLabel({ target, text, fast, label, extra: { flags, ...(signals ? { signals } : {}), ...(viaFallback ? { fallback: true } : {}) } });
   };
   const filtered = () => {
     console.warn("[classify] blocked by the content filter: routed to safeguarding");
