@@ -148,3 +148,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | second reader | a0a113965838f3778 | | started |
 | c5-ch13-t01 | cold reader done | ae6fdd348a247da8f | 7a906551, a9a586d2 | 5 A (₹56 unsaid; own step no numbers; grader; undrawn chart; 5 pictures give the key), 11 B; agrees 5 gate rows walk's; ready: no |
 | c5-ch13-t01 | fixer pass 1 | add0e5aa92990247f | | started |
+| c5-ch13-t02 | cold reader done | abdffcacfbd65c36a | 469746f4 | 4 A (s2 e1 card's pairs unsaid; rem1 board settles card; rem2 grader + simpler), many B; 4 pictures give by analogy; agrees 7 gate rows walk's; ready: no |
+| c5-ch13-t02 | fixer pass 1 | ac0d4ba39047f7e7e | | started |
