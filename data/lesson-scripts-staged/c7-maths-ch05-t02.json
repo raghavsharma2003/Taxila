@@ -20,7 +20,7 @@
   "asidePark": [
    { "hi": "Yeh kaam khatam hote hi {aside} ki baat zaroor karenge.", "en": "As soon as this work is done, we'll surely talk about {aside}." },
    { "hi": "{aside} ki baat bhi hogi, bas yeh kaam khatam ho jaaye.", "en": "We'll talk about {aside} too, once this work is done." },
-   { "hi": "{aside} wali baat mujhe yaad rahegi, thodi der mein wahi poochhungi.", "en": "I'll keep {aside} in mind, and ask about it in a little while." }
+   { "hi": "{aside} ki baat maine sambhaal ke rakhi hai, yeh kaam hote hi karenge.", "en": "I've kept {aside} safe; we'll talk about it once this work is done." }
   ],
   "asideReturn": [
    { "hi": "Ab {aside} ki baat karte hain: usmein kya cheezein saath-saath chalti hain?", "en": "Now let's talk about {aside}: what things in it run side by side?" },
@@ -163,15 +163,22 @@
       "reask": { "hi": "AB se CD 3 cm, aur CD se EF 2 cm neeche: AB se EF kitne cm door hai?", "en": "AB to CD is 3 cm, and EF is 2 cm below CD: how many cm is EF from AB?" },
       "did": { "hi": "teen parallel lines mein AB se EF ki doori nikali", "en": "found the gap from AB to EF across three parallel lines" },
       "whyAlt": { "hi": "EF tak jaane mein pehle CD tak ke 3 cm aate hain, phir CD ke neeche ke 2 cm.", "en": "Going to EF you first cross the 3 cm to CD, then the 2 cm below CD." },
-      "hindi": { "hi": "EF, CD se 2 cm neeche hai aur CD ke saath-saath chalti hai. AB aur EF ke beech kitna faasla hai?", "en": "EF is 2 cm below CD and runs alongside it. How big is the gap between AB and EF?" },
+      "hindi": { "hi": "Teesri line pehli do ke saath-saath chalti hai, aur bichli line se 2 cm aage hai. Sabse upar wali aur sabse aakhri line ka faasla kitna hai?", "en": "A third line runs alongside the first two, 2 cm past the middle one. How big is the gap between the top line and the last one?" },
       "whyShort": { "hi": "3 cm aur 2 cm milkar 5 cm", "en": "3 cm and 2 cm together make 5 cm" },
       "board": { "template": "compare@1", "params": {"left": {"title": "AB se CD", "items": ["3 cm"]}, "right": {"title": "CD se EF", "items": ["2 cm"]}} },
       "viewCaption": { "hi": "Baayein AB se CD tak ki doori likhi hai, daayein CD se EF tak ki.", "en": "On the left the gap from AB to CD, on the right from CD to EF." },
       "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "AB se CD", "items": ["3 cm"]}, "right": {"title": "CD se EF", "items": ["2 cm"]}, "scale": true} },
-      "pictureCaption": { "hi": "Yahan dono doori patti bana kar ek hi naap mein dikhayi hain: pehle AB se CD, phir CD se EF.", "en": "Here both gaps are drawn as bars to one scale: first AB to CD, then CD to EF." }
+      "pictureCaption": { "hi": "Yahan dono doori patti bana kar ek hi naap mein dikhayi hain: pehle AB se CD, phir CD se EF.", "en": "Here both gaps are drawn as bars to one scale: first AB to CD, then CD to EF." },
+      "wrongAnswers": [
+       {
+        "answer": "3 cm",
+        "accept": ["3", "3 centimetre", "teen centimetre"],
+        "why": { "hi": "3 cm sirf AB se CD tak hai; EF usse aage, CD ke bhi 2 cm neeche hai.", "en": "3 cm is only AB to CD; EF is further, 2 cm below CD as well." }
+       }
+      ]
      },
      "simpler": { "hi": "Pehle AB se CD tak jao, phir CD se EF tak; dono doori jod lo.", "en": "First go from AB to CD, then from CD to EF; add both gaps." },
-     "pointAlt": { "hi": "Ruler ke do lambe kinaare socho: unke beech chaudai har jagah ek jaisi hai, isliye woh kahin paas nahi aate. Parallel lines bhi aisi hi hoti hain.", "en": "Think of a ruler's two long edges: the width between them is the same everywhere, so they never come closer. Parallel lines are just like that." },
+     "pointAlt": { "hi": "Seedhi ke paaydaan socho: har do paaydaan ke beech faasla har jagah ek jaisa hai, aur teen paaydaan hon toh upar se neeche ka faasla dono beech ke faasle jodkar milta hai.", "en": "Think of a ladder's rungs: the gap between two rungs is the same everywhere, and with three rungs the top-to-bottom gap is the two gaps added." },
      "viewCaption": { "hi": "Board par AB aur CD hain, aur unke beech 3 cm likha hai.", "en": "On the board are AB and CD, with 3 cm written between them." }
     },
     {
@@ -196,7 +203,9 @@
       "did": { "hi": "2 cm aur 7 cm ke segment ko disha aur doori se parakha", "en": "judged a 2 cm and a 7 cm segment by direction and gap" },
       "whyAlt": { "hi": "Chhote PQ ko usi disha mein aage badhao toh woh RS jitna lamba ho jaata hai, aur doori phir bhi 4 cm rehti hai.", "en": "Extend the short PQ the same way and it becomes as long as RS, and the gap still stays 4 cm." },
       "hindi": { "hi": "PQ chhota hai aur RS bada, par dono ek taraf jaate hain aur faasla dono siron par ek jaisa hai. Kya yeh parallel hain, haan ya nahi?", "en": "PQ is short and RS long, but both go one way and the gap is the same at both ends. Are they parallel, yes or no?" },
-      "whyShort": { "hi": "lambai alag, par disha ek aur doori 4 cm", "en": "lengths differ, but one direction and a 4 cm gap" }
+      "whyShort": { "hi": "lambai alag, par disha ek aur doori 4 cm", "en": "lengths differ, but one direction and a 4 cm gap" },
+      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "PQ ki lambai", "items": ["2 cm"]}, "right": {"title": "RS ki lambai", "items": ["7 cm"]}, "scale": true} },
+      "pictureCaption": { "hi": "Yahan PQ aur RS ki lambai patti bana kar dikhayi hai: ek chhoti, ek lambi.", "en": "Here PQ's and RS's lengths are drawn as bars: one short, one long." }
      },
      "simpler": { "hi": "Parallel ke liye lambai chhodo; sirf disha aur doori dekho.", "en": "For parallel, leave the length; look only at direction and gap." },
      "pointAlt": { "hi": "Ek chhoti pencil kitaab ke lambe kinaare ke saath rakho: pencil chhoti hai, kinaara lamba, par dono saath-saath chalte hain.", "en": "Lay a short pencil along a book's long edge: the pencil is short, the edge long, but both run side by side." },
@@ -210,7 +219,7 @@
       { "hi": "page ke bahar", "en": "beyond the page" }
      ],
      "board": { "template": "compare@1", "params": {"left": {"title": "baayein kinaare", "items": ["doori 6 cm"]}, "right": {"title": "daayein kinaare", "items": ["doori 4 cm"]}} },
-     "point": { "hi": "Is 20 cm chaude page par bhi yeh do lines nahi milti. Par baayein kinaare par doori 6 cm hai aur daayein par 4 cm: doori ghat rahi hai, toh page ke bahar yeh milengi.", "en": "These two lines don't meet on this 20 cm wide page either. But the gap is 6 cm at the left edge and 4 cm at the right: the gap is shrinking, so they will meet outside the page." },
+     "point": { "hi": "Ek 20 cm chaude page par do seedhi lines kahin nahi milti. Par baayein kinaare par doori 6 cm hai, daayein par 4 cm: ghat rahi hai, toh page ke bahar woh milengi.", "en": "On a 20 cm wide page two straight lines meet nowhere. But the gap is 6 cm at the left edge, 4 cm at the right: it is shrinking, so outside the page they will meet." },
      "ask": {
       "prompt": { "hi": "Doori har 10 cm par 1 cm ghatti hai. Daayein kinaare se kitne cm aage jaakar lines milengi?", "en": "The gap shrinks 1 cm every 10 cm. How many cm beyond the right edge will the lines meet?" },
       "key": "40 cm",
@@ -226,10 +235,10 @@
       "hindi": { "hi": "Har 10 cm chalne par dono lines ka faasla 1 cm kam ho jaata hai. Daayein kinaare se aur kitna chalne par woh mil jaayengi?", "en": "Every 10 cm along, the gap between the lines gets 1 cm smaller. How much further past the right edge until they meet?" },
       "whyShort": { "hi": "4 cm doori, har 10 cm par 1 cm kam", "en": "a 4 cm gap, 1 cm less every 10 cm" },
       "viewCaption": { "hi": "Baayein daayein kinaare ki doori likhi hai, aur daayein har 10 cm par 1 cm ghatna.", "en": "On the left the right edge's gap, and on the right the 1 cm drop every 10 cm." },
-      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "daayein kinaare se aage", "items": ["10 cm par 3 cm", "20 cm par 2 cm", "30 cm par 1 cm"]}, "right": {"title": "daayein kinaare par", "items": ["4 cm"]}} },
-      "pictureCaption": { "hi": "Yahan daayein kinaare se aage, har 10 cm par doori likhi hai, jaise-jaise woh ghatti hai.", "en": "Here, beyond the right edge, the gap is written every 10 cm as it shrinks." }
+      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "daayein kinaare se aage", "items": ["10 cm par 3 cm"]}, "right": {"title": "daayein kinaare par", "items": ["4 cm"]}} },
+      "pictureCaption": { "hi": "Yahan daayein kinaare se 10 cm aage ki doori likhi hai.", "en": "Here the gap 10 cm beyond the right edge is written." }
      },
-     "simpler": { "hi": "Yahan doori 6 cm se ghat kar 4 cm ho gayi. Ghatti doori matlab lines paas aa rahi hain, aage jaakar zaroor milengi.", "en": "Here the gap shrinks from 6 cm to 4 cm. A shrinking gap means the lines are coming closer, and further on they will surely meet." },
+     "simpler": { "hi": "Daayein kinaare par doori 4 cm hai, aur har 10 cm par 1 cm kam hoti hai. Doori khatam hone tak har 1 cm ke liye 10 cm chalo, aur woh sab jodo.", "en": "At the right edge the gap is 4 cm, and every 10 cm it is 1 cm less. Until the gap is gone, go 10 cm for each 1 cm, and add it all up." },
      "pointAlt": { "hi": "Khuli kainchi ke do phal socho: unke beech ka faasla nok ki taraf kam hota jaata hai, aur nok par dono mil jaate hain.", "en": "Think of the two blades of open scissors: the gap between them gets smaller towards the tip, and at the tip they meet." },
      "viewCaption": { "hi": "Baayein kinaare ki doori aur daayein kinaare ki doori, dono likhi hain.", "en": "The gap at the left edge and the gap at the right edge are both written." }
     }
@@ -251,13 +260,15 @@
        "key": "doori",
        "accept": ["beech ki doori", "doori dekhenge", "doori dekhungi", "doori dekhunga", "faasla", "beech ka faasla", "gap", "distance", "the gap", "doori naapenge"],
        "right": { "hi": "Theek, doori, kyunki lambai toh kabhi bhi badhayi ja sakti hai.", "en": "Right, the gap, because a length can always be made longer." },
-       "noView": true
+       "noView": true,
+       "pictureBoard": { "template": "lines@1", "params": {"kind": "parallel", "names": ["upar shelf", "neeche shelf"], "gap": "25 cm"} },
+       "pictureCaption": { "hi": "Yahan dono shelves do seedhi lines jaisi kheenchi hain, aur unke beech 25 cm likha hai.", "en": "Here the two shelves are drawn as two straight lines, with 25 cm written between them." }
       },
       "told": { "hi": "Parallel ke liye beech ki doori dekhte hain, lambai nahi.", "en": "For parallel we look at the gap between, not the length." },
       "do": { "hi": "Parallel ke liye kya dekhna hai, yeh tay karo", "en": "Decide what to look at for parallel" },
       "result": "beech ki doori, lambai nahi",
       "why": { "hi": "lambai badhayi ja sakti hai, doori se disha pata chalti hai", "en": "a length can be extended; the gap tells the direction" },
-      "simpler": { "hi": "Socho, kaunsi cheez shelf ko aage badhaane par badal jaati hai.", "en": "Think which thing changes when a shelf is extended." }
+      "simpler": { "hi": "Socho, shelf ko aage badhaane par kya badalta hai aur kya wahi rehta hai; parallel wahi batata hai jo wahi rehta hai.", "en": "Think what changes when a shelf is extended and what stays the same; what stays the same is what tells parallel." }
      },
      {
       "told": { "hi": "Doori teeno jagah 25 cm hai, kahin nahi badli.", "en": "The gap is 25 cm at all three places; it changed nowhere." },
@@ -280,7 +291,9 @@
      "hindi": { "hi": "Ek shelf lambi hai, ek chhoti, par beech ka faasla har jagah ek jaisa hai. Kya dono parallel hain, haan ya nahi?", "en": "One shelf is long, one short, but the gap between is the same everywhere. Are both parallel, yes or no?" },
      "did": { "hi": "90 cm aur 60 cm ki shelves ko doori se parallel pehchaana", "en": "recognised the 90 cm and 60 cm shelves as parallel from the gap" },
      "whyAlt": { "hi": "Chhoti shelf ko usi disha mein aage badhao, toh woh bhi lambi ho jaati hai, aur beech ka faasla wahi rehta hai.", "en": "Extend the short shelf the same way and it gets long too, and the gap between stays the same." },
-     "viewCaption": { "hi": "Baayein upar wali shelf hai, 90 cm, daayein neeche wali, 60 cm; dono ke neeche 25 cm likha hai.", "en": "On the left the upper shelf, 90 cm, on the right the lower one, 60 cm; 25 cm is written under both." }
+     "viewCaption": { "hi": "Baayein upar wali shelf hai, 90 cm, daayein neeche wali, 60 cm; dono ke neeche 25 cm likha hai.", "en": "On the left the upper shelf, 90 cm, on the right the lower one, 60 cm; 25 cm is written under both." },
+     "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "upar shelf", "items": ["90 cm"]}, "right": {"title": "neeche shelf", "items": ["60 cm"]}, "scale": true} },
+     "pictureCaption": { "hi": "Yahan dono shelves ki lambai patti bana kar dikhayi hai: ek lambi, ek chhoti.", "en": "Here the two shelves' lengths are drawn as bars: one long, one short." }
     },
     "answer": { "hi": "haan, upar wali shelf aur neeche wali shelf parallel hain", "en": "yes, the upper shelf and the lower shelf are parallel" },
     "why": { "hi": "25 cm ka faasla kahin nahi badla, toh shelves kabhi paas nahi aati; 90 cm aur 60 cm unki lambai hai", "en": "the 25 cm gap changed nowhere, so the shelves never come closer; 90 cm and 60 cm are their lengths" },
@@ -303,9 +316,11 @@
      "reask": { "hi": "EF ke parallel, har jagah 3 cm door GH ki lambai: sirf 4 cm, ya koi bhi?", "en": "GH, parallel to EF and 3 cm away everywhere: its length only 4 cm, or any?" },
      "did": { "hi": "4 cm ke EF ke parallel GH ki lambai par faisla kiya", "en": "decided the length of GH, parallel to the 4 cm EF" },
      "whyAlt": { "hi": "GH ko usi disha mein aage-peeche badhao toh bhi woh EF se 3 cm door hi rehti hai, toh lambai par koi rok nahi.", "en": "Extend GH either way in the same direction and it still stays 3 cm from EF, so there is no limit on its length." },
-     "hindi": { "hi": "EF 4 cm ki hai, aur GH uske saath-saath har jagah 3 cm door chalti hai. GH ki lambai sirf 4 cm ho sakti hai, ya kitni bhi?", "en": "EF is 4 cm, and GH runs alongside it 3 cm away everywhere. Can GH be only 4 cm long, or any length?" },
+     "hindi": { "hi": "Ek 4 cm ki seedhi lakeer ke saath-saath doosri lakeer 3 cm ke faasle par chalti hai. Woh doosri sirf 4 cm ki ho sakti hai, ya kitni bhi?", "en": "A second line runs alongside a straight 4 cm line, 3 cm away. Can that second line be only 4 cm, or any length?" },
      "whyShort": { "hi": "parallel disha aur doori se hai, lambai se nahi", "en": "parallel is about direction and gap, not length" },
-     "viewCaption": { "hi": "Baayein EF ki lambai likhi hai; daayein GH, jo EF ke parallel aur har jagah 3 cm door hai.", "en": "On the left EF's length; on the right GH, parallel to EF and 3 cm away everywhere." }
+     "viewCaption": { "hi": "Baayein EF ki lambai likhi hai; daayein GH, jo EF ke parallel aur har jagah 3 cm door hai.", "en": "On the left EF's length; on the right GH, parallel to EF and 3 cm away everywhere." },
+     "pictureBoard": { "template": "lines@1", "params": {"kind": "parallel", "names": ["EF", "GH"], "gap": "3 cm"} },
+     "pictureCaption": { "hi": "Yahan EF aur GH saath-saath kheenchi hain, aur unke beech 3 cm likha hai.", "en": "Here EF and GH are drawn side by side, with 3 cm written between them." }
     },
     {
      "id": "c2",
@@ -321,9 +336,18 @@
      "reask": { "hi": "Baayein kinaare par 7 cm, beech mein 6 cm: daayein kinaare par doori kitni hogi?", "en": "7 cm at the left edge, 6 cm in the middle: how big will the gap be at the right edge?" },
      "did": { "hi": "beech ki doori se daayein kinaare ki doori nikali", "en": "found the right edge's gap from the middle one" },
      "whyAlt": { "hi": "Lines seedhi hain, toh doori ek hi raftaar se ghatti hai; woh daayein tak 7 cm par ruki nahi rehti.", "en": "The lines are straight, so the gap shrinks at one steady rate; it does not stay at 7 cm to the right." },
-     "hindi": { "hi": "Do lines baayein kinaare par 7 cm door hain, aur page ke beech mein 6 cm. Daayein kinaare par unke beech kitna faasla hoga?", "en": "Two lines are 7 cm apart at the left edge, and 6 cm in the middle of the page. How big will the gap be at the right edge?" },
+     "hindi": { "hi": "Shuru mein faasla 7 cm tha aur aadhe page par 6 cm reh gaya. Aakhir tak pahunchte-pahunchte kitna bachega?", "en": "At the start the gap was 7 cm and halfway it was down to 6 cm. How much will be left by the end?" },
      "whyShort": { "hi": "aadhe page mein 1 cm ghati, baaki aadhe mein bhi", "en": "1 cm less over each half of the page" },
-     "viewCaption": { "hi": "Baayein kinaare ki doori 7 cm likhi hai, aur page ke beech ki bhi.", "en": "The gap at the left edge is written 7 cm, and the middle one too." }
+     "viewCaption": { "hi": "Baayein kinaare ki doori 7 cm likhi hai, aur page ke beech ki bhi.", "en": "The gap at the left edge is written 7 cm, and the middle one too." },
+     "wrongAnswers": [
+      {
+       "answer": "6 cm",
+       "accept": ["6", "6 centimetre", "chhe centimetre"],
+       "why": { "hi": "6 cm page ke beech ki doori hai; daayein kinaare tak doori aur ghatti hai.", "en": "6 cm is the gap in the middle; towards the right edge it shrinks further." }
+      }
+     ],
+     "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "baayein kinaare", "items": ["7 cm"]}, "right": {"title": "page ke beech", "items": ["6 cm"]}, "scale": true} },
+     "pictureCaption": { "hi": "Yahan dono doori patti bana kar ek naap mein dikhayi hain; beech wali patti thodi chhoti hai.", "en": "Here both gaps are drawn as bars to one scale; the middle one is a little shorter." }
     }
    ],
    "ladder": [
@@ -338,7 +362,7 @@
      "targets": "c7-maths-ch05-t02-m-same-length",
      "move": "extend the short segment along its own direction: it grows as long as the other while the gap stays put → length can always be changed, so it cannot decide parallel; only direction and gap do",
      "say": { "hi": "Chhota segment usi disha mein badhao, toh lamba ho jaata hai, par doori wahi rehti hai. Lambai badalne se parallel hona nahi badalta.", "en": "Extend a short segment the same way and it gets long, but the gap stays put. Changing the length doesn't change being parallel." },
-     "simpler": { "hi": "Segment ko usi disha mein badhao, doori wahi rehti hai. Parallel disha aur doori se tay hota hai.", "en": "Extend the segment the same way, the gap stays. Parallel is decided by direction and gap." },
+     "simpler": { "hi": "Parallel ko lambai se nahi, doori se pehchaano: jis pair ki doori har jagah ek si rahe, wahi parallel.", "en": "Recognise parallel by the gap, not the length: the pair whose gap stays the same everywhere is parallel." },
      "then": {
       "prompt": { "hi": "Pair A barabar lambi hai, doori 3 cm aur 4 cm. Pair B ki doori har jagah 2 cm. Parallel kaunsa hai, A ya B?", "en": "Pair A is equally long, gaps 3 cm and 4 cm. Pair B's gap is 2 cm everywhere. Which is parallel, A or B?" },
       "key": "pair B",
@@ -351,11 +375,13 @@
       "answerBoard": { "template": "compare@1", "params": {"left": {"title": "Pair A", "items": ["barabar lambi", "doori 3 cm aur 4 cm"]}, "right": {"title": "Pair B", "items": ["doori har jagah 2 cm"]}} },
       "whyShort": { "hi": "B ka faasla kahin nahi badalta", "en": "B's gap changes nowhere" },
       "reask": { "hi": "Doori 3 cm aur 4 cm wala pair A, ya har jagah 2 cm wala pair B: parallel kaunsa?", "en": "Pair A with gaps 3 cm and 4 cm, or pair B with 2 cm everywhere: which is parallel?" },
-      "hindi": { "hi": "Pair A ki dono lines ek jitni lambi hain, par faasla 3 cm aur 4 cm hai, aur pair B ka faasla har jagah 2 cm. Inme se kaunsa pair parallel hai?", "en": "Pair A's lines are equally long, but the gap is 3 cm and 4 cm, and pair B's gap is 2 cm everywhere. Which pair is parallel?" },
+      "hindi": { "hi": "Ek jodi ka faasla 3 cm se 4 cm ho jaata hai, doosri jodi ka hamesha 2 cm rehta hai. Kaunsi jodi saath-saath chalti hai, A ya B?", "en": "One couple's gap goes from 3 cm to 4 cm, the other's always stays 2 cm. Which couple runs side by side, A or B?" },
       "whyAlt": { "hi": "A ki doori 3 cm se 4 cm ho rahi hai, toh A ki lines ek taraf jaakar milengi, chahe barabar lambi hon.", "en": "A's gap goes from 3 cm to 4 cm, so A's lines will meet on one side, even though they are equally long." },
-      "viewCaption": { "hi": "Baayein pair A ki baat hai, barabar lambi; daayein pair B ki, doori har jagah ek jaisi.", "en": "On the left pair A, equally long; on the right pair B, the same gap everywhere." }
+      "viewCaption": { "hi": "Baayein pair A ki baat hai, barabar lambi; daayein pair B ki, doori har jagah ek jaisi.", "en": "On the left pair A, equally long; on the right pair B, the same gap everywhere." },
+      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "pair A ki doori", "items": ["3 cm", "4 cm"]}, "right": {"title": "pair B ki doori", "items": ["2 cm", "2 cm"]}, "scale": true} },
+      "pictureCaption": { "hi": "Yahan dono pair ki doori, do-do jagah, patti bana kar dikhayi hai.", "en": "Here each pair's gap, at two places each, is drawn as bars." }
      },
-     "sayAlt": { "hi": "Ek lambi aur ek chhoti pencil mez par saath-saath rakho: dono ke beech faasla har jagah ek jaisa hai, lambai alag hai.", "en": "Lay a long and a short pencil side by side on a table: the gap between them is the same everywhere, the lengths differ." },
+     "sayAlt": { "hi": "Do lines ki doori ek jagah 5 cm aur aage 6 cm ho, toh woh ek taraf khul rahi hain; barabar lambi hon tab bhi woh parallel nahi.", "en": "If two lines are 5 cm apart in one place and 6 cm further on, they are opening out on one side; even equally long, they are not parallel." },
      "board": null
     },
     {
@@ -377,7 +403,9 @@
       "reask": { "hi": "Page par na milne wali lines parallel hain, kaise pakka karoge: dekhkar, ya do jagah doori naapkar?", "en": "How will you make sure lines that don't meet on the page are parallel: by looking, or by measuring the gap at two places?" },
       "hindi": { "hi": "Do lines kaagaz par kahin nahi milti. Woh sach mein parallel hain, yeh sirf aankh se dekhkar pata chalega, ya do door jagah faasla naapkar?", "en": "Two lines meet nowhere on the paper. Will you know they are truly parallel just by eye, or by measuring the gap at two far places?" },
       "whyAlt": { "hi": "Aankh se 6 cm aur 5.8 cm ka farak nahi dikhta, par itna farak bhi lines ko aage jaakar mila deta hai.", "en": "The eye cannot see the difference between 6 cm and 5.8 cm, but even that much makes the lines meet further on." },
-      "viewCaption": { "hi": "Baayein dekhkar jaanch hai, daayein naapkar jaanch, do door jagah doori.", "en": "On the left the check by looking, on the right the check by measuring the gap at two far places." }
+      "viewCaption": { "hi": "Baayein dekhkar jaanch hai, daayein naapkar jaanch, do door jagah doori.", "en": "On the left the check by looking, on the right the check by measuring the gap at two far places." },
+      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "ek jagah", "items": ["6 cm"]}, "right": {"title": "doosri jagah", "items": ["5.8 cm"]}, "scale": true} },
+      "pictureCaption": { "hi": "Yahan do lines ki doori do jagah patti mein dikhayi hai, 6 cm aur 5.8 cm: aankh se dono lagbhag ek jaisi.", "en": "Here two lines' gap at two places is drawn as bars, 6 cm and 5.8 cm: by eye almost the same." }
      },
      "sayAlt": { "hi": "Photo mein sadak kinaare par kat jaati hai, par sadak wahan khatam nahi hoti. Lines bhi page ke bahar chalti rehti hain.", "en": "In a photo the road is cut off at the edge, but the road doesn't end there. Lines too go on beyond the page." }
     }
@@ -430,37 +458,39 @@
       "pictureCaption": { "hi": "Yahan upar ki seedhi line ka poora 180° dikhaya hai: 90° wala angle aur uska bagal wala, dono milkar.", "en": "Here the whole 180° of the top straight line is shown: the 90° angle and its neighbour, together." },
       "wrongIfMis": "nahi"
      },
-     "simpler": { "hi": "Jab do lines milkar theek 90° ka angle banati hain, tab woh perpendicular kehlati hain.", "en": "When two lines meet making exactly a 90° angle, they are called perpendicular." },
-     "pointAlt": { "hi": "Kitaab ke kone par do kinaare dekho: woh theek 90° par milte hain. Aise milne wali lines perpendicular kehlati hain.", "en": "Look at two edges at a book's corner: they meet at exactly 90°. Lines meeting like that are called perpendicular." },
+     "simpler": { "hi": "90° wala angle aur uska bagal wala, dono ek seedhi line par hain; seedhi line mein se 90° gaya, toh bagal wale ke liye kitna bacha, yeh dekho.", "en": "The 90° angle and its neighbour lie on one straight line; 90° of the line is gone, so see how much is left for the neighbour." },
+     "pointAlt": { "hi": "Seedhi line 180° ki hoti hai; uspar ek angle 90° ka ho, toh uske bagal mein bhi utna hi bachta hai. Aise milne wali lines perpendicular kehlati hain.", "en": "A straight line is 180°; if one angle on it is 90°, as much is left beside it. Lines meeting like that are called perpendicular." },
      "viewCaption": { "hi": "Is X mein ek angle par uska naap likha hai.", "en": "In this X one angle has its size written." }
     },
     {
      "id": "e2",
      "convey": "tilt does not matter: an upright square and the same square turned → every corner still a right angle; pick one side of the tilted square → the child finds how many other sides are perpendicular to it (the 2 neighbours; the opposite side is parallel)",
      "mustSay": [
-      { "hi": "tircha", "en": "tilted" },
+      { "hi": "tirchha", "en": "tilted" },
       { "hi": "kone ka angle", "en": "the corner's angle" }
      ],
-     "board": { "template": "shape@1", "params": {"shape": "square", "copies": 2, "names": ["seedha square", "tircha square"]} },
-     "point": { "hi": "Board par do square hain: ek seedha, ek ghuma kar tircha. Ghumaane se kone ka angle nahi badalta, har kone par 90° hi rehta hai.", "en": "On the board are two squares: one upright, one turned and tilted. Turning doesn't change a corner's angle; every corner stays 90°." },
+     "board": { "template": "shape@1", "params": {"shape": "square", "copies": 2, "names": ["seedha square", "tirchha square"]} },
+     "point": { "hi": "Board par do square hain: ek seedha, ek ghuma kar tirchha. Ghumaane se kone ka angle nahi badalta, har kone par 90° hi rehta hai.", "en": "On the board are two squares: one upright, one turned and tilted. Turning doesn't change a corner's angle; every corner stays 90°." },
      "ask": {
-      "prompt": { "hi": "Tirche square ki koi ek bhuja chuno. Us bhuja ke perpendicular kaunsi hain: usse judi hui bhujayein, ya saamne wali?", "en": "Pick any one side of the tilted square. Which are perpendicular to it: the sides joined to it, or the opposite one?" },
+      "prompt": { "hi": "Tirchhe square ki koi ek bhuja chuno. Us bhuja ke perpendicular kaunsi hain: usse judi hui bhujayein, ya saamne wali?", "en": "Pick any one side of the tilted square. Which are perpendicular to it: the sides joined to it, or the opposite one?" },
       "key": "judi hui bhujayein",
       "accept": ["judi hui", "usse judi hui", "judi hui dono", "dono judi hui", "judi hui bhujayein dono", "bagal wali", "bagal wali bhujayein", "jo judi hain", "the joined ones", "joined sides"],
       "targets": "c7-maths-ch05-t02-m-perp-upright",
       "wrongIfMis": "saamne wali",
-      "why": { "hi": "tircha square bhi seedha square jaisa hai: har kone par 90°, toh judi hui bhujayein perpendicular, aur saamne wali parallel", "en": "the tilted square is like the upright one: 90° at each corner, so the joined sides are perpendicular, the opposite one parallel" },
-      "answerBoard": { "template": "shape@1", "params": {"shape": "square", "copies": 2, "names": ["seedha square", "tircha square"], "tester": {"on": 1, "corner": 0, "turned": true}} },
+      "why": { "hi": "tirchha square bhi seedha square jaisa hai: har kone par 90°, toh judi hui bhujayein perpendicular, aur saamne wali parallel", "en": "the tilted square is like the upright one: 90° at each corner, so the joined sides are perpendicular, the opposite one parallel" },
+      "answerBoard": { "template": "shape@1", "params": {"shape": "square", "copies": 2, "names": ["seedha square", "tirchha square"], "tester": {"on": 1, "corner": 0, "turned": true}} },
       "reask": { "hi": "Ghoome square mein ek bhuja ke perpendicular, usse judi bhujayein hain ya saamne wali?", "en": "In a turned square, are the sides perpendicular to one side the joined ones or the opposite one?" },
-      "did": { "hi": "tirche square mein ek bhuja ki perpendicular bhujayein pehchaani", "en": "picked out the sides perpendicular to one side of a tilted square" },
+      "did": { "hi": "tirchhe square mein ek bhuja ki perpendicular bhujayein pehchaani", "en": "picked out the sides perpendicular to one side of a tilted square" },
       "whyAlt": { "hi": "Saamne wali bhuja chuni bhuja se kabhi nahi milti; woh uske parallel hai.", "en": "The opposite side never meets the chosen side; it is parallel to it." },
       "hindi": { "hi": "Ghoome hue square ka ek kinaara socho. Uske saath perpendicular kaun se kinaare milte hain: jo usse jude hain, ya jo uske saamne hai?", "en": "Think of one edge of a turned square. Which edges meet it perpendicular: those joined to it, or the one opposite?" },
       "whyShort": { "hi": "har kone par 90°, toh judi hui bhujayein", "en": "90° at every corner, so the joined sides" },
-      "viewCaption": { "hi": "Baayein seedha square hai, daayein wahi square ghooma hua, aur uske ek kone par right angle ka tester.", "en": "On the left the upright square, on the right the same square turned, with the right-angle tester at one corner." }
+      "viewCaption": { "hi": "Baayein seedha square hai, daayein wahi square ghooma hua, aur uske ek kone par right angle ka tester.", "en": "On the left the upright square, on the right the same square turned, with the right-angle tester at one corner." },
+      "pictureBoard": { "template": "shape@1", "params": {"shape": "square", "copies": 2, "names": ["seedha square", "tirchha square"], "tester": {"on": 0, "corner": 0, "turned": false}} },
+      "pictureCaption": { "hi": "Yahan seedhe square ke ek kone par right angle ka tester rakha hai.", "en": "Here the right-angle tester sits at one corner of the upright square." }
      },
      "simpler": { "hi": "Square ko ghumao toh bhi uske kone 90° hi rehte hain. Tircha dikhne se angle nahi badalta.", "en": "Even when you turn a square, its corners stay right angles. Looking tilted does not change the angle." },
-     "pointAlt": { "hi": "Kitaab ko mez par tircha rakh do: uske kinaare ab bhi pehle jaise milte hain, sirf kitaab ghoomi hai.", "en": "Lay a book slanting on the table: its edges still meet as before, only the book has turned." },
-     "viewCaption": { "hi": "Baayein seedha square hai, aur daayein wahi square ghuma kar tircha.", "en": "On the left the upright square, and on the right the same square turned to a tilt." }
+     "pointAlt": { "hi": "Kitaab ko mez par tirchha rakh do: uske kinaare ab bhi pehle jaise milte hain, sirf kitaab ghoomi hai.", "en": "Lay a book slanting on the table: its edges still meet as before, only the book has turned." },
+     "viewCaption": { "hi": "Baayein seedha square hai, aur daayein wahi square ghuma kar tirchha.", "en": "On the left the upright square, and on the right the same square turned to a tilt." }
     },
     {
      "id": "e3",
@@ -483,10 +513,12 @@
       "hindi": { "hi": "Lines ke beech abhi 86° hai, aur unhe 90° par milana hai. Angle ko aur kitne degree kholna padega?", "en": "There is 86° between the lines now, and they must meet at 90°. How many more degrees must the angle be opened?" },
       "whyShort": { "hi": "86° se 90° tak 4° aur", "en": "4° more from 86° to 90°" },
       "board": { "template": "compare@1", "params": {"left": {"title": "angle", "items": ["86°"]}, "right": {"title": "perpendicular ke liye", "items": ["90°"]}} },
-      "viewCaption": { "hi": "Baayein abhi ka angle likha hai, daayein perpendicular ke liye jitna chahiye.", "en": "On the left the angle now, on the right what perpendicular needs." }
+      "viewCaption": { "hi": "Baayein abhi ka angle likha hai, daayein perpendicular ke liye jitna chahiye.", "en": "On the left the angle now, on the right what perpendicular needs." },
+      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 86, "name": "?"}], "tester": true} },
+      "pictureCaption": { "hi": "Yahan is angle par right angle ka tester rakha hai: tester aur line ke beech thodi jagah bachi hai.", "en": "Here the right-angle tester is laid on this angle: a little space is left between the tester and the line." }
      },
-     "simpler": { "hi": "86° bas paas hai, theek 90° nahi. Perpendicular ke liye angle poora 90° hona chahiye.", "en": "86° is only close, not exactly 90°. Perpendicular needs the full 90°." },
-     "pointAlt": { "hi": "Darwaza deewar se poora khula na ho, thoda kam khula ho, toh woh deewar ke saath theek right angle nahi banata.", "en": "If a door is not fully open from the wall, a little less, it does not make an exact right angle with the wall." },
+     "simpler": { "hi": "86° se aage ek-ek degree ginte hue 90° tak jao; jitni ginti hui, utna aur kholna hai.", "en": "Count on one degree at a time from 86° up to 90°; as many as you count is how much more to open." },
+     "pointAlt": { "hi": "Set-square ka kona 90° ka hai; 86° ka angle us kone se thoda kam khula hai, aur woh kami hi perpendicular banne se rokti hai.", "en": "A set-square's corner is 90°; an 86° angle is open a little less than that corner, and that shortfall keeps it from being perpendicular." },
      "viewCaption": { "hi": "Board par 86° ka ek angle bana hai.", "en": "On the board is an angle of 86°." }
     }
    ],
@@ -503,12 +535,14 @@
      {
       "ask": {
        "prompt": { "hi": "Do paas wale nishaanon ke beech kitne degree hain?", "en": "How many degrees are there between two neighbouring marks?" },
-       "hindi": { "hi": "Ghadi par paas-paas ke do nishaanon ke beech ka angle kitne degree ka hota hai?", "en": "On the clock, how many degrees is the angle between two marks next to each other?" },
+       "hindi": { "hi": "Ghadi ke gol par saare nishaan barabar doori par hain. Ek nishaan se agle tak ka angle kitne degree ka hota hai?", "en": "On the clock's round face all the marks are equally spaced. How many degrees is the angle from one mark to the next?" },
        "reask": { "hi": "Ghadi ke kinhi do paas-paas wale nishaanon ke beech ka angle kitne degree ka hai?", "en": "How many degrees is the angle between any two neighbouring marks of the clock?" },
        "key": "30°",
        "accept": ["30", "30 degree", "30 degrees", "tees degree", "tees"],
        "right": { "hi": "Haan, 30°, kyunki poora chakkar 360° ka hai aur 12 barabar hisse.", "en": "Yes, 30°, because a full turn is 360° and there are 12 equal parts." },
-       "noView": true
+       "noView": true,
+       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 90, "name": "12 se 3"}]} },
+       "pictureCaption": { "hi": "Yahan 12 se 3 tak ka angle bana hai; is beech ghadi ke 3 hisse aate hain.", "en": "Here is the angle from 12 to 3; three of the clock's parts lie in it." }
       },
       "told": { "hi": "Poora chakkar 360°, 12 barabar hisse: har hissa 30°.", "en": "A full turn is 360°, 12 equal parts: each part is 30°." },
       "do": { "hi": "Poore chakkar ko 12 barabar hisson mein baanto", "en": "Share the full turn into 12 equal parts" },
@@ -518,7 +552,7 @@
       "simpler": { "hi": "Poora chakkar kitne degree ka hota hai, aur ghadi use kitne hisson mein baant-ti hai, yeh socho.", "en": "Think how many degrees a full turn is, and into how many parts the clock shares it." }
      },
      {
-      "told": { "hi": "3:00 par sooiyan 3 hisse door: 3 × 30° = 90°, toh perpendicular.", "en": "At 3:00 the hands are 3 parts apart: 3 × 30° = 90°, so perpendicular." },
+      "told": { "hi": "3 baje sooiyan 3 hisse door: 3 × 30° = 90°, toh perpendicular.", "en": "At 3 o'clock the hands are 3 parts apart: 3 × 30° = 90°, so perpendicular." },
       "do": { "hi": "3:00 par sooiyon ke beech ke hisse gino", "en": "Count the parts between the hands at 3:00" },
       "result": "3 × 30° = 90°, sooiyan perpendicular",
       "resultBoard": { "template": "compare@1", "params": {"left": {"title": "3 baje", "items": ["3 hisse", "har hissa 30°", "90°"]}, "right": {"title": "4 baje", "items": ["?"]}} },
@@ -531,16 +565,16 @@
      "key": "120°",
      "accept": ["120", "120 degree", "120 degrees"],
      "simpler": { "hi": "4:00 par sooiyon ke beech kitne hisse hain, aur har hissa kitne degree ka, dono saath lo.", "en": "At 4:00 take together how many parts lie between the hands and how many degrees each part is." },
-     "answerBoard": { "template": "compare@1", "params": {"left": {"title": "3 baje", "items": ["3 hisse × 30°", "90°"]}, "right": {"title": "4 baje", "items": ["sooiyan 12 aur 4 par"]}} },
-     "why": { "hi": "4 baje sooiyan 12 aur 4 par, beech mein 4 hisse, har hissa 30°: 4 × 30° = 120°", "en": "at 4 the hands are on 12 and 4, 4 parts between, each 30°: 4 × 30° = 120°" },
-     "board": { "template": "compare@1", "params": {"left": {"title": "3 baje", "items": ["3 hisse × 30°", "90°"]}, "right": {"title": "4 baje", "items": ["sooiyan 12 aur 4 par"]}} },
+     "answerBoard": { "template": "angle@1", "params": {"angles": [{"deg": 90, "name": "3 × 30°"}, {"deg": 120, "name": "4 baje"}], "mark": {"index": 1, "show": "deg"}} },
+     "why": { "hi": "4 baje ek hissa aur, har hissa 30°: 4 × 30° = 120°", "en": "at 4 o'clock one part more, each part 30°: 4 × 30° = 120°" },
      "reask": { "hi": "12 aur 4 par khadi sooiyon ke beech kitne degree ka angle hai?", "en": "How many degrees is the angle between hands on 12 and 4?" },
      "hindi": { "hi": "4:00 baje ek sooi 12 par aur doosri 4 par hai. Dono sooiyon ke beech kitne degree ka angle bana hai?", "en": "At 4:00 one hand is on 12 and the other on 4. How many degrees is the angle between the two hands?" },
      "did": { "hi": "4 baje sooiyon ke beech ka angle nikala", "en": "found the angle between the hands at 4 o'clock" },
      "whyAlt": { "hi": "3 baje 3 hisse the aur 90° bana; 4 baje ek hissa aur judta hai, toh angle 90° se ek hissa bada.", "en": "At 3 there were 3 parts making 90°; at 4 one more part is added, so the angle is one part more than 90°." },
-     "viewCaption": { "hi": "Baayein 3 baje ke hisse aur unka angle likha hai; daayein 4 baje ki sooiyan.", "en": "On the left 3 o'clock's parts and their angle; on the right the hands at 4 o'clock." }
+     "viewCaption": { "hi": "Board par 3 baje ka angle aur 4 baje ka angle bane hain.", "en": "On the board are the angles at 3 o'clock and at 4 o'clock." },
+     "board": { "template": "angle@1", "params": {"angles": [{"deg": 90, "name": "3 × 30°"}, {"deg": 120, "name": "4 baje"}]} }
     },
-    "answer": { "hi": "3 baje sooiyan 12 aur 3 par 90° banati hain, toh perpendicular; 4 baje 120°, toh nahi", "en": "at 3 o'clock the hands on 12 and 3 make 90°, so perpendicular; at 4 o'clock 120°, so not" },
+    "answer": { "hi": "3 baje sooiyan perpendicular hain; 4 baje 120° par hain, toh nahi", "en": "at 3 o'clock the hands are perpendicular; at 4 o'clock they are at 120°, so not" },
     "why": { "hi": "perpendicular ke liye theek 90° chahiye; ghadi tirchhi tangi ho toh bhi sooiyon ke beech ka angle wahi rehta hai", "en": "perpendicular needs exactly 90°; a tilted clock keeps the same angle between its hands" },
     "board": { "template": "compare@1", "params": {"left": {"title": "3 baje", "items": ["sooiyan 12 aur 3 par"]}, "right": {"title": "4 baje", "items": ["sooiyan 12 aur 4 par"]}} },
     "problemAlt": { "hi": "Socho ghadi seedhi na lagi ho, thodi ghoom gayi ho. Dekhna hai ki 3 baje aur 4 baje sooiyon ke beech theek 90° bante hain ya nahi.", "en": "Imagine the clock isn't hung straight but has turned a little. We check whether at 3 o'clock and 4 o'clock the hands make exactly 90°." },
@@ -561,14 +595,14 @@
      "reask": { "hi": "3 cm aur 8 cm ke segment 90° par mile: perpendicular hain, haan ya nahi?", "en": "A 3 cm and an 8 cm segment meet at 90°: perpendicular, yes or no?" },
      "did": { "hi": "3 cm aur 8 cm ke segment ko angle se parakha", "en": "judged a 3 cm and an 8 cm segment by their angle" },
      "whyAlt": { "hi": "Chhote segment ko aage badhao toh woh lamba ho jaata hai, par milne ka angle 90° hi rehta hai.", "en": "Extend the short segment and it gets long, but the meeting angle stays 90°." },
-     "hindi": { "hi": "Ek chhota 3 cm ka aur ek lamba 8 cm ka segment ek jagah 90° ka angle banate hain. Kya dono perpendicular hain, haan ya nahi?", "en": "A short 3 cm and a long 8 cm segment make a 90° angle at one place. Are both perpendicular, yes or no?" },
+     "hindi": { "hi": "Ek chhoti 3 cm ki aur ek 8 cm ki seedhi lakeer ek jagah 90° bana kar milti hain. Kya inhe perpendicular kahenge, haan ya nahi?", "en": "A short 3 cm and an 8 cm straight stroke meet at one place making 90°. Would we call them perpendicular, yes or no?" },
      "whyShort": { "hi": "milne ka angle 90°, lambai se farak nahi", "en": "the meeting angle is 90°, length makes no difference" },
      "viewCaption": { "hi": "Board par segment ke milne ka angle bana hai.", "en": "On the board is the angle where the segments meet." },
      "answerViewCaption": { "hi": "Is angle par right angle ka tester theek baithta hai.", "en": "The right-angle tester fits this angle exactly." }
     },
     {
      "id": "c2",
-     "prompt": { "hi": "Plus ke nishaan ko ghuma kar X jaisa tircha kar diya. {friend} ka kehna hai ki ab X ki lines perpendicular se alag ho gayi. Kya yeh sahi hai?", "en": "A plus sign was turned slanting like an X. {friend} says the X's lines have stopped being perpendicular. Is that right?" },
+     "prompt": { "hi": "Plus ke nishaan ko ghuma kar X jaisa tirchha kar diya. {friend} ka kehna hai ki ab X ki lines perpendicular se alag ho gayi. Kya yeh sahi hai?", "en": "A plus sign was turned slanting like an X. {friend} says the X's lines have stopped being perpendicular. Is that right?" },
      "key": "nahi",
      "accept": ["no", "nahin", "galat", "sahi nahi", "nahi, ab bhi perpendicular hain", "ab bhi perpendicular", "galat hai"],
      "targets": "c7-maths-ch05-t02-m-perp-upright",
@@ -580,29 +614,31 @@
      "reask": { "hi": "Plus ghuma kar bane X ki lines ab perpendicular se alag hain, kya {friend} ki baat sahi hai?", "en": "The lines of the X made by turning a plus are no longer perpendicular: is {friend} right?" },
      "did": { "hi": "ghumaaye hue plus ki lines ko perpendicular pehchaana", "en": "recognised the lines of a turned plus as perpendicular" },
      "whyAlt": { "hi": "Plus aur X ek hi nishaan hai, bas ghooma hua; ghumaane se lines ke beech naya angle nahi banta.", "en": "The plus and the X are one sign, just turned; turning makes no new angle between the lines." },
-     "hindi": { "hi": "Plus ko ghuma kar tircha X bana diya, aur {friend} ka kehna hai ki ab dono lines ek-doosre ke perpendicular nahi. Kya {friend} theek keh rahi hai?", "en": "A plus was turned into a slanting X, and {friend} says the two lines are no longer perpendicular. Is {friend} right?" },
+     "hindi": { "hi": "Plus ko ghuma kar tirchha X bana diya, aur {friend} ka kehna hai ki ab dono lines ek-doosre ke perpendicular nahi. Kya {friend} theek keh rahi hai?", "en": "A plus was turned into a slanting X, and {friend} says the two lines are no longer perpendicular. Is {friend} right?" },
      "whyShort": { "hi": "ghumaane se angle 90° hi rehta hai", "en": "turning keeps the angle at 90°" },
-     "viewCaption": { "hi": "Baayein plus hai, 90° par; daayein plus ko ghumaane se bana X.", "en": "On the left the plus, at 90°; on the right the X made by turning the plus." }
+     "viewCaption": { "hi": "Baayein plus hai, 90° par; daayein plus ko ghumaane se bana X.", "en": "On the left the plus, at 90°; on the right the X made by turning the plus." },
+     "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 90}], "tester": true} },
+     "pictureCaption": { "hi": "Yahan plus ke beech ka ek angle hai, aur uspar right angle ka tester.", "en": "Here is one angle from the middle of the plus, with the right-angle tester on it." }
     },
     {
      "id": "c3",
-     "prompt": { "hi": "Ek rectangle frame deewar par tirchha latak gaya. Uske chaar kono mein se kitne kono ka angle badla?", "en": "A rectangle frame slipped slanting on the wall. Of its four corners, at how many did the angle change?" },
+     "prompt": { "hi": "Deewar par seedha latka rectangle frame tirchha ho gaya. Uske chaar kono mein se kitne kono ka angle badla?", "en": "A rectangle frame hanging straight on the wall went tilted. Of its four corners, at how many did the angle change?" },
      "key": "koi nahi",
      "accept": ["0", "kisi ka nahi", "ek ka bhi nahi", "ek bhi nahi", "kisi bhi kone ka nahi", "none", "zero", "koi bhi nahi", "nahi badla"],
      "targets": "c7-maths-ch05-t02-m-perp-upright",
      "wrongIfMis": "chaaron",
-     "board": { "template": "shape@1", "params": {"shape": "rectangle", "name": "tirchha frame"} },
-     "why": { "hi": "frame rectangle hai, har kone par 90°, aur tirchha latakne se kone ka angle nahi badalta, toh kisi kone ka nahi", "en": "the frame is a rectangle, every corner is 90°, and hanging tilted doesn't change a corner, so at none" },
+     "board": { "template": "shape@1", "params": {"shape": "rectangle", "copies": 2, "names": ["seedha frame", "tirchha frame"]} },
+     "why": { "hi": "frame rectangle hai, har kone par 90°, aur seedha ho ya tirchha, kone ka angle nahi badalta, toh kisi kone ka nahi", "en": "the frame is a rectangle, 90° at every corner, and straight or tilted the corner doesn't change, so at none" },
      "simpler": { "hi": "Frame ghoom gaya, par uske kone wahi hain. Socho, rectangle ke kone ka angle kitna hota hai.", "en": "The frame has turned, but its corners are the same. Think what angle a rectangle's corner has." },
-     "answerBoard": { "template": "shape@1", "params": {"shape": "rectangle", "name": "tirchha frame", "corner": "90°"} },
+     "answerBoard": { "template": "shape@1", "params": {"shape": "rectangle", "copies": 2, "names": ["seedha frame", "tirchha frame"], "tester": {"on": 1, "corner": 0, "turned": true}} },
      "reask": { "hi": "Tirchhe latke rectangle frame ke kitne kono ka angle latakne se badla?", "en": "At how many corners of a rectangle frame hanging tilted did the angle change?" },
      "did": { "hi": "tirchhe frame ke kono ke angle parakhe", "en": "checked the corner angles of a tilted frame" },
      "whyAlt": { "hi": "Frame ko seedha karo toh kone wahi rehte hain; latakne se frame ghooma hai, uske kone nahi badle.", "en": "Straighten the frame and the corners are the same; hanging turned the frame, not its corners." },
-     "hindi": { "hi": "Rectangle wala frame deewar par tircha latak gaya. Uske chaar kono mein se kitne kono ka angle badal gaya?", "en": "A rectangle frame has slipped slanting on the wall. Of its four corners, how many had their angle changed?" },
+     "hindi": { "hi": "Deewar par tasveer tedhi ho gayi. Uske chaaron kono mein se kis-kis ka naap ab badal gaya?", "en": "A picture on the wall went crooked. Of its four corners, which ones have changed in size now?" },
      "whyShort": { "hi": "rectangle ke har kone par 90° hi rehta hai", "en": "a rectangle's every corner stays 90°" },
-     "pictureBoard": { "template": "shape@1", "params": {"shape": "rectangle", "copies": 2, "tester": {"on": 1, "corner": 0, "turned": true}} },
-     "pictureCaption": { "hi": "Yahan seedha aur ghooma hua frame hai; ghoome frame ke ek kone par right angle ka tester ghuma kar rakha hai.", "en": "Here are the straight and the turned frame; on one corner of the turned frame the right-angle tester is laid, turned with it." },
-     "viewCaption": { "hi": "Board par ek rectangle frame hai, tirchha latka hua.", "en": "On the board is a rectangle frame, hanging tilted." }
+     "pictureBoard": { "template": "shape@1", "params": {"shape": "rectangle", "copies": 2, "names": ["seedha frame", "tirchha frame"], "tester": {"on": 0, "corner": 0, "turned": false}} },
+     "pictureCaption": { "hi": "Yahan seedhe frame ke ek kone par right angle ka tester rakha hai.", "en": "Here the right-angle tester sits at one corner of the straight frame." },
+     "viewCaption": { "hi": "Baayein seedha frame hai, daayein wahi frame tirchha latka hua.", "en": "On the left the straight frame, on the right the same frame hanging tilted." }
     }
    ],
    "ladder": [
@@ -629,10 +665,12 @@
       "simpler": { "hi": "Khadi ya leti line dekhne se kuch tay nahi hota. Sirf angle dekho, perpendicular ke liye angle theek 90° chahiye.", "en": "Whether a line stands or lies flat decides nothing. Look only at the angle; perpendicular needs exactly 90°." },
       "answerBoard": { "template": "compare@1", "params": {"left": {"title": "crossing A", "items": ["khadi aur leti", "angle 85°"]}, "right": {"title": "crossing B", "items": ["dono tirchhi", "angle 90°"]}, "mark": {"side": "right"}} },
       "reask": { "hi": "85° wali khadi-leti crossing A, ya 90° wali tirchhi crossing B: perpendicular kaunsi?", "en": "Crossing A, upright and flat at 85°, or crossing B, tilted at 90°: which is perpendicular?" },
-      "hindi": { "hi": "Crossing A mein ek line khadi aur ek leti hai, angle 85°, aur crossing B mein dono tirchhi hain, angle 90°. Inme perpendicular kaunsi hai?", "en": "In crossing A one line stands and one lies, angle 85°, and in crossing B both slant, angle 90°. Which is perpendicular?" },
+      "hindi": { "hi": "Pehli jagah ek lakeer khadi aur ek zameen par, beech mein 85°, aur doosri jagah dono tedhi, beech mein 90°. Perpendicular kaunsi jagah hai, A ya B?", "en": "In the first place one stroke stands and one lies flat, 85° between, and in the second both slant, 90° between. Which place is perpendicular, A or B?" },
       "whyShort": { "hi": "B ka angle theek 90° hai", "en": "B's angle is exactly 90°" },
       "whyAlt": { "hi": "A ki lines khadi-leti dikhti hain, par unka angle 90° se 5° kam hai.", "en": "A's lines look upright and flat, but their angle is 5° short of 90°." },
-      "viewCaption": { "hi": "Baayein crossing A hai, khadi aur leti; daayein crossing B, dono tirchhi.", "en": "On the left crossing A, upright and flat; on the right crossing B, both tilted." }
+      "viewCaption": { "hi": "Baayein crossing A hai, khadi aur leti; daayein crossing B, dono tirchhi.", "en": "On the left crossing A, upright and flat; on the right crossing B, both tilted." },
+      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 85, "name": "A"}, {"deg": 90, "name": "B"}]} },
+      "pictureCaption": { "hi": "Yahan dono crossing ke angle alag-alag bane hain, A aur B.", "en": "Here the angles of the two crossings are drawn apart, A and B." }
      },
      "sayAlt": { "hi": "Ghadi tirchhi tango, toh bhi 3 baje uski sooiyan 90° par hi rehti hain; ghadi ka jhukna angle nahi badalta.", "en": "Hang a clock tilted, and at 3 o'clock its hands still stay at 90°; the clock's tilt doesn't change the angle." }
     },
@@ -640,7 +678,7 @@
      "targets": "c7-maths-ch05-t02-m-same-length",
      "move": "stretch or shrink one line while the meeting angle stays fixed → length changes, the angle does not → perpendicular is read from the angle alone",
      "say": { "hi": "Perpendicular ke liye sirf milne ka angle dekho. Line lambi ya chhoti karo, milne ka angle wahi rehta hai.", "en": "For perpendicular look only at the meeting angle. Make a line longer or shorter, the meeting angle stays the same." },
-     "simpler": { "hi": "Sirf milne ka angle dekho. Line lambi ya chhoti karne se angle nahi badalta.", "en": "Look only at the meeting angle. Making a line longer or shorter doesn't change it." },
+     "simpler": { "hi": "Ghadi ki chhoti aur badi sooi ki lambai alag hai, phir bhi unke beech ka angle sirf unki disha se banta hai.", "en": "A clock's short and long hands differ in length, yet the angle between them comes only from their directions." },
      "then": {
       "prompt": { "hi": "2 cm aur 9 cm ke segment 90° par milte hain. Perpendicular ke liye kya chhote ko 9 cm karna padega?", "en": "A 2 cm and a 9 cm segment meet at 90°. To be perpendicular, must the short one become 9 cm?" },
       "key": "nahi",
@@ -652,10 +690,12 @@
       "simpler": { "hi": "Segment ki lambai se farak nahi padta. Bas dekho ki milne ka angle 90° hai ya nahi.", "en": "A segment's length makes no difference. Just see whether the meeting angle is 90°." },
       "answerBoard": { "template": "compare@1", "params": {"left": {"title": "segment", "items": ["2 cm aur 9 cm"]}, "right": {"title": "milne ka angle", "items": ["90°"]}} },
       "reask": { "hi": "90° par mile 2 cm aur 9 cm ke segment: kya chhote ko 9 cm karna zaroori hai?", "en": "Segments of 2 cm and 9 cm meeting at 90°: must the short one be made 9 cm?" },
-      "hindi": { "hi": "Ek 2 cm aur ek 9 cm ka segment 90° par milte hain. Perpendicular ke liye kya chhote segment ko 9 cm lamba karna hoga?", "en": "A 2 cm and a 9 cm segment meet at 90°. For perpendicular, must the short segment be made 9 cm long?" },
+      "hindi": { "hi": "Ek 2 cm aur ek 9 cm ki lakeer 90° par judi hain. Perpendicular ke liye kya chhoti wali bhi 9 cm ki banana zaroori hai?", "en": "A 2 cm and a 9 cm stroke are joined at 90°. For perpendicular, must the small one be made 9 cm too?" },
       "whyShort": { "hi": "angle pehle se 90°, lambai nahi badalni", "en": "the angle is already 90°, no length to change" },
       "whyAlt": { "hi": "Chhote segment ko 9 cm tak badhao toh bhi angle 90° hi rehta; lambai badalne se kuch naya nahi milta.", "en": "Even if the short segment is stretched to 9 cm the angle stays 90°; changing length adds nothing." },
-      "viewCaption": { "hi": "Baayein segment ki lambai hai, 2 cm aur 9 cm; daayein milne ka angle.", "en": "On the left the segments' lengths, 2 cm and 9 cm; on the right the meeting angle." }
+      "viewCaption": { "hi": "Baayein segment ki lambai hai, 2 cm aur 9 cm; daayein milne ka angle.", "en": "On the left the segments' lengths, 2 cm and 9 cm; on the right the meeting angle." },
+      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "chhota segment", "items": ["2 cm"]}, "right": {"title": "lamba segment", "items": ["9 cm"]}, "scale": true} },
+      "pictureCaption": { "hi": "Yahan dono segment ki lambai patti mein dikhayi hai.", "en": "Here the two segments' lengths are drawn as bars." }
      },
      "sayAlt": { "hi": "Plus ka nishaan socho: uski ek line ko aur lamba kheencho, toh beech ka angle wahi rehta hai.", "en": "Think of a plus sign: draw one of its lines longer, and the angle in the middle stays the same." }
     }
@@ -698,7 +738,7 @@
       "wrongIfMis": "haan",
       "accept": ["no", "nahin", "90° nahi banega", "nahi banega"],
       "why": { "hi": "crease khud par na baithe toh seedhi crease ke 180° ke do barabar hisse nahi bante, isliye 90° nahi banta", "en": "if the crease doesn't sit on itself, the straight crease's 180° is not split into two equal halves, so 90° doesn't form" },
-      "whyShort": { "hi": "seedhi crease ke do barabar hisse nahi bane", "en": "the straight crease wasn't split into two equal halves" },
+      "whyShort": { "hi": "seedhi crease ka 180° do barabar hisson mein nahi bata", "en": "the straight crease's 180° wasn't split into two equal halves" },
       "reask": { "hi": "Pehli crease khud par theek na baithe, toh kya creases 90° par milengi, haan ya nahi?", "en": "If the first crease doesn't sit exactly on itself, will the creases meet at 90°, yes or no?" },
       "hindi": { "hi": "Doosri baar modte samay pehli lakeer apne upar theek se na aaye, thodi sarak jaaye. Kya tab bhi dono lakeeron ke beech 90° banega, haan ya nahi?", "en": "On the second fold the first line doesn't come exactly onto itself and slides a little. Will there still be 90° between the two lines, yes or no?" },
       "did": { "hi": "khiski crease par 90° banta hai ya nahi, yeh socha", "en": "thought out whether a slipped crease gives 90°" },
@@ -718,7 +758,7 @@
       { "hi": "bhuja", "en": "edge" }
      ],
      "board": { "template": "lines@1", "params": {"kind": "cross", "deg": 95, "angles": [{"at": 1, "value": "?"}]} },
-     "point": { "hi": "Board par do lines ki crossing hai. Set-square ka kona 90° ka hota hai: use crossing par rakho, ek bhuja ek line par. Doosri line doosri bhuja par baithe, toh angle 90° hai.", "en": "On the board two lines cross. A set-square's corner is 90°: put it on the crossing, one edge on one line. If the other line sits on the other edge, the angle is 90°." },
+     "point": { "hi": "Set-square ka kona 90° ka hota hai. Use crossing par rakho, ek bhuja ek line par; doosri line doosri bhuja par baithe, toh angle 90° hai.", "en": "A set-square's corner is 90°. Put it on the crossing, one edge on one line; if the other line sits on the other edge, the angle is 90°." },
      "ask": {
       "prompt": { "hi": "Ek line ek bhuja par theek baithi, par doosri line doosri bhuja se 5° aur bahar khuli hai. Crossing ka angle kitna hai?", "en": "One line sits exactly on one edge, but the other line opens 5° further out than the other edge. What is the crossing's angle?" },
       "key": "95°",
@@ -731,7 +771,9 @@
       "hindi": { "hi": "Set-square ka ek kinaara ek line par baith gaya, par doosri line doosre kinaare se 5° aur bahar hai. Lines ke beech angle kitne degree ka hai?", "en": "One edge of the set-square sits on one line, but the other line is 5° further out than the other edge. How many degrees is the angle between the lines?" },
       "whyShort": { "hi": "kona 90° aur 5° aur bahar", "en": "the corner's 90° and 5° further out" },
       "board": { "template": "compare@1", "params": {"left": {"title": "set-square ka kona", "items": ["90°"]}, "right": {"title": "line bahar khuli", "items": ["5°"]}} },
-      "viewCaption": { "hi": "Baayein set-square ke kone ka naap, daayein doosri bhuja se bahar khulna.", "en": "On the left the set-square corner's size, on the right the opening beyond the other edge." }
+      "viewCaption": { "hi": "Baayein set-square ke kone ka naap, daayein doosri bhuja se bahar khulna.", "en": "On the left the set-square corner's size, on the right the opening beyond the other edge." },
+      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 95, "name": "?"}], "tester": true} },
+      "pictureCaption": { "hi": "Yahan crossing ke angle par right angle ka tester rakha hai: line tester se thodi bahar khuli hai.", "en": "Here the right-angle tester is on the crossing's angle: the line opens a little beyond the tester." }
      },
      "simpler": { "hi": "Set-square ka kona 90° hota hai. Kona crossing par rakho, ek line ek bhuja par, aur dekho doosri line doosri bhuja par baithti hai ya nahi.", "en": "A set-square's corner is a right angle. Put the corner on the crossing, one line along one edge, and see if the other line sits along the other edge." },
      "pointAlt": { "hi": "Kitaab ka kona do lines ke beech rakho: ek kinaara ek line par. Doosri line doosre kinaare ke saath chale, toh woh dono 90° par milti hain.", "en": "Put a book's corner between two lines: one edge on one line. If the other line runs along the other edge, they meet at 90°." },
@@ -745,7 +787,7 @@
       { "hi": "disha nahi badalti", "en": "the direction does not change" }
      ],
      "board": { "template": "compare@1", "params": {"left": {"title": "set-square", "items": ["ruler ke saath khiskao"]}, "right": {"title": "bhuja ki disha", "items": ["nahi badalti"]}} },
-     "point": { "hi": "Set-square ki ek bhuja ruler se sata kar rakho, aur ruler kas kar pakdo. Ab set-square ko ruler ke saath khiskao: woh ghumta nahi, disha nahi badalti, toh har nayi line pichhli ke parallel banti hai.", "en": "Put one edge of the set-square against a ruler and hold the ruler firm. Now slide the set-square along the ruler: it does not turn, the direction does not change, so every new line is parallel to the last." },
+     "point": { "hi": "Set-square ki ek bhuja ruler se sata kar ruler kas kar pakdo, aur set-square ko ruler ke saath khiskao: woh ghumta nahi, toh disha nahi badalti.", "en": "Put a set-square edge against a ruler, hold the ruler firm, and slide the set-square along it: it does not turn, so the direction does not change." },
      "ask": {
       "prompt": { "hi": "Aise 5 parallel lines kheenchi, har agli pichhli se 2 cm neeche. Pehli aur aakhri line ke beech doori kitni hai?", "en": "5 parallel lines were drawn like this, each 2 cm below the last. What is the gap between the first and the last line?" },
       "key": "8 cm",
@@ -763,14 +805,14 @@
       "reask": { "hi": "2 cm ke faasle par kheenchi 5 parallel lines mein pehli se aakhri kitni door hai?", "en": "In 5 parallel lines drawn 2 cm apart, how far is the last from the first?" },
       "did": { "hi": "5 parallel lines ki pehli se aakhri doori nikali", "en": "found the gap from the first to the last of 5 parallel lines" },
       "whyAlt": { "hi": "Pehli line se chalo: har agli line 2 cm aage hai, aur aakhri tak pahunchne mein 2 cm wale gap ek-ek karke judte hain.", "en": "Start from the first line: each next line is 2 cm on, and reaching the last the 2 cm gaps add up one by one." },
-      "hindi": { "hi": "5 seedhi lines ek ke neeche ek hain, har do ke beech 2 cm ka faasla. Sabse upar wali aur sabse neeche wali line mein kitna faasla hai?", "en": "5 straight lines lie one below another, 2 cm between each two. How big is the gap between the top and the bottom line?" },
+      "hindi": { "hi": "5 seedhi lakeerein ek ke upar ek hain, har padosi jodi mein 2 cm ka antar. Sabse upar wali se sabse aakhri tak kitna antar hai?", "en": "5 straight lines lie one above another, 2 cm between each neighbouring pair. How far is it from the top one to the last one?" },
       "whyShort": { "hi": "5 lines mein gap ek kam, har gap 2 cm", "en": "5 lines, one gap fewer, each 2 cm" },
       "viewCaption": { "hi": "Baayein kitni parallel kheenchi, woh likha hai; daayein har agli ka neeche hona.", "en": "On the left how many parallels were drawn; on the right how far down each next one is." },
-      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "gap", "items": ["pehli se doosri", "doosri se teesri", "teesri se chauthi", "chauthi se paanchvi"]}, "right": {"title": "har do ke beech", "items": ["2 cm"]}} },
-      "pictureCaption": { "hi": "Yahan har do paas wali parallel ke beech ka gap alag-alag likha hai.", "en": "Here each gap between two neighbouring parallels is written separately." }
+      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "pehli se doosri", "items": ["2 cm"]}, "right": {"title": "doosri se teesri", "items": ["2 cm"]}} },
+      "pictureCaption": { "hi": "Yahan pehle do gap likhe hain, har ek 2 cm.", "en": "Here the first two gaps are written, each 2 cm." }
      },
      "simpler": { "hi": "Pehli line se aakhri tak jaate hue har gap ka 2 cm jodte jao.", "en": "Going from the first line to the last, keep adding 2 cm for each gap." },
-     "pointAlt": { "hi": "Scale ko kaagaz par kas kar rakho aur us par ek dibba bina ghumaaye khiskao: dibbe ka kinaara har jagah ek hi disha mein rehta hai.", "en": "Hold a scale firm on the paper and slide a box along it without turning: the box's edge keeps one direction everywhere." },
+     "pointAlt": { "hi": "Ruler ko kaagaz par kas kar rakho aur us par ek dibba bina ghumaaye khiskao: dibbe ka kinaara har jagah ek hi disha mein rehta hai.", "en": "Hold a ruler firm on the paper and slide a box along it without turning: the box's edge keeps one direction everywhere." },
      "viewCaption": { "hi": "Baayein set-square ko ruler ke saath khiskane ki baat hai, daayein bhuja ki disha.", "en": "On the left, sliding the set-square along the ruler; on the right, the edge's direction." }
     }
    ],
@@ -791,7 +833,9 @@
        "key": "khiskayenge",
        "accept": ["khiskaoge", "khiskaunga", "khiskaungi", "khiskana", "khiska kar", "khiskao", "ruler ke saath khiskayenge", "ruler ke saath khiskaunga", "ruler ke saath khiskaungi", "sarkayenge", "sarkaunga", "sarkaungi", "sarka kar", "slide", "slide karenge", "khiskayenge, ghumayenge nahi"],
        "right": { "hi": "Haan, khiskao, kyunki ghumaane se bhuja ki disha badal jaati hai.", "en": "Yes, slide it, because turning changes the edge's direction." },
-       "noView": true
+       "noView": true,
+       "pictureBoard": { "template": "lines@1", "params": {"kind": "parallel", "names": ["l", "m"]} },
+       "pictureCaption": { "hi": "Yahan line l aur uske upar bani line m saath-saath dikhayi hain.", "en": "Here line l and the line m drawn above it are shown side by side." }
       },
       "told": { "hi": "Set-square ko ruler ke saath khiskate hain, ghumaate nahi; bhuja ki disha wahi rehti hai.", "en": "The set-square is slid along the ruler, not turned; the edge keeps its direction." },
       "do": { "hi": "Set-square ko ruler ke saath P tak khiskao", "en": "Slide the set-square along the ruler up to P" },
@@ -818,13 +862,15 @@
      "why": { "hi": "baayein 6 cm aur daayein 5.5 cm, doori badli, toh m parallel nahi", "en": "6 cm on the left and 5.5 cm on the right, the gap changed, so m is not parallel" },
      "board": { "template": "compare@1", "params": {"left": {"title": "baayein doori", "items": ["6 cm"]}, "right": {"title": "daayein doori", "items": ["5.5 cm"]}} },
      "reask": { "hi": "l aur m ke beech ek taraf 6 cm, doosri taraf 5.5 cm: kya m parallel bani, haan ya nahi?", "en": "Between l and m, 6 cm on one side and 5.5 cm on the other: did m come out parallel, yes or no?" },
-     "hindi": { "hi": "Naapne par l aur m ka faasla baayein 6 cm aur daayein 5.5 cm nikla. Kya m aur l saath-saath, parallel hain, haan ya nahi?", "en": "Measured, the gap between l and m came to 6 cm on the left and 5.5 cm on the right. Are m and l side by side, parallel, yes or no?" },
+     "hindi": { "hi": "Naapne par ek sire par 6 cm aur doosre sire par 5.5 cm aaya. Kya nayi lakeer purani ke saath-saath chal rahi hai, haan ya nahi?", "en": "Measured, one end gave 6 cm and the other 5.5 cm. Is the new line running alongside the old one, yes or no?" },
      "did": { "hi": "baayein aur daayein ki doori se jaancha ki m parallel bani ya nahi", "en": "checked from the left and right gaps whether m came out parallel" },
      "whyAlt": { "hi": "Page par m aur l nahi milti, par daayein taraf faasla kam ho raha hai, toh aage jaakar woh mil jaayengi.", "en": "On the page m and l don't meet, but the gap is shrinking to the right, so further on they will meet." },
-     "viewCaption": { "hi": "Baayein ki doori aur daayein ki doori, dono likhi hain.", "en": "The left gap and the right gap are both written." }
+     "viewCaption": { "hi": "Baayein ki doori aur daayein ki doori, dono likhi hain.", "en": "The left gap and the right gap are both written." },
+     "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "baayein doori", "items": ["6 cm"]}, "right": {"title": "daayein doori", "items": ["5.5 cm"]}, "scale": true} },
+     "pictureCaption": { "hi": "Yahan l aur m ki doori dono taraf patti bana kar dikhayi hai.", "en": "Here the gap between l and m on both sides is drawn as bars." }
     },
-    "answer": { "hi": "m parallel nahi hai; doori dono jagah barabar honi chahiye", "en": "m is not parallel; the gap must be equal at both places" },
-    "why": { "hi": "daayein faasla kam hai, toh ruler hila; m phir se kheencho", "en": "the right gap is smaller, so the ruler moved; draw m again" },
+    "answer": { "hi": "m, l ke parallel nahi hai", "en": "m is not parallel to l" },
+    "why": { "hi": "6 cm aur 5.5 cm alag hain, yaani doori badli, toh m parallel nahi", "en": "6 cm and 5.5 cm differ, so the gap changed, so m is not parallel" },
     "board": { "template": "compare@1", "params": {"left": {"title": "line l", "items": ["set-square ki bhuja"]}, "right": {"title": "bindu P", "items": ["l se 6 cm upar"]}} },
     "problemAlt": { "hi": "Socho tumhe kaagaz par pehle se bani line ke upar ek bindu se uske saath-saath chalne wali line banani hai, ruler aur set-square se.", "en": "Imagine you must draw, with a ruler and set-square, a line through a point above an existing line that runs alongside it." },
     "viewCaption": { "hi": "Baayein l par set-square ki bhuja, daayein bindu P aur uski l se doori.", "en": "On the left the set-square's edge on l, on the right point P and its distance from l." }
@@ -846,7 +892,9 @@
      "did": { "hi": "ghumaaye set-square se tirchhi crossing jaanchi", "en": "checked a slanting crossing with a turned set-square" },
      "whyAlt": { "hi": "Set-square ghumaane se uska 90° nahi badalta; woh jahan bhi theek baithe, wahan angle 90° hai.", "en": "Turning a set-square doesn't change its 90°; wherever it fits exactly, the angle is 90°." },
      "whyShort": { "hi": "ghuma kar fit hua, toh angle 90°", "en": "it fitted when turned, so the angle is 90°" },
-     "viewCaption": { "hi": "Baayein seedha rakha set-square, fit nahi; daayein ghumaya set-square, theek fit.", "en": "On the left the set-square put straight, not fitting; on the right the turned one, fitting exactly." }
+     "viewCaption": { "hi": "Baayein seedha rakha set-square, fit nahi; daayein ghumaya set-square, theek fit.", "en": "On the left the set-square put straight, not fitting; on the right the turned one, fitting exactly." },
+     "pictureBoard": { "template": "shape@1", "params": {"shape": "square", "copies": 2, "tester": {"on": 1, "corner": 0, "turned": false}} },
+     "pictureCaption": { "hi": "Yahan ghoome square ke kone par seedha rakha tester hai: woh wahan fit nahi baithta.", "en": "Here a tester is put straight on the turned square's corner: it does not fit there." }
     },
     {
      "id": "c2",
@@ -860,11 +908,13 @@
      "simpler": { "hi": "Dekho doori kis taraf chhoti ho rahi hai. Jidhar doori ghatti hai, lines usi taraf milti hain.", "en": "See which way the gap is getting smaller. Lines meet on the side where the gap shrinks." },
      "answerBoard": { "template": "compare@1", "params": {"left": {"title": "baayein doori", "items": ["5 cm"]}, "right": {"title": "daayein doori", "items": ["4.6 cm"]}} },
      "reask": { "hi": "Baayein 5 cm aur daayein 4.6 cm door lines kis taraf jaakar milengi?", "en": "Lines 5 cm apart on the left and 4.6 cm on the right will meet on which side?" },
-     "hindi": { "hi": "Nayi line purani se baayein 5 cm aur daayein 4.6 cm door hai. Dono lines kis taraf jaakar milengi, baayein, daayein, ya kahin nahi?", "en": "The new line is 5 cm from the old one on the left and 4.6 cm on the right. On which side will they meet, left, right, or nowhere?" },
+     "hindi": { "hi": "Purani lakeer se nayi lakeer ek sire par 5 cm aur doosre sire par 4.6 cm hat kar hai. Dono kis taraf jaakar takrayengi?", "en": "The new line is 5 cm from the old one at one end and 4.6 cm at the other end. On which side will they run into each other?" },
      "did": { "hi": "doori se pehchaana ki lines kis taraf milengi", "en": "worked out from the gap on which side the lines meet" },
      "whyAlt": { "hi": "Doori jis taraf kam hoti hai, lines usi taraf ek-doosre ke paas aati hain, aur wahin milti hain.", "en": "On the side where the gap is smaller, the lines come closer, and there they meet." },
-     "whyShort": { "hi": "daayein doori 5 se 4.6 cm hui", "en": "the right gap fell from 5 to 4.6 cm" },
-     "viewCaption": { "hi": "Baayein doori 5 cm likhi hai, daayein 4.6 cm.", "en": "The gap on the left is written 5 cm, on the right 4.6 cm." }
+     "whyShort": { "hi": "doori daayein taraf ghat rahi hai, 5 se 4.6 cm", "en": "the gap shrinks to the right, 5 to 4.6 cm" },
+     "viewCaption": { "hi": "Baayein doori 5 cm likhi hai, daayein 4.6 cm.", "en": "The gap on the left is written 5 cm, on the right 4.6 cm." },
+     "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "baayein doori", "items": ["5 cm"]}, "right": {"title": "daayein doori", "items": ["4.6 cm"]}, "scale": true} },
+     "pictureCaption": { "hi": "Yahan dono doori patti bana kar ek naap mein dikhayi hain.", "en": "Here both gaps are drawn as bars to one scale." }
     }
    ],
    "ladder": [
@@ -877,7 +927,7 @@
      "targets": "c7-maths-ch05-t02-m-perp-upright",
      "move": "a right-angle tester (set-square or a twice-folded paper corner) is turned to match the crossing, never the crossing to match the page; the corner fits → perpendicular, whatever the tilt",
      "say": { "hi": "Set-square ko crossing ke hisaab se ghumate hain, crossing ko nahi. Lines kitni bhi tirchhi hon, kona theek fit ho jaaye toh woh perpendicular hain.", "en": "The set-square is turned to suit the crossing, not the crossing. However slanting the lines, if the corner fits they are perpendicular." },
-     "simpler": { "hi": "Set-square ko crossing ke hisaab se ghumao. Kona fit ho jaaye toh lines perpendicular hain, chahe kitni bhi tirchhi hon.", "en": "Turn the right-angle corner to match the crossing. If it fits, the lines are perpendicular, however tilted they are." },
+     "simpler": { "hi": "Tester ko hamesha lines ke saath milao; lines ko tester ke hisaab se seedha karne ki zaroorat nahi.", "en": "Always match the tester to the lines; the lines need not be set straight to suit the tester." },
      "then": {
       "prompt": { "hi": "{friend} ne tirchhi crossing par set-square 30° ghumaya, tab woh fit hua. Kya crossing ka angle 60° hai, haan ya nahi?", "en": "{friend} turned the set-square 30° on a slanting crossing; then it fitted. Is the angle 60°, yes or no?" },
       "key": "nahi",
@@ -892,7 +942,9 @@
       "hindi": { "hi": "{friend} ne set-square ko 30° ghuma kar tirchhi crossing par rakha, aur woh theek baith gaya. Kya lines ke beech 60° ka angle hai, haan ya nahi?", "en": "{friend} turned the set-square 30° and put it on a slanting crossing, and it sat exactly. Is the angle between the lines 60°, yes or no?" },
       "whyShort": { "hi": "set-square ka kona nahi badla", "en": "the set-square's corner didn't change" },
       "whyAlt": { "hi": "Ghumane se set-square ki disha badli, uska kona nahi; isliye 90° mein se 30° ghatana galat hai.", "en": "Turning changed the set-square's direction, not its corner; so taking 30° from 90° is wrong." },
-      "viewCaption": { "hi": "Baayein set-square ko ghumane ki baat, daayein uska kona theek fit.", "en": "On the left turning the set-square, on the right its corner fitting exactly." }
+      "viewCaption": { "hi": "Baayein set-square ko ghumane ki baat, daayein uska kona theek fit.", "en": "On the left turning the set-square, on the right its corner fitting exactly." },
+      "pictureBoard": { "template": "shape@1", "params": {"shape": "square", "copies": 2, "tester": {"on": 1, "corner": 0, "turned": true}} },
+      "pictureCaption": { "hi": "Yahan tester ko ghoome square ke saath ghuma kar uske kone par rakha hai.", "en": "Here the tester is turned with the turned square and laid on its corner." }
      },
      "sayAlt": { "hi": "Mode hue kaagaz ka kona bhi ek tester hai; use bhi crossing ke saath ghuma kar milate hain.", "en": "A folded paper's corner is a tester too; it is also turned with the crossing to match." }
     },
@@ -900,7 +952,7 @@
      "targets": "c7-maths-ch05-t02-m-not-meet-on-page",
      "move": "measure the gap at two places far apart, never just look for a touch: equal gaps → parallel; any difference, however small → the lines close in and meet beyond the page",
      "say": { "hi": "Jaanch ke liye do door-door jagah doori naapo. Doori thodi si bhi alag ho, toh lines aage jaakar milengi, chahe page par na milein.", "en": "To check, measure the gap at two places far apart. If the gap differs even a little, the lines will meet further on, even if they don't meet on the page." },
-     "simpler": { "hi": "Do door-door jagah doori naapo. Doori zara bhi alag ho, toh lines aage jaakar milengi.", "en": "Measure the gap at two places far apart. If it differs even a little, the lines will meet further on." },
+     "simpler": { "hi": "Ek jagah ka naap kaafi nahi; dono naap milao, zara sa farak bhi lines ko ek taraf mila deta hai.", "en": "One measurement is not enough; compare both, even a tiny difference makes the lines meet on one side." },
      "then": {
       "prompt": { "hi": "Do lines ki doori baayein 7 cm aur daayein 6.8 cm hai. Parallel banane ke liye daayein doori kitni aur badhani hogi?", "en": "Two lines are 7 cm apart on the left and 6.8 cm on the right. By how much must the right gap grow to make them parallel?" },
       "key": "0.2 cm",
@@ -912,10 +964,12 @@
       "simpler": { "hi": "Parallel ke liye daayein doori bhi 7 cm honi chahiye. 7 cm mein se 6.8 cm ghatao.", "en": "For parallel, the right gap must also be 7 cm. Subtract 6.8 cm from 7 cm." },
       "answerBoard": { "template": "compare@1", "params": {"left": {"title": "baayein", "items": ["doori 7 cm"]}, "right": {"title": "daayein", "items": ["doori 6.8 cm"]}} },
       "reask": { "hi": "Baayein 7 cm, daayein 6.8 cm: parallel ke liye daayein doori kitni badhani hogi?", "en": "7 cm on the left, 6.8 cm on the right: by how much must the right gap grow for parallel?" },
-      "hindi": { "hi": "Do lines ka faasla baayein 7 cm aur daayein 6.8 cm hai. Dono ko parallel karne ke liye daayein faasla kitna aur badhana padega?", "en": "Two lines are 7 cm apart on the left and 6.8 cm on the right. To make them parallel, how much more must the right gap grow?" },
+      "hindi": { "hi": "Ek sire par antar 7 cm hai, doosre par 6.8 cm. Dono lakeerein saath-saath chalein, iske liye chhote antar mein aur kitna jodna padega?", "en": "At one end the gap is 7 cm, at the other 6.8 cm. For the two lines to run side by side, how much must be added to the smaller gap?" },
       "whyShort": { "hi": "dono taraf 7 cm chahiye, toh 0.2 cm aur", "en": "7 cm both sides, so 0.2 cm more" },
       "whyAlt": { "hi": "Parallel ke liye dono taraf ek hi doori chahiye; daayein ko baayein jitna karna hai.", "en": "Parallel needs one gap on both sides; the right must be made as big as the left." },
-      "viewCaption": { "hi": "Baayein doori 7 cm likhi hai, daayein 6.8 cm.", "en": "The gap on the left is written 7 cm, on the right 6.8 cm." }
+      "viewCaption": { "hi": "Baayein doori 7 cm likhi hai, daayein 6.8 cm.", "en": "The gap on the left is written 7 cm, on the right 6.8 cm." },
+      "pictureBoard": { "template": "compare@1", "params": {"left": {"title": "baayein", "items": ["7 cm"]}, "right": {"title": "daayein", "items": ["6.8 cm"]}, "scale": true} },
+      "pictureCaption": { "hi": "Yahan dono taraf ki doori patti bana kar ek naap mein dikhayi hai.", "en": "Here the gap on each side is drawn as a bar to one scale." }
      },
      "sayAlt": { "hi": "Ek taraf thoda bhi kam faasla ho, toh lines us taraf aage jaakar takra jaati hain.", "en": "If the gap is even a little smaller on one side, the lines run into each other further on that side." }
     }
@@ -925,14 +979,14 @@
  ],
  "teachback": {
   "prompt": { "hi": "Line l par do lines kheenchi, dono l ke perpendicular, ek baayein aur ek daayein. Yeh dono lines aapas mein parallel hain, ya kahin milengi?", "en": "Two lines are drawn on line l, both perpendicular to l, one on the left and one on the right. Are these two lines parallel to each other, or will they meet somewhere?" },
-  "reask": { "hi": "l ke perpendicular do lines, ek baayein ek daayein: aapas mein parallel hain, ya milengi?", "en": "Two lines perpendicular to l, one left, one right: parallel to each other, or will they meet?" },
+  "reask": { "hi": "l ke perpendicular do lines, ek baayein ek daayein: aapas mein parallel hain, ya kahin milengi?", "en": "Two lines perpendicular to l, one left, one right: parallel to each other, or will they meet somewhere?" },
   "key": "parallel",
   "accept": ["parallel hain", "parallel hongi", "aapas mein parallel", "kabhi nahi milengi", "nahi milengi", "parallel lines", "they are parallel"],
   "did": { "hi": "ek line ke do perpendicular ko aapas mein parallel pehchaana", "en": "recognised two perpendiculars to one line as parallel to each other" },
   "board": { "template": "compare@1", "params": {"left": {"title": "baayein wali", "items": ["l ke perpendicular"]}, "right": {"title": "daayein wali", "items": ["l ke perpendicular"]}} },
   "answerBoard": { "template": "lines@1", "params": {"kind": "parallel", "transversal": {"deg": 90}} },
   "viewCaption": { "hi": "Baayein aur daayein, dono ke neeche likha hai ki woh l ke perpendicular hain.", "en": "Left and right, under both it says they are perpendicular to l." },
-  "why": { "hi": "dono lines l se 90° par khadi hain, toh dono ki disha ek hai, aur unke beech doori har jagah barabar rehti hai", "en": "both lines stand at 90° to l, so both go the same way, and the gap between them stays equal everywhere" },
+  "why": { "hi": "dono lines l se 90° par milti hain, toh dono ki disha ek hai, aur unke beech doori har jagah barabar rehti hai", "en": "both lines meet l at 90°, so both go the same way, and the gap between them stays equal everywhere" },
   "whyAlt": { "hi": "Ek ki disha doosri se alag hoti, toh woh l se 90° par nahi hoti.", "en": "If one went a different way from the other, it would not be at 90° to l." },
   "simpler": { "hi": "Dono lines ki disha l ke saath kaisi hai, yeh socho.", "en": "Think how both lines are set against l." },
   "hindi": { "hi": "Seedhi line l ke baayein aur daayein do lines kheenchi, dono l ke perpendicular. Kya yeh dono saath-saath chalti hain, ya aage kahin mil jaati hain?", "en": "Two lines are drawn left and right on a straight line l, both perpendicular to l. Do these two run side by side, or meet somewhere ahead?" },
