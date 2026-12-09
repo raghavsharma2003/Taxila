@@ -118,8 +118,8 @@
     "en": "No, it isn't that."
    },
    {
-    "hi": "Nahi, aisa nahi hai.",
-    "en": "No, that's not it."
+    "hi": "Yeh jawab theek nahi.",
+    "en": "That's not the answer."
    },
    {
     "hi": "Nahi, kuch aur hai.",
@@ -431,7 +431,11 @@
        "hi": "Board par wahi 4 jodiyan hain; naya bachcha abhi board par nahi hai.",
        "en": "The board shows the same 4 pairs; the new child is not on the board yet."
       },
-      "wrongIfMis": "No"
+      "wrongIfMis": "No",
+      "whyShort": {
+       "hi": "naya bachcha akela reh gaya",
+       "en": "the new child was left alone"
+      }
      },
      "simpler": {
       "hi": "Har jodi poori bhari hai, aur 4 jodiyan bani hain. Naya bachcha aaya, toh dekho use saathi milega ya woh akela rahega.",
@@ -522,8 +526,8 @@
        }
       },
       "hindi": {
-       "hi": "7 bachchon mein 2 naye bachche jud gaye, ab 9 ho gaye. 9 odd hai ya even?",
-       "en": "2 new children joined the 7, and now there are 9. Is 9 odd or even?"
+       "hi": "Shuru mein 7 log, phir 2 naye jude, toh kul 9 hue. 9 odd hai ya even?",
+       "en": "At first 7 people, then 2 new ones joined, so 9 in all. Is 9 odd or even?"
       },
       "viewCaption": {
        "hi": "Board par 9 khaane hain, har khaana ek bachcha.",
@@ -536,6 +540,19 @@
       "whyAlt": {
        "hi": "naye 2 bachche aapas mein jodi bana lete hain, par 7 wala akela bachcha akela hi rehta hai",
        "en": "the 2 new children pair with each other, but the lone child from the 7 stays alone"
+      },
+      "pictureBoard": {
+       "template": "combine-count@1",
+       "params": {
+        "a": 7,
+        "b": 2,
+        "op": "add",
+        "hideResult": true
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan pehle wale bachche aur naye bachche alag-alag dots mein hain.",
+       "en": "Here the first children and the new ones are separate dots."
       }
      },
      "simpler": {
@@ -624,8 +641,8 @@
        }
       },
       "hindi": {
-       "hi": "Khaali plate mein ek bhi laddoo nahi, yaani 0 laddoo. 0 odd hai, even hai, ya dono mein se koi nahi?",
-       "en": "The empty plate has not a single laddoo, that is 0 laddoos. Is 0 odd, even, or neither?"
+       "hi": "Plate par kuch bhi nahi rakha, yaani 0. Toh 0 odd hai, even hai, ya in mein se koi bhi nahi?",
+       "en": "Nothing at all is on the plate, that is 0. So is 0 odd, even, or none of these?"
       },
       "whyAlt": {
        "hi": "ginti mein odd aur even baari-baari aate hain: 1 odd, 2 even, 3 odd, 4 even; aur 1 se theek pehle wala number bhi isi baari mein aata hai",
@@ -682,8 +699,8 @@
        "en": "10 are in pairs"
       },
       "told": {
-       "hi": "5 jodiyon mein 10 chudiyan lagi, aur 1 akeli bachi.",
-       "en": "10 bangles went into 5 pairs, and 1 was left alone."
+       "hi": "Jodiyan banane par 1 chudi akeli bachi.",
+       "en": "Pairing them leaves 1 bangle alone."
       },
       "simpler": {
        "hi": "Har jodi mein 2 chudiyan rakhte jao, jab tak 11 khatam na ho; jo chudi bina jodi ke rahe, use alag rakh do.",
@@ -720,8 +737,8 @@
         "en": "paired 11 bangles and counted the one left alone"
        },
        "right": {
-        "hi": "Haan, 1: 5 jodiyon mein 10 chudiyan lagti hain, aur 1 akeli bachti hai.",
-        "en": "Yes, 1: 10 bangles go into 5 pairs, and 1 is left alone."
+        "hi": "Haan, 1: jodiyan banane par ek chudi akeli bachti hai.",
+        "en": "Yes, 1: pairing them leaves one bangle alone."
        }
       }
      }
@@ -771,11 +788,28 @@
      "reask": {
       "hi": "11 chudiyon mein 1 akeli bachi: 11 odd hai ya even?",
       "en": "Of 11 bangles 1 was left alone: is 11 odd or even?"
+     },
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "sizes": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan chudiyan do-do ki jodiyon mein rakhi hain.",
+      "en": "Here the bangles are set out in pairs of two."
      }
     },
     "answer": {
-     "hi": "5 jodiyan bani, 1 chudi akeli bachi, aur 11 odd hai",
-     "en": "5 pairs are made, 1 bangle is left alone, and 11 is odd"
+     "hi": "1 chudi akeli bachi, isliye 11 odd hai",
+     "en": "1 bangle is left alone, so 11 is odd"
     },
     "why": {
      "hi": "even mein saari cheezein jodi mein lag jaati hain, aur odd mein theek 1 akela bachta hai",
@@ -857,8 +891,8 @@
       }
      },
      "hindi": {
-      "hi": "8, 6, 4, 2: har baar 2 kam ho raha hai. Isi tarah 2 ke baad kaunsi ginti aayegi?",
-      "en": "8, 6, 4, 2: it goes down by 2 each time. In the same way, which number comes after 2?"
+      "hi": "8, 6, 4, 2 se peeche chalte jao. 2 ke turant baad kaunsi ginti milegi?",
+      "en": "Keep walking back from 8, 6, 4, 2. Which number comes right after 2?"
      },
      "did": {
       "hi": "8, 6, 4, 2 ki ulti ginti mein agla even number dhoonda",
@@ -876,6 +910,21 @@
      "reask": {
       "hi": "8, 6, 4, 2 ke baad agla even number kaunsa hai?",
       "en": "After 8, 6, 4, 2, which is the next even number?"
+     },
+     "pictureBoard": {
+      "template": "number-line-hop@1",
+      "params": {
+       "start": 8,
+       "hops": [
+        -2,
+        -2,
+        -2
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan 8 se peeche ki taraf kadam hain, har kadam 2 ka.",
+      "en": "Here are steps back from 8, each step 2."
      }
     },
     {
@@ -939,8 +988,8 @@
       }
      },
      "hindi": {
-      "hi": "Ek group mein 14 bachche hain, doosre mein 15. Kis group ke saare bachchon ko jodi ka saathi milega: pehle ke, doosre ke, ya kisi ke nahi?",
-      "en": "One group has 14 children, the other 15. In which group does every child get a partner: the first, the second, or neither?"
+      "hi": "Ek toli mein 14 ladke-ladkiyan, ek mein 15. Jis toli mein har ek ko saathi milega, woh kaunsi hai: 14 wali, 15 wali, ya koi nahi?",
+      "en": "One team has 14 children, one has 15. In which team does everyone get a partner: the 14 one, the 15 one, or neither?"
      },
      "did": {
       "hi": "14 aur 15 bachchon ke group mein even group pehchana",
@@ -956,8 +1005,8 @@
      },
      "whyAltAsHelp": true,
      "reask": {
-      "hi": "Pehla group 14 bachchon ka, doosra 15 ka: kis group ki sankhya even hai?",
-      "en": "The first group has 14 children, the second 15: which group's number is even?"
+      "hi": "14 bachchon wale aur 15 bachchon wale group mein se kiski sankhya even hai?",
+      "en": "Of the group with 14 children and the group with 15, whose number is even?"
      }
     },
     {
@@ -1039,7 +1088,17 @@
       "hi": "16 ka 1 ek dahaai hai, yaani 10 chappal, aur 10 ki poori jodiyan banti hain; bache 6 ki bhi",
       "en": "the 1 in 16 is one ten, 10 slippers, and 10 pairs fully; so do the remaining 6"
      },
-     "whyAltAsHelp": true
+     "whyAltAsHelp": true,
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "heap": 16
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan saari chappal ek dher mein hain; inhe do-do karke gino.",
+      "en": "Here all the slippers are in one heap; count them two by two."
+     }
     }
    ],
    "ladder": [
@@ -1126,8 +1185,8 @@
        }
       },
       "hindi": {
-       "hi": "Tray se 6 cup hata diye, toh ab 0 cup bache. {friend} ka kehna hai ki 0 na odd hai na even: kya yeh theek hai?",
-       "en": "6 cups were taken off the tray, so now 0 cups are left. {friend} says 0 is neither odd nor even: is that right?"
+       "hi": "6 pyaale hata diye gaye, ab tray khaali hai, yaani 0. {friend} ki raay mein 0 na odd hai na even: kya yeh theek hai?",
+       "en": "6 cups were taken away, the tray is empty now, that is 0. In {friend}'s view 0 is neither odd nor even: is that right?"
       },
       "reask": {
        "hi": "Tray ke 0 cup na odd hain na even, kya {friend} ki yeh baat sahi hai?",
@@ -1250,7 +1309,17 @@
        "hi": "18 ka 1 ek dahaai hai, yaani 10 laddoo, jo poori jodiyon mein lag jaate hain; bache 8 bhi jodiyon mein lagte hain",
        "en": "the 1 in 18 is one ten, 10 laddoos that all pair up; the other 8 pair up too"
       },
-      "whyAltAsHelp": true
+      "whyAltAsHelp": true,
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "heap": 18
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan saare laddoo ek dher mein hain; inhe do-do karke gino.",
+       "en": "Here all the laddoos are in one heap; count them two by two."
+      }
      },
      "viewCaption": {
       "hi": "Board par 12 do hisson mein hai: 10 ki 5 jodiyan, aur 2 ki 1 jodi.",
@@ -1357,13 +1426,27 @@
        "en": "In 36 the 3 tens, that is 30, make whole pairs, and 6 ones are left. So is the whole 36 odd or even?"
       },
       "whyAlt": {
-       "hi": "36 mein 3 odd dikhta hai, par woh 3 dahaai hai, yaani 30, jiski poori jodiyan banti hain; ab sirf 6 dekhna hai",
-       "en": "36 shows a 3, which is odd, but it is 3 tens, 30, which pairs fully; only the 6 needs looking at"
+       "hi": "36 ka 3 dahaai ka ank hai, yaani 30, jiski poori jodiyan banti hain; ab sirf 6 dekhna hai",
+       "en": "the 3 of 36 is the tens digit, 30, which pairs fully; only the 6 needs looking at"
       },
       "whyAltAsHelp": true,
       "reask": {
        "hi": "36 ke 3 dahaai poori jodiyan banate hain aur 6 ekai bachte hain: 36 odd hai ya even?",
        "en": "The 3 tens of 36 pair fully and 6 ones are left: is 36 odd or even?"
+      },
+      "whyShort": {
+       "hi": "6 ekai ki 3 jodiyan, kuch nahi bachta",
+       "en": "the 6 ones make 3 pairs, nothing left"
+      },
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "heap": 6
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan sirf ekai wali cheezein ek dher mein hain.",
+       "en": "Here only the ones are in a heap."
       }
      },
      "simpler": {
@@ -1410,8 +1493,8 @@
       }
      },
      "point": {
-      "hi": "Ekai ka ank 0, 2, 4, 6 ya 8 ho, toh number even hai; 0 bhi isi column mein hai. Ekai ka ank 1, 3, 5, 7 ya 9 ho, toh woh odd hai. Baaki ank se farak nahi padta.",
-      "en": "If the ones digit is 0, 2, 4, 6 or 8, the number is even; 0 is in this column too. If the ones digit is 1, 3, 5, 7 or 9, it is odd. The other digits make no difference."
+      "hi": "Ekai ka ank 0, 2, 4, 6 ya 8 ho, toh number even hai. 1, 3, 5, 7 ya 9 ho, toh woh odd hai. Baaki ank se farak nahi padta.",
+      "en": "If the ones digit is 0, 2, 4, 6 or 8, the number is even. If it is 1, 3, 5, 7 or 9, it is odd. The other digits make no difference."
      },
      "ask": {
       "prompt": {
@@ -1460,6 +1543,16 @@
       "whyAlt": {
        "hi": "12153 ke pehle ank kuch bhi hon, aakhri ank 3 hai, aur 3 Odd wale column mein likha hai",
        "en": "whatever the first digits of 12153 are, the last is 3, and 3 is written in the Odd column"
+      },
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "heap": 3
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan train ke number ke aakhri ank jitni cheezein hain.",
+       "en": "Here are as many things as the train number's last digit."
       }
      },
      "simpler": {
@@ -1545,8 +1638,8 @@
        "en": "9 tens, that is 90: is 90 odd or even?"
       },
       "whyAlt": {
-       "hi": "9 ka ank khud odd hai, par yahan 9 dahaai hain, yaani 90, aur har dahaai ki poori jodiyan banti hain",
-       "en": "the digit 9 on its own is odd, but here it is 9 tens, 90, and every ten pairs fully"
+       "hi": "yahan 9 ka matlab 9 dahaai hai, yaani 90, aur har dahaai ki poori jodiyan banti hain",
+       "en": "here 9 means 9 tens, 90, and every ten pairs fully"
       },
       "whyAltAsHelp": true
      },
@@ -1662,8 +1755,8 @@
       "en": "Put 7 in twos and see whether one is left alone. Remember what a number is called when one is left alone."
      },
      "why": {
-      "hi": "247 ka ekai ka ank 7 hai, aur 7 mein 3 jodiyan banke 1 akela bachta hai",
-      "en": "the ones digit of 247 is 7, and 7 makes 3 pairs with 1 left alone"
+      "hi": "7 ekai mein do-do ki jodiyan banti hain aur 1 akela bachta hai, isliye 247 odd hai",
+      "en": "the 7 ones pair up two by two and leave 1 alone, so 247 is odd"
      },
      "answerBoard": {
       "template": "place-value@1",
@@ -1685,6 +1778,16 @@
      "reask": {
       "hi": "247 ke ekai ke 7 ki jodiyan banao: 247 odd hai ya even?",
       "en": "Pair the 7 ones of 247: is 247 odd or even?"
+     },
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "heap": 7
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan ekai ki cheezein alag ek dher mein hain.",
+      "en": "Here the ones are set apart in one heap."
      }
     },
     "answer": {
@@ -1714,8 +1817,8 @@
     {
      "id": "c1",
      "prompt": {
-      "hi": "{friend} ka kehna hai ki 50 odd hai, kyunki 5 odd hai. Kya yeh sahi hai?",
-      "en": "{friend} says 50 is odd, because 5 is odd. Is that right?"
+      "hi": "{friend} ka kehna hai ki 50 odd hai, kyunki 5 odd hai. Kya {friend} ka yeh kehna sahi hai?",
+      "en": "{friend} says 50 is odd, because 5 is odd. Is what {friend} says right?"
      },
      "key": "No",
      "accept": [
@@ -1836,8 +1939,8 @@
       }
      },
      "hindi": {
-      "hi": "Baayein ghar ka number 563 hai aur daayein ghar ka 536. Even number kis ghar ka hai, baayein ya daayein?",
-      "en": "The house on the left is number 563 and the one on the right is 536. Which house has the even number, the left or the right?"
+      "hi": "Ek makaan 563 ka hai, doosra 536 ka. Even kaunsa hai: ulte haath wala ya seedhe haath wala?",
+      "en": "One house is 563, the other 536. Which is even: the left-hand one or the right-hand one?"
      },
      "did": {
       "hi": "563 aur 536 mein even number pehchana",
@@ -1855,6 +1958,19 @@
      "reask": {
       "hi": "563 aur 536 mein even number kaunsa hai, baayein wala ya daayein wala?",
       "en": "Of 563 and 536, which is even, the left one or the right one?"
+     },
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "sizes": [
+        3,
+        6
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan dono ghar ke number ke aakhri ank cheezon mein dikh rahe hain.",
+      "en": "Here the last digits of both house numbers are shown as things."
      }
     },
     {
@@ -1897,8 +2013,8 @@
       }
      },
      "hindi": {
-      "hi": "Bus mein kul 20 kursiyan hain. Yeh 20 odd hai, even hai, ya dono mein se koi bhi nahi?",
-      "en": "The bus has 20 seats in all. Is this 20 odd, even, or neither?"
+      "hi": "Gaadi mein 20 kursiyan lagi hain. Yeh ginti odd hai, even hai, ya in mein se koi bhi nahi?",
+      "en": "The vehicle has 20 seats fitted. Is this count odd, even, or none of these?"
      },
      "did": {
       "hi": "20 seats ko odd ya even bataya",
@@ -2005,6 +2121,16 @@
       "reask": {
        "hi": "54 mein aage 5 hai, phir bhi 54 odd hai ya even?",
        "en": "54 has a 5 in front; even so, is 54 odd or even?"
+      },
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "heap": 4
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan sirf ekai wali cheezein ek dher mein hain.",
+       "en": "Here only the ones are in a heap."
       }
      },
      "viewCaption": {
@@ -2029,8 +2155,8 @@
      },
      "then": {
       "prompt": {
-       "hi": "{friend} ka kehna hai: 60 ke ekai mein 0 hai, aur 0 kuch nahi hota, isliye 60 na odd hai na even. Sahi hai?",
-       "en": "{friend} says: 60 has 0 in the ones, and 0 is nothing, so 60 is neither odd nor even. Is that right?"
+       "hi": "{friend} ka kehna hai: 60 ke ekai mein 0 hai, isliye 60 na odd hai na even. Kya {friend} ki baat theek hai?",
+       "en": "{friend} says: 60 has 0 in the ones, so 60 is neither odd nor even. Is {friend} right?"
       },
       "key": "No",
       "accept": [
@@ -2192,8 +2318,8 @@
        }
       },
       "hindi": {
-       "hi": "3 dot aur 5 dot ek saath aa gaye. Do-do ki jodi banane par kya koi dot akela reh gaya?",
-       "en": "3 dots and 5 dots came together. When you make pairs of two, is any dot left alone?"
+       "hi": "3 bindiyan aur 5 bindiyan mila di. Jodi banane par kya ek bhi bindi bina saathi ke rahi?",
+       "en": "3 dots and 5 dots were put together. Making pairs, is even one dot without a partner?"
       },
       "viewCaption": {
        "hi": "Board par 3 aur 5 ke saare dots saath hain, kul abhi chhupa hai.",
@@ -2207,6 +2333,26 @@
       "reask": {
        "hi": "3 aur 5 ke dots ki jodiyan banane par kya koi dot akela bacha?",
        "en": "When the dots of 3 and 5 are paired, is any dot left alone?"
+      },
+      "whyShort": {
+       "hi": "dono akele dots jodi ban gaye, toh 8 even",
+       "en": "the two lone dots paired, so 8 is even"
+      },
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "sizes": [
+         2,
+         1,
+         2,
+         2,
+         1
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan dono dher ke dots jodiyon mein hain, aur har dher ka ek dot alag.",
+       "en": "Here the dots of both heaps are in pairs, with one dot of each heap apart."
       }
      },
      "simpler": {
@@ -2258,8 +2404,8 @@
      },
      "ask": {
       "prompt": {
-       "hi": "Ek tokri mein 9 aam hain aur doosri mein 6. {friend} ne gina toh kul 14 aaye. Bina jode batao, kya 14 sahi ho sakta hai?",
-       "en": "One basket has 9 mangoes and another has 6. {friend} counted 14 in all. Without adding, can 14 be right?"
+       "hi": "Tokriyon mein 9 aur 6 aam hain. {friend} ne kul 14 gine. Kya 14 sahi ho sakta hai?",
+       "en": "The baskets hold 9 and 6 mangoes. {friend} counted 14 in all. Can 14 be right?"
       },
       "key": "No",
       "accept": [
@@ -2293,8 +2439,8 @@
        }
       },
       "hindi": {
-       "hi": "Do tokriyon mein 9 aur 6 aam hain. {friend} ne ginkar kul 14 bataye; bina jode batao, kya 14 theek ho sakta hai?",
-       "en": "Two baskets have 9 and 6 mangoes. {friend} counted and said 14 in all; without adding, can 14 be right?"
+       "hi": "9 aam ek taraf, 6 doosri taraf. {friend} ke hisaab se sab milakar 14 hue: kya aisa ho sakta hai?",
+       "en": "9 mangoes on one side, 6 on the other. By {friend}'s count they make 14 together: can that be?"
       },
       "viewCaption": {
        "hi": "Board par 9 aur 6 aam ke dots hain, kul abhi chhupa hai.",
@@ -2307,6 +2453,20 @@
       "reask": {
        "hi": "9 aur 6 aam ka kul 14 batana sahi ho sakta hai, haan ya nahi?",
        "en": "Can 14 be right as the total of 9 and 6 mangoes, yes or no?"
+      },
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "sizes": [
+         8,
+         1,
+         6
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan pehli tokri ke aam 8 aur 1 mein bante hain, aur doosri tokri ke aam alag.",
+       "en": "Here the first basket's mangoes split into 8 and 1, and the second basket's stand apart."
       }
      },
      "simpler": {
@@ -2354,12 +2514,12 @@
        "en": "2 × 8 = 16"
       },
       "told": {
-       "hi": "16 aam ki 8 jodiyan banti hain, koi akela nahi.",
-       "en": "16 mangoes make 8 pairs, none alone."
+       "hi": "16 aam saare jodiyon mein lag jaate hain, koi akela nahi bachta.",
+       "en": "All 16 mangoes go into pairs, none is left alone."
       },
       "simpler": {
-       "hi": "16 aam ko do-do karke jodiyon mein rakho, aur jo aam akela rahe use alag rakhte jao.",
-       "en": "Put the 16 mangoes into pairs of two, and set aside any mango left alone."
+       "hi": "16 aam ko do-do karke rakho, aur jitne akele bachen, unse 16 ka naam batao.",
+       "en": "Put the 16 mangoes two by two, and name 16 from however many are left alone."
       },
       "ask": {
        "prompt": {
@@ -2367,8 +2527,8 @@
         "en": "Are the 16 mangoes of the first basket odd or even?"
        },
        "hindi": {
-        "hi": "Pehli tokri mein 16 aam hain. Do-do ki jodi banane par yeh 16 aam odd hain ya even?",
-        "en": "The first basket has 16 mangoes. Making pairs of two, are these 16 mangoes odd or even?"
+        "hi": "Shuru wali tokri mein 16 phal hain. Unki jodiyan banao: yeh odd hain ya even?",
+        "en": "The first basket has 16 fruits. Pair them: are these odd or even?"
        },
        "reask": {
         "hi": "Pehli tokri ke 16 aam ki jodiyan banao: 16 odd hai ya even?",
@@ -2388,8 +2548,18 @@
         "en": "told whether the first basket's 16 mangoes are odd or even"
        },
        "right": {
-        "hi": "Haan, even: 16 aam ki 8 jodiyan banti hain, koi akela nahi.",
-        "en": "Yes, even: 16 mangoes make 8 pairs, none alone."
+        "hi": "Haan, even: 16 aam saare jodiyon mein lag jaate hain, koi akela nahi.",
+        "en": "Yes, even: all 16 mangoes go into pairs, none alone."
+       },
+       "pictureBoard": {
+        "template": "equal-groups@1",
+        "params": {
+         "heap": 16
+        }
+       },
+       "pictureCaption": {
+        "hi": "Yahan pehli tokri ke saare aam ek dher mein hain.",
+        "en": "Here all the first basket's mangoes are in one heap."
        }
       }
      }
@@ -2442,11 +2612,21 @@
      "reask": {
       "hi": "16 aur 9 aam milakar odd honge ya even?",
       "en": "Will 16 and 9 mangoes together be odd or even?"
+     },
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "heap": 9
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan doosri tokri ke aam ek dher mein hain.",
+      "en": "Here the second basket's mangoes are in one heap."
      }
     },
     "answer": {
-     "hi": "kul aam odd hain, aur jod ke dekho toh 16 + 9 = 25",
-     "en": "the total is odd, and adding to check, 16 + 9 = 25"
+     "hi": "kul aam odd hain",
+     "en": "the mangoes in all are odd"
     },
     "why": {
      "hi": "even + odd mein saari jodiyan jodiyan rehti hain aur ek akela aam akela hi rehta hai",
@@ -2482,8 +2662,8 @@
     {
      "id": "c1",
      "prompt": {
-      "hi": "{friend} ne do overs mein 5 aur 9 run banaye. {friend} ka kehna hai ki uske kul run even hain. Kya yeh sahi hai?",
-      "en": "{friend} scored 5 and 9 runs in two overs. {friend} says the total runs are even. Is that right?"
+      "hi": "{friend} ne do overs mein 5 aur 9 run banaye. {friend} ka kehna hai ki uske kul run even hain. Kya {friend} ki baat sach hai?",
+      "en": "{friend} made 5 and 9 runs in two overs. {friend} says the total runs are even. Is {friend}'s claim true?"
      },
      "key": "Yes",
      "accept": [
@@ -2531,8 +2711,8 @@
       "en": "checked the sum of 5 and 9 runs without adding"
      },
      "reask": {
-      "hi": "5 aur 9 run milakar even hain, kya {friend} ki yeh baat sahi hai?",
-      "en": "5 and 9 runs together are even: is {friend} right?"
+      "hi": "5 aur 9 run milakar even hain, kya {friend} ki yeh baat theek hai?",
+      "en": "5 and 9 runs together are even: is {friend} right about that?"
      },
      "viewCaption": {
       "hi": "Board par 5 aur 9 run ke dots hain, kul abhi chhupa hai.",
@@ -2542,7 +2722,22 @@
       "hi": "5 aur 9 dono odd hain, aur dono ke akele run aapas mein saathi ban jaate hain",
       "en": "5 and 9 are both odd, and their two lone runs partner each other"
      },
-     "whyAltAsHelp": true
+     "whyAltAsHelp": true,
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "sizes": [
+        4,
+        1,
+        8,
+        1
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan dono over ke run jodi wale aur akele hisson mein hain.",
+      "en": "Here both overs' runs are split into paired and lone parts."
+     }
     },
     {
      "id": "c2",
@@ -2603,8 +2798,8 @@
       }
      },
      "hindi": {
-      "hi": "Ek dabbe mein 11 laddoo hain. Doosre dabbe mein 6 rakhein ya 7, ki dono milakar saare laddoo jodiyon mein lag jaayein?",
-      "en": "One box has 11 laddoos. Should the other box get 6 or 7, so that together all the laddoos go into pairs?"
+      "hi": "11 mithaiyon ke saath 6 rakhein ya 7, ki saari mithai jodi mein baith jaaye?",
+      "en": "With 11 sweets, should 6 go in or 7, so that all the sweets sit in pairs?"
      },
      "did": {
       "hi": "11 laddoo ke saath even banane ke liye doosra number chuna",
@@ -2615,13 +2810,23 @@
       "en": "The board shows 11 laddoos in one box, and a question mark for the other box."
      },
      "whyAlt": {
-      "hi": "11 ka ek laddoo akela hai; 6 ke saath woh akela hi rehta hai, use saathi tabhi milta hai jab doosre dabbe mein bhi ek akela ho",
-      "en": "11 has one lone laddoo; with 6 it stays alone, and finds a partner only when the other box has a lone one too"
+      "hi": "11 ka ek laddoo akela hai; use saathi tabhi milta hai jab doosre dabbe mein bhi ek akela ho",
+      "en": "11 has one lone laddoo; it finds a partner only when the other box has a lone one too"
      },
      "whyAltAsHelp": true,
      "reask": {
       "hi": "11 laddoo ke saath 6 daalein ya 7, taaki kul even ho?",
       "en": "With 11 laddoos, put in 6 or 7 so that the total is even?"
+     },
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "heap": 11
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan pehle dabbe ke laddoo ek dher mein hain.",
+      "en": "Here the first box's laddoos are in one heap."
      }
     }
    ],
@@ -2718,7 +2923,22 @@
        "hi": "9 ka akela aur 3 ka akela alag nahi rehte, woh aapas mein saathi ban jaate hain",
        "en": "the lone one of 9 and the lone one of 3 do not stay apart; they partner each other"
       },
-      "whyAltAsHelp": true
+      "whyAltAsHelp": true,
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "sizes": [
+         8,
+         1,
+         2,
+         1
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan dono dher ke laddoo jodi wale aur akele hisson mein hain.",
+       "en": "Here both heaps of laddoos are split into paired and lone parts."
+      }
      },
      "viewCaption": {
       "hi": "Board par 3 kanche aur 1 kancha hain.",
