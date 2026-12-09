@@ -104,4 +104,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | author done | add0e5aa92990247f | 522b595a, 08e9b192 | v2.4 set; seven modes pass (quick lines only); no PICTURE_NONE; gate 29→5 rows, author calls them the walk's (steady 10 keyWithWordingUnsaid; steering 16/18 orderParts etc.) → cold reader to judge; Q: s3 own step's wrongIfMis unreachable |
 | c5-ch13-t02 | author | ac0d4ba39047f7e7e | | started (all seven modes from the start) |
 | c5-ch01-t01 | fixer pass 5 done | a5ce2e32fd319f286 | 43adff24, a7b101e8 | 5th read's A + 6 B fixed; d32 19 (PICTURE_NONE list), d35 2 (M10), rest 0; gate 0 |
-| c5-ch01-t01 | sixth reader | (id below) | | started on 43adff24 |
+| c5-ch01-t01 | sixth reader | a39c43355d268c1da | | started on 43adff24 |
