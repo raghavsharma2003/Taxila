@@ -58,3 +58,31 @@ final walk `…/a-c5-ch13-t02/w11/`, with the turns before and after it.
 - stuck 18–30;
 - offtopic 20–34;
 - steering 44–48.
+
+## Second pass (reread-c5-ch13-t02.md)
+| # | fixed: what is now said | heard (w12) |
+|---|---|---|
+| A1 | s2 e2 `pointAlt`: "4 × 9 se do naye factor milte hain, 4 aur 9. Par 6 × 6 ka doosra 6 wahi pehla 6 hai, usse koi naya factor nahi judta." It no longer says the count. | steady, stuck, steering |
+| B1 | s1 e1 `simpler` ends on something to do: "Ab ek-ek kursi jodte jao, jab tak teeno rows barabar na ho jaayein." | steady, stuck, steering |
+| B2 | Step 1's `told` is cut to "3 rows mein 16 paudhe 6, 5 aur 5 hote hain, barabar nahi." "1, 2 aur 4 rows" is now said once, in the own step. | stuck |
+| B3 | s3 rem0 `sayAlt` comes in from the other direction: "Ulta karke socho: 7 ko 14 se poora nahi baant sakte, par 14 ko 7 se baant sakte ho…" | stuck |
+| B4 | s1 e3 `pointAlt` is something to try: "13 kursiyon ko pehle 2 rows mein, phir 3 aur 4 rows mein lagakar socho…" | stuck, offtopic |
+| B5 | Each bridge's easier wording says what comes next in other words. s1: "…uska guna-saathi bhi likhna seekhenge, 1 se shuru karke". s2: "…line par barabar kood lagakar…". | s1's in 3 walks; s2's is not reached |
+
+**C fixed:**
+- `whyShort` is now "5-5 ki 3 rows: 15; 14 mein 1 kam".
+- "36 tak aayi" is now "9 ki table mein 9, 18, 27, 36 hain".
+- s1 rem1 `then.simpler` no longer asks the question again.
+
+**C left:**
+- s1 e1 `pointAlt`;
+- s2 c1's 6 rows;
+- "8 rows = 2 × 8" on the board;
+- the 12 = 2 × 6 picture;
+- "8 aur 5", which is the walk's.
+
+**Checks:**
+- No key or accept form changed. The cards whose help changed still grade their key and named wrong answers as before.
+- `--standard`, `--d32`, `--d33`, `--d34` and `--d35`: 0.
+- Plain and `--d36`: the 8 quick-question lines only.
+- Walk: matrix rc 0, and only the six M4 rows are gated.
