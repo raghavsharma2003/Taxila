@@ -59,3 +59,44 @@ S5 needs to solve these again:
 - offtopic 27 (picture)
 - steady s3 e1
 - steering 12–18
+
+## Second pass (reread 79cde41c; pass 1 was commit b88d3356)
+Rows: walk `…/a-c5-ch13-t01/f2/m`; the reader's drives re-run in `d/` and `d2/`.
+
+| # | Fixed | Heard |
+|---|---|---|
+| A1 | s3 e1 now asks from the start: "Abhi se gino: 12 ke baad dono ghantiyan kaunse minute par phir saath bajengi?" The reask and `hindi` ask the same way ("kaunse minute par", "shuru se ginkar"). | d/s3e1 41 and steady s3 e1 |
+| B1 | s1 rem1 `sayAlt` is now the times table past 10: "Pahada 10 par nahi rukta: 2 × 10 = 20 ke baad 2 × 11 = 22 aur 2 × 12 = 24 bhi hote hain." | stuck 27, after "koi nahi" |
+| B2 | s2 e2.simpler: "10 ke saare multiples ke aakhir mein shunya hota hai. 25 ki ginti mein 50 ke baad agla aisa number dhoondho." | steady 47, then "one hundred" |
+| B3 | s2 rem0.simpler: "12 kele 4-4 ke guchchhon mein bhi poore bant jaate hain aur 6-6 ke guchchhon mein bhi; …" | d/s2rem0b 35, after `sayAlt` at 33 |
+| B4 | rem0.then `hindi`: "Laal list mein 6 ki ginti, hari list mein 14 ki ginti. …" Also "hara" → "hari" in the prompt, why, `viewCaption` and board titles. | d/s2rem0 |
+| B5, B6 | I dropped the pictures from s1 c2, s1 rem0.then, s2 c2 and s2 rem1.then. They are listed below. | --d32 |
+
+**Probes (S5-5):**
+- s3 e1: "24", "24 minute par" and "24 ve minute par" grade correct. "12" and "36" grade incorrect.
+- "aur 12 minute baad" still grades incorrect, but it is no longer an answer to the asking as it stands.
+- s2 rem0.then, s2 e2 and s3 c3 are unchanged in grading.
+
+**C findings fixed:**
+- s1 c1's picture sides are labelled "6 ko baantne wale" and "6 ki ginti".
+- The s1 own-step simpler no longer repeats 48→56: "Board par dekho: 50 kisi nishaan par hai, ya do nishaanon ke beech."
+- The s3 own-step simpler now says "1 June ko mat gino: …".
+- s3 c3 `hindi` now says "baji" and "50 minute".
+- s3 e1 `hindi` no longer says "agla milan".
+
+**PICTURE_NONE (for main):**
+- s1/c2: any drawing of the count by 3 going on gives "haan".
+- s1/remediation[0].then: hops start at the jump, so no smaller number is ever landed on, and the picture gives "nahi".
+- s2/c2: lists drawn from their starts show nothing below them, and the picture gives "nahi".
+- s2/remediation[1].then: the same as s1/remediation[0].then.
+
+So the topic joins D32_PICTURES_READY at main's merge.
+
+**Checks:**
+- --standard, --d33, --d34 and --d35 pass with 0.
+- --d32 shows only the four PICTURE_NONE cards.
+- plain and --d36 show only the 7 quick-question lines.
+- `--all` exits 0.
+- Gate: the five walk rows only. Pending rows: 12.
+
+**Blind solve (S5):** s3 e1 (reworded) and s2 rem0.then (reworded).
