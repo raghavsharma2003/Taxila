@@ -2005,14 +2005,18 @@ async function textReply0({ instructions, state, kit, childText, trace, history 
     const kindOfLine = (x, n) => (tiredL && n === 0 && x === tiredL ? "tiredBye" : end === "teachback" ? state.lastMove.renderedKinds?.[n] ?? null : end === "wrapCovered" ? (ackL && n === 0 && x === ackL ? "wrapAck" : "covered") : end !== "wrap" ? null : ackL && n === 0 && x === ackL ? "wrapAck" : mine && x === mine ? "didSentence" : n === body.length - 1 ? "goodbye" : "covered");
     // (turn one ends on something she can answer: the wrap's closing question — main's R7, `wrap.ask` — never a comprehension check-in)
     const tail1 = end === "wrapCovered" ? (state.lastMove.wrapAsk ? d(state.lastMove.wrapAsk) : rotateOf(beatAsk(kit)[L], state)) : null;
-    const parkedEnd = end === "teachback" && state.lastMove.endAside ? (state.later ?? []).find((p) => p.at === state.turn && p.servedAt == null) : null;
+    // (to-brain 056 A1: her own taste asked at the closing question — her AI line, as at a card, the honest line alone with the question after
+    // it, never a question of its own beside the closing question: honestTasteLine's `alone`)
+    const tA = end === "teachback" && state.lastMove.endAside && state.lastMove.tasteAsked?.topic ? state.lastMove.tasteAsked : null;
+    const aiEnd = tA ? honestTasteLine(tA.topic, L, tA.n ?? honestN(state), herLines(state), false, true, tA.named ?? null) : null;
+    const parkedEnd = end === "teachback" && state.lastMove.endAside && !aiEnd ? (state.later ?? []).find((p) => p.at === state.turn && p.servedAt == null) : null;
     // (d35 follow-up 4: the wrap held for an aside's return — round d35 — opens on her reply to the child's answer to that return, as a card's
     // turn does (j2, below): dry steady c5-ch02-t03 row 86 (d35 m1) went from "Virat" to what was covered with "Virat" unheard)
     const rrEnd = ["wrapCovered", "wrap"].includes(end) && state.lastMove.returnReply?.said ? returnReplyPick(state, state.lastMove.returnReply, L) : null;
-    const lp = cleanParts([...(rrEnd?.line ? [{ part: "aside", text: rrEnd.line }] : []), ...(parkedEnd ? [{ part: "aside", text: freshOf(parkAckOf(state, L, kit).map((f) => f(parkedEnd.topic)), state) }] : []),
+    const lp = cleanParts([...(rrEnd?.line ? [{ part: "aside", text: rrEnd.line }] : []), ...(aiEnd ? [{ part: "aside", text: aiEnd }] : []), ...(parkedEnd ? [{ part: "aside", text: freshOf(parkAckOf(state, L, kit).map((f) => f(parkedEnd.topic)), state) }] : []),
       { part: onAnswer ? "body" : "close", text: [close, state.lastMove.endKey ? d(spokenMarks(state.lastMove.endKey, L)) : null].filter(Boolean).join(" ") },
       ...body.map((x, n) => ({ part: kindOfLine(x, n) === "help" ? "simpler" : "body", text: x, ...(kindOfLine(x, n) ? { kind: kindOfLine(x, n) } : {}) })), ...(tail1 ? [{ part: "aside", text: tail1, ...(state.lastMove.wrapAsk ? { kind: "wrapAsk" } : {}) }] : [])]);
-    return { reply: joinParts(lp), guard: { authoredEnd: end, ...(endLead ? { whyJoint: endLead.k } : {}), ...(mine ? { childSentence: mine } : {}),
+    return { reply: joinParts(lp), guard: { authoredEnd: end, ...(endLead ? { whyJoint: endLead.k } : {}), ...(mine ? { childSentence: mine } : {}), ...(aiEnd ? { honestNow: true } : {}),
       ...(rrEnd?.line ? { returnReplyLine: rrEnd.line, j2: { said: state.lastMove.returnReply.said, line: rrEnd.line, form: rrEnd.form, ...(rrEnd.kind ? { kind: rrEnd.kind } : {}) } } : {}), lineParts: lp, parts: { list: lp } } };
   }
   // (dc-r8-director25 L2 item 4, c6 offtopic 0: "Aaj cricket ground jaise rectangles ka perimeter dekhenge" — the greeting said the model's
@@ -3950,7 +3954,9 @@ async function textReply0({ instructions, state, kit, childText, trace, history 
         const askedQ = ["repeat", "which"].includes(String(state.lastMove?.request ?? "")) && HEAR_Q.test(String(childText ?? ""));
         // (to-brain 051 C4: the short ask only after help that followed an answer — after a clarify or a give-up with no answer, the question
         // itself: director33 c5-t01 offtopic 24, "phir se socho" to a child who had not answered)
-        const shortOk = !askedQ && graded && verdict === "not_yet" && shortAskOk(state, kit, item); void helpNow;
+        // (to-brain 056, c4-maths-ch05-t01 pw-own-3 38: and only where her turn before ended on the card's question — after her invitation turn
+        // (askNot) the question was not said, so the short ask stands for nothing: P6's own condition, as at the first short ask above)
+        const shortOk = !askedQ && !state.lastMove?.askNot && graded && verdict === "not_yet" && shortAskOk(state, kit, item); void helpNow;
         const shortT = shortOk ? norm(freshOf(jointsAt(kit, "missAgainAsk", lang, state) ?? MISS_AGAIN_ASK[lang === "english" ? "english" : "hinglish"], state)) : null;
         const pick = [["reask", reask], ["short", shortT], ["whole", whole], ["clause", clause]].find(([k, t]) => t && (/[?？]$/.test(lastQ(t)) || k === "whole") && keyS(lastQ(t)) !== keyS(prevQ));
         if (pick) {

@@ -116,7 +116,7 @@ export function targetFor(s, kit, item) {
   if (s.phase === "teachback" && s.teachbackAsked && s.teachbackGrade?.key && !s.teachbackKeyed && !s.teachbackPassed && !s.wrapTwo) {
     const g = s.teachbackGrade;
     const item = { id: "script:end:teachback", kind: "check", answer: g.key, acceptable: g.accept ?? [], prompt_hi: g.prompt_hi, prompt_en: g.prompt_en,
-      scriptCheck: { key: g.key, wrongIfMis: g.wrongIfMis ?? null, targets: g.targets ?? null } };
+      scriptCheck: { key: g.key, wrongIfMis: g.wrongIfMis ?? null, targets: g.targets ?? null, ...(g.wrongAnswers?.length ? { wrongAnswers: g.wrongAnswers } : {}) } };
     return { mode: "item", item, key: g.key, also: g.accept ?? [], ideas: [], misconceptions: misList(kit.misconceptions, g.targets), open: false };
   }
   if (s.phase === "teachback" && s.teachbackAsked) {

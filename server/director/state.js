@@ -41,7 +41,7 @@ import { renderWorked, chainOf as chainOfStep, stepLine as stepLineOf } from "./
 import { INTERESTS as PERSONA_INTERESTS } from "../persona/signals.js";
 import { knowsBeats, knowsCompressAnswer, knowsHookSlot, knowsGreetSlot, knowsRemedy, knowsSayFirst, knowsMark, knowsPick } from "./knows-walk.js";
 import { hindiFormOf, pickHelp, KEY_AFTER_MISSES, addSaid, TEACHBACK_PART, whyNamesKey, helpJoint, rotationDone, goOnPlain, helpPart, inSaid, sentencesOf as helpSentencesOf, normSentence as helpNormSentence, ladderOf } from "./help.js";
-import { scriptFor, scriptOn, skillScriptOf, scriptIdOf, walkBeats, scriptCheckItem, scriptThenItem, scriptWorkedLines, scriptAskItem, scriptWorkedLinesV2, scriptWorkedStepLine, scriptWorkedStepSmaller, scriptQuickItem, scriptStepAskItem, isQuickId, saidIn as saidIn0, saidMust, fillFriend, WHY_MAX_WORDS, joinable, jointOf } from "./script.js";
+import { scriptFor, scriptOn, skillScriptOf, scriptIdOf, walkBeats, scriptCheckItem, scriptThenItem, scriptWorkedLines, scriptAskItem, scriptWorkedLinesV2, scriptWorkedStepLine, scriptWorkedStepSmaller, scriptQuickItem, scriptStepAskItem, isQuickId, saidIn as saidIn0, saidMust, fillFriend, WHY_MAX_WORDS, joinable, jointOf, wrongAnswersOf } from "./script.js";
 import { allocateFormat, POINT_ID as FORMAT_POINT } from "../learner/formats.js";
 /** round 7 S2: worked examples rendered in code (TAXILA_R7_WORKED_CODE=off: the model words them, as before). */
 /** round 7 S3: one live item (TAXILA_R7_ONE_LIVE=off: the 3-turn card cap as before). */
@@ -169,7 +169,7 @@ import { readMethod, keepMethod, METHOD_NOTE } from "../conversation/methods.js"
 import { freeSubjectOf, genericSubject } from "./requests.js";
 import { claimsToUnderstand } from "./read.js";
 import { parkEntry, pushLater, recentParked, dueParked, serveLater } from "../conversation/policy.js";
-import { yourTurnPass, atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, endsOnReaskOf, HEAR_Q } from "./question-run.js";
+import { yourTurnPass, atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, endsOnReaskOf, HEAR_Q, yourTurnForms } from "./question-run.js";
 import { isSadAside } from "../brain/asideReplies.js";
 // (RULING-G item 2: a check-in her turn ended on is one of brain/say.js's own forms; the cycle loads both ways, read inside functions only)
 import { BEAT_ASK, WORKED_ASK } from "../brain/say.js";
@@ -2463,7 +2463,9 @@ function p5RequestMove(s, input, item, req, labels) {
     // Dry steady c5-ch02-t03 rows 79 to 82 (d35 m1): the aside got a free line that did not say the question, the board cleared, and the
     // next turn drew it again under a miss verdict)
     const parkedNow = (s.later ?? []).some((e) => e.at === s.turn && e.servedAt == null);
-    const tbAsk = !item && parkedNow && !input.cls?.asideReply && ["uptake", "park"].includes(req.type) ? closingAskAgain(s, kit) : null;
+    // (to-brain 056 A1: and every such line at the open closing question — her AI line, a side-topic, a reply to her aside — is its line, then
+    // the question again over its board, as at a card; never graded and never a free line that leaves the question unsaid)
+    const tbAsk = !item && !input.cls?.asideReply && (parkedNow ? ["uptake", "park"].includes(req.type) : closingOpen(s)) ? closingAskAgain(s, kit) : null;
     if (tbAsk) return { ...tbAsk, lead, request: req.type };
     const p = resume(s, input, item, lead);
     return p && { ...p, lead, request: req.type };
@@ -2488,6 +2490,8 @@ function p5RequestMove(s, input, item, req, labels) {
     }
     case "repeat": {
       if (item) return plan(moveKindFor(item), SH.pose({ item, prefix: SH.repeatShort() }), { item, probe: probeFor(item), chips: optionChips(item), request: "repeat" });
+      // (to-brain 056 A1: "phir se bolo" at the closing question is the question again — its other wording, closingQuestionNow — as at a card)
+      { const tbA = closingOpen(s) ? closingAskAgain(s, kit) : null; if (tbA) return { ...tbA, endAside: undefined, endGaveUp: true, request: "repeat" }; }
       const kind = ["hook", "explain", "worked_example", "reteach"].includes(s.lastMove?.kind) ? s.lastMove.kind : "reteach";
       return plan(kind, join(SH.repeatShort(), s.lastMove?.shape), { skillId: currentSkillId(s, kit, item), content: s.lastContent ?? [], request: "repeat" });
     }
@@ -2686,7 +2690,10 @@ function enterTeachback(s, prefix, kit) {
       s.teachbackScript = true;
       // (to-brain 052 B2: the closing question is graded as a card is — classify.js targetFor hands the cards' grader its key, accepted forms
       // and named wrong answer from here)
+      // (to-brain 056 A2: and its other named wrong answers, `wrongAnswers`, as a card's — the cards' grader reads each as its own mistake,
+      // wrongNamed, and help.js namedReasonOf says its reason, as at a card; dr tbBahar 56 heard the general easier wording)
       if (tb.key != null && String(tb.key).trim()) s.teachbackGrade = { key: String(tb.key), accept: [...(tb.accept ?? [])], wrongIfMis: tb.wrongIfMis ?? null, targets: tb.targets ?? null,
+        ...(wrongAnswersOf(tb).length ? { wrongAnswers: wrongAnswersOf(tb) } : {}),
         prompt_hi: saidIn(tb.prompt, "hinglish") ?? null, prompt_en: saidIn(tb.prompt, "english") ?? null };
       // (dc-r8-director22 T2, main's 031: one of Learning's teachback.leadIn forms before the question, the form picked by a rotation
       // seeded by the lesson, as the joints are)
@@ -2732,6 +2739,53 @@ function teachbackHit(tb, text) {
   return [tb.key, ...(tb.accept ?? [])].filter((k) => k != null && String(k).trim()).some((k) => said.includes(norm(k)));
 }
 
+/** to-brain 056 A1: the closing question is open — an authored teach-back asked, not yet answered right nor told, her last turn at it. */
+export function closingOpen(prev) {
+  return !!prev && prev.phase === "teachback" && !!prev.teachbackScript && !!prev.teachbackAsked && !prev.teachbackKeyed && !prev.teachbackPassed && !prev.wrapAfter && !prev.wrapTwo
+    && String(prev.lastMove?.kind ?? "") === "teachback" && String(prev.lastMove?.authoredEnd ?? "") === "teachback";
+}
+/** to-brain 056 A1: help's decision at the closing question (helpBefore: help.js pickHelp on TEACHBACK_PART, as at a card), said as the walk's
+ *  closing-question turn: the no-picture line or the help joint where the decision has one, its wording, then the question again — or, where
+ *  nothing is left, the told answer with its reason (closingKey). No verdict: a request is no answer. */
+function closingHelpPlan(s, input, d) {
+  const kit = input.kit;
+  const tb = authoredEnd(kit)?.teachback;
+  if (!tb) return null;
+  const req = input.cls?.request;
+  if ((d.request === "hindi" || d.hindiAsked) && req?.type === "language") s.ctx = { ...s.ctx, lang: req.lang ?? "hindi", langPinned: true };
+  const lang = s.ctx.lang ?? "hinglish";
+  if (d.card === "close") return closingKey(s, kit, tb, lang, { gaveUp: true });
+  const q = d.card === "hindiForm" && d.hindiForm ? fillFriend(d.hindiForm, friendOf) : closingQuestionNow(s, tb, lang);
+  if (!q || !String(q).trim()) return null;
+  const lines = [], kinds = [];
+  // (a language request at a question with no Hindi form opens on the script's easier-words line, as at a card: helpBefore's easierLine)
+  if (d.easierLine?.text) { lines.push(endLine(fillFriend(d.easierLine.text, friendOf))); kinds.push("easierWords"); }
+  const lead = d.pictureLine?.text ?? (!d.rung?.text ? d.joint?.text : null);
+  if (lead) { lines.push(endLine(fillFriend(lead, friendOf))); kinds.push(d.pictureLine?.text ? "noPicture" : d.joint?.kind ?? "helpSpent"); }
+  if (d.rung?.text) { lines.push(endLine(fillFriend(d.rung.text, friendOf))); kinds.push("help"); }
+  lines.push(endLine(q)); kinds.push("closingQuestion");
+  return plan("teachback", SH.teachback({ protege: null }), { probe: "P1", format: "F7", rendered: lines, renderedKinds: kinds, authoredEnd: "teachback", endGaveUp: true,
+    ...(d.request === "hindi" ? { request: "language" } : d.request === "clarify" || d.request === "picture" ? { request: "clarify" } : {}),
+    ...(d.keepUp ? { keepBoard: true } : {}),
+    ...(tb.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback", kind: "teachback", board: tb.board, mode: "fresh" } } : {}) });
+}
+/** to-brain 056 A1: a picture asked at the open closing question, as at a card (Brain 048 G5, pictureKindOf): the teach-back's authored
+ *  pictureBoard with its pictureCaption, else its board's second view with its viewCaption — then the question again. Each once (s.picShown,
+ *  recorded where every picture move is). With nothing new to draw it is help's (helpRequestOf, closingHelpPlan): null here. */
+function closingPicture(s, input) {
+  const kit = input.kit;
+  const tb = authoredEnd(kit)?.teachback;
+  const pk = tb ? pictureKindOf(s, input) : null;
+  if (!pk || pk.kind === "hint") return null;
+  const lang = s.ctx.lang ?? "hinglish";
+  const cap0 = pk.kind === "pictureBoard" ? tb.pictureCaption : tb.viewCaption;
+  const cap = cap0 ? String(saidIn(cap0, lang) ?? "").replace(/\s+/g, " ").trim() : "";
+  const q = closingQuestionNow(s, tb, lang);
+  if (!q || !String(q).trim()) return null;
+  return plan("teachback", SH.teachback({ protege: null }), { probe: "P1", format: "F7", rendered: [...(cap ? [endLine(cap)] : []), endLine(q)], renderedKinds: [...(cap ? ["caption"] : []), "closingQuestion"],
+    authoredEnd: "teachback", endGaveUp: true, representation: "diagram", visual: "diagram", request: "visual",
+    ...(tb.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback", kind: "teachback", board: tb.board, mode: "fresh" } } : {}) });
+}
 /** Brain 047 R3: the closing question asked again alternates with its authored reask — director31 c5-t02 steady 96 to 98, c6 steady 94 to 96
  *  said it whole twice running. */
 function closingQuestionNow(s, tb, lang) {
@@ -2786,10 +2840,13 @@ function teachback(s, input) {
     // unsaid. It goes through the picker: a wording left — the miss verdict, the hint, the question again; none left — the key)
     // (d31, the staged c4-ch01-t02's dry steady 106, 108: a give-up on the closing question — "pata nahi, …" — is no wrong answer: it gets
     // the help or the key with no miss verdict before it, as a give-up on a card does; giveUpVerdict, requestAnswered)
-    const gaveUpEnd = GIVE_UP_WORDS.test(String(input?.text ?? "")) && !SAYS_A_REASON.test(String(input?.text ?? "")) && !["correct", "incorrect", "partial", "misconception"].includes(String(cls?.outcome ?? ""));
+    // (to-brain 056 A1: a line is graded only where the reader reads an answer in it — any other line, a give-up or not, takes no verdict:
+    // dr tbPic 56, "drawing karke samjhao" was told "Yeh jawab sahi nahi hai.")
+    const gaveUpEnd = !["correct", "incorrect", "partial", "misconception"].includes(String(cls?.outcome ?? ""));
     // (main's ruling of 2026-11-23 on to-brain 049 B3: the closing question's marked whyAlt only after a miss there — its last answer; a
     // give-up is no answer)
-    if (["correct", "incorrect", "partial", "misconception"].includes(String(cls?.outcome ?? ""))) s.answerAt = { ...(s.answerAt ?? {}), [TEACHBACK_PART]: { outcome: cls.outcome, misconceptionId: cls.misconceptionId ?? null, wrongListed: !!cls.wrongListed } };
+    // (to-brain 056 A2: the record a card keeps, step()'s answerAt — the named wrong answer among it, wrongNamed)
+    if (["correct", "incorrect", "partial", "misconception"].includes(String(cls?.outcome ?? ""))) s.answerAt = { ...(s.answerAt ?? {}), [TEACHBACK_PART]: { outcome: cls.outcome, misconceptionId: cls.misconceptionId ?? null, wrongListed: !!cls.wrongListed, ...(Number.isInteger(cls.wrongNamed) ? { wrongNamed: cls.wrongNamed } : {}) } };
     const tbD = pickHelp({ script: authoredEnd(kit), part: TEACHBACK_PART, request: "hint", said: saidNowOf(s), lang: lang === "english" ? "english" : "hinglish", last: s.answerAt?.[TEACHBACK_PART] ?? null });
     if (tbD?.rung?.text) {
       const q = closingQuestionNow(s, tb, lang);
@@ -2798,21 +2855,7 @@ function teachback(s, input) {
           ...(tb.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback", kind: "teachback", board: tb.board, mode: "fresh" } } : {}) });
       }
     }
-    const why = tb.why ? saidIn(tb.why, lang) : null;
-    const en = lang === "english";
-    // (main's fifth ruling on cause C, correction 2 — judge-c-t02 steady c5-ch02-t02 116 "Iska jawab hai 7/12, kyunki … isliye 7/12 chhota
-    // hai", steady c6-ch06-t01 98: the teach-back's told answer follows C2 — where its why says the key's value, the key is the why alone)
-    const why1 = why && String(why).trim() ? String(why).trim().replace(/[.!?\u0964]+$/, "") : "";
-    const tbWhyKey = !hit && why1 && whyNamesKey(tb.key, why1) ? `${why1.charAt(0).toUpperCase()}${why1.slice(1)}.` : null;
-    const keyLine = hit ? null : tbWhyKey ?? `${en ? "The answer is" : "Iska jawab hai"} ${tb.key}${why1 ? `, ${en ? "because" : "kyunki"} ${joinable(why1, { lower: true })}` : ""}.`;
-    s.teachbackKeyed = true;
-    // (main's 026, director22 T1: the key turn shows the teach-back's answerBoard from its first word, else a cleared board — never
-    // its question board; the wrap that follows holds it)
-    const board = tb.answerBoard ?? null;
-    return plan("teachback", SH.teachback({ protege: null }), { probe: "P1", format: "F7", rendered: keyLine ? [keyLine] : [], authoredEnd: "teachbackKey", ...(board ? {} : { clear: "board" }), ...(tbWhyKey ? { tbWhyKey } : {}),
-      // (dc-r8-director23 T2, c6 steady 114: a miss on the closing question gets a miss verdict before the key)
-      ...(gaveUpEnd && !hit ? { endGaveUp: true } : { endVerdict: hit ? "correct" : "not_yet" }),
-      ...(board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback:answer", kind: "teachback", board, mode: "fresh" } } : {}) });
+    return closingKey(s, kit, tb, lang, { gaveUp: gaveUpEnd });
   }
   s.teachbackTries += 1;
   if (cls?.outcome === "correct") { s.teachbackPassed = true; return toWrap(s, { prefix: SH.CONFIRM.teachbackPass, kit }); }
@@ -2823,6 +2866,26 @@ function teachback(s, input) {
   return plan("teachback", SH.teachbackFollowup({ protege: scriptIdOf(kit) ? null : s.ctx.protege, missing }), { probe: "P1", format: "F7" });
 }
 
+/** The closing question's told answer: the key with its reason (main's fifth ruling on cause C, correction 2 — where the why says the key's
+ *  value, the why alone), over the answerBoard, a miss verdict before it unless the line was no answer (`gaveUp`); one definition for a miss
+ *  with nothing left and help's "close" at the closing question (to-brain 056 A1, closingHelpPlan). */
+function closingKey(s, kit, tb, lang, { gaveUp = false } = {}) {
+    const why = tb.why ? saidIn(tb.why, lang) : null;
+    const en = lang === "english";
+    // (main's fifth ruling on cause C, correction 2 — judge-c-t02 steady c5-ch02-t02 116 "Iska jawab hai 7/12, kyunki … isliye 7/12 chhota
+    // hai", steady c6-ch06-t01 98: the teach-back's told answer follows C2 — where its why says the key's value, the key is the why alone)
+    const why1 = why && String(why).trim() ? String(why).trim().replace(/[.!?\u0964]+$/, "") : "";
+    const tbWhyKey = why1 && whyNamesKey(tb.key, why1) ? `${why1.charAt(0).toUpperCase()}${why1.slice(1)}.` : null;
+    const keyLine = tbWhyKey ?? `${en ? "The answer is" : "Iska jawab hai"} ${tb.key}${why1 ? `, ${en ? "because" : "kyunki"} ${joinable(why1, { lower: true })}` : ""}.`;
+    s.teachbackKeyed = true;
+    // (main's 026, director22 T1: the key turn shows the teach-back's answerBoard from its first word, else a cleared board — never
+    // its question board; the wrap that follows holds it)
+    const board = tb.answerBoard ?? null;
+    return plan("teachback", SH.teachback({ protege: null }), { probe: "P1", format: "F7", rendered: [keyLine], authoredEnd: "teachbackKey", ...(board ? {} : { clear: "board" }), ...(tbWhyKey ? { tbWhyKey } : {}),
+      // (dc-r8-director23 T2, c6 steady 114: a miss on the closing question gets a miss verdict before the key)
+      ...(gaveUp ? { endGaveUp: true } : { endVerdict: "not_yet" }),
+      ...(board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback:answer", kind: "teachback", board, mode: "fresh" } } : {}) });
+}
 /** main's R7: the wrap's closing question when a script has no `wrap.ask` (the compile report lists the hole). */
 export const WRAP_ASK_FALLBACK = Object.freeze({ hi: "Aaj ka paath kaisa laga?", en: "How did today's lesson feel?" });
 /** One of a list, rotated by the lesson (its seed and key) and a salt, so two lists do not move in step. */
@@ -3247,6 +3310,10 @@ function decide(s, input, item) {
     s.stopAsked = undefined; s.sidebar = undefined;
     return resume(s, input, item, "they chose to keep going: straight back in, warmly, no fuss");
   }
+  // (to-brain 056 A1: help's decision at the closing question, decided before the walk as at a card — step()'s helpBefore)
+  if (input.closingHelp && s.phase === "teachback") { const p = closingHelpPlan(s, input, input.closingHelp); if (p) return { ...p, request: p.request ?? input.closingHelp.request }; }
+  // (and a picture there is the closing question's own, as at a card — Brain 048 G5's pictureKindOf: its pictureBoard, then its board's view)
+  if (req?.type === "visual" && closingOpen(s)) { const p = closingPicture(s, input); if (p) return p; }
   if (req && s.phase === "teachback" && req.type !== "break" && !(p5Flag("STEER") && P5_REQUESTS.has(req.type))) {
     // teaching the protégé: a language switch holds from now on; any other request re-asks the teach-back more simply
     if (req.type === "language") s.ctx = { ...s.ctx, lang: req.lang, langPinned: true, plainWords: /\b(?:simple|aasan|asaan|easy|saral|seedhi|sidhi)\b/i.test(String(input.text ?? "")) || (s.ctx.plainWords && req.lang === s.ctx.lang) };
@@ -3598,7 +3665,7 @@ export function pictureKindOf(prev, input) {
   if (!where?.part || where.closed) return null;
   const script = scriptFor(input.kit)?.script;
   const part = (() => { try { return helpPart(script, where.part); } catch { return null; } })();
-  if (!part || !["card", "check", "then_card", "your_step", "worked_step"].includes(part.kind)) return null;
+  if (!part || !["card", "check", "then_card", "your_step", "worked_step", "teachback"].includes(part.kind)) return null;
   const raw = (() => { try { return String(part.path ?? "").split(/\.|\[|\]/).filter(Boolean).reduce((o, k) => o?.[/^\d+$/.test(k) ? Number(k) : k], script); } catch { return null; } })();
   const card = part.kind === "worked_step" ? (part.step ? raw?.ask : null) : raw;
   if (!card?.prompt) return null;
@@ -3630,7 +3697,9 @@ function helpRequestOf(prev, input) {
   // teach-back's — "pata nahi, aap batao" there went straight to the closing question. A request at that check-in is help on the card
   // just keyed: the why's other wording, or the go-on line, then the teach-back)
   const keyCheckin = String(prev.phase ?? "") === "teachback" && !!prev.keyedPart && !prev.lastUi?.ask?.itemId && !["wrap", "teachback", "safeguard", "break"].includes(String(prev.lastMove?.kind ?? ""));
-  if ((["teachback", "wrap", "done"].includes(String(prev.phase ?? "")) && !keyCheckin) || ["wrap", "teachback", "safeguard", "break"].includes(String(prev.lastMove?.kind ?? ""))) return null;
+  // (to-brain 056 A1: the closing question is a question like any other — a request there is read as at a card, closingOpen)
+  const closing = closingOpen(prev);
+  if (!closing && ((["teachback", "wrap", "done"].includes(String(prev.phase ?? "")) && !keyCheckin) || ["wrap", "teachback", "safeguard", "break"].includes(String(prev.lastMove?.kind ?? "")))) return null;
   // (v6.8 B1‴ stands: a card answered right, its why-probe pending, is closed — a request there is no help on it; the walk goes on)
   if (prev.pendingWhy && prev.pendingWhy === (prev.lastUi?.ask?.itemId ?? prev.activeItemId)) return null;
   const col = columnName(input, prev);
@@ -3684,6 +3753,8 @@ function plainNoAtCheckin(prev, input) {
  *  else the walk's record (cellAddressOf). → { part, keyed } | null — with no part recorded, help is not picked. */
 function helpPartOf(prev, input) {
   const lmB = prev?.lastMove ?? {};
+  // (to-brain 056 A1: the closing question open — her turn before asked it — is the part she is on, as a live card is)
+  if (closingOpen(prev)) return { part: TEACHBACK_PART, keyed: false };
   if (!prev?.lastUi?.ask?.itemId && (lmB.scriptBeat?.kind === "bridge" || lmB.bridgeSaid || lmB.simplerBeat?.beatId === "bridge") && !(lmB.point && !lmB.simpler && lmB.scriptBeat?.kind === "explain")) {
     const a = (() => { try { return cellAddressOf(prev, input); } catch { return null; } })();
     if (a?.part && /:bridge$/.test(a.part)) return { part: a.part, keyed: false };
@@ -4211,8 +4282,14 @@ function helpStay(prev, input, d) {
   // (to-brain 053 B5 — director34 c5-t02 steady 36: a Hindi request at a card with no form, answered with the easier-words line and the hint,
   // was split here and ended on "Ab tak samajh aaya?" with no question. A language request's help ends on the question: it is not split)
   const langHelp = d.request === "hindi" || !!d.hindiAsked || input.cls?.request?.type === "language";
+  // (to-brain 056 D1 — c4-maths-ch05-t01 s2-rem-sayalt 44: a follow-up card's help in its remediation's wording, over the remediation's board,
+  // then the card, whose own board Studio could not draw after it in one turn (switchFits, the walk's one reading of that): the card was said
+  // over the remediation's five bags. Where the help's board and the card's board do not fit one turn, the help ends on its check-in and the
+  // card is the next turn, over its own board from its first word — the split this turn takes over 75 words)
+  const helpB = helpBoardOf(d), cardB = move.cardBeat?.board ?? move.scriptBeat?.board ?? null;
+  const boardsApart = !!helpB?.template && !!cardB?.template && !d.keepUp && !switchFits(helpB, cardB);
   if (l2On() && !langHelp && d.card === "keep" && move.kind === "hint" && move.simpler && ui?.ask?.text && !recordedWalk(input)
-    && wordsIn(move.sayFirst ?? [], move.simpler, ui.ask.text) > L2_CAP) {
+    && (wordsIn(move.sayFirst ?? [], move.simpler, ui.ask.text) > L2_CAP || boardsApart)) {
     const sp = splitTeach(res, input, -1);
     if (sp !== res) { if (sp.state.splitHold) sp.state.splitHold.helpSplit = true; return { ...sp, ...describe(sp.state, input.kit) }; }
   }
@@ -4310,6 +4387,9 @@ function helpBefore(prev, input, said) {
   const ew = (d1.request === "hindi" || input.cls?.request?.type === "language") && !d1.hindiForm && d1.rung?.text && Array.isArray(scriptFor(input.kit)?.script?.joints?.easierWords) && scriptFor(input.kit).script.joints.easierWords.length
     ? helpJoint(scriptFor(input.kit).script, "easierWords", { lang: prev.ctx?.lang === "english" ? "english" : "hinglish", lessonKey: prev.ctx?.lessonKey ?? prev.ctx?.sessionId ?? prev.lessonId ?? null, n: prev.helpJointN?.easierWords ?? 0 }) : null;
   const d = ew ? { ...d1, easierLine: ew } : d1;
+  // (to-brain 056 A1: at the closing question the decision is said by the walk's own closing-question turn, closingHelpPlan — the help and the
+  // question again, or the told answer with its reason — never graded)
+  if (d.part === TEACHBACK_PART) return { decision: d, input: { ...input, closingHelp: d } };
   // (dc-r8-director28 Brain 044 T5: a request at a quick question gets help on the point, then the card — never a check-in with the card
   // waiting: c5-t01 steady 8; c6 steady 8)
   if (prev.lastMove?.quick && prev.splitHold?.activeItemId && prev.splitHold.ui?.ask && (d.rung || d.joint) && ["wait", "keep"].includes(d.card)) return { decision: { ...d, card: "ask" }, held: true };
@@ -5867,11 +5947,13 @@ function splitLongOnce(out, input, opt = {}) {
     // in place of a check-in. A script with no such form: the turn is not split here)
     if (bi > 0 && parts[0].k === "close" && parts.slice(bi).some((p) => p.k === "card") && parts.reduce((a, p) => a + p.n, 0) + VPC_SLACK > VPC_MAX) {
       const L = s.ctx?.lang === "english" ? "english" : "hinglish";
-      const j = goOnPlain(scriptFor(input.kit)?.script, { lang: L, lessonKey: s.ctx?.lessonKey ?? s.ctx?.sessionId ?? s.lessonId ?? null, n: s.helpJointN?.afterKeyGoOn ?? 0 });
+      const j = goOnPlain(scriptFor(input.kit)?.script, { lang: L, lessonKey: s.ctx?.lessonKey ?? s.ctx?.sessionId ?? s.lessonId ?? null, n: s.helpJointN?.afterKeyGoOn ?? 0, done: s.helpJointN?.["afterKeyGoOn~done"] });
+      const jN = s.helpJointN;
       const b = j?.text ? breakL2(out, input, closeWords, bi) : null;
       if (b) {
         b.move.noFit = "vpc"; b.move.vpcGoOn = j.text;
-        b.state.helpJointN = { ...(b.state.helpJointN ?? {}), afterKeyGoOn: (s.helpJointN?.afterKeyGoOn ?? 0) + 1 };
+        // (to-brain 056: counted with the form said, as every help joint is — help.js goOnPlain)
+        b.state.helpJointN = jN; countHelpJoint(b.state, j);
         if (b.state.lastMove) { b.state.lastMove.noFit = "vpc"; b.state.lastMove.vpcGoOn = j.text; }
         return b;
       }
@@ -6010,6 +6092,23 @@ export function partsOfTurn(out, closeWords = 0, lead0 = 0) {
   if (move.scriptBeat?.kind === "remediation" && parts[0]?.k === "close" && parts[1]?.k === "body") parts.splice(0, 2, { k: "body", n: parts[0].n + parts[1].n, close: true });
   return parts;
 }
+/** to-brain 056 A3: a help turn at the closing question (its rendered lines: the help, then the question) is never broken apart — a miss turn
+ *  there carries its help. Where the help and the question do not fit the turn's budget together (breakL2's own count, partsOfTurn and
+ *  breakAt, as a card's turn ending on its question), the question gives way to the script's invitation, joints.yourTurn (055's form); a
+ *  script with none keeps the question. → out, the move changed in place, or null (it fits). */
+function closingHelpFit(out, input, closeWords = 0) {
+  const { state: s, move } = out;
+  const r = move.rendered ?? [], k = move.renderedKinds ?? [];
+  if (!r.length || k[r.length - 1] !== "closingQuestion") return null;
+  if (breakAt(partsOfTurn(out, closeWords, input?.helpLeadWords ?? 0), L2_CAP) < 0) return null;
+  const forms = yourTurnForms(scriptFor(input.kit)?.script ?? null, s.ctx?.lang === "english" ? "english" : "hinglish");
+  if (!forms.length) return null;
+  const n = s.yourTurnN ?? 0;
+  const m = { ...move, rendered: [...r.slice(0, -1), forms[n % forms.length]], renderedKinds: [...k.slice(0, r.length - 1), "yourTurn"] };
+  s.yourTurnN = n + 1;
+  s.lastMove = m;
+  return { ...out, state: s, move: m, proposal: directorProposal(m, { ui: out.ui, guidance: s.guidance, purpose: s.purpose }) };
+}
 /** Where a turn of these parts breaks: the index of the first part held for the next turn, or -1 (it fits, or it is one part). */
 export function breakAt(parts, cap = L2_CAP) {
   if (parts.length < 2 || parts.reduce((a, p) => a + p.n, 0) <= cap) return -1;
@@ -6093,6 +6192,10 @@ function breakL2(out, input, closeWords = 0, forceAt = -1) {
   const { state: s, move, ui } = out;
   // (help — a hint after a miss, a simpler — is one answer with its card's question: Brain 039 Part A's, never broken here)
   if (move.simpler || move.kind === "hint") return null;
+  // (to-brain 056 A3: so at the closing question — the fixer's third pass on c4-ch01-t02: a long closing question broke its second miss's
+  // help turn here into "Abhi yeh sahi nahi hai. Yahan tak theek hai?", the help held, then T5 on a give-up. Where the help and the question
+  // do not fit this budget together, the help is said and the turn ends on the invitation, closingHelpFit)
+  if (move.kind === "teachback" && (move.renderedKinds ?? []).includes("help")) return closingHelpFit(out, input, closeWords);
   const parts = partsOfTurn(out, closeWords, input?.helpLeadWords ?? 0);
   // (forceAt 0, Brain 042: what leads a worked segment — her reply to an aside, her park line — is said alone, the segment held)
   if (!parts.some((p) => ["close", "bridge", "held"].includes(p.k)) && forceAt !== 0) return null;
@@ -6329,13 +6432,13 @@ function closeGoesOn(out, input) {
   const m = out?.move, s = out?.state;
   if (!m?.splitClose || !s?.splitHold || m.vpcGoOn || m.gave || m.bridgeSaid || m.returned || m.quick || String(input?.cls?.outcome ?? "") !== "correct") return out;
   if (!s.splitHold.ui?.ask?.itemId || recordedWalk(input) || !l2On()) return out;
-  const j = goOnPlain(scriptFor(input.kit)?.script, { lang: s.ctx?.lang === "english" ? "english" : "hinglish", lessonKey: s.ctx?.lessonKey ?? s.ctx?.sessionId ?? s.lessonId ?? null, n: s.helpJointN?.afterKeyGoOn ?? 0 });
+  const j = goOnPlain(scriptFor(input.kit)?.script, { lang: s.ctx?.lang === "english" ? "english" : "hinglish", lessonKey: s.ctx?.lessonKey ?? s.ctx?.sessionId ?? s.lessonId ?? null, n: s.helpJointN?.afterKeyGoOn ?? 0, done: s.helpJointN?.["afterKeyGoOn~done"] });
   if (!j?.text) return out;
   const nf = m.noFit && m.noFit !== "vpc" ? m.noFit : "card";
   if (m.noFit === "vpc") return out;
   out.move = { ...m, noFit: nf, vpcGoOn: j.text };
   s.lastMove = { ...(s.lastMove ?? m), noFit: nf, vpcGoOn: j.text };
-  s.helpJointN = { ...(s.helpJointN ?? {}), afterKeyGoOn: (s.helpJointN?.afterKeyGoOn ?? 0) + 1 };
+  countHelpJoint(s, j);
   out.proposal = directorProposal(out.move, { ui: out.ui, guidance: s.guidance, purpose: s.purpose });
   return out;
 }
