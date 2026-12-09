@@ -23,7 +23,6 @@
 - **B2. s3 remediation[0] `simpler` (s3rem0-miss:54).**
   - After "haan" three times she hears "Kitaab ko tircha karne se uska kona chhota nahi hota…".
   - This is s2 remediation[0]'s simpler ("Kitaab ghumane par bhi uska kona 90° rehta hai"). It is for the same misconception (m-perp-upright), carried across skills.
-  - Row 50 has just asked it and repair 56 says it again.
   - It must give another way in.
 - **B3. s3 remediation[1] `simpler` (s3rem1-miss:54→56).** The second reader's B10, not cured.
   - After "1 cm" she hears 54: "Ek taraf thoda bhi kam faasla ho, toh lines us taraf aage jaakar takra jaati hain."
@@ -35,9 +34,6 @@
 - **offtopic 26, steady 18:** the new pictures are the givens as bars. They are honest but weak.
 - **s3e2-pic:42:** after the no-picture line comes the pointAlt (sliding a box), which does not touch the gaps.
 - **s3c1-hindi-baayein:52:** the Hindi form offers "baayein", but no wrong answer names it, and the dry walk gives no verdict.
-- **Spelling:** "tircha" beside "tirchha".
-
-**Heard well:** stuck 6–18, s2st0-hindi:26, s2c2-hindi:34, s3e2-hindi:42, steady 68 and steady 74.
 
 ## The second reader's rows
 | row | verdict | where |
