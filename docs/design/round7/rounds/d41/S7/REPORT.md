@@ -101,3 +101,19 @@ Each was read and agreed by a later reader (third/fourth/fifth reads). Each topi
   and in the asked step's Hindi form); ch03 the Hindi forms' bookish words partly cleared (C2), "lambi" kept; ch02 the
   close does not repeat the expression (shape@1 cannot hold it, Learning 023 rule 1).
 - A judged run (the model on the four children) is the next step; nothing here called a model.
+
+## The G4 wall (main's M18, 2026-12-09)
+- Run: `tests/r8-script-cards-hear.test.mjs` copied to an untracked scratch file beside it, `STAGED` set to the four S7
+  topics, the two count asserts that pin `STAGED.length` dropped in the copy only (the test is not edited; the copy
+  was deleted). `CI=1 DATABASE_URL= TEST_DATABASE_URL= node --test <copy>`.
+- Found and cured (an A): c7-ch02-t01 s3 e2 (key "A"): the accept forms "kahani A" and "story A" canonicalise to
+  "kahani"/"story" (the grader drops "a" like the English article), so a bare "kahani", which names no story, was read
+  correct. Both accepts removed (55bac0f1f). After: "kahani" → no_evidence, "A"/"a"/"A hoga" → correct, "B" →
+  misconception, "kahani A" → no_evidence (the model lane decides). Card re-solved blind by a fresh solver
+  (`a69805f57b1cf4778`): A, no flag. Seven modes 0; walk unchanged (gated only steering 16/18, M4).
+- After the fix: test 048 (G4) passes for all four topics (10 scripts, 287 cards, 5037 right forms, 0 graded wrong;
+  8539 wrong forms, 0 graded right). All other tests in the file pass except 050 W3, which lists three rows, all on that
+  same card: "A hoga", "A hogi", "A hai" → correct. Those are the key said with a filler, not a wrong reply: `canon("A")`
+  is empty, so the wall takes the prompt's option "A" for a wrong one. Sent to main as Q7 (QUESTIONS.md), with the
+  script cure if main wants it (relabel the two stories of s3 e2 / s3 c1 away from the letter A). Also noted, not
+  failing: on s3 c1 (key "B") "a b" is read correct for the same reason.
