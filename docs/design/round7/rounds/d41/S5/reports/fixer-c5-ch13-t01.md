@@ -145,3 +145,17 @@ s2 rem0.then grades as before: 42 is correct and 84 is the misconception. I chan
 - Plain and --d36 show only the 7 quick-question lines.
 - `--all` exits 0.
 - Walk gate (`f4`): only the five walk rows.
+
+## Fifth pass (M16–M18 sample, 5ce401a0)
+- **A fixed:** s3's own step no longer accepts the bare "21". "21 July" and "21 May" now go to the model, and "21 June" grades correct.
+- **Misses fixed (M18):**
+  - s1 e3 accepts "100 par girega"; "nahi girega" goes to the model.
+  - s1 c2 accepts "aate rehte hain" and "aate hain"; "nahi aate" goes to the model and "ruk jaate hain" grades incorrect.
+  - s2 c2 accepts "2 factor hai"; "2 (common) multiple hai" grades incorrect.
+- **Re-solve:** every key stands: 21 June, Yes, Yes, No.
+- **G4 copy:** run with line 293's assert on, 24 pass, and no row from this script.
+- **Checks:**
+  - plain, --d36, --standard, --d33, --d34 and --d35 all pass with 0;
+  - --d32 shows the 4 PICTURE_NONE cards only;
+  - `--all` exits 0;
+  - the walk gate shows only the five walk rows.
