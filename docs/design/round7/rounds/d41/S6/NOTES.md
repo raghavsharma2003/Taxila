@@ -72,3 +72,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   bindu" / "line, yaani rekha" even inside a gloss (for REPORT: a checker row for main, not a question that blocks).
   --standard 0, four tests 58/58 (picture-turn passes again). Started second reader ch02-t01 = ad298f05b15bcdd36.
   Running: fixer ch07-t05, reread ch07-t04, reread ch02-t01.
+- Reread ch07-t04 done (a425fec43ba32c456): b363e27a, eb012b0c. 1 A (rem[1] "warna zyada" false at exactly half: B3 cured by
+  something worse), 3 B; first reader's A2 confirmed dead text under M3 (fixer right). Not ready. Fixer pass 2 sent
+  (a732bbd51b550fe89); a third read follows (an A).
