@@ -1476,9 +1476,13 @@ export function viewOf(ref, at = "x") {
  *  t03.md): the view a board's caption is held against — one reading, the walk's. pictureTurn's view where it lays one out; where it lays
  *  out none (splitBoard refuses the page: c6-ch07-t01 s1 e2's titled strips, at every band), the view the walk's own `altCall` gives, which
  *  say.js viewCaptionOf holds an authored caption against (`viewKindOf(altCall(board))`). → { template, view, kind, by } or null */
+// (narrowed to the order's case, a wholes@1 board drawn as bars: tests/r8-learning-director29.test.mjs holds 018 A.1's judged reading that a
+// caption over a board with no view laid out is true of the held board alone — c6-ch06-t01 s3 e3's unrolled line, which altCall also
+// gives. The general reading is main's to rule: docs/design/round7/rounds/d41/SK/QUESTIONS.md Q1)
 export function captionViewOf(ref, at = "x") {
   const v = viewOf(ref, at);
   if (v) return { ...v, by: "pictureTurn" };
+  if (!(ref?.template === "wholes@1" && ref?.params?.as === "bar")) return null;
   const a = altCall(ref);
   return a?.template ? { template: a.template, view: a.view ?? null, kind: boardKind({ template: a.template, params: a }), by: "altCall" } : null;
 }
