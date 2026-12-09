@@ -207,3 +207,20 @@ misconception's answer. The board ("pehle: dots A, B, 6 cm | ab: dono taraf arro
 Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18 (the PICTURE list); `--all` 0. Walk:
 matrix 0, check 1, only the three M2 rows. Tests: 57 pass, 1 fail, not this script's (`r8-learning-d32-lists`, since 5b343d0f).
 For the blind solve: the changed card is s1/remediation[0].then (new question and key).
+
+## Eighth pass (r8 7cede363: B1, C; the director20 test)
+| # | fixed | changed fields by card id (old → new); drive (`fixer-c6-ch02-t01/p8/drv`) |
+|---|---|---|
+| B1 (R3) | yes | s1/remediation[0] `sayAlt` (the second help at the new follow-up card) ended "…Aisi cheez ki poori lambai koi naap nahi sakta." → ends on what the card asks, without the key word: "Railway station par khade hokar patri ko dono taraf dekho: patri dono taraf aage hi aage jaati dikhti hai, kahin khatam hoti nazar nahi aati. Ab socho, dono taraf arrows wale AB ko kya naam doge." Drives thenseg2 ("line segment" ×3: the easier wording, the railway form ending on the name, the ruler with the card; then "line") and thennaap ("naap nahi sakte" is read as no answer and gets the next help with the card whole; then "line") |
+| C | yes | s1/remediation[0].then `whyAlt` "…uske do endpoints hote hi nahi." → "…jo kahin na ruke, uska ek bhi endpoint nahi." |
+
+The gloss "line yaani rekha": written in s1/e2's point exactly as the base had it ("…par line yaani rekha ka koi endpoint
+nahi…", no comma) and run in all seven modes; every mode refuses it with
+`S one word per idea in chapter c6-maths-ch02 (line / rekha): this script says rekha where the chapter's lessons say line (main 2026-11-15)`.
+Left out. So `tests/r8-learning-director20.test.mjs` "W1: a term is glossed once per script" (which takes this script as
+its fixture and adds a second "line yaani rekha" to s2 e1, expecting "glossed again") still fails: it pins the base's
+first gloss (M14's case).
+
+Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18 (the PICTURE list); `--all` 0. Walk:
+matrix 0, check 1, only the three M2 rows. Tests (the four and director20): 69 pass, 2 fail, neither curable here:
+`r8-learning-d32-lists` "nine topics" (since 5b343d0f) and `r8-learning-director20` "W1" (above).
