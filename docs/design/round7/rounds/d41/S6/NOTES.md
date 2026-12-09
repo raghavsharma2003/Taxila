@@ -193,3 +193,10 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   read queued. Started r8 read ch07-t04. Running: fixer t05 p6, fixer ch02-t01 p4, r8 t04.
 - Fixer ch07-t05 pass 6 done: 01dff0af (rope why opens on 4 1/6 = 3 7/6; no key/accept/board change). r7 read queued.
   Started third reader ch02-t02. Running: fixer ch02-t01 p4, r8 t04, third ch02-t02.
+- c6-maths-ch07-t04 r8 read (a873d10a71464e719): **Ready: yes** (7010b423, 247d635b). Blind packet at f9280191 byte-identical
+  to blind 3 (25/25). **Joined D33/D34/D35_READY (74d4ff0e)**; STANDARD_STAGED earlier (920ddebc); D32 lists at the merge
+  (4 PICTURE steps). Pinning tests failing by growth only: r8-learning-director32 "021 rule 3 and 5", r8-learning-director33
+  "022: D34_READY is the nine scripts". ch07-t04 DONE.
+- Fixer ch02-t01 pass 4 done: 3d0abc2f (PICTURE list 18; new gated steering 16 jointRotation judged the walk's). Blind 2 at
+  3d0abc2f 23/23 (s1/rem1 flagged twice → rewrite). Started r5 read ch02-t01 (a0bb1de54d3cc4837), r7 read t05
+  (a27d1b51459850e3f). Third reader ch02-t02 (af7012a0152155899) is waiting on a Bash permission prompt (user only).
