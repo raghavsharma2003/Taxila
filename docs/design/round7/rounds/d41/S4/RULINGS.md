@@ -29,3 +29,18 @@ main answers, this holds.
   member before its read.
 - **M3 (S4-R1).** Right: d41 brings scripts to the live standard, v2.4 fields included; not stopping at the checker.
   Every new field is solved blind and read in the loop like the rest.
+
+## S4-R3. A read-aloud or place-value card: spec rule 9 over R10 (2026-12-09, from reader-c4-ch04-t01's question)
+Her voice says numerals in words. On a card whose answer is how the number is read or what a digit's place gives
+(read-aloud, place value, expanded form), saying the number aloud says the key. There spec rule 9 governs
+(`LESSON-SCRIPTS-SPEC.md` 9: the number goes on the card's own board and the prompt points at it: "board par likha
+number"), and the prompt still names what is asked ("is number mein 5 ki value"). R10 governs every other asking: the
+numbers the answer needs are spoken. This is not a clash: R10's reason (the child can answer by ear) does not reach a
+card whose spoken number is its answer. What would reverse it: main ruling that R10 binds place-value cards too (then
+such a card speaks its number in a form that does not read it out, which the voice cannot do today).
+
+## S4-R4. Pictures on a lesson with none (2026-12-09, from reader-c4-ch04-t01)
+A card a child may ask to see drawn gets a `pictureBoard` and `pictureCaption` where an honest drawing exists that does
+not draw the key (existing templates only, R5). Where every honest drawing draws the answer, the fixer lists the card
+and its reason in its report; S4 does not add `PICTURE_NONE` entries itself (they hold main's judged decisions) and
+asks main.
