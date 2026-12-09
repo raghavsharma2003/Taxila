@@ -63,3 +63,13 @@ view; write none", which still refuses an `answerViewCaption` over a board witho
 What I would do if main confirms "neither": drop A.1's kind check and A.3's "write none" where the board is dead, list both as dead
 text, and change the second half of the director29 test (and any A.3 test) to expect the D41 line. That is main's to approve, because
 it changes a test that holds a judged reading.
+
+**Answered by main (2026-12-09): the test wins.** Both refusals stay exactly as they are (018 A.1's second half and 018 A.3's "write
+none"), and the director29 test is unchanged. They hold judged rules: a caption over a board with no view laid out today becomes heard
+the day a band or the picture rule changes, so it must still be true of the held board. The dead-text info line stays in addition: it
+tells authors the caption is not heard today. Main's corrected reading:
+- The checker reads the view the walk would hold (altCall and pictureTurn, the walk's functions).
+- Where a view is laid out, the caption must be true of that view.
+- Where none is, the caption is dead text (info), and it is still refused if untrue of the held board.
+
+This is what 9a949773 and later commits build. Nothing changed.
