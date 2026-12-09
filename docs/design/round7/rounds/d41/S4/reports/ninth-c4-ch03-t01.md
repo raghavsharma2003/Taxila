@@ -7,7 +7,7 @@ Diff 771297290..652e6f359. Scratch `/tmp/claude-0/s/270297527662/scratchpad/d41/
 ## (a) Outside reply forms
 **B1. s1 e3 says the same sentence twice running** (steady 49, stuck 60, offtopic 58, steering 64): "Doosri plate khaali hai, usme 0 laddoo. Board ki khaali plate mein 0 laddoo hain." The turn must say this once.
 
-s3 e2 solved (13 is odd, 12 is even: No). Its reasons, simpler, boards, picture and Hindi form are all true.
+s3 e2 solved (13 odd, 12 even: No); every field with its numbers is true.
 
 ## (b) Sample: 220 in-scope forms
 171 right (102 plain, 69 after Hindi), 49 wrong. **31 misses**, all right forms not taken. **0** wrong forms read correct.
