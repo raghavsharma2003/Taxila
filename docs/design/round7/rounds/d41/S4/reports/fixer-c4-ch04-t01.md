@@ -155,3 +155,39 @@ Each picture is another number, named in its caption. None puts the card's asked
 
 ### Questions for main
 None new.
+
+## Fourth pass (after fourth-c4-ch04-t01; S4-R7)
+
+| # | Status | What changed (the reader's drives re-run: `f-c4-ch04-t01/drv4`; walk `walk8`) |
+|---|---|---|
+| A1 | fixed | s1 rem[0].then has no picture now. Any picture in the board's place hides the 7284 the question asks about; a place split of 7284 itself is the comparison the card asks for. It goes on the M8a list. The no-picture turn is fine (thp1). |
+| B1 | fixed | s1 c1's caption: "…six thousand aur one hundred ek-ek khaane mein, twenty-eight do khaanon mein" (pic4). The 5361 picture is gone (A1). |
+| B2 | fixed | s1 worked step 1 has no picture (`noView`). Every place-value picture shows a count of boxes: one of 4 draws the key, any other leans to its own count. It goes on the M8a list (step0). |
+| B3 | fixed | The Hindi forms keep the board's nouns and change only verbs and frame: "Godown mein 6 carton rakhe hain… pencil…" (hindi12); "Abacus ki chaar teeliyon par… mani" (thh12); "Is ticket ki ginti…" (hindi10); "School ne utni notebook li…" (hindi11); "Scoreboard ki ginti…" (hindi6); "Library ki almaariyon mein… kitaabein" (tbA). |
+| B4 | fixed | The teach-back's Hindi form asks for digits again: "Is sankhya ko ankon ke roop mein kaise utaaroge?" (tbA). |
+| B5 | fixed | s2 e2's form offers only the card's own words: "…baayein ka ya daayein ka?" (hindi8). "baayein" is in the accept list. The checker refuses "baayein wale ka" (the key) in a Hindi form. |
+| B6 | fixed | s3 rem[0].then: "…jab har sooni jagah par 0 lagta hai?" (thh14). |
+
+**C fixed:**
+- C1: s1 e1's form now says "isi chart mein hazaar ke saamne 5…", and its verb is in the future ("banegi").
+- C2: the bridge now ends "…dekhenge ki har ank kitne ka hai" and no longer echoes s2 e1's close.
+- C3: 3406 is used once (s3 c2). The other three are now 7203 (worked step), 5310 (own step) and 2408 (rem[1].then); each meets main's two conditions.
+- C4: "Kya usne theek padha?"
+
+**Teach-back:** its picture is now 2513, another number: "Ek aur number dekho: two thousand five hundred thirteen; two thousand aur five hundred ek-ek khaane mein, thirteen do khaanon mein" (tbC). It draws no digit of 4608 in its place.
+
+**Checks:**
+- **Checker:** plain, `--standard`, `--d36`, `--d33`, `--d34` and `--d35` exit 0. `--d32 --standard` has 3 errors, the three M8a picture rows below. `--all` exits 0.
+- **dry.sh:** red only at steering 16 and steering 18.
+- **The reader's drives:** re-run (`drive.json` to `drive4.json`, merged). Their only flags are hstep3, step3, tb20h, tb20p and tb21h at the teach-back (cardWholeAfterTryOrYes, waitSecondNotReask). The same flags fire in the reader's own run of these drives on the earlier script. Each drive's tail answers "haan" to a question that asks for a number; driven rows are not the gate.
+- **Rows heard:** every touched row, with the turn after it.
+- **Tests:** the four tests, 58 pass.
+
+### Cards without an honest picture (M8a), rewritten as the reader asks
+- **s1 c3:** a picture in the scoreboard's place hides the 8614 the question points at, so no picture fits.
+- **s1 rem[0].then:** a picture in the board's place hides the 7284 the question asks about. A place split of 7284 itself is the comparison the card asks for, so it leans to "Yes".
+- **s1 worked step 1 ("kitne khaane?"):** every place-value picture shows a count of boxes. A 4-digit number draws the key 4; any other number leans to its own count.
+
+### Gated rows that are the walk's
+- **steering 16**: M4.
+- **steering 18**: knock-on of steering 16 (M8b).
