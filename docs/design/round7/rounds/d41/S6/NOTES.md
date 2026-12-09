@@ -37,3 +37,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   rows, both steering 16 (noPictureThenBoard, noPictureAfterView), judged the walk's with M2 evidence in its report.
   Ruling S1 (asked steps not required). Starting cold reader c6-ch07-t04.
 - Started cold reader c6-ch07-t04 (opus, high) = aa1e861bb60dacce4. Running: author ch07-t05, readers ch02-t01, ch07-t04.
+- Reader c6-ch02-t01 done (a00b04e1af1da7a70): ed6cd761. 2 A (A1 "sira" two meanings incl. c2 arrow end; A2 s1 rem0
+  sayAlt teaches the misconception), 11 B, not ready. My read: all stand; B2 via existing templates only (R5); B4 one
+  English name at first point. Sent to the author as fixer (same agent a1c77432274d6cbb2, BRIEF-fixer).
