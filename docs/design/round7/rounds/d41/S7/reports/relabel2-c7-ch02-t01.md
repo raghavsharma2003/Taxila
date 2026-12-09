@@ -10,6 +10,6 @@ Heard: that commit's four fields. Walk `/tmp/claude-0/s/312180774066/scratchpad/
 "Golu ki kahani" and "Pinki ki kahani" are now graded misconceptions (e2namedkahani 37, c1namedkahani 38+). Each goes to the left-to-right remediation, which names her mistake. C1 is cured, and so is C3 ("Pinki ki kahani pehle jodti").
 
 ## New
-- **C4** (e2patanahi 42–44, e2pic2 44–46): the reteach after the told why says its Golu half again, in the same order ("Golu ki kahani mein pehle 200 − 4 hota hai, phir guna"). This was near before. Now it is almost word for word.
+- **C4** (e2patanahi 42–44, e2pic2 44–46): the reteach after the told why says its Golu half again, in the same order ("Golu ki kahani mein pehle 200 − 4 hota hai, phir guna"). It is now almost word for word.
 
 **Ready for a judged run: yes**
