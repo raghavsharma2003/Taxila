@@ -25,7 +25,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 ## Stage per topic
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
-| c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a running | | | | | | |
+| c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 running (+ M2) | | | | | | |
 | c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a running | | | | | | |
 | c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 running (+ M2, pictures) | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
@@ -63,3 +63,6 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   cards) and S4-R4 (pictures) 5a9394a01. Fixer = author ac5bca274518119b3 with M2 and pictures.
 - 2026-12-09: fixer c4-ch03-t02 done 532d81fae (A1, A2, B1-B6 fixed; B3 in words; asked steps keys 5, aadha, 7). Second
   reader started a710285fc36f8004a. Q2 (walk rows) sent to main 436de370b.
+- 2026-12-09: reader c4-ch03-t01 done 7af376bd1: A1 s3 e2 point speaks undrawn dots and unsaid sums; B1 to B13 (s1 e1
+  board draws its answer; s3 e1 board writes 3 + 5 = 8; "akela" for "only"; "sam-visham" in asidePark; reask missing on 13
+  cards; …); steering 16 the walk's. Fixer = author a1cad44da3889eb71 with M2.
