@@ -213,3 +213,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | fixer pass 5 | add0e5aa92990247f | | started: remove "21" (A), 3 misses → then a fresh sample |
 | c5-ch13-t01 | fixer pass 5 done | add0e5aa92990247f | 20887401 | "21" removed (A); 3 misses fixed; G4 clean; → fresh sample |
 | c5-ch13-t02 | fixer pass 5 | ac0d4ba39047f7e7e | | started: 3 missed forms → then fresh sample |
+| c5-ch13-t02 | fixer pass 5 done | ac0d4ba39047f7e7e | ed4b475e | 3 missed forms accepted; G4 clean |
+| c5-ch13-t01, c5-ch13-t02 | M17 second sample | (agent) | | started |
