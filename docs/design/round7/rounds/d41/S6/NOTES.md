@@ -243,3 +243,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - c6-maths-ch02-t02 r6 read (a2379561d00db9e03): **Ready: yes** (9ab6fe34, 0ce97f76). Blind 3 at 90e9baea 23/23 (M15).
   **Joined all six lists.** ch02-t02 DONE.
 - Started author ch02-t03 (opus, medium; siblings' reports as lessons). Running: author ch05-t01, r8 ch02-t01, author ch02-t03.
+- r8 read ch02-t01 done (a363f23072e1c1a66): 7cede363. 0 A, 1 B (rem0 sayAlt ends on "naap nahi sakta", the old key). Test
+  finding: r8-learning-director20 "W1: a term is glossed once per script" uses this script as fixture; fails since
+  e17e5219 (no "line yaani rekha" gloss). Eighth pass sent (B1 + try the base's gloss form). Running: author ch05-t01,
+  author ch02-t03, fixer ch02-t01 p8.
