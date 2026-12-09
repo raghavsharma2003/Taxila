@@ -203,3 +203,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t01, c5-ch05-t01 | M17 sample + hear the last change | (agent) | | started |
 | c5-ch03-t02 | sixth reader done | a78e9758ee97de1cc | 23126106, 7d33b742, a2341cc1 | 1 A ("khule hain" graded wrong), 1 B (s1 e3 lost the right-angle question); ready: no |
 | c5-ch03-t02 | fixer pass 6 | a454f819f58a5e1b2 | | started: S5's exact shape for s1 e3; G4 "B wali" |
+| c5-ch03-t02 | fixer pass 6 done | a454f819f58a5e1b2 | 46ce9952, 3488d527 | s1 e3 in S5's shape; "B wali" right (G4 clean for this script) |
+| c5-ch03-t02 | seventh read + M17 sample | (agent) | | started |
