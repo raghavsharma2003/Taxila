@@ -171,3 +171,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   (`ab38aab7b416b49db`, 519819284) 0 A, 1 B (the why no longer says which story) → fixer5 (author id).
   ch05-t02 61329a5df (pehli/doosri jodi, crossing), blind 2/2 (`a16d1b768e733f3ed`), relabel read (`af399b80b7d9255ce`,
   93a3f7708) 1 A (Hindi form "jagah"), 1 B (prompt's colons break optionsIn) → fixer6 (author id).
+- M20 done: ch02 relabel2 read (`a3c6a2144ae1ae334`, 5a99927ad) ready; ch05-t02 relabel2 read (`a9b8af8627355a005`,
+  8c633ed1b) ready; blind re-solves agree. Final G4/W3 walls 24/24 for all four. REPORT section added.

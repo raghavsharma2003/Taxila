@@ -117,3 +117,21 @@ Each was read and agreed by a later reader (third/fourth/fifth reads). Each topi
   is empty, so the wall takes the prompt's option "A" for a wrong one. Sent to main as Q7 (QUESTIONS.md), with the
   script cure if main wants it (relabel the two stories of s3 e2 / s3 c1 away from the letter A). Also noted, not
   failing: on s3 c1 (key "B") "a b" is read correct for the same reason.
+
+### The G4 wall, after main's M20 (relabel letter options)
+- Scan of every key, accept and wrongIfMis in the four scripts for an empty canon or a single letter: c7-ch02-t01 s3 e2
+  (key A) and s3 c1 (key B); c7-ch05-t02 s1 remediation[0].then (key "pair B", accept "B") and s2 remediation[0].then
+  (key "crossing B", accept "B"). c7-ch03-t01 and c7-ch05-t01: none.
+- c7-ch02-t01: stories renamed by their children: s3 e2 Meenu (key) / Golu, s3 c1 Bablu (key) / Pinki (8f8b7e7ca); the
+  relabel read found the told answer's `why` no longer said which story fits (B1), fixed (c6df5e916): each why names
+  the key's story and ties it to the expression's block; "Golu ki kahani"/"Pinki ki kahani" now graded as the mix-up.
+  Reads: `reports/relabel-c7-ch02-t01.md` (B1) → `relabel2-c7-ch02-t01.md` **Ready: yes** (one C left: the reteach
+  after the told why says its Golu half again). Blind: both cards re-solved by a fresh solver (Meenu, Bablu).
+- c7-ch05-t02: pehli jodi / doosri jodi (key doosri jodi) and pehli crossing / doosri crossing (key doosri crossing)
+  (61329a5df); the relabel read found the Hindi form's "jagah" (A1) and the prompt's colons breaking the option parse
+  (B1), fixed (1dbe72ec7). Reads: `relabel-c7-ch05-t02.md` → `relabel2-c7-ch05-t02.md` **Ready: yes** (C: "first one"
+  in English goes to the model). Blind: both cards re-solved (second, second crossing), s2 again after its rewording.
+- Final run (all four topics in a scratch `STAGED`, the two count asserts dropped in the copy): 24 of 24 tests pass;
+  G4 287 cards, 5054 right forms (5049 correct, 5 to the model), 8577 wrong forms, none graded right; W3 96 word-keyed
+  cards, 15112 dressed wrong replies, none right. Q7 is closed by M20. Real checker after: plain, --standard, --d36,
+  --d33, --d34, --d35 0 for all four; --d32 0 / 1 / 1 / 4 (the six M8 cards); --all 0.
