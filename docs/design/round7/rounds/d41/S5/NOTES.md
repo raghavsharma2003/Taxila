@@ -255,3 +255,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | fixer pass 8 | add0e5aa92990247f | | started |
 | c5-ch03-t01 | fixer pass 7 done | a72f99bbb50a9acd5 | 504dbb3a8, 9bc200950 | joints say "wahi/jo sawaal chhoda tha"; convey pehla/doosra; modes 0; gate 0; fixed and listed → blind re-solve of s1 e3, then CLOSED |
 | c5-ch01-t01 | read of pass 9 | (agent) | | started |
+| c5-ch13-t01 | fixer pass 8 done | add0e5aa92990247f | 60752154c | e3 forms share the verb; c2 reask one yes/no; bells school/mandir ki ghanti (M20); G4 clean; modes ok |
+| c5-ch13-t01 | M17 fifth sample (+ pass 8 heard) | (agent) | | started |
