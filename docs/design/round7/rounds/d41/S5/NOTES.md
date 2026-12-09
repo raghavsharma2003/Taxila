@@ -207,3 +207,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | seventh read + M17 sample | (agent) | | started |
 | c5-ch01-t01, c5-ch13-t01, c5-ch13-t02 | M17 sample A | add76672c2685b1a5 | 5ce401a0 | ch01 315 forms, 2 misses (at limit) + G4 breach "khaali" (A); ch13-t01 353, 3 misses + accept "21" lets "21 July" pass (A); ch13-t02 376, 3 forms missed. No wrong graded right in the sample |
 | c5-ch01-t01 | fixer pass 7 | a5ce2e32fd319f286 | | started: remove "khaali", add bare corrections (no further read: M17) |
+| c5-ch03-t01, c5-ch05-t01 | M17 sample B + last change heard | ac3fb1e6f746286c6 | 0f0add5d | ch03-t01: change true, 272 forms, 0 misses, G4 clean: CLOSED; ch05-t01: change true, 276 forms, 2 misses (s3 c2 "sahi hai") → fixed and listed, no further read |
+| c5-ch05-t01 | fixer pass 6 | aeec24bdc3ab7b28c | | started (2 accept forms) |
