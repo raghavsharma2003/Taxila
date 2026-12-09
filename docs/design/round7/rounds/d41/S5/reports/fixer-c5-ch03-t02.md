@@ -150,3 +150,13 @@ fd6ebee3, plus this report.
 - **C2:** "Us haalat mein bhi … ab bhi" → "Tab kya … ab bhi".
 - **Checks:** the seven modes are as before, `--all` exits 0, and the gate shows only steering 16 and stuck 52.
 - **Commit:** 5680a648.
+
+## Sixth pass (sixth read a2341cc1)
+- **A1, B1 (S5's shape):** s1 e3's prompt now asks the right-angle question again: "Tile ko aur tirchha ghumao. Kya tile ke kone ab bhi right angle hain, yaani paper corner jaise hain, haan ya nahi?". The point ends on "khulaav nahi badalta", which does not give the answer. The Hindi form asks "…kya uske kone paper corner jaise hain, haan ya nahi?", and C2's verbless clause is gone.
+  - The accept list is S5's eight forms plus the older right forms; the "pehle jitne" forms are dropped.
+  - Probes: "nahi" grades as the misconception; "nahi, badal gaye" and "nahi, right angle nahi" go to the model grader. "khule hain" is no longer invited.
+  - Heard: steady 14, stuck 16 and 22, offtopic 10 and 16 ("paper corner jaise hain" → "Haan, sahi hai"), steering 18.
+- **G4:** "B wali" was read as the named "A aur B". s1 rem0.then now accepts "B wali" and "b wali", and "C wali" goes to C's own answer. My G4 copy, with the line-293 assert uncommented, passes 24/24 with no row of this script.
+- **Checks:** the seven modes are as before, `--all` exits 0, and the gate shows only steering 16 and stuck 52.
+- **Grader's (M16):** "paper corner jaise hi hain" goes to the model grader.
+- **Commit:** 46ce9952.
