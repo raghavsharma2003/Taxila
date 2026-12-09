@@ -54,3 +54,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t01 fixer pass 1 done (`afa2cae990a9ee022`; 2edd14ef1, 2824af45f, 10495bed5): 2 A + 15 B fixed, none left;
   asked steps in all three worked examples; member 0/0/0; walk gate clean (returnLed gone). Second reader waits for a
   slot. ch02 cold reader started `a52ea5fd0ba48ae00`. Running: ch03 fixer, ch05-t02 author, ch02 reader.
+- 11:17 UTC main: tools branch (SK + ST) merged instead (2d106c2c5); member copy regenerated (STANDARD_STAGED list
+  now ends near line 1657). ch02/ch03/ch05-t01 still 0 as members. ST's `lines@1 straight: true|"?"` ends M3/M5's hold:
+  ch05-t01 gets a short fixer pass (ST REPORT §5: `straight: true` on crossing answer boards whose reason says 180°)
+  BEFORE its second read; ch05-t02 author told. Queue: ch05-t01 straight pass → ch05-t01 second read.

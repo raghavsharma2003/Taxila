@@ -47,3 +47,6 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   to picture ("socho ek 10 × 10 ka grid…"), true over any screen; draw what a template can (tenths on
   `number-line-zoom@1`, a part shaded on `fraction-parts@1`, up to its limits) and let the captions name what is drawn.
   The template gap is noted for ST in QUESTIONS (no answer needed).
+- **S6. ST's straight angle (main, 11:17 UTC).** With the tools branch merged, `lines@1` { kind: "cross", straight:
+  true | "?" } writes 180°: M3 (main's M5) no longer holds. c7-ch05-t01 applies it where a crossing's reason says 180°
+  (ST REPORT §5), in a fixer pass read like any other; c7-ch05-t02 uses it from the start.
