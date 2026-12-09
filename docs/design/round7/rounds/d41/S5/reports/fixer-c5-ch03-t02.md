@@ -104,3 +104,18 @@ fd6ebee3, plus this report.
 **Keys:** unchanged. New forms for S5's solver: the 23 Hindi forms and the accept lists.
 
 **Commit:** ed658cef.
+
+## Third pass (third read d2204e82)
+- **A1:** s3 c1 accepts "ek hi type", "dono ek hi type ke hain", "ek hi type ke hain", "hain" and "haan hain"; s1 e3 accepts "hain". Probe: all grade right, and "nahi hain" grades as the misconception. Drives n_s3c1_type/type2/hain, x_s3c1_ekhi, n_s1e3_hain: "Haan, bilkul theek" or "Sahi jawab".
+- **B1:** s2 rem[1].sayAlt is a way to find the smaller corner: "…jo bhuja paper ke andar hi ruk jaaye aur gap chhode, woh kona paper corner se chhota hai". It names no key and is true on the e1 and c3 paths (n_s2rem1: then "P", right).
+- **C1:** "A aur C" goes to the pair answer, with its own reason: "Do kone chune, par right angle sirf woh kona hai jahan doosri bhuja theek kinaare par mile" (n_rem0_AC).
+- **C2:** s2 c1.simpler: "Panne bilkul ek seedh mein pade hain. Ab socho ki kya koi obtuse angle kabhi itna khulta hai."
+- **C3:**
+  - "mude kaagaz ka/se bana paper corner" → "paper corner";
+  - "sataao" → "tika do";
+  - "sapaat" → "leta";
+  - s3 c1's form says "ek hi disha mein khule hain", with no "munh".
+- **C4:** wrongIfMis ["yes", "haan obtuse hai"] at s2 e3 and c1; the probe grades it as the misconception.
+- **Checks (S lines):** plain 9 and --d36 9 (quick lines); --standard 0; --d32 4 (PICTURE_NONE); --d33, --d34 and --d35 0. `--all` exits 0.
+- **Walk gate:** steering 16 and stuck 52 only (M4).
+- **Commit:** c774cbb6.
