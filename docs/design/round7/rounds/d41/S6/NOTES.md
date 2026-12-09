@@ -273,3 +273,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   (a752e4747e546bef3). All others pass.
 - Author ch08-t01 done (abd906106b69c8c63): 9199b99e. Five --standard modes 0 (plain/d36 8 M1 rows); walk 28→4 gated, all
   steering 16/18 (M4 kind a, evidence in report); no PICTURE list. Cold read queued.
+- Reread ch05-t01 done (a06ab9fbcb7ab5b97): cf27a5e5, e2b41cdb. 1 A (s1 c3 help after "16" leads back to 16), 6 B. Fixer
+  pass 2 sent; third read follows. Running: reader ch02-t03, fixer ch02-t02 (G4), fixer ch05-t01 p2. Queued: cold read
+  ch08-t01, author ch02-t04, M16/M17 audits.
