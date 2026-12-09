@@ -64,3 +64,10 @@
   the card's key by analogy (not the asked digit in the asked place, not the asked place's value; a reader solving the
   card from the picture alone must fail), and the caption says it is another number, names it, and is true of the
   picture as drawn. Only cards that cannot meet both stay on the M8a list.
+- **M10 (S5 Q5).** c5-maths-ch01-t01 s1's own step (key 1,07,040). (a) `statedValues` (--d35) splitting "1,07,040" the
+  western way is a checker fault: SK reads Indian grouping through one number reader, with tests. (b) director10 makes
+  the answer and the step's why name the value; --d35 wants a stated value drawn; W9 and `markGroundErrors` refuse the
+  boards at hand. No rule changes in a batch session: SK is asked which field the live scripts use to draw an own
+  step's value and whether a place-value board is taken there, and proposes the smallest change if none can. Until
+  then the 2 lines are listed as blocked outside the script (M6) and the topic stays out of `D35_READY`. (c) A
+  place-value lesson's `PICTURE_NONE` list is cut first by the M8 addition (a picture of another number).
