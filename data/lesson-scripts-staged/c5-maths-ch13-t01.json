@@ -414,7 +414,8 @@
       "accept": [
        "bees",
        "twenty",
-       "20 par"
+       "20 par",
+       "beesh"
       ],
       "board": {
        "template": "number-line-scale@1",
@@ -607,8 +608,8 @@
        "en": "If this frog keeps jumping 5 at a time, will it ever land exactly on 100, yes or no?"
       },
       "hindi": {
-       "hi": "Jo 5-5 karke aage badhta jaaye, kya woh ek din bilkul 100 par girega, haan ya nahi?",
-       "en": "If it keeps going on by 5 at a time, will it one day land exactly on 100, yes or no?"
+       "hi": "Jo 5-5 karke aage badhta hi jaaye, kya aage chalkar woh bilkul 100 par girega, haan ya nahi?",
+       "en": "If it keeps going on by 5 at a time, will it further along land exactly on 100, yes or no?"
       },
       "reask": {
        "hi": "5-5 koodta mendhak kya kabhi theek 100 wale number par aayega, haan ya nahi?",
@@ -638,7 +639,11 @@
        "haan pahunchega",
        "aayega",
        "haan, 100 par aayega",
-       "haan, theek 100 par girega"
+       "haan, theek 100 par girega",
+       "haan aayega",
+       "100 par aayega",
+       "haan girega",
+       "100 par girega haan"
       ],
       "targets": "c5-maths-ch13-t01-m-finite-multiples",
       "wrongIfMis": "No",
@@ -748,7 +753,9 @@
         "artalis",
         "forty-eight",
         "forty eight",
-        "48 rupees"
+        "48 rupees",
+        "artalees",
+        "adtalis"
        ],
        "right": {
         "hi": "Haan, ₹48: 40 ke baad 8 aur judkar 48.",
@@ -904,48 +911,51 @@
     {
      "id": "c1",
      "prompt": {
-      "hi": "List A mein 1, 3, 5, 15 hain. List B mein 15, 30, 45, 60 hain. Kaunsi list 15 ke multiples ki hai, A ya B?",
-      "en": "List A has 1, 3, 5, 15. List B has 15, 30, 45, 60. Which list shows the multiples of 15, A or B?"
+      "hi": "Pehli list mein 1, 3, 5, 15 hain. Doosri list mein 15, 30, 45, 60 hain. Kaunsi list 15 ke multiples ki hai, pehli ya doosri?",
+      "en": "The first list has 1, 3, 5, 15. The second list has 15, 30, 45, 60. Which list is the multiples of 15, the first or the second?"
      },
      "hindi": {
-      "hi": "Ek taraf 1, 3, 5, 15 likha hai, doosri taraf 15, 30, 45, 60. Pandrah ke multiples kis taraf hain, A ya B?",
-      "en": "One side says 1, 3, 5, 15, the other 15, 30, 45, 60. On which side are the multiples of fifteen, A or B?"
+      "hi": "Ek taraf 1, 3, 5, 15 likha hai, doosri taraf 15, 30, 45, 60. Pandrah ke multiples kis taraf hain, pehli ya doosri?",
+      "en": "One side says 1, 3, 5, 15, the other 15, 30, 45, 60. On which side are the multiples of fifteen, the first or the second?"
      },
      "reask": {
-      "hi": "1, 3, 5, 15 wali List A aur 15, 30, 45, 60 wali List B mein se 15 ke multiples kaunsi list mein hain, A ya B?",
-      "en": "List A has 1, 3, 5, 15 and List B has 15, 30, 45, 60: which list holds the multiples of 15, A or B?"
+      "hi": "1, 3, 5, 15 wali pehli list aur 15, 30, 45, 60 wali doosri list mein se 15 ke multiples kaunsi list mein hain, pehli ya doosri?",
+      "en": "Of the first list, 1, 3, 5, 15, and the second list, 15, 30, 45, 60, which list holds the multiples of 15, the first or the second?"
      },
-     "key": "B",
+     "key": "doosri",
      "did": {
       "hi": "factors aur multiples ki do list mein se multiples wali pehchaani",
       "en": "picked out the list of multiples from two lists"
      },
      "why": {
-      "hi": "List B ke 15, 30, 45, 60 mein 15 ki ginti hai; 1, 3, 5 factors hain",
-      "en": "List B's 15, 30, 45, 60 count by 15; 1, 3, 5 are factors"
+      "hi": "doosri list ke 15, 30, 45, 60 mein 15 ki ginti hai; pehli list ke 1, 3, 5 factors hain",
+      "en": "the second list's 15, 30, 45, 60 count by 15; the first list's 1, 3, 5 are factors"
      },
      "whyAlt": {
       "hi": "15 × 2 = 30 aur 15 × 3 = 45: yeh 15 ke pahade ke number hain",
       "en": "15 × 2 = 30 and 15 × 3 = 45: these are numbers of the 15 times table"
      },
      "accept": [
-      "List B",
-      "list b",
-      "b"
+      "doosri list",
+      "doosri wali",
+      "doosri wali list",
+      "second",
+      "second list",
+      "the second list"
      ],
      "targets": "c5-maths-ch13-t01-m-factor-multiple-confuse",
-     "wrongIfMis": "A",
+     "wrongIfMis": "pehli",
      "board": {
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "List A",
+        "title": "Pehli list",
         "items": [
          "1, 3, 5, 15"
         ]
        },
        "right": {
-        "title": "List B",
+        "title": "Doosri list",
         "items": [
          "15, 30, 45, 60"
         ]
@@ -953,8 +963,8 @@
       }
      },
      "viewCaption": {
-      "hi": "Board par left mein List A hai aur right mein List B.",
-      "en": "On the board List A is on the left and List B on the right."
+      "hi": "Board par left mein pehli list hai aur right mein doosri list.",
+      "en": "On the board the first list is on the left and the second list on the right."
      },
      "pictureBoard": {
       "template": "compare@1",
@@ -985,13 +995,13 @@
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "List A",
+        "title": "Pehli list",
         "items": [
          "1, 3, 5, 15"
         ]
        },
        "right": {
-        "title": "List B",
+        "title": "Doosri list",
         "items": [
          "15, 30, 45, 60"
         ]
@@ -1041,7 +1051,10 @@
       "aate rehte hain",
       "aate hain",
       "chalti rahegi",
-      "haan, chalti rahegi"
+      "haan, chalti rahegi",
+      "chalti rehti hai",
+      "rehte hain",
+      "aate rahenge"
      ],
      "targets": "c5-maths-ch13-t01-m-finite-multiples",
      "wrongIfMis": "No",
@@ -1067,8 +1080,8 @@
       "en": "The board shows the first four multiples of 3, and a question mark in the place after 300."
      },
      "simpler": {
-      "hi": "3 ki ginti 3, 6, 9, 12 aise hi aage chalti rehti hai. Dekho, 300 mein ek aur 3 joda ja sakta hai ya nahi.",
-      "en": "Counting by 3 goes 3, 6, 9, 12 and keeps going. See whether one more 3 can be added to 300."
+      "hi": "3 ki ginti mein har baar 3 judta hai: 3, 6, 9, 12. Dekho, 300 mein ek aur 3 joda ja sakta hai ya nahi.",
+      "en": "In the count by 3, 3 is added each time: 3, 6, 9, 12. See whether one more 3 can be added to 300."
      },
      "answerBoard": {
       "template": "compare@1",
@@ -1117,7 +1130,8 @@
      },
      "accept": [
       "bees",
-      "twenty"
+      "twenty",
+      "beesh"
      ],
      "targets": "c5-maths-ch13-t01-m-factor-multiple-confuse",
      "wrongIfMis": "2",
@@ -1339,7 +1353,9 @@
        "chhiyaasath",
        "sixty-six",
        "sixty six",
-       "chhiyasat"
+       "chhiyasat",
+       "chhiyaasat",
+       "chiyasath"
       ],
       "targets": "c5-maths-ch13-t01-m-finite-multiples",
       "wrongIfMis": "koi nahi",
@@ -1500,7 +1516,10 @@
        "atharah",
        "eighteen",
        "athara",
-       "attharah"
+       "attharah",
+       "athaara",
+       "atharaa",
+       "athrah"
       ],
       "viewCaption": {
        "hi": "Board par 2 ki aur 3 ki chhalaang ke number 12 tak likhe hain.",
@@ -1728,7 +1747,12 @@
         "atharah",
         "eighteen",
         "18 par",
-        "athara par"
+        "athara par",
+        "athara",
+        "athaara",
+        "atharaa",
+        "attharah",
+        "athrah"
        ],
        "right": {
         "hi": "Haan, 18, kyunki 12 mein 6 aur jodne se 18 banta hai.",
@@ -1853,7 +1877,8 @@
       "chaubis",
       "twenty-four",
       "twenty four",
-      "chobis"
+      "chobis",
+      "chobees"
      ],
      "targets": "c5-maths-ch13-t01-m-product-only",
      "wrongIfMis": "48",
@@ -2060,8 +2085,7 @@
       "nahin",
       "no",
       "nahi, 2 factor hai",
-      "no, 2 is a factor",
-      "2 factor hai"
+      "no, 2 is a factor"
      ],
      "targets": "c5-maths-ch13-t01-m-factor-multiple-confuse",
      "wrongIfMis": "Yes",
@@ -2143,7 +2167,15 @@
       "thirty-six",
       "18 ya 36",
       "18 or 36",
-      "18 aur 36"
+      "18 aur 36",
+      "athara",
+      "athaara",
+      "atharaa",
+      "attharah",
+      "athrah",
+      "atharah",
+      "chattis",
+      "chhatis"
      ],
      "targets": "c5-maths-ch13-t01-m-product-only",
      "wrongIfMis": "54",
@@ -2295,7 +2327,9 @@
        "byalis",
        "forty-two",
        "forty two",
-       "beyalis"
+       "beyalis",
+       "bayalis",
+       "byaalis"
       ],
       "targets": "c5-maths-ch13-t01-m-product-only",
       "wrongIfMis": "84",
@@ -2589,7 +2623,9 @@
        "24 minute par",
        "24ve minute par",
        "chaubeeswe minute par",
-       "twenty fourth"
+       "twenty fourth",
+       "chobis",
+       "chobees"
       ],
       "viewCaption": {
        "hi": "Board par dono ghantiyon ke minute 16 tak aur 12 tak likhe hain.",
@@ -2805,7 +2841,8 @@
         "bees",
         "twenty",
         "20 din",
-        "20 days"
+        "20 days",
+        "beesh"
        ],
        "right": {
         "hi": "Haan, 20: 4 ki aur 10 ki ginti pehli baar 20 par milti hain.",
@@ -2937,7 +2974,6 @@
      "key": "21 June",
      "accept": [
       "21 june",
-      "21 tareekh",
       "21st June"
      ],
      "simpler": {
@@ -3407,7 +3443,8 @@
    "thirty-six",
    "thirty six",
    "36 days",
-   "chattis"
+   "chattis",
+   "chhatis"
   ],
   "targets": "c5-maths-ch13-t01-m-product-only",
   "wrongIfMis": "108",

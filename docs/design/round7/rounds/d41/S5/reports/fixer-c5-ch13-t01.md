@@ -173,3 +173,18 @@ s2 rem0.then grades as before: 42 is correct and 84 is the misconception. I chan
   - six modes 0, and --d32 shows the 4 PICTURE_NONE cards only;
   - `--all` exits 0;
   - the walk gate shows only the five walk rows.
+
+## Seventh pass (sample e, a7943be93; M20, M21)
+- **M18 removals:** the bare "2 factor hai" at s2 c2 now grades incorrect, and "nahi, 2 factor hai" still grades correct. "21 tareekh" at s3's own step now goes to the model.
+- **s1 e3's Hindi form:** reworded without "ek din", keeping "girega".
+- **Accepted:**
+  - s1 e3: "haan aayega" and "100 par aayega".
+  - s1 c2: "chalti rehti hai", "rehte hain" and "aate rahenge". c2's simpler is reworded so it no longer names "chalti rehti hai" (020 rule 10).
+  - Wrong replies go to the model or grade incorrect.
+- **Number spellings:** I had added them on every card keyed 18, 20, 24, 36, 42, 48 or 66 before M21 arrived. M21 lets them stay. None is a wrong-side number.
+- **M20:** s1 c1 now says "pehli list / doosri list" in the prompt, `hindi`, reask, why, boards and caption. The key is "doosri" and `wrongIfMis` is "pehli". Re-solved: the key stands as the second list. "doosri", "second" and their list forms grade correct; "pehli" grades as the misconception; "pehli list", "first", "1" and "2" go to the model.
+- **Checks:**
+  - G4 copy: 24 pass, no row from this script;
+  - six modes 0, and --d32 shows the 4 PICTURE_NONE cards only;
+  - `--all` exits 0;
+  - the walk gate shows only the five walk rows.
