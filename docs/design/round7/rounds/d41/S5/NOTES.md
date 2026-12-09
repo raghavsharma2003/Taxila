@@ -1,0 +1,28 @@
+# Session S5 (round d41, class 5): running log
+
+Branch `r8-d41-c5`, pushed as `claude/r8-d41-c5`, from `claude/r8-d41-base` (186ddcdd). CHECKOUT `/home/user/Taxila`.
+Scratch: `/tmp/claude-0/s/045955851473/scratchpad/d41/` (lost on a restart; the record is what is pushed).
+Rulings: `RULINGS.md` here. Per topic the pipeline is: author (BRIEF-upgrade) → cold reader (d39 BRIEF-reader) → fixer
+(d39 BRIEF-fixer, the same author) → second reader on the diff (d39 BRIEF-reread) → fixer again → third read where the
+second found an A or more than three B → blind solver (S5-2) → done when a reader says "Ready for a judged run: yes".
+
+Short names: c5-ch01-t01, c5-ch03-t01, c5-ch03-t02, c5-ch05-t01, c5-ch13-t01, c5-ch13-t02.
+
+## Checker before (2026-12-09, base 186ddcdd): plain / --standard / --d36 error lines
+| topic | plain | standard | d36 |
+|---|---|---|---|
+| c5-ch01-t01 | 4 | 49 | 5 |
+| c5-ch03-t01 | 2 | 59 | 3 |
+| c5-ch03-t02 | 0 | 64 | 1 |
+| c5-ch05-t01 | 66 | 112 | 67 |
+| c5-ch13-t01 | 2 | 60 | 3 |
+| c5-ch13-t02 | 3 | 65 | 4 |
+
+c5-ch05-t01: 65 of its 66 plain errors are a bare "m" unit, one a "0s" plural: upgraded in place (RULINGS S5-1).
+
+## Before-walk
+All six topics, base commit: `/tmp/claude-0/s/045955851473/scratchpad/d41/before/` (`status`, `check.txt`, `m/`).
+
+## Stages (agent ids; commits from `git log --oneline`)
+| topic | stage | agent id | commit | verdict / note |
+|---|---|---|---|---|
