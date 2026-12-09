@@ -60,3 +60,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   was already cured by the author's new numbers (9fef098b). Every topic is held to the merged checker before "ready".
 - Reader c6-ch07-t05 done (a4f4f5751a9af384b, resumed after the stop): 9efc79f7, c5c93a9b. 3 A (captions untrue of their
   views), 13 B, not ready. All stand. Sent to the author as fixer (a27e412fa337e3f69).
+- Fixer ch07-t04 pass 1 done (a732bbd51b550fe89): 69c622be (+ 8753d0bb in-flight). 3/4 A and 10/10 B fixed; A2 left
+  (no view laid out under M3; text true of the held table); asked steps back (M6); tulna (S2). --standard 0; walk only
+  steering 16 (M2); four tests 58/58. Started second reader ch07-t04 (opus, high) = a425fec43ba32c456.
+  Running: fixer ch02-t01 (S3 pass 1b), fixer ch07-t05, reread ch07-t04.
