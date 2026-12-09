@@ -306,6 +306,90 @@ miss-pairs remediation. That needs `wrongIfMis`.
   orderRemediation: miss-pairs at s2 c1, whose skill has no remediation for it). These are S5's rows. No driven lesson raised a
   gated flag.
 
+## MAIN-RULINGS M19 (S5 Q6): the walk's validator judges a list key as a whole list
+**Built** in `server/director/script.js`, at both places: v1 `validateSkillScript` and `validateSkillScriptV2`. They share one
+function, `wrongIsKey(wrong, key, accept)`, which calls the grader's `canon` / `sameAnswer` (server/grading/script-answer.js) and
+copies neither. Nothing else in `server/` changed.
+- **A list key:** a comma and two or more numbers by `canon`. "1,07,040" is one number, so it is not a list. A list key's
+  `wrongIfMis` is the key when the grader would credit it: the same answer as the key or one of its accept forms.
+- **Every other key:** keeps the first-number reading.
+
+**One departure from the ruling's words, with its reason.** The ruling said "the same list, in any order". Read that way, three
+live checks fail the validator, so `--all` changes and those skills would stop being walkable:
+- c4-ch05-t01 s3 c3: key "1/10, 1/7, 1/4", wrongIfMis "1/4, 1/7, 1/10";
+- c5-ch02-t02 s1 c2: "1/12, 1/6, 1/3" against "1/3, 1/6, 1/12";
+- c5-ch02-t02 s3 c1: "4/9, 4/7, 4/5" against "4/5, 4/7, 4/9".
+
+These are ordering cards ("sabse chhote se sabse bade tak"), and the reversed list is their named mix-up. The grader reads a list
+in its order (048 G7), and a factor card lists its reorderings as accept forms ("27, 9, 3, 1", "1, 27, 3, 9"). So "what the grader
+would credit" refuses a factor card's reordered key through those forms and keeps an ordering card's reversed list as its mix-up.
+I built that reading and keep "any order" out. If main still wants "any order", those three live rows are what it costs.
+
+Tests (`d41 M19`):
+- an honest wrong list is accepted;
+- the key's own list reordered (as an accept form) is refused;
+- an ordering card's reversed list is accepted;
+- "15" against "15 cm" is still refused, and "16" is accepted;
+- a lakh-grouped key is read as before;
+- on S5's skill, the validator passes "1, 3, 27" and refuses "27, 9, 3, 1".
+
+`--all` is byte-identical to the merged baseline (fb0998684). The staged scripts' plain output is unchanged by M19.
+
+**The walk's condition.** I ran it on a scratch worktree: this branch, plus S5's c5-maths-ch13-t02 (e24ec0919) with s1 c3's
+`wrongIfMis` = "1, 3, 27". The worktree is removed, and the drives are in `m19-drives.json`.
+- Skill s1 is walkable. All three drives reach `script:…-s1:c3`.
+- No driven lesson raises a gated flag. Pending only: cardNoFit at rows 16 and 26, before c3.
+- **The right list** is graded correct, and the close is "3 × 9 = 27, toh rows 1, 3, 9 ya 27 ho sakti hain…".
+- **"1, 3, 27"** is graded `misconception`. s1's own miss-pairs remediation follows: "1, 3, 27 sahi nahi hai. Ek alag tareeka
+  dekhte hain. Har tareeka do factor deta hai…". Then its follow-up card.
+- **"3, 9, 27"** is graded `incorrect`. The hint follows, then the told answer.
+- The four children raise the same gated flags as on S5's script unchanged (the Q6 control): steering 16/18, offtopic 12 and
+  steady 54/56. They are S5's, and none is at c3.
+
+The exception stands.
+
+## MAIN-RULINGS M20 (S7 G4): forms the grader reads as nothing, or as the question's phrase with its label letter dropped
+**Built** as `canonFormHits(s)` in check.mjs, with the grader's own `canon` / `sameAnswer` imported (one definition). It reads every
+card `d32Cards` names. Both rules are on for every v2.3 script, and their live and worked rows go in D41_SEEN.
+- **Rule 8, M20 (1):** a key or accept form whose `canon` is empty.
+- **Rule 9, M20 (2) narrowed:** an accept form whose canon is the same answer as a 1–4-word phrase of its own prompt that is not
+  itself one of the card's forms, where the phrase is the form with only an uppercase label letter dropped. The grader keeps "B"
+  and "C" but drops "A" and "I" as English words.
+- **The broad (2) is an info line only** (`canonEchoLines`, printed with `--d41-echo`): any echo of a question phrase. Measured
+  across the 34 scripts:
+  - 626 echoes as the ruling worded it, nearly all honest: "haan" against "… hain haan?", "the first" against "the first is",
+    "0.30" against "0.3", "2 mm" against "do";
+  - 95 where a dropped filler makes the collapse ("11 wali" read as "11"), all the same answer;
+  - 7 where the dropped word is a label letter: the fault itself. Only those are held.
+
+**Confirmed on the grader** (`classifyFast`, c7-ch02-t01 s3 e2, key "A", accepts "a", "kahani A", "story A", "(a)"):
+- a bare "kahani" or "story" is graded **correct**;
+- "B" is graded misconception;
+- "kahani B" and "sirf A" go to the model.
+
+An empty-canon key is still matched by its exact words, so "A" is correct, but no other wording of it is.
+
+**Where they fire.** I changed no script.
+- **Live:** one, already listed in D41_SEEN. c5-ch02-t03 s3 c2's accept form "bilkul" has an empty canon. The grader reads a bare
+  "bilkul" as "haan" before canon (BARE_YES, to-brain 052 B5): measured "bilkul" → correct. So it is dead text, not a fault.
+- **Worked:** none.
+- **Batch** (for S4 to S7), each pairing an empty-canon "A" key with forms that drop it:
+
+| script | row | empty (rule 8) | label dropped (rule 9) |
+|---|---|---|---|
+| c4-ch03-t02 | s1 c1 | key "A"; "sirf A", "only A", "A wala" | "pattern A" → "pattern" |
+| c4-ch07-t01 | s3 e1 | accept "minus" | — |
+| c5-ch03-t01 | s1 e3 | key "A"; "A wala" | "angle A" → "angle", "A bada hai" → "bada hai", "A is bigger" → "is bigger" |
+| c5-ch03-t02 | s2 c2 | key "A"; "sirf A", "only A" | "angle A" → "angle" |
+| c5-ch13-t02 | s3 rem[0].then | key "A"; "sirf A", "only A" | — |
+| c7-ch02-t01 | s3 e2 | key "A"; "a", "(a)" | "kahani A" → "kahani", "story A" → "story" |
+
+Tests (`d41 M20`):
+- S7's card as found gives the three empty forms and the two collapses, and `d41Errors` carries rules 8 and 9;
+- named another way ("pehli", "pehli kahani"), it gives none.
+
+`--all` is byte-identical: the live row is listed in D41_SEEN, and the worked scripts have none.
+
 ## The cold review and what was done (`review-cold.md`)
 An agent that built none of this reviewed HEAD 9a949773 at high effort. Each rule caught its source row as the reader found it, and CI
 stayed green. Fixed at the next commit:

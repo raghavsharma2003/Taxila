@@ -61,3 +61,6 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
 - 13:10 UTC: S5 Q6 investigated (nothing built): the refusal is script.js's validator (T-schema 450890c4b), not a grader guard. No wrong
   list grades right (classifyFast and the offline walk, scratch worktree removed). wrongAnswers can hold the list (no remediation);
   smallest change proposed in REPORT.md "After the stop: S5 Q6".
+- 14:50 UTC: M19 and M20 built (REPORT.md sections). M19 reads "what the grader would credit" instead of "any order": "any order"
+  broke three live ordering cards (documented). M19's walk condition is proved on S5's script; M20's rule (2) is narrowed to the
+  label-letter collapse, with the broad echo as info lines.
