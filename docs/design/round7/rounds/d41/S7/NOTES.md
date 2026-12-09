@@ -148,3 +148,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   D32 lists). Measured after: ch02 0 in all seven; ch03 1 (s2 c1, M8); ch05-t01 1 (s1 c3, M8); ch05-t02 4 (M8 four).
 - ch05-t02 fixer3 done (ddcc6c9d2): third read B1–B3 + C. Fourth read queued.
 - ch05-t02 fourth reader started `a10f9a3062444c0e9`. Running: ch02 fourth, ch03 fifth, ch05-t02 fourth.
+- ch03 fifth read (`a79b75333b5667ff5`, 8422e77a6): 0 A, 1 B (the gullak simpler, `skills[1].explain[2].simpler`,
+  leans to "0 paise"); agrees s2 c1 M8. fixer5 (author id) on that one field → a sixth read of it.
