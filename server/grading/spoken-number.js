@@ -410,6 +410,21 @@ export function selfCorrected(raw) {
   return before?.length && after?.length === 1 ? after[0] : null;
 }
 
+/** 058 C: "X nahi, Y" / "X nahi balki Y" — one number taken back and one given — → { x, y, yText } (yText: Y with its unit, the clause
+ * after the denial), or null. Null when Y is not the LAST clause or a denial or "ya" follows it ("40 nahi, 28 nahi", "40 nahi, 28 ya 40"),
+ * or when X or Y is not one number. PURE. */
+const CORR = /^\s*(.+?)[\s,]+(?:nahi|nahin|nhi|no)\s*(?:[,;]\s*|\s+)(?:balki\s+|but\s+)?(.+?)\s*[.!]*\s*$/iu;
+const CORR_TAIL = /(?:^|\s)(?:hai|hoga|hogi|h)$/iu;
+export function correctionOf(raw) {
+  const m = CORR.exec(String(raw ?? ""));
+  if (!m) return null;
+  const yText = m[2].replace(CORR_TAIL, "").trim();
+  if (/(?:^|[^\p{L}])(?:nahi|nahin|nhi|no|not|ya|yaa|or|galat|wrong)(?![\p{L}])|या|नहीं/iu.test(yText)) return null;
+  const onlyNum = (t) => { const ph = numberPhrases(t); return ph?.length === 1 && wordsAfterNumber(t).every((w) => LEN[w] || OTHER[w] || ["sq", "square"].includes(w)) ? ph[0] : null; };
+  const x = onlyNum(m[1]), y = onlyNum(yText);
+  return x != null && y != null ? { x, y, yText } : null;
+}
+
 // ───────────── units next to a number (review v1, 2026-10-05) ─────────────
 // Grading a number key by value alone credited "5 dm" for "5 cm", "500 kg" for "500 g" and "8614 sq m" for "8614 m"
 // (evals/grading-truth num-wrong:unit-swap: 183 of 183 credited on the V1-02 tree). A unit is read ONLY right after a

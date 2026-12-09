@@ -133,7 +133,7 @@ test("058 B4: K2's line keeps its reads where the last number differs from the k
 });
 
 // ───────────── Part C: a correction can be credited, under four conditions ─────────────
-test("058 C: \"X nahi, Y\" stands as an answer of Y when Y is in the key's form, last, in the key's unit and sign", { todo: "Part C" }, () => {
+test("058 C: \"X nahi, Y\" stands as an answer of Y when Y is in the key's form, last, in the key's unit and sign", () => {
   for (const [c, s] of [["c2_28", "40 nahi, 28"], ["c3_38", "8/3 nahi, 3/8"], ["w_9", "5 nahi, 9"], ["c1_4", "3 nahi, 4"], ["c2_28", "40 nahi balki 28"]]) assert.equal(read(T[c](), s), "correct", s);
   // Y graded as a bare Y would be: a number that is not the key is incorrect
   for (const [c, s] of [["c2_28", "40 nahi, 14"], ["c2_28", "40 nahi, 48"], ["c1_4", "4 nahi, 3"]]) assert.notEqual(read(T[c](), s), "correct", s);

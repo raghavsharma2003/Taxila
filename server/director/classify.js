@@ -10,7 +10,7 @@ import { whyKey, norm as normAnswer, posesItem, revealsAnswer } from "./items.js
 import { INTEREST_IDS } from "../../shared/interests.js";
 import { partsOf } from "../content/parts.js";
 import { corroborate, reasonHead, reasonTakesBack } from "../grading/corroborate.js";
-import { plainNumberKey, numberPhrases, statedResults, readWorking, applyOp, selfCorrected, unitsAfterNumbers, tailAgrees, signConflict, bareOfDecisive } from "../grading/spoken-number.js";
+import { plainNumberKey, numberPhrases, statedResults, readWorking, applyOp, correctionOf, selfCorrected, unitsAfterNumbers, tailAgrees, signConflict, bareOfDecisive } from "../grading/spoken-number.js";
 import { requestOf, FLOW_REQUESTS, offerAgreed } from "./requests.js";
 import { readIntent, sexualAsk } from "../conversation/lexicon.js";
 import { requestFromReading } from "../conversation/policy.js";
@@ -1247,6 +1247,24 @@ export function settleModelLabel({ target, text, fast = {}, label, extra = {} })
   // round2 truth (grading/corroborate.js): the label is a proposal; a credit the child's words cannot carry, or a fail of
   // words that ARE the key, becomes no evidence (a re-ask the Director grades in code), never a wrong grade
   const out = corroborate({ target, text, result: { ...l, source: "model", ...extra } });
+  // 058 C (no read could ever credit "40 nahi, 28": corroborate's foreign_number / taken_back_negated veto): a model's credit of a
+  // correction stands as an answer of Y only when ALL hold — Y is in the key's own form (a fraction for a fraction key: "8/3 nahi, 3" is
+  // not), Y is the last clause with no denial or "ya" after it (correctionOf), Y's unit is the key's where she says one, and Y's sign is
+  // the key's. Then Y is graded as a bare Y would be: correct if it is the key, the mix-up or incorrect if it is not ("17 nahi, 18").
+  // Any condition failing keeps the read above.
+  if (l.outcome === "correct" && target?.mode === "item") {
+    const cr = correctionOf(text), kv = plainNumberKey(target.key);
+    const kc = canon(String(target.key ?? "")).nums[0] ?? "", yc = cr ? canon(cr.yText).nums[0] ?? "" : "";
+    const ku = unitsAfterNumbers(String(target.key ?? ""))[0] ?? null, yu = cr ? unitsAfterNumbers(cr.yText) : [];
+    if (cr && kv != null && kc.includes("/") === yc.includes("/") && kc.includes(".") === yc.includes(".") && (!yu.length || (ku && yu.every((u) => u === ku)))
+      && (cr.y < 0) === (kv < 0)) {
+      const bare = classifyFast({ target, childText: cr.yText, typed: true })?.result;
+      if (bare && ["correct", "incorrect", "misconception"].includes(bare.outcome)) {
+        const { misconceptionId: _m, corroboration: _c, ...rest } = out?.result ?? out;
+        return { ...rest, outcome: bare.outcome, ...(bare.misconceptionId ? { misconceptionId: bare.misconceptionId } : {}), ...(bare.wrongNamed != null ? { wrongNamed: bare.wrongNamed } : {}), corroboration: `correction_graded:${bare.source}` };
+      }
+    }
+  }
   // v6.8 G1: the model's credit is held to the sign too — an answer said negative is never right for a key that is not
   return signMismatch(out, target, text);
 }
