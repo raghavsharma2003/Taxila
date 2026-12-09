@@ -84,3 +84,13 @@ the four extra modes: one more fixer pass on those rows, read like any other, th
 Measured at 2026-12-09 ~11:35 UTC (errors in --d32 / --d33 / --d34 / --d35): c4-ch03-t02 34/0/6/10; c4-ch03-t01
 45/0/3/7; c4-ch04-t01 38/0/6/24. Note: c4-ch03-t02 and c4-ch03-t01 and c4-ch04-t01 joined `STANDARD_STAGED` early
 (for their asked steps, M1); they join the other four lists only at ready.
+
+## S4-R6. A card's picture may draw another number by the same method (2026-12-09, from third-c4-ch04-t01)
+The explain cards of c4-ch04-t01 already take as their picture the point's example in the same template (2345 at the
+6128 card), which shows the method and not the key. A check card or a then-card may do the same: a `pictureBoard` that
+draws another number (not the card's, not its key, not a key of the next card) by the card's method, with a caption that
+says it is another number ("Ek aur number dekho: …") and names what is drawn without reciting the card's givens. That is
+an honest picture (it gives the child something to look at that the card's board did not), so it, not a PICTURE_NONE
+line, is the cure where it exists; a card keeps a PICTURE_NONE line (M8a) only where even another number would draw the
+key (e.g. a yes/no card whose reason is the drawing itself). Told to main (it reads the PICTURE_NONE lines at the merge);
+what would reverse it: main ruling that a card's picture must be of its own numbers.
