@@ -82,6 +82,17 @@ The October grading-truth battery's "-180" at key 180 and "15 ya 150" at key 15 
 `evals/grading-truth/run.mjs`); "theek hai" and "ok" at a yes card (never correct by themselves beyond what
 `tests/r8-script-cards-hear` :422 already pins, never a yes to a claim); the 16 false credits (Part A).
 
+## Part F (added 2026-12-09 14:30 UTC, from session S5's Q7). Roman spellings of number words the reader's table lacks
+The spoken-number reader takes the Devanagari forms but lacks common Roman spellings a child types or a transcript
+gives: athara / athrah (18), chobis / chobees (24), chattis (36), beyalis / byaalis (42), artalees (48), chhiyasat /
+chiyasath (66), beesh (20), tetis (33), pandra (15). A right answer in such a spelling is read as no number. The table
+gains the common Roman spellings of the number words 11 to 99 that it lacks, under three conditions: (1) no added
+spelling equals or is one edit away from the table's spelling of a DIFFERENT number (saat 7 and saath 60; chhe and
+chha; untees and unchaas families: list every near pair you find and leave out any that can be heard both ways);
+(2) no added spelling is a common Hinglish word that is not a number ("do", "saath" as "with", "nau" is a number but
+"na" is not); (3) each added spelling is tested both ways (it reads as its number; its nearest different number's
+spelling still reads as that number). One table, the reader's own; no second list. S5's nine are the first cases.
+
 ## Must stay green, unchanged
 Every row of `verify-grader.md` section 5: `tests/r8-script-cards-hear.test.mjs` (G4 at :250, K2 / 050 W2 at :428, G7
 at :440, 050 working at :511, "N mein se M" at :632, 050 W3 at :420 and :422), `tests/r5-spoken-numbers.test.mjs` :33

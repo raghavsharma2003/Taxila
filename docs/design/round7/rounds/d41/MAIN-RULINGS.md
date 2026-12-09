@@ -162,3 +162,8 @@
   keeps, read once, solved blind again, and run through the seven modes and the G4 and W3 walls. SK adds a checker rule
   refusing a key or accept form whose `canon` is empty, and an accept form whose canon is a word of the card's own
   prompt that is not the key (info only if it fires on honest forms), and lists every hit across all scripts.
+- **M21 (S5 Q7; to all batch sessions).** M17 samples on c5-maths-ch13-t01 keep missing on Roman spellings of number
+  words the spoken-number reader's table lacks (athara 18, chobis 24, chattis 36, beyalis 42, artalees 48, chhiyasat 66,
+  beesh 20, tetis 33, pandra 15); the Devanagari forms grade right. Ruled: the table takes them (order 058 Part F, with
+  a near-pair rule so no spelling can be read as a different number); in an M17 sample a spelling the table lacks is the
+  grader's, listed, not a script miss; a script does not need to carry number spellings in its accept lists.
