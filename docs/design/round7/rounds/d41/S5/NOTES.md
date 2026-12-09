@@ -117,3 +117,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | seventh reader | a60999eae5e6f065b | | started on 756f619b; blind solve after it |
 | c5-ch05-t01 | fixer pass 3 done | aeec24bdc3ab7b28c | 99244270 | six modes 0, d32 3 = PICTURE_NONE lines; gate 0; drives: skillRemediation rows remain |
 | c5-ch05-t01 | third reader | ad1fff0b9954af81c | | started on 08d5471c + 99244270; judges PICTURE_NONE and skillRemediation |
+| c5-ch01-t01 | seventh reader done | a60999eae5e6f065b | 26c325f3, 1a0249ca | READY: YES (no A/B); d35 0 |
+| c5-ch01-t01 | blind solver | (id below) | | started: 23 questions, 3 worked examples (q.json from check.mjs --blind at 756f619b) |
