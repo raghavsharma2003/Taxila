@@ -98,3 +98,10 @@ what would reverse it: main ruling that a card's picture must be of its own numb
   show the card's key by analogy: it does not put the asked digit in the asked place, nor draw the same place's value the
   card asks for; a reader solving the card from the picture alone must fail. (2) The caption says it is another number,
   names it, and is true of the picture as drawn. Cards that cannot meet both stay on the M8a list.
+
+## S4-R7. A picture of the card's own numbers (2026-12-09, from author-c4-ch04-t02's question)
+S4-R6 widens what a picture may be; it does not narrow it. A `pictureBoard` of the card's own numbers (split by place,
+heaped, a scale) is the first choice where it draws neither the key nor a lean to it, and gives the child something to
+look at that the card's board did not (LESSONS; Learning 020 rule 7). Readers hold each such picture to that; where it
+draws or leans to the key (third and fourth reads of c4-ch03-t01 found three), it changes to another number under S4-R6
+with main's conditions, or the card goes on the M8a list.
