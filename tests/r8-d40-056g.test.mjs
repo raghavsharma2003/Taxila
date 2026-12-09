@@ -124,8 +124,13 @@ test("G3: the counts of a run with drives equal those without; the children's wa
   for (const f of lessons(WO)) assert.deepEqual(JSON.parse(readFileSync(join(W, f), "utf8")).director.map((r) => [r.who, r.text]), JSON.parse(readFileSync(join(WO, f), "utf8")).director.map((r) => [r.who, r.text]), f);
 });
 
+// (re-pinned by d40 builder R, RULING R12 B4: the reviewer's goodbye and closing-question drives joined the folder as `*-review.json` files —
+// the pin still holds the 46 lessons of round d39, all there, each in its folder; the review's 16 are counted beside them)
 test("G1: the repo's drives folder holds the 46 lessons of round d39, one folder per topic, each for its folder's topic", () => {
   const all = drivesFor(readdirSync(DRIVES_DIR, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => x.name).sort());
-  assert.equal(all.length, 46);
-  assert.equal(new Set(all.map((x) => `${x.topicId}|${x.file}|${x.d.name}`)).size, 46);
+  const d39 = all.filter((x) => !x.file.endsWith("-review"));
+  assert.equal(d39.length, 46);
+  assert.equal(new Set(d39.map((x) => `${x.topicId}|${x.file}|${x.d.name}`)).size, 46);
+  assert.equal(all.length - d39.length, 16);
+  assert.equal(new Set(all.map((x) => `${x.topicId}|${x.file}|${x.d.name}`)).size, all.length);
 });
