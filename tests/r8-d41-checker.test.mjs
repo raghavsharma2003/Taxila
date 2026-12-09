@@ -231,3 +231,14 @@ test("d41 rule 7 (M7): a card that asks how a number on its board is read keeps 
   assert.deepEqual(d41Errors(s).filter((e) => /s1\/e1: its .* board writes/.test(e)), []);
   assert.ok(askingReadLines(s).some((l) => /^R41 c6-maths-ch06-t01-s1\/e1: a card that asks how a number on its measured@1 board is read or placed/.test(l)));
 });
+
+// ---- after the stop: S5 Q5 (c5-maths-ch01-t01 s1's own step, key 1,07,040)
+test("d41 S5 Q5: one number reader — a lakh-grouped number is one value, a western one too, a list stays three", async () => {
+  const { statedValues, drawnValues, ungroupDigits } = await import("../scripts/lesson-scripts/check.mjs");
+  assert.deepEqual(statedValues("ek lakh saat hazaar chaalees numerals mein 1,07,040 hai").map((x) => x.v), ["107040"]);
+  assert.deepEqual(statedValues("12,34,567 aur 4,815").map((x) => x.v), ["1234567", "4815"]);
+  assert.deepEqual(statedValues("3, 4 aur 5").map((x) => x.v), ["3", "4", "5"]);
+  assert.equal(ungroupDigits("1,07,040 aur 3, 4"), "107040 aur 3, 4");
+  assert.ok(drawnValues({ template: "place-value@1", params: { value: 107040 } }).nums.has("107040"));
+  assert.ok(numbersSaid("1,07,040").has("107040"));
+});

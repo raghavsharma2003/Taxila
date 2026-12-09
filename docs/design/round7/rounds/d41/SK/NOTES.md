@@ -44,3 +44,8 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
 - 11:10 UTC, after the usage stop: nothing was uncommitted (0b15a9c4 was pushed before it). Main's M7 (MAIN-RULINGS on claude/r8-d40,
   ff445810b) is built: read-aloud and place-value cards are measured, and their misses are R41 info lines, never errors. Gates:
   `--all` byte-identical; the worked scripts the same in every mode; tsc 0; the d41, director29, d10 and d36 test files 40/40.
+- 11:45 UTC: main's S5 Q5 order. Merged origin/claude/r8-d41-tools (fast-forward d8edfeb0). (1) `ungroupDigits`, the checker's
+  existing Indian-aware reading named once, now used by statedValues, drawnValues and the d41 readers. `--all` is byte-identical,
+  the worked scripts are the same in all modes, and only batch c5-ch01-t01's d35/d36 lines change. (2) Investigated in a scratch
+  copy of S5's script: the live own steps use `yourStep.answerBoard`; place-value@1 there is refused by director10 cause #2 (same
+  figure); proposal in REPORT.md.
