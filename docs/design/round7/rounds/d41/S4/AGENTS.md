@@ -24,3 +24,24 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
   "Questions for main" (what, where, the rows, what you would do) and go on; the session sends them.
 - No blind solve by authors or fixers: the session runs the blind solver after the last change to a topic's cards. Do
   not add `check.mjs --blind` output to the repository.
+
+## What this session's reads found (2026-12-09): authors, hold your script to these from the start
+- The live standard includes the v2.4 fields (teachback, wrap and what they switch on): RULINGS S4-R1 / M2.
+- Worked examples get ASKED first steps (main's M1). A topic outside `STANDARD_STAGED` fails plain mode with asked
+  steps; check it with `--standard` and with `--d36 --standard` (both treat it as a member), commit, and say so in your
+  report: the session then joins it to `STANDARD_STAGED` (no agent edits `check.mjs`).
+- An asked step: its key is never said earlier in its turn (not in the verdict, the told reason or the problem) and never
+  drawn on the board held while it is asked; the worked problem states the task without asking it, so the step is the
+  turn's only question; the step's help (`simpler`, `reask`, `problemAlt`) leads to what the step asks, never to a count
+  or date the step refuses (R3); a `simpler` ends on what to do, not on the question the reask repeats.
+- Worked numbers share no run and no step with any card of the same skill (they half-answer it otherwise; R7).
+- `joints.stepMiss` (and every miss form): never opens on a right-verdict word ("Sahi jawab…"): the dry walk makes it
+  "Haan, sahi hai nahi hai" and throws.
+- Place-value and read-aloud cards: spec rule 9 / main's M7 (the number on the board held at that asking, the prompt
+  points at it, no caption or prompt reads it out; every other given spoken). Kit numbers only for unspoken numbers.
+- A changed number is changed everywhere it appears: board columns, captions, answer boards, whys.
+- A picture asked again after a keyed card's picture (M4 kind a) and a picture at a point's check-in (kind b) are the
+  walk's rows: do not bend the script for them; list them.
+- A compare answer board does not `mark.add` its key (S4-R5).
+- The checker now carries round d41's seven rules (SK) and five new templates (ST: `equal-groups@1` heap, `wholes@1`
+  shadeAt, `shape@1` oval, `number-line-scale@1` spans, `lines@1` cross straight; spec in LESSON-SCRIPTS-SPEC.md).
