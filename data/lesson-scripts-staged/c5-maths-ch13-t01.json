@@ -382,8 +382,8 @@
       "en": "The board shows the frog's four jumps from 0 to 16."
      },
      "point": {
-      "hi": "Dekho, mendhak 4, 8, 12 aur 16 par girta hai. Yeh 4 ke multiples hain, 4 ki skip counting ke number.",
-      "en": "Look, the frog lands on 4, 8, 12 and 16. These are multiples of 4, the numbers of skip counting by 4."
+      "hi": "Dekho, ek mendhak 4-4 koodta hai: 4, 8, 12 aur 16 par girta hai. Yeh 4 ke multiples hain, 4 ki skip counting ke number.",
+      "en": "Look, a frog hops 4 at a time: it lands on 4, 8, 12 and 16. These are multiples of 4, the numbers of skip counting by 4."
      },
      "pointAlt": {
       "hi": "4 ka pahada bhi yahi deta hai: 4 × 1 = 4, 4 × 2 = 8, 4 × 3 = 12. Mendhak ke girne ki har jagah 4 ka ek multiple hai.",
@@ -630,7 +630,9 @@
        "ha",
        "haan, 5 × 20 = 100",
        "haan girega",
-       "haan, girega"
+       "haan, girega",
+       "girega",
+       "haan, 100 par girega"
       ],
       "targets": "c5-maths-ch13-t01-m-finite-multiples",
       "wrongIfMis": "No",
@@ -786,8 +788,16 @@
        "en": "The piggy bank has ₹48. Add the next day's 8 rupees to it."
       },
       "told": {
-       "hi": "Agle din 8 aur judte hain, toh ginti agle nishaan par jaati hai.",
-       "en": "The next day 8 more is added, so the count moves to the next mark."
+       "hi": "Agle din 8 aur judte hain, toh gullak mein ₹56 ho jaate hain.",
+       "en": "The next day 8 more is added, so the piggy bank holds ₹56."
+      },
+      "resultBoard": {
+       "template": "number-line-scale@1",
+       "params": {
+        "from": 0,
+        "to": 56,
+        "step": 8
+       }
       }
      }
     ],
@@ -829,25 +839,15 @@
       "en": "In the piggy bank, 48 is followed straight by 56. See whether 50 is in the list or gets skipped between these two."
      },
      "pictureBoard": {
-      "template": "compare@1",
+      "template": "equal-groups@1",
       "params": {
-       "left": {
-        "title": "6 din",
-        "items": [
-         "₹48"
-        ]
-       },
-       "right": {
-        "title": "7 din",
-        "items": [
-         "₹56"
-        ]
-       }
+       "groups": 5,
+       "each": 8
       }
      },
      "pictureCaption": {
-      "hi": "Yahan doosre din bhi hain: 6 din ke ₹48 aur 7 din ke ₹56.",
-      "en": "Here are other days too: ₹48 for 6 days and ₹56 for 7 days."
+      "hi": "Yeh ek doosra din hai, paanchva: 8-8 ke paanch group, yaani ₹40.",
+      "en": "This is another day, the fifth: five groups of 8, that is ₹40."
      },
      "answerBoard": {
       "template": "number-line-scale@1",
@@ -949,15 +949,25 @@
       "en": "On the board List A is on the left and List B on the right."
      },
      "pictureBoard": {
-      "template": "equal-groups@1",
+      "template": "compare@1",
       "params": {
-       "groups": 3,
-       "each": 5
+       "left": {
+        "title": "Ek taraf",
+        "items": [
+         "1, 2, 3, 6"
+        ]
+       },
+       "right": {
+        "title": "Doosri taraf",
+        "items": [
+         "6, 12, 18"
+        ]
+       }
       }
      },
      "pictureCaption": {
-      "hi": "Yahan 15 cheezein 5-5 ke teen group mein baanti hain.",
-      "en": "Here 15 things are shared into three groups of 5."
+      "hi": "Yeh ek doosra number hai, 6: ek taraf 1, 2, 3, 6 aur doosri taraf 6, 12, 18.",
+      "en": "This is another number, 6: on one side 1, 2, 3, 6 and on the other 6, 12, 18."
      },
      "simpler": {
       "hi": "Multiples 15 ki ginti se aate hain, aur 15 se shuru hokar badhte jaate hain. Factors 15 ko poora baantte hain, aur 15 se bade nahi hote.",
@@ -1018,7 +1028,8 @@
       "ha",
       "haan, 303",
       "haan aate hain",
-      "haan, aate rehte hain"
+      "haan, aate rehte hain",
+      "haan rehte hain"
      ],
      "targets": "c5-maths-ch13-t01-m-finite-multiples",
      "wrongIfMis": "No",
@@ -1040,8 +1051,8 @@
       }
      },
      "viewCaption": {
-      "hi": "Board par 3 ke pehle chaar multiples hain, aur 300 ke baad ke aage sawaal ka nishaan.",
-      "en": "The board shows the first four multiples of 3, and a question mark after 300."
+      "hi": "Board par 3 ke pehle chaar multiples hain, aur 300 ke baad wali jagah par sawaal ka nishaan.",
+      "en": "The board shows the first four multiples of 3, and a question mark in the place after 300."
      },
      "pictureBoard": {
       "template": "number-line-hop@1",
@@ -1054,8 +1065,8 @@
       }
      },
      "pictureCaption": {
-      "hi": "Yahan 90 se 3-3 ki do chhalaang hain, 93 aur 96 tak.",
-      "en": "Here are two jumps of 3 from 90, to 93 and 96."
+      "hi": "Yeh ek doosra number hai, 90: wahan se 3-3 ki do chhalaang 93 aur 96 tak.",
+      "en": "This is another number, 90: from there two jumps of 3, to 93 and 96."
      },
      "simpler": {
       "hi": "3 ki ginti 3, 6, 9, 12 aise hi aage chalti rehti hai. Dekho, 300 mein ek aur 3 joda ja sakta hai ya nahi.",
@@ -1137,22 +1148,22 @@
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "10 × 1",
+        "title": "7 × 1",
         "items": [
-         "10"
+         "7"
         ]
        },
        "right": {
-        "title": "10 × 2",
+        "title": "7 × 2",
         "items": [
-         "?"
+         "14"
         ]
        }
       }
      },
      "pictureCaption": {
-      "hi": "Yahan 10 × 1 = 10 likha hai, aur 10 × 2 ke aage sawaal hai.",
-      "en": "Here 10 × 1 = 10 is written, and a question stands beside 10 × 2."
+      "hi": "Yeh ek doosra number hai, 7: 7 × 1 = 7 aur 7 × 2 = 14.",
+      "en": "This is another number, 7: 7 × 1 = 7 and 7 × 2 = 14."
      },
      "simpler": {
       "hi": "Factors 10 ko baantte hain, par multiples 10 ki ginti se aate hain. 10 ki ginti mein 10 ke baad agla number socho.",
@@ -1233,8 +1244,8 @@
        "en": "Another frog jumps 4 at a time from 0. Will it ever land on 2, yes or no?"
       },
       "hindi": {
-       "hi": "0 se shuru, har baar 4 aage: kya kabhi 2 wala nishaan chhuega, haan ya nahi?",
-       "en": "Starting at 0, 4 on each time: will it ever touch the mark at 2, yes or no?"
+       "hi": "0 se shuru, har baar 4 aage: kya kabhi theek 2 par pahunchega, haan ya nahi?",
+       "en": "Starting at 0, 4 on each time: will it ever reach exactly 2, yes or no?"
       },
       "reask": {
        "hi": "4-4 koodne wala mendhak kya kabhi 2 par girega, haan ya nahi?",
@@ -1273,25 +1284,18 @@
        "en": "The board shows two jumps of 4 from 0."
       },
       "pictureBoard": {
-       "template": "compare@1",
+       "template": "number-line-hop@1",
        "params": {
-        "left": {
-         "title": "4 ki chhalaang",
-         "items": [
-          "4, 8, 12"
-         ]
-        },
-        "right": {
-         "title": "2",
-         "items": [
-          "?"
-         ]
-        }
+        "start": 0,
+        "hops": [
+         6,
+         6
+        ]
        }
       },
       "pictureCaption": {
-       "hi": "Yahan 4-4 ki chhalaang ke pehle teen number likhe hain.",
-       "en": "Here the first three numbers of the jumps of 4 are written."
+       "hi": "Yeh ek doosra mendhak hai, 6-6 wala: woh 6 aur 12 par girta hai.",
+       "en": "This is another frog, the one jumping by 6: it lands on 6 and 12."
       },
       "simpler": {
        "hi": "Mendhak 0 se 4-4 aage koodta hai, toh pehli chhalaang hi 4 par girti hai. Dekho 2 kabhi uske raaste mein aata hai ya nahi.",
@@ -1313,12 +1317,12 @@
      "targets": "c5-maths-ch13-t01-m-finite-multiples",
      "move": "number line that keeps going: frog by 3 reaches 30 and jumps on to 33, 36 → it never has to stop; the list goes past 30 and 100",
      "say": {
-      "hi": "Mendhak kisi bhi number par pahunche, woh ek aur chhalaang laga sakta hai. Isliye multiples ki list kabhi khatam nahi hoti.",
-      "en": "Whatever number the frog reaches, it can make one more jump. So the list of multiples never ends."
+      "hi": "Ginti mein aakhri number nahi hota: kisi bhi number ke baad agla aa jaata hai. Waise hi har multiple ke baad ek aur multiple aata hai.",
+      "en": "Counting has no last number: after any number the next one comes. In the same way, another multiple comes after every multiple."
      },
      "sayAlt": {
-      "hi": "Ginti mein aakhri number nahi hota, jaise 1000 ke baad 1001. Waise hi har multiple ke baad ek aur multiple aata hai.",
-      "en": "Counting has no last number, like 1001 after 1000. In the same way, another multiple comes after every multiple."
+      "hi": "Kisi bhi multiple mein wahi number ek baar aur jodo, toh agla multiple mil jaata hai, jaise 7 × 50 = 350 ke baad 357.",
+      "en": "Add the same number once more to any multiple and you get the next one, like 357 after 7 × 50 = 350."
      },
      "simpler": {
       "hi": "Har number ke baad ek aur chhalaang lag sakti hai. Multiples ki list kabhi khatam nahi hoti.",
@@ -1339,8 +1343,8 @@
       },
       "key": "66",
       "why": {
-       "hi": "6 ki ginti 60 par nahi rukti: 60 + 6 = 66",
-       "en": "the count by 6 does not stop at 60: 60 + 6 = 66"
+       "hi": "60 + 6 = 66, toh list 60 ke aage bhi chalti hai",
+       "en": "60 + 6 = 66, so the list goes on past 60"
       },
       "whyAlt": {
        "hi": "6 × 10 = 60 ke baad pahada 6 × 11 deta hai",
@@ -1372,22 +1376,22 @@
        "template": "compare@1",
        "params": {
         "left": {
-         "title": "6 × 9",
+         "title": "5 × 10",
          "items": [
-          "54"
+          "50"
          ]
         },
         "right": {
-         "title": "6 × 10",
+         "title": "5 × 11",
          "items": [
-          "60"
+          "55"
          ]
         }
        }
       },
       "pictureCaption": {
-       "hi": "Yahan 6 × 9 = 54 aur 6 × 10 = 60 likhe hain.",
-       "en": "Here 6 × 9 = 54 and 6 × 10 = 60 are written."
+       "hi": "Yeh ek doosra number hai, 5: 5 × 10 = 50 ke baad 5 × 11 = 55.",
+       "en": "This is another number, 5: after 5 × 10 = 50 comes 5 × 11 = 55."
       },
       "simpler": {
        "hi": "6 ki ginti 60 par nahi rukti. 60 mein ek aur 6 jodo.",
@@ -1671,8 +1675,8 @@
       }
      },
      "simpler": {
-      "hi": "10 ki list aur 25 ki list, dono mein 50 aata hai, aur woh sabse pehle aata hai. Isliye 50 pehla common multiple hai.",
-      "en": "Both the list for 10 and the list for 25 have 50, and it comes first. So 50 is the first common multiple."
+      "hi": "50 ke baad bhi 10 ki list aur 25 ki list chalti rehti hain. Dono ko aage badhao, jab tak phir koi number dono mein na aaye.",
+      "en": "After 50 the list of 10 and the list of 25 still go on. Carry both on until a number comes in both again."
      }
     }
    ],
@@ -1832,12 +1836,12 @@
     ],
     "yourStep": {
      "prompt": {
-      "hi": "Ab dono list aage badhao. Dono mein sabse pehle aane wala number kaunsa hai?",
-      "en": "Now carry both lists on. Which number comes first in both?"
+      "hi": "Ab mendhak ki 6 wali aur tidde ki 8 wali list aage badhao. Dono mein sabse pehle aane wala number kaunsa hai?",
+      "en": "Now carry on the frog's list of 6 and the grasshopper's list of 8. Which number comes first in both?"
      },
      "hindi": {
-      "hi": "Mendhak wali aur tidde wali list saath rakho. Kaunsa number donon mein shuru mein hi milta hai?",
-      "en": "Put the frog's list and the grasshopper's list together. Which number is found in both earliest?"
+      "hi": "6-6 wale mendhak aur 8-8 wale tidde ke number saath rakho. Kaun sa number donon mein shuru mein hi milta hai?",
+      "en": "Put the numbers of the frog by 6 and the grasshopper by 8 together. Which number is found in both earliest?"
      },
      "reask": {
       "hi": "6 ki list aur 8 ki list mein sabse pehle kaunsa number dono mein aata hai?",
@@ -1865,8 +1869,8 @@
      "targets": "c5-maths-ch13-t01-m-product-only",
      "wrongIfMis": "48",
      "simpler": {
-      "hi": "Mendhak ki list ka har number tidde ki list mein dhoondho. Jo number sabse pehle dono mein mile, wahi chahiye.",
-      "en": "Look for each number of the frog's list in the grasshopper's list. The first number found in both is the one."
+      "hi": "Board par mendhak ke 6-6 wale nishaan hain. Har nishaan ko dekho ki woh 8 ki ginti mein bhi aata hai ya nahi; pehla aisa nishaan hi jawab hai.",
+      "en": "The board has the frog's marks of 6. Check each mark to see if it is also in the count by 8; the first such mark is the answer."
      },
      "pictureBoard": {
       "template": "number-line-hop@1",
@@ -1996,22 +2000,22 @@
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "1 dibba laddoo",
+        "title": "4-4 ke dibbe",
         "items": [
-         "6"
+         "4, 8, 12"
         ]
        },
        "right": {
-        "title": "1 dibba barfi",
+        "title": "6-6 ke dibbe",
         "items": [
-         "10"
+         "6, 12"
         ]
        }
       }
      },
      "pictureCaption": {
-      "hi": "Yahan ek dibbe mein 6 laddoo aur ek dibbe mein 10 barfi hain.",
-      "en": "Here one box holds 6 laddoo and one box holds 10 barfi."
+      "hi": "Yeh ek doosra jod hai, 4 aur 6: dono tarah ke dibbe 12 par barabar ho jaate hain.",
+      "en": "This is another pair, 4 and 6: both kinds of box come level at 12."
      },
      "simpler": {
       "hi": "Dono ki ginti alag-alag likho, ek 6 se aur ek 10 se. Dono liston mein pehla common number dhoondho.",
@@ -2093,19 +2097,25 @@
       "en": "The board says the multiples of 4 start at 4 and those of 6 at 6."
      },
      "pictureBoard": {
-      "template": "number-line-hop@1",
+      "template": "compare@1",
       "params": {
-       "start": 0,
-       "hops": [
-        4,
-        4,
-        4
-       ]
+       "left": {
+        "title": "3 ke multiples",
+        "items": [
+         "3, 6, 9, 12, 15"
+        ]
+       },
+       "right": {
+        "title": "5 ke multiples",
+        "items": [
+         "5, 10, 15"
+        ]
+       }
       }
      },
      "pictureCaption": {
-      "hi": "Yahan 4-4 ki teen chhalaang 0 se 12 tak hain.",
-      "en": "Here are three jumps of 4 from 0 to 12."
+      "hi": "Yeh ek doosra jod hai, 3 aur 5: 3 ki list 3 se aur 5 ki list 5 se shuru hoti hai.",
+      "en": "This is another pair, 3 and 5: the list of 3 starts at 3 and the list of 5 at 5."
      },
      "simpler": {
       "hi": "4 ki list 4 se shuru hoti hai, aur 6 ki list 6 se. Inse chhota koi number in liston mein nahi aata.",
@@ -2163,7 +2173,8 @@
       "chhattees",
       "thirty-six",
       "18 ya 36",
-      "18 or 36"
+      "18 or 36",
+      "18 aur 36"
      ],
      "targets": "c5-maths-ch13-t01-m-product-only",
      "wrongIfMis": "54",
@@ -2192,22 +2203,23 @@
       "template": "compare@1",
       "params": {
        "left": {
-        "title": "6 × 2",
+        "title": "2 ke multiples",
         "items": [
-         "12"
+         "2, 4, 6, 8",
+         "10, 12, 14"
         ]
        },
        "right": {
-        "title": "9 × 1",
+        "title": "7 ke multiples",
         "items": [
-         "9"
+         "7, 14"
         ]
        }
       }
      },
      "pictureCaption": {
-      "hi": "Yahan 6 × 2 = 12 aur 9 × 1 = 9 likhe hain.",
-      "en": "Here 6 × 2 = 12 and 9 × 1 = 9 are written."
+      "hi": "Yeh ek doosra jod hai, 2 aur 7: dono list 14 par milti hain.",
+      "en": "This is another pair, 2 and 7: both lists meet at 14."
      },
      "simpler": {
       "hi": "6 ki ginti aur 9 ki ginti, dono list likho. Dono mein aane wala koi number chuno jo 50 se chhota ho.",
@@ -2284,17 +2296,17 @@
       "en": "Both 4 and 6 divide 12 exactly, so 12 is a common multiple. No smaller number is in both counts."
      },
      "simpler": {
-      "hi": "Dono list saath likho aur pehle common number par ruk jao. Woh aksar guna se pehle hi aa jaata hai.",
-      "en": "Write both lists together and stop at the first common number. It often comes before the product."
+      "hi": "4 ki ginti aur 6 ki ginti 12 par hi mil jaati hain, 4 × 6 se kaafi pehle.",
+      "en": "The counts by 4 and by 6 already meet at 12, well before 4 × 6."
      },
      "then": {
       "prompt": {
-       "hi": "Chart par 6 ke multiples ko laal aur 14 ke multiples ko hara rang diya. Pehla number kaunsa jis par dono rang hain?",
-       "en": "On a chart, multiples of 6 are red and multiples of 14 green. Which first number has both colours?"
+       "hi": "6 ke multiples laal list mein, 14 ke hara list mein. Sabse pehla number kaunsa hai jo dono list mein hai?",
+       "en": "Multiples of 6 are in the red list, of 14 in the green. Which is the first number in both lists?"
       },
       "hindi": {
-       "hi": "6 ki ginti ke ghar ek rang se, 14 ki ginti ke ghar doosre rang se bhare. Kaun sa ghar sabse pehle do rang paata hai?",
-       "en": "The boxes of the count of 6 are filled one colour, those of 14 another. Which box first gets two colours?"
+       "hi": "Ek rang mein 6 ki ginti, doosre rang mein 14 ki ginti. Kaun sa ank shuru mein hi dono rangon mein milega?",
+       "en": "One colour has the count of 6, the other colour the count of 14. Which number turns up in both colours earliest?"
       },
       "reask": {
        "hi": "6 ki ginti aur 14 ki ginti mein sabse pehle kaunsa number dono mein aata hai?",
@@ -2302,8 +2314,8 @@
       },
       "key": "42",
       "why": {
-       "hi": "14 aur 28 par sirf hara hai; 42 par laal aur hara dono",
-       "en": "14 and 28 are only green; 42 is both red and green"
+       "hi": "14 aur 28 sirf hara list mein hain; 42 laal aur hara dono mein aata hai",
+       "en": "14 and 28 are only in the green list; 42 comes in both red and green"
       },
       "whyAlt": {
        "hi": "42 = 6 × 7 = 14 × 3, aur 14, 28 ko 6 poora nahi baantta",
@@ -2335,8 +2347,8 @@
        }
       },
       "viewCaption": {
-       "hi": "Board par laal rang 6 ke multiples ka aur hara 14 ke multiples ka hai.",
-       "en": "On the board red is for the multiples of 6 and green for the multiples of 14."
+       "hi": "Board par laal list 6 ke multiples ki hai aur hara list 14 ke multiples ki.",
+       "en": "On the board the red list is of the multiples of 6 and the green list of the multiples of 14."
       },
       "pictureBoard": {
        "template": "compare@1",
@@ -2344,20 +2356,20 @@
         "left": {
          "title": "Laal",
          "items": [
-          "6, 12, 18"
+          "2, 4, 6, 8, 10"
          ]
         },
         "right": {
          "title": "Hara",
          "items": [
-          "14, 28"
+          "5, 10"
          ]
         }
        }
       },
       "pictureCaption": {
-       "hi": "Yahan laal ke pehle teen aur hare ke pehle do number likhe hain.",
-       "en": "Here the first three red numbers and the first two green ones are written."
+       "hi": "Yeh ek doosra jod hai, 2 aur 5: laal 2 ki ginti, hara 5 ki, aur dono 10 par milte hain.",
+       "en": "This is another pair, 2 and 5: red counts by 2, green by 5, and both meet at 10."
       },
       "simpler": {
        "hi": "14 ke multiples ek-ek karke lo, aur har ek par dekho ki woh 6 ki ginti mein aata hai ya nahi.",
@@ -2424,8 +2436,8 @@
        "en": "A frog jumps 6 at a time and a rabbit 9 at a time, both from 0. Will both ever land on 3, yes or no?"
       },
       "hindi": {
-       "hi": "6-6 aur 9-9 koodne wale jaanwar 0 se chale. 3 wale nishaan par woh pahunch paayenge, haan ya nahi?",
-       "en": "The animals hopping by 6 and by 9 set off from 0. Will they manage to reach the mark at 3, yes or no?"
+       "hi": "6-6 aur 9-9 koodne wale jaanwar 0 se chale. Kya woh kabhi theek 3 par pahunch paayenge, haan ya nahi?",
+       "en": "The animals hopping by 6 and by 9 set off from 0. Will they ever manage to reach exactly 3, yes or no?"
       },
       "reask": {
        "hi": "6-6 aur 9-9 koodne wale kya kabhi 3 par saath girenge, haan ya nahi?",
@@ -2475,14 +2487,14 @@
        "params": {
         "start": 0,
         "hops": [
-         6,
-         6
+         5,
+         5
         ]
        }
       },
       "pictureCaption": {
-       "hi": "Yahan mendhak ki 6-6 ki do chhalaang 0 se 12 tak hain.",
-       "en": "Here are the frog's two jumps of 6, from 0 to 12."
+       "hi": "Yeh ek doosra mendhak hai, 5-5 wala: woh 5 aur 10 par girta hai.",
+       "en": "This is another frog, the one jumping by 5: it lands on 5 and 10."
       },
       "simpler": {
        "hi": "6 ki list 6 se shuru hoti hai, aur 9 ki list 9 se. Dono liston mein 6 se chhota kuch nahi milta.",
@@ -2587,12 +2599,12 @@
      },
      "ask": {
       "prompt": {
-       "hi": "Abhi ke baad yeh dono ghantiyan doosri baar kitne minute par saath bajengi?",
-       "en": "Counting from now, after how many minutes will these two bells ring together for the second time?"
+       "hi": "12 minute ke baad, yeh dono ghantiyan agli baar kitne minute par saath bajengi?",
+       "en": "After 12 minutes, at how many minutes will the two bells next ring together?"
       },
       "hindi": {
-       "hi": "Ghanti A aur ghanti B ek saath bajti rahengi. Ab se unka doosra milan kitni der mein hoga?",
-       "en": "Bells A and B keep ringing together at times. From now, in how long will their second meeting be?"
+       "hi": "Ghanti A aur B 12 minute par mili. Unka agla milan kaunse minute par hoga?",
+       "en": "Bells A and B met at 12 minutes. At which minute will they meet next?"
       },
       "reask": {
        "hi": "4 minute aur 6 minute wali ghantiyan 12 ke baad agli baar kitne minute par saath bajengi?",
@@ -2964,11 +2976,9 @@
       "21 tareekh",
       "21st June"
      ],
-     "targets": "c5-maths-ch13-t01-m-product-only",
-     "wrongIfMis": "11 July",
      "simpler": {
-      "hi": "Pehle dekho dono liston mein sabse pehle kaunsa number aata hai. Utne din 1 June mein jodo.",
-      "en": "First see which number comes first in both lists. Add that many days to 1 June."
+      "hi": "1 June se din ek-ek karke aage gino, jab tak 20 din poore na hon; us din ki tareekh hi jawab hai.",
+      "en": "Count the days on from 1 June one by one until 20 days are done; that day's date is the answer."
      },
      "pictureBoard": {
       "template": "compare@1",
@@ -3056,8 +3066,8 @@
       "en": "One Diwali light flashes every 6 seconds and another every 15 seconds. Both just flashed together. After how many seconds will both flash together again?"
      },
      "hindi": {
-      "hi": "6 sekand aur 15 sekand ke antar se chamakte do deepak ek pal mile. Agla mel kitni der mein?",
-      "en": "Two lamps that flash 6 seconds and 15 seconds apart met at one moment. In how long is their next meeting?"
+      "hi": "6 sekand aur 15 sekand ke antar se chamakne wali do lights ek pal mein ek saath chamki. Ab dobara ek saath chamakne mein kitni der lagegi?",
+      "en": "Two lights that flash 6 seconds and 15 seconds apart flashed together at one moment. How long until they flash together again?"
      },
      "reask": {
       "hi": "6 second aur 15 second wali lights abhi saath jali; kitne second baad phir saath jalengi?",
@@ -3138,8 +3148,8 @@
       "en": "A bus leaves the stand every 12 minutes and an auto every 18 minutes. Both left together at 8:00. At what time will they next leave together?"
      },
      "hindi": {
-      "hi": "12 aur 18 ke antar par nikalti gaadiyan 8:00 par mili. Ghadi mein agla mel kab dikhega?",
-      "en": "Vehicles setting off 12 and 18 apart met at 8:00. When will the clock show their next meeting?"
+      "hi": "12 aur 18 ke antar par nikalti gaadiyan 8:00 par ek saath niklin. Ghadi mein dobara ek saath kab niklengi?",
+      "en": "Vehicles leaving 12 and 18 apart left together at 8:00. When by the clock will they leave together again?"
      },
      "reask": {
       "hi": "12 minute wali bus aur 18 minute wala auto 8:00 ke baad agli baar kitne baje saath chalenge?",
@@ -3220,8 +3230,8 @@
       "en": "One bell rings every 5 minutes and another every 10 minutes, and both just rang together. Will they ring together next only after 50 minutes, yes or no?"
      },
      "hindi": {
-      "hi": "5 aur 10 ke antar wale do ghante ek pal mile. Kya unka agla mel 50 par hi hoga, haan ya nahi?",
-      "en": "Two bells 5 and 10 apart met at one moment. Will their next meeting be only at 50, yes or no?"
+      "hi": "5 aur 10 ke antar wali do ghantiyan ek pal mein ek saath gunji. Kya dobara ek saath gunjna 50 par hi hoga, haan ya nahi?",
+      "en": "Two bells 5 and 10 apart rang out together at one moment. Will they ring out together again only at 50, yes or no?"
      },
      "reask": {
       "hi": "5 minute aur 10 minute wali ghantiyan kya agli baar 50 minute baad hi saath bajengi, haan ya nahi?",
@@ -3335,8 +3345,8 @@
        "en": "A bus comes every 8 minutes, a train every 10. Both just came together. After how many minutes again together?"
       },
       "hindi": {
-       "hi": "8 aur 10 ke antar par pahunchti gaadiyan ek pal mili. Unka agla mel kitni der mein?",
-       "en": "Vehicles arriving 8 and 10 apart met at one moment. In how long is their next meeting?"
+       "hi": "8 aur 10 ke antar par pahunchti gaadiyan ek pal mein ek saath pahunchi. Dobara ek saath pahunchne mein kitni der lagegi?",
+       "en": "Vehicles arriving 8 and 10 apart arrived together at one moment. How long until they arrive together again?"
       },
       "reask": {
        "hi": "8 minute wali bus aur 10 minute wali train kitne minute baad phir saath aayengi?",
