@@ -132,3 +132,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r4 read ch07-t04 done (aa2af7bd2c812118e): 24269977, 7908ffd6. 1 A (s2 own-step hindi marks true counts wrong), 3 B (hindi
   forms whose options misroute). Fifth pass (hindi/routing only, each option classified) sent to a732bbd51b550fe89; then a
   read. Blind keys unaffected (no card words/keys in that pass) unless the fixer changes one.
+- Fixer ch07-t05 pass 3 done: 2a465e55. S4 ties, B2/B3 by new numbers for the s3 worked example (2/3 + 1 1/2 = 2 1/6 km;
+  no honest board draws 4 1/6 under d35); all modes 0 but plain/d36 M1 rows; tests 58/58; walk 0. Started r4 read
+  (ac2ff6fabc86e5444) and blind solve of the packet at 2a465e55 (ae96bca34899adbbd, scratch S6/blind-c6-ch07-t05).
+  Running: fixer ch07-t04 pass 5, reader ch02-t02, r4 ch07-t05 (+ blind).
