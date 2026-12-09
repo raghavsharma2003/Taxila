@@ -101,7 +101,7 @@ Checker before and after:
 - `node scripts/lesson-scripts/check.mjs --all` exits 0. Its output is byte-identical to the baseline at 186ddcdd.
 - The three worked staged scripts exit 0 in plain, `--standard` and `--d36`, with output identical to the baseline.
 - `npx tsc -b`: 0. `node scripts/check-prompt-budget.mjs`: PASS.
-- `tests/r8-d41-checker.test.mjs`: 20/20 (after M7, S5 Q5 and M11). The 60 checker test files (with ST's templates test): 703 pass, 0 fail. tsc 0.
+- `tests/r8-d41-checker.test.mjs`: 21/21 (after M7, S5 Q5, M11 and M12). The 60 checker test files: 704 pass, 0 fail; tsc 0. tsc 0.
 - The 59 test files that import `check.mjs` or `board-first.js`, the new one included, ran four at a time: 681 pass, 0 fail.
 - `npm run test:all` and `vite build` were not run: the order's gates are the ones above, and the machine has four cores.
 - Tests that pin old words or counts of my scripts: none. I changed no script.
@@ -205,6 +205,44 @@ Tests (`d41 M11`):
     close.
 - **One term note, not a fault:** the chart writes its columns as L/TTh/Th/H/T/O while she says lakh, das-hazaar…; nothing she says
   is untrue of it.
+
+The exception stands.
+
+## MAIN-RULINGS M12 (S4 Q4): built, and the walk's condition proved
+**The reading.** `filledSlotFigure(answer, posing)`, beside `figureOf` and read by director10 cause #2. A compare@1 answer board is its
+posing board's figure where:
+- the titles and every other parameter are equal (a ring, `mark`, aside);
+- each column has the same number of items;
+- every item is equal except the asked slots: a posing item that is "?" or ends in "?", filled on the answer board by the same words
+  with a value in place of the "?".
+
+`figureOf` and this function are the checker's only (no file under `server/` reads them), so the walk holds no copy.
+
+Tests (`d41 M12`):
+- the filled slot is accepted;
+- a changed non-slot item, an added item, a changed title and another figure are each refused;
+- "Theek neeche ?" filled as "Theek neeche 15 tareekh" is accepted;
+- an unfilled "?" is no fill.
+
+`--all` is byte-identical.
+
+**The condition.** I ran it on a scratch worktree: this branch, plus S4's c4-maths-ch03-t02 (33ddd5745) with s3 c1 back on "?":
+`board` compare@1 Friday ["8 tareekh"] | Theek neeche ["?"], and `answerBoard` the same with ["15 tareekh"]. The worktrees are removed.
+The drives are kept in `m12-drives.json` (right; "pata nahi" to told; a wrong "9" then told; all reach `script:…-s3:c1`).
+- **The offline walk with four children:** matrix rc 0, check rc 1. The only gated flags are two at steering row 16
+  (`noPictureThenBoard`, `pictureDrawn`: "Iski aur koi drawing mere paas nahi hai…", s2). They are not M12's: the same two fire on S4's
+  script unchanged in this tree, and on S4's own branch at 33ddd5745 walked as it is. They are S4's, in progress. On every s3 c1 row
+  of the four children, the gated predicates are 0.
+- **The three driven lessons:** every gated predicate 0, including `boardChange`, `boardOfSaidPart`, `orderStays` and
+  `keyAnswerBoard`. Pending only: thenHelpOtherBoard at wrong-told rows 48 and 50 (the remediation's then-card, not c1).
+- **Rows read against the held pages:**
+  - The card and its help ("Column mein ek line neeche jaana … kaunsi tareekh hai?") are said over the "?" board.
+  - The told answer "Theek neeche agle hafte ka Friday hai, 15 tareekh." and the reteach "… 8 ke saath 1 nahi, poore 7 din judte hain"
+    are said over the filled board (8 tareekh | 15 tareekh). Both are true of it.
+  - The right close "Sahi jawab, kyunki theek neeche agle hafte ka Friday hai, 15 tareekh." (chars 0–70) is said over the filled board.
+    The page switches to c2's board at its card. The same holds at steady row 74.
+  - A wrong "9" hears its verdict over the "?" board. The page goes to the remediation's board at its own part. The return to c1
+    switches to c1's board at its card.
 
 The exception stands.
 

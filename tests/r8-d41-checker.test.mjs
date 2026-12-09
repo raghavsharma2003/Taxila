@@ -262,3 +262,19 @@ test("d41 M11: director10 cause #2 accepts a place-value@1 answerBoard of exactl
   e1.ask.answerBoard = { template: "place-value@1", params: { value: Number(String(e1.ask.key).replace(/,/g, "")) || 10000 } };
   assert.ok(structureErrors(card, kitTopic("c5-maths-ch01-t01")).some((e) => /\/e1\.ask: its answerBoard poses place-value@1/.test(e)), "a card is not an own step");
 });
+
+// ---- MAIN-RULINGS M12 (S4 Q4): a compare@1 answer board that fills its posing board's "?" slot is the same figure
+test("d41 M12: director10 cause #2 reads a compare@1 answer board filling the posing '?' as the same figure, nothing wider", async () => {
+  const { structureErrors, kitTopic, filledSlotFigure } = await import("../scripts/lesson-scripts/check.mjs");
+  const posing = { template: "compare@1", params: { left: { title: "Friday", items: ["8"] }, right: { title: "Theek neeche", items: ["?"] } } };
+  const ans = (right, left = ["8"], title = "Theek neeche") => ({ template: "compare@1", params: { left: { title: "Friday", items: left }, right: { title, items: right } } });
+  const at = (s) => structureErrors(s, kitTopic("c4-maths-ch03-t02")).filter((e) => /c4-maths-ch03-t02-s3\/checks\[0\]: its answerBoard poses/.test(e));
+  const card = (answerBoard) => { const s = load("lesson-scripts-staged", "c4-maths-ch03-t02"), c = s.skills[2].checks[0]; c.board = structuredClone(posing); c.answerBoard = answerBoard; return s; };
+  assert.deepEqual(at(card(ans(["15 tareekh"]))), [], "the slot filled: the same figure");
+  assert.equal(at(card(ans(["15 tareekh"], ["9"]))).length, 1, "a non-slot item changed");
+  assert.equal(at(card(ans(["15", "22"]))).length, 1, "an item added");
+  assert.equal(at(card(ans(["15"], ["8"], "Neeche"))).length, 1, "a title changed");
+  assert.equal(at(card({ template: "number-line-scale@1", params: { from: 0, to: 30, step: 5, marks: [{ value: 8 }, { value: 15 }] } })).length, 1, "another figure");
+  assert.equal(filledSlotFigure(ans(["Theek neeche 15 tareekh"]), { template: "compare@1", params: { left: { title: "Friday", items: ["8"] }, right: { title: "Theek neeche", items: ["Theek neeche ?"] } } }), true, "an item ending in ? keeps its words");
+  assert.equal(filledSlotFigure(ans(["?"]), posing), false, "nothing filled");
+});

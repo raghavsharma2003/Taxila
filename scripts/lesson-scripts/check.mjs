@@ -362,6 +362,33 @@ export function figureOf(board) {
     default: { const { hideResult, ...rest } = p; return `${board.template}${JSON.stringify(rest)}`; }
   }
 }
+/** MAIN-RULINGS M12 (round d41, S4 Q4: c4-maths-ch03-t02 s3 c1, posing "Theek neeche ?", answer "Theek neeche 15 tareekh"): Learning
+ *  022/023 rule 1 ask a card posed over a "?" board for the answer board that fills the slot, and director10 cause #2 compared every
+ *  compare@1 item, so the filled board read as another figure. In the same-figure reading, a compare@1 answer board is its posing board's
+ *  figure where every item is equal except asked slots: a posing item that is "?" or ends in "?", filled on the answer board by the same
+ *  item with its "?" replaced by a value. Nothing wider: the same titles, the same number of items in each column, every other item and
+ *  parameter equal (a ring, `mark`, aside). The walk does not read figureOf or this (checker only: director10 cause #2). */
+export function filledSlotFigure(answer, posing) {
+  if (answer?.template !== "compare@1" || posing?.template !== "compare@1") return false;
+  const { mark: m1, left: aL, right: aR, ...aRest } = answer.params ?? {}, { mark: m2, left: pL, right: pR, ...pRest } = posing.params ?? {};
+  if (JSON.stringify(aRest) !== JSON.stringify(pRest)) return false;
+  let filled = 0;
+  for (const [a, p] of [[aL, pL], [aR, pR]]) {
+    if (!a || !p) { if (a || p) return false; continue; }
+    const { items: ai = [], ...aCol } = a, { items: pi = [], ...pCol } = p;
+    if (JSON.stringify(aCol) !== JSON.stringify(pCol) || ai.length !== pi.length) return false;
+    for (let i = 0; i < pi.length; i++) {
+      const x = String(pi[i] ?? ""), y = String(ai[i] ?? "");
+      if (x === y) continue;
+      const slot = /^(.*?)\s*\?\s*$/.exec(x);
+      if (!slot) return false;
+      const pre = slot[1];
+      if (!y.startsWith(pre) || /\?/.test(y) || !y.slice(pre.length).trim()) return false;
+      filled++;
+    }
+  }
+  return filled > 0;
+}
 /** state.js scriptWhyOf drops a why longer than this. */
 export const WHY_MAX_WORDS = 22;
 const EN_WORDS = /\b(each|is|are|piece|pieces|gap|gaps|the|and|of|part|parts|so|left|more|less)\b/i;
@@ -836,7 +863,7 @@ export function v22Errors(s) {
       // the numeral laid in its places — a place-value@1 board whose value is exactly the step's key. That pair only, that value only)
       const placeAnswer = where === "workedExample.yourStep" && board?.template === "compare@1" && c.answerBoard?.template === "place-value@1"
         && c.answerBoard.params?.mark === undefined && keyValueOf(c.key) != null && String(Number(c.answerBoard.params?.value)) === keyValueOf(c.key);
-      if (a !== b && !appended && !countPosed && !placeAnswer) e.push(at(`${where}: its answerBoard poses ${a}, the board on screen while it is asked draws ${b ?? "nothing"}: give it its own unmarked board`));
+      if (a !== b && !appended && !countPosed && !placeAnswer && !filledSlotFigure(c.answerBoard, board)) e.push(at(`${where}: its answerBoard poses ${a}, the board on screen while it is asked draws ${b ?? "nothing"}: give it its own unmarked board`));
     }
     // director11 D1/D2 (dc-r7-script-walk-v6-3): the board a card closes over (its answerBoard, else its own board) draws
     // the figure its why names, in the answer state it judges. whyFigureErrors compares them.

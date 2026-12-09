@@ -52,3 +52,6 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
 - 12:20 UTC: M11 built (the director10 cause #2 exception: own step, compare@1 posing, place-value@1 answer = key). Condition proved on
   a scratch worktree with S5's script: dry.sh with four children and three driven lessons, all gated 0, rows true of the held chart
   (REPORT.md). The worktree is removed. 60 test files: 703 pass; tsc 0.
+- 12:40 UTC: M12 built (`filledSlotFigure`, the "?" slot filled is the same compare@1 figure). Condition proved on a scratch worktree
+  with S4's script (33ddd5745), s3 c1 on "?": the drives are gated 0; the children's s3 c1 rows are gated 0; two gated flags at steering
+  row 16 also fire on S4's own branch unchanged (S4's, not M12's). The rows are true of the held pages. Worktrees removed.
