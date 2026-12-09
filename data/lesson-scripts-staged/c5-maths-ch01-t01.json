@@ -403,7 +403,6 @@
        "ten thousand",
        "10 hazaar"
       ],
-      "targets": "c5-maths-ch01-t01-m-zero-placeholder",
       "wrongIfMis": "1,000",
       "why": {
        "hi": "9,999 ke chaaron nau, 0 ban jaate hain aur 1 aage das-hazaar ke khaane mein jaata hai: 10,000",
@@ -526,6 +525,16 @@
       "simpler": {
        "hi": "Comma se pehle wala group hazaar ke naam ke saath bolte hain, toh 70 ke baad hazaar lagao. Phir 080 mein jo bacha hai, use jodkar poora number bolo.",
        "en": "The group before the comma is said with the name thousand, so put thousand after 70. Then add what is left in 080 and say the whole number."
+      },
+      "pictureBoard": {
+       "template": "place-value@1",
+       "params": {
+        "value": 70080
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yeh naya number place-value chart mein hai: har ank ke upar uske khaane ka naam likha hai.",
+       "en": "This is the new number in the place-value chart: each digit has its place's name written above it."
       }
      },
      "simpler": {
@@ -576,13 +585,13 @@
       }
      },
      "point": {
-      "hi": "Screen par 3,60,405 ke group hain: 3 lakh ka group, 60 hazaar ka group, aur baaki 405. Har group ko uske naam ke saath padho: teen lakh saath hazaar chaar sau paanch.",
-      "en": "On the screen are the groups of 3,60,405: the lakh group 3, the thousand group 60, and the rest, 405. Read each group with its name: three lakh sixty thousand four hundred five."
+      "hi": "Screen par 3,60,405 ke group hain: 3 lakh, 60 hazaar, aur baaki 405. Har group ko naam ke saath padho: teen lakh saath hazaar chaar sau paanch.",
+      "en": "On the screen are the groups of 3,60,405: 3 lakh, 60 thousand, and the rest 405. Read each group with its name: three lakh sixty thousand four hundred five."
      },
      "ask": {
       "prompt": {
-       "hi": "Board par naya number group mein likha hai: 2, 09 aur 050. Isi tarah lakh, hazaar aur baaki ke naam lekar ise words mein padho. Kya bologe?",
-       "en": "On the board are a new number's groups: 2, 09 and 050. In the same way, using the names lakh, thousand and the rest, read it in words. What do you say?"
+       "hi": "Board par naya number hai: group 2, 09 aur 050. Lakh, hazaar aur baaki ke naam lekar ise words mein padho: kya bologe?",
+       "en": "A new number is on the board: groups 2, 09 and 050. Read it in words with the names lakh, thousand and the rest: what do you say?"
       },
       "key": "do lakh nau hazaar pachaas",
       "accept": [
@@ -638,6 +647,16 @@
       "simpler": {
        "hi": "Har group ke baad uska naam lagao: pehle group ke baad lakh, doosre ke baad hazaar. Group ke shuru ka 0 bola nahi jaata; ab teeno ko jodkar poora number bolo.",
        "en": "Put each group's name after it: lakh after the first group, thousand after the second. A 0 at the start of a group is not said; now join all three and say the whole number."
+      },
+      "pictureBoard": {
+       "template": "place-value@1",
+       "params": {
+        "value": 209050
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ab naya number chart mein dekho: lakh se ikai tak har khaane mein ek ank baitha hai.",
+       "en": "Now see the new number in the chart: from lakhs to ones, one digit sits in each place."
       }
      },
      "simpler": {
@@ -656,8 +675,8 @@
    ],
    "workedExample": {
     "problem": {
-     "hi": "Ek lakh saat hazaar chaalees ko numerals mein likho.",
-     "en": "Write one lakh seven thousand forty in numerals."
+     "hi": "Ek lakh saat hazaar chaalees ko numerals mein likhna hai.",
+     "en": "We have to write one lakh seven thousand forty in numerals."
     },
     "simpler": {
      "hi": "Number ko hisson mein suno: ek lakh, saat hazaar, chaalees. Har hissa apni jagah mein jaayega, aur khaali jagah mein 0.",
@@ -1429,13 +1448,13 @@
       }
      },
      "point": {
-      "hi": "Screen par 7,30,060 ke group hain. Har comma ek naam deta hai: pehla group 7 lakh, phir 30 hazaar, phir baaki 060. Toh yeh saat lakh tees hazaar saath hai.",
-      "en": "On the screen are the groups of 7,30,060. Each comma gives a name: the first group is 7 lakh, then 30 thousand, then the rest, 060. So this is seven lakh thirty thousand sixty."
+      "hi": "Screen par 7,30,060 hai. Har comma ek naam deta hai: 7 lakh, 30 hazaar, aur baaki 060, yaani saat lakh tees hazaar saath.",
+      "en": "On the screen is 7,30,060. Each comma gives a name: 7 lakh, 30 thousand, and the rest 060, that is seven lakh thirty thousand sixty."
      },
      "ask": {
       "prompt": {
-       "hi": "Board par naya number group mein likha hai: 4, 52 aur 018. Isi tarah har group ko uske naam ke saath words mein padho. Kya bologe?",
-       "en": "On the board are a new number's groups: 4, 52 and 018. In the same way, read each group in words with its name. What do you say?"
+       "hi": "Board par naya number hai: group 4, 52 aur 018. Har group ko uske naam ke saath words mein padho: kya bologe?",
+       "en": "A new number is on the board: groups 4, 52 and 018. Read each group in words with its name: what do you say?"
       },
       "key": "chaar lakh baawan hazaar athaarah",
       "accept": [
@@ -2630,16 +2649,17 @@
     {
      "id": "c3",
      "prompt": {
-      "hi": "Truck X ne 1,08,000 km chalaya, Truck Y ne 1,80,000 km, aur Truck Z ne 1,08,500 km. Sabse kam kis truck ne chalaya: X, Y ya Z?",
-      "en": "Truck X ran 1,08,000 km, Truck Y 1,80,000 km, and Truck Z 1,08,500 km. Which truck ran the least: X, Y or Z?"
+      "hi": "Truck X ne 1,08,000 km chalaya, Truck Y ne 98,500 km, aur Truck Z ne 1,80,000 km. Sabse kam kis truck ne chalaya: X, Y ya Z?",
+      "en": "Truck X ran 1,08,000 km, Truck Y 98,500 km, and Truck Z 1,80,000 km. Which truck ran the least: X, Y or Z?"
      },
-     "key": "X",
+     "key": "Y",
      "accept": [
-      "truck X",
-      "X ne"
+      "truck Y",
+      "Y ne",
+      "Y truck"
      ],
      "targets": "c5-maths-ch01-t01-m-first-digit-compare",
-     "wrongIfMis": "Z",
+     "wrongIfMis": "X",
      "board": {
       "template": "compare@1",
       "params": {
@@ -2655,19 +2675,19 @@
         "title": "km",
         "items": [
          "108000",
-         "180000",
-         "108500"
+         "98500",
+         "180000"
         ]
        }
       }
      },
      "why": {
-      "hi": "X 1,08,000, Z 1,08,500, Y 1,80,000: left se sau ke khaane tak milao, toh truck X sabse kam",
-      "en": "X 1,08,000, Z 1,08,500, Y 1,80,000: compare from the left up to the hundreds, and truck X is least"
+      "hi": "truck Y ke 98,500 mein sirf paanch ank hain, aur X ke 1,08,000 aur Z ke 1,80,000 mein chhah: Y sabse kam",
+      "en": "truck Y's 98,500 has only five digits, and X's 1,08,000 and Z's 1,80,000 have six: Y is least"
      },
      "simpler": {
-      "hi": "Teeno mein chhah ank hain, toh left se ek-ek khaana milao, aur jahan pehli baar ank alag ho, wahan chhota ank dekho.",
-      "en": "All three have six digits, so match place by place from the left, and where the digits first differ, look for the smaller one."
+      "hi": "Pehla ank mat dekho; teeno ke ank gino. Kam ank wala number sabse chhota hota hai.",
+      "en": "Don't look at the first digit; count the digits of all three. The number with fewer digits is the smallest."
      },
      "answerBoard": {
       "template": "compare@1",
@@ -2684,35 +2704,35 @@
         "title": "km",
         "items": [
          "108000",
-         "180000",
-         "108500"
+         "98500",
+         "180000"
         ]
        },
        "mark": {
         "side": "left",
-        "item": 0
+        "item": 1
        }
       }
      },
      "hindi": {
-      "hi": "Truck X 1,08,000 km chala, Y 1,80,000 km aur Z 1,08,500 km. Sabse kam kaunsa truck chala?",
-      "en": "Truck X went 1,08,000 km, Y 1,80,000 km and Z 1,08,500 km. Which truck went the least?"
+      "hi": "Truck X 1,08,000 km chala, Y 98,500 km aur Z 1,80,000 km. Sabse kam kaunsa truck chala?",
+      "en": "Truck X went 1,08,000 km, Y 98,500 km and Z 1,80,000 km. Which truck went the least?"
      },
      "reask": {
-      "hi": "X ke 1,08,000 km, Y ke 1,80,000 km aur Z ke 1,08,500 km mein sabse kam kis truck ne chalaya?",
-      "en": "With X 1,08,000 km, Y 1,80,000 km and Z 1,08,500 km, which truck ran the least?"
+      "hi": "X ke 1,08,000 km, Y ke 98,500 km aur Z ke 1,80,000 km mein sabse kam kis truck ne chalaya?",
+      "en": "With X 1,08,000 km, Y 98,500 km and Z 1,80,000 km, which truck ran the least?"
      },
      "did": {
-      "hi": "teen chhah-ank wale numbers ko left se ek-ek khaana milaya",
-      "en": "matched three six-digit numbers place by place from the left"
+      "hi": "teen numbers mein ank ginkar sabse chhota dhoondha",
+      "en": "found the smallest of three numbers by counting digits"
      },
      "whyShort": {
-      "hi": "sau ke khaane tak milao, toh X sabse kam",
-      "en": "match up to the hundreds, and X is least"
+      "hi": "98,500 mein sirf paanch ank, baaki dono mein chhah",
+      "en": "98,500 has only five digits, the other two six"
      },
      "whyAlt": {
-      "hi": "Y das-hazaar mein 8 ke saath sabse bada hai; X aur Z mein 1,08 hazaar barabar hai, aur X ke paas 500 kam hain",
-      "en": "Y is biggest with 8 in the ten thousands; X and Z share 1,08 thousand, and X has 500 fewer"
+      "hi": "Y ka 9 das-hazaar ke khaane mein hai, jabki X aur Z ka 1 lakh ke khaane mein; isliye Y ki doori lakh tak nahi pahunchti",
+      "en": "Y's 9 is in the ten-thousands place, while X's and Z's 1 is in the lakhs; so Y's distance does not reach a lakh"
      },
      "viewCaption": {
       "hi": "Board par baayein trucks X, Y aur Z hain, aur daayein unke km.",
