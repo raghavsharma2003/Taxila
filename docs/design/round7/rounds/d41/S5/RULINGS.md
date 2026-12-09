@@ -57,3 +57,12 @@ Read that file (`git show origin/claude/r8-d40:docs/design/round7/rounds/d41/MAI
   place gives (read-aloud, place value, expanded form), the number stays on the card's own HELD board and the prompt
   points at it and names what is asked; every other given the answer needs is still spoken (R10). Applies to
   c5-maths-ch01-t01 most of all.
+
+## S5-5. The answer grader's own readings (2026-12-09, from c5-ch01-t01's reads)
+The grader (`classifyFast`, `sameAnswer` in server/grading/) is comma-blind, reads a word key by its value (a lakh
+reading and a hundred-thousand reading meet), and grades a reply that carries two numbers ("4,72,018, toh 5") incorrect.
+These are the walk's (R4 / M4 kind): listed "For the walk order", never bent around in the grader. What the script owes:
+(1) no right answer in any form a child would say grades wrong or as the misconception, and no wrong reading grades right
+(probe each card with classifyFast: key, accept forms, named wrong answers, the comma and international forms, the
+method's own answer); (2) a named wrong answer never equals a right answer by value; (3) an asking does not invite a
+number before the answer it grades ("commas lagakar batao, … kaunsa?" asks two things: ask one).

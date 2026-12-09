@@ -79,3 +79,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fixer pass 2 done | a5ce2e32fd319f286 | 8a26b614, 5c78416a | A1, A2, B1, B2 fixed; left: own step grades a right "6,09,275" as misconception → sent back (pass 2b): an A |
 | c5-ch01-t01 | fixer pass 2b done | a5ce2e32fd319f286 | da4c9789, 8174cd40 | own step asks the thousand group (key 9); no right form grades wrong |
 | c5-ch01-t01 | third reader | a3d08af4f234a65b5 | | started on 8a26b614 + da4c9789 |
+| c5-ch01-t01 | third reader done | a3d08af4f234a65b5 | 5ea73088, 7ed4dc98 | 2nd reader's rows cured; 3 new A from grader probes (own step's named forms = right lakh reading by value; s3.e1 method answer refused; two-number replies) → ruling S5-5, fixer pass 3, then a fourth read |
