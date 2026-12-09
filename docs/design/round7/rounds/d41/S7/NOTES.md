@@ -156,3 +156,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch02 blind (`ac45b0291e783906f`): 21/21, 3/3; no rewrite. ch02 JOINED all six lists (no M8 card), 8b5ff784a. Member copies rebuilt: add ch03 + ch05-t02 to six lists, ch05-t01 to the two D32 lists.
 - ch05-t02 fourth read (`a10f9a3062444c0e9`, c70efddd7): 3 B (help wordings) → ruled S11 → fixer4 (author id) → a fifth
   read of those fields. ch03 sixth read still running.
+- ch03 sixth read (`a494e2a20497c8202`, 9f2b86691): **Ready: yes**. Blind packet scratch/s7/blind-c7-ch03-t01 (at 2a5a36437).
