@@ -129,3 +129,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch05-t01 | fourth reader done | aee61e09b65b0fb55 | 3fd3d439, 99405841 | READY: YES (no A/B; C2 "kuch secondon ka" left: accepting it trips 019 A.1) |
 | c5-ch05-t01 | blind solver | (agent below) | | started: 25 questions + teach-back, 3 worked examples |
 | c5-ch05-t01 | blind solve done | a2e32949bd13903ba | (this commit) | 26/26 agree, 3/3 worked ok, no flags |
+| c5-ch05-t01 | lists (S5) | — | (commit above) | joined STANDARD_STAGED, D33/D34/D35_READY; D32 at merge (3 PICTURE_NONE) |
+| c5-ch03-t02 | cold reader | aba3145de129b6c92 | | started (also the four extra modes, steering 16 rows, 4 PICTURE_NONE) |
