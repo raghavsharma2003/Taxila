@@ -40,3 +40,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Reader c6-ch02-t01 done (a00b04e1af1da7a70): ed6cd761. 2 A (A1 "sira" two meanings incl. c2 arrow end; A2 s1 rem0
   sayAlt teaches the misconception), 11 B, not ready. My read: all stand; B2 via existing templates only (R5); B4 one
   English name at first point. Sent to the author as fixer (same agent a1c77432274d6cbb2, BRIEF-fixer).
+- c6-ch07-t05 author done (a27e412fa337e3f69): 9fef098b. --standard 65→0; plain/--d36 8 quick rows (M1); walk gate both rc 0,
+  every gated predicate 0. New numbers s1 c2 (5/8), s2 c1 (3/5 + 1/3). It reports tests/r8-picture-turn.test.mjs test 41
+  failing on a c6-ch02 script: passed to the ch02-t01 fixer.
+- Started cold reader c6-ch07-t05 (opus, high) = a4f4f5751a9af384b. Running: fixer ch02-t01, readers ch07-t04, ch07-t05.
