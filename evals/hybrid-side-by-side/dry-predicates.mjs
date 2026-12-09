@@ -792,15 +792,18 @@ export const ORDER_LAWS = {
     // (d40 RULING R11, review B1: and the closing question and its answer board — the told answer at the closing question is said over its
     // answer board, unit teachback:answer (say.js's authored end, T1), as a card's key is said on the card's own unit: r-clar3 58, r-pic-clar
     // 58. A request answered there with a card, a point or another unit still moves)
-    const unitOf = (b) => (/^worked/.test(b) ? "worked" : /^(?:rem|then):/.test(b) ? `rem:${b.replace(/^(?:rem|then):/, "")}` : /^teachback(?::answer)?$/.test(b) ? "teachback" : b);
-    const asked = new Set([...(ctx.prevT.pageParts ?? []).map(beatOfPart), liveBeatOf(ctx.prevT)].filter(Boolean).map(unitOf));
+    // (d40 RULING R15, review-2 A3: only on the turn that tells the answer — the key's seam on it, as a card's key sits on its card. The answer
+    // board put up with no key said, on a picture, Hindi or repeat request, still moves: the reviewer's r-hin-clar 58)
+    const keyed = (t) => (t?.seams ?? []).some((x) => x.right === "key");
+    const unitOf = (b, t = null) => (/^worked/.test(b) ? "worked" : /^(?:rem|then):/.test(b) ? `rem:${b.replace(/^(?:rem|then):/, "")}` : b === "teachback:answer" && keyed(t) ? "teachback" : b);
+    const asked = new Set([...(ctx.prevT.pageParts ?? []).map(beatOfPart), liveBeatOf(ctx.prevT)].filter(Boolean).map((b) => unitOf(b)));
     // (a turn that teaches nothing — the break offer — is asked about the unit it held)
     // (the unit's local name after its skill — "rem:<mix-up>", not the mix-up alone; a help wording's own page is its unit's)
     if (!asked.size && ctx.prevT.held?.unit) asked.add(unitOf(String(ctx.prevT.held.unit).replace(/#help$/, "").replace(/^.+?-s\d+:/, "")));
     // (dc-r8-director25 L2: a hook ends on a check-in now; it is no unit — a request there is answered by the first point)
     if (!asked.size && String(ctx.prevT.move ?? "") === "hook") return null;
-    const moved = (r.pageParts ?? []).find((p) => p.part !== "close" && p.part !== "bridge" && beatOfPart(p) && !asked.has(unitOf(beatOfPart(p))));
-    return moved ? `a ${rq} request moved from ${[...asked].join("/") || "?"} to ${unitOf(beatOfPart(moved))}` : null;
+    const moved = (r.pageParts ?? []).find((p) => p.part !== "close" && p.part !== "bridge" && beatOfPart(p) && !asked.has(unitOf(beatOfPart(p), r)));
+    return moved ? `a ${rq} request moved from ${[...asked].join("/") || "?"} to ${unitOf(beatOfPart(moved), r)}` : null;
   },
   /** O5: a turn with no unit (the teach-back, the wrap, the goodbye, the break) says nothing about a figure, and no board of another unit
    *  is up while it does. */

@@ -4,6 +4,8 @@
 //   R14 (review-2 A2): a turn is never excused because a record is missing — where the child row carries the grader's read (a grade record:
 //       its misconceptionId), that read decides; a missing wrongNamed beside it counts as 0 (the card's own mix-up). The child's words are
 //       read only for a row with no grade record at all (a run recorded before order 057). help-predicates.mjs namedOfRow.
+//   R15 (review-2 A3): the closing question's answer board is the closing question's own unit only on the turn that tells its answer (the
+//       key's seam), as a card's key sits on its card: orderStays's unitOf folds teachback:answer into teachback only there.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -82,4 +84,39 @@ test("R14 pin (must stay CLEAN): the same rows with no grade record at all are r
   const made = remade(rows, i0, 3, (c) => { delete c.wrongNamed; delete c.misconceptionId; return { ...c, read: "misconception" }; });
   assert.deepEqual(gated(made, S6).map((x) => `${x.row} ${x.predicate}`), []);
   assert.equal(namedOfRow({ text: "750", read: "misconception" }, c2Node), 1);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// R15 (review-2 A3): r-clar3 58, "samajh nahi aaya" twice at the closing question, gets the told answer over its answer board — clean; the
+// reviewer's r-hin-clar 58 ("phir se bolo" after "hindi mein bolo"), the closing question said again, with the answer board put up under it
+// and no key said, is a repeat request moved off its part — flagged (os.mjs).
+const S4 = scriptOf(C4);
+const C4B = { topicId: C4, classLevel: 4, seek: "card", skip: 20, tail: 2 };
+const R15_WALKS = [{ ...C4B, name: "r-clar3", then: ["@key", "samajh nahi aaya", "samajh nahi aaya", "samajh nahi aaya"] },
+  { ...C4B, name: "r-hin-clar", then: ["@key", "hindi mein bolo", "phir se bolo", "bilkul fit", "haan"] }];
+let R15_RUN = null;
+const r15Run = () => (R15_RUN ??= walk(R15_WALKS));
+/** Her turn after the child's line `said` (the first such line after the closing question). */
+const turnAfter = (rows, said, from = 0) => { const j = rows.findIndex((r, k) => k >= from && r.who === "child" && r.text === said); return j < 0 ? -1 : j + 1; };
+const closingAt = (rows) => rows.findIndex((r) => r.who === "teacher" && seams(r).includes("leadIn") && seams(r).at(-1) === "closingQuestion");
+
+test("R15: the drives read 0 through the whole gated list, and r-clar3's second clarify is the told answer on the answer board", { timeout: 600_000 }, () => {
+  const R = r15Run();
+  assert.deepEqual(allGated(R, R15_WALKS), []);
+  const L = R["r-clar3"], i = closingAt(L), k = turnAfter(L, "samajh nahi aaya", turnAfter(L, "samajh nahi aaya", i) + 1);
+  assert.ok(seams(L[k]).includes("key") && /teachback:answer$/.test(String(L[k].held?.unit ?? "")), `${k}: ${seams(L[k])} ${L[k].held?.unit}`);
+});
+
+test("R15 pin (must FLAG): a repeat request at the closing question answered over its answer board with no key said moves off its part (orderStays)", { timeout: 600_000 }, () => {
+  const L = r15Run()["r-hin-clar"], i = closingAt(L), k = turnAfter(L, "phir se bolo", i);
+  assert.ok(k > i && !seams(L[k]).includes("key"), `${k}: ${seams(L[k])}`);
+  const made = L.map((r, j) => (j === k ? { ...r, pageParts: (r.pageParts ?? []).map((p) => ({ ...p, beat: "teachback:answer" })), held: { ...(r.held ?? {}), unit: "end:teachback:answer" } } : r));
+  assert.ok((made[k].pageParts ?? []).length > 0);
+  assert.ok(has(gated(made, S4), k, "orderStays"), JSON.stringify(gated(made, S4)));
+});
+
+test("R15 pin (must stay CLEAN): the told answer at the closing question on its answer board after the second clarify (r-clar3)", { timeout: 600_000 }, () => {
+  const L = r15Run()["r-clar3"], i = closingAt(L), k = turnAfter(L, "samajh nahi aaya", turnAfter(L, "samajh nahi aaya", i) + 1);
+  assert.ok((L[k].pageParts ?? []).some((p) => /teachback:answer/.test(String(p.beat ?? ""))), JSON.stringify(L[k].pageParts));
+  assert.ok(!has(gated(L, S4), k, "orderStays"));
 });
