@@ -259,3 +259,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   PICTURE list; tests 57/58 (list growth). Its questions: s1 c3 picture shows 8 (= given and key); asked steps' wrongIfMis
   not read by the walk (for the walk order). Started cold reader ch05-t01 (id next line). Running: authors ch02-t03,
   ch08-t01; reader ch05-t01.
+- Cold reader ch05-t01 done (aeaa9a21aa6d78c16): 2ec6d043, c14e00a6. 2 A (s1 c3 answer board draws 2×4 under "8÷8"; s2
+  step 2 reask/simpler flip the question's polarity), 13 B. Fixer sent (a81428a1e667976db). Running: authors ch02-t03,
+  ch08-t01; fixer ch05-t01.
