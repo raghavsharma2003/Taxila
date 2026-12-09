@@ -38,3 +38,15 @@
 - **Where:** `reports/fixer-c4-ch04-t01.md` (fc4e99069, 3842f7910).
 - **What S4 would do:** (a) list the cards in the REPORT for main to enter in `PICTURE_NONE` if it agrees; (b) if the
   second reader confirms no script cure, list steering 18 with steering 16 under M4.
+
+## Q4 (2026-12-09). A compare answer board that fills its "?" cell is refused as "another figure"
+- **What:** Learning 022 rule 1 and 023 rule 1 (`--d34`, `--d35`) ask a card posed over a board that draws "?" for the
+  answer board "that fills the slot". On `compare@1` the checker's same-figure rule for answer boards compares every
+  item, so an answer board whose only change is "?" → the value is refused. The fixer tested s3 c1 of c4-maths-ch03-t02:
+  posing "Theek neeche ?" with answer "Theek neeche 15 tareekh" is rejected.
+- **Where:** `scripts/lesson-scripts/check.mjs` (the answer board's same-figure check vs Learning 022/023 rule 1);
+  `reports/fixer-c4-ch03-t02.md`, "Fourth pass (M9)", question 1.
+- **What S4 did meanwhile:** took the calendar cards off "?" (boards name the cell: "Theek neeche: agla Friday"; reasons
+  name the date) and moved the own steps onto scales, whose marks may differ. All seven modes pass that way.
+- **What S4 would do:** let a "?" item that the answer board fills count as the same figure (a checker change: SK's or
+  main's); the calendar cards could then draw 15, 7 and 27. Distinct from S4-R5 (`mark.add`).
