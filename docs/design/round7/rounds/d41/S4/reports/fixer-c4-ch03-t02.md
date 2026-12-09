@@ -1,0 +1,50 @@
+# Fixer report: c4-maths-ch03-t02 (round d41, S4, first pass)
+
+This pass works from the reader's report `reports/reader-c4-ch03-t02.md` (at 16fc8d43b). My walk is in
+`/tmp/claude-0/s/270297527662/scratchpad/d41/f-c4-ch03-t02/w1/`. Row numbers are the walk's.
+
+| # | Fixed or left | What changed (old → new), and where it is now heard |
+|---|---|---|
+| A1 | fixed | s2 `remediation[1].say` "1, 3, 7, 13 ke kadam ek-ek karke dekho: 2, phir 4, phir 6…" → "Sirf pehla kadam dekh kar agla number mat bolo. Aage ka har kadam bhi naapo: kadam badal sakta hai, ya number dugna ho sakta hai." It no longer names a list of its own. Its `simpler` had become the same as the new say, so it is now "Board ke saare kadam ek-ek karke dekho; agar woh barabar nahi, toh pehle kadam jitna jodna niyam nahi hai." Heard: steady (after e3's "12", over 1, 3, 6, 10), stuck (after e2's "18", over 2, 4, 8, 16), offtopic, steering. |
+| A2 | fixed | s2 `remediation[0].say`: cut ", utna hi kam jitna har kadam pe hua". It now ends "Agla number aakhri number se bhi chhota hoga." This is true for −7 and for halving. Its `simpler` was reworded so it is not the same sentence: "Pattern neeche ja raha hai; jo number agla aayega, woh pichhle se upar nahi ho sakta." Heard: offtopic and steering, after "31". |
+| B1 | fixed | The s1 e2 card is now posed on its own `number-line-scale@1` (0 to 20, marks 7, 12, 18). Its answer board marks 7, 12, 17. Its why is "7 se 12 ki tarah, har baar 5 jodne par 12 + 5 = 17 aata hai", heard over the 17 in all four walks. The reader's hop board with a ringed 17 is refused by the checker: a hop answer board must draw the same figure as the posing board. |
+| B2 | fixed | The s3 c1, c2 and `remediation[0].then` boards were a scale with one mark each. They are now a two-cell `compare@1`: "Friday 8 / Theek neeche ?", "Ek hafta pehle ? / Sunday 14", "Thursday 20 / Theek neeche ?". There is no "next along the line" any more. Their answer boards were dropped: a compare answer board must draw the same figure. `table@1` is outside the checker's range. Captions were rewritten to match. |
+| B3 | fixed (in words; board kept) | `compare@1` and `table@1` cannot draw squares (board check W15), and `area-grid@1` writes a perimeter sum. So the board stays the 1×3 grid and the sentences stop claiming what it does not show. The point is now "Board par 3 jude squares hain. Inhe teeliyon se banao, toh pehle square mein 4 teeli…". The card is "Ek line mein 5 jude squares…". The help "gin lo" was replaced with "3 squares ki 10 teeliyon se aage chalo…". Heard: steady s3 opening. |
+| B4 | fixed | s2 c2 `viewCaption` "har level ke coins" → "pichhle teen level ke coins". |
+| B5 | fixed | s3 `remediation[0].say` gains ", aur theek upar wali 7 din pehle". Heard: steady, after c2's "13". |
+| B6 | fixed | The s3 worked `why` is now "37 tareekh is mahine mein nahi aati". It is said in the close: steady "Bilkul sahi. 37 tareekh is mahine mein nahi aati. Toh poora jawab…". |
+
+**C fixed:**
+- the s3 worked caption;
+- s1 c2's why now reads "pehla, doosra aur chautha kadam 6 ke hain, jaise 23 se 29; …" (29 is kept because the answer board draws it);
+- the roti `pointAlt` now has three cuts;
+- the teach-back `reask` was reworded.
+
+**C left:** the s3 cricket hook, and s1 c2's paired board labels.
+
+**Main's addition (M2): each worked example's first step is now asked.** Each asked step has a prompt, hindi, reask, key, accept and right; the help does not state the key.
+- s1 asks "Is pattern mein har kadam pe kitna judta hai?" (key 5).
+- s2 asks "Har number pichhle number ka kitna hissa hai?" (key aadha).
+- s3 asks "Ek Tuesday se agla Tuesday kitne din baad aata hai?" (key 7). Its `right` carries 2, 9, 16, 23.
+
+Each step's told line is said on a miss. In the walk, the right answer, the miss and the own step that follows are all heard. `afterKeyReturn` and `tiredBye` are back.
+
+**Keys re-solved:**
+- the asked steps: 12 − 7 = 5; 48 is half of 96; one Tuesday to the next is 7 days;
+- s1 e2: 17;
+- s3 e1: 4 + 3 × 4 = 16;
+- c1 15, c2 7, then-card 27 (the cards' words are unchanged).
+
+The session's blind solve should also cover the three asked steps.
+
+**Checks:**
+- The checker exits 0 in plain, `--standard` and `--d36`, and `--all` exits 0.
+- `dry.sh`: matrix rc 0. The only gated hits are steering 16 (`noPictureThenBoard`, `pictureDrawn`), which are the walk's and left alone. Pending: 13.
+- The four tests of the brief: 58 pass, 0 fail.
+
+**Rows a second reader should hear first:**
+1. s2's remediation[1] over both routing boards (stuck after "18", steady after "12").
+2. The three asked worked steps and the turns after them.
+3. The s3 calendar cards over their new boards, with remediation[0] heard after c2's "13".
+4. The s3 opening over the grid.
+5. The s3 worked close.
