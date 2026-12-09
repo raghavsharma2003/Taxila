@@ -280,38 +280,38 @@
     },
     {
      "id": "e3",
-     "convey": "an angle = the amount of turn between two arms, not the length of the arms; two angles open a quarter turn are equal whatever their arms → transfer: on the board A has short arms open a half turn, B long arms open a quarter turn → which is bigger",
+     "convey": "an angle = the amount of turn between two arms, not the length of the arms; two angles open a quarter turn are equal whatever their arms → transfer: on the board P has short arms open a half turn, Q long arms open a quarter turn → which is bigger",
      "mustSay": [
       {"hi": "angle", "en": "angle"},
       {"hi": "bhujayein", "en": "arms"},
       {"hi": "ghoomne ki maatra", "en": "the amount of turn"}
      ],
-     "board": {"template": "angle@1", "params": {"angles": [{"deg": 180, "name": "A", "len": "short"}, {"deg": 90, "name": "B", "len": "long"}]}},
+     "board": {"template": "angle@1", "params": {"angles": [{"deg": 180, "name": "P", "len": "short"}, {"deg": 90, "name": "Q", "len": "long"}]}},
      "point": {
-      "hi": "Angle bhujaon ki lambai nahi, ghoomne ki maatra hai: bhujayein kitna khuli hain. Board par do angle hain, A aur B.",
-      "en": "An angle is not its arms' length but the amount of turn: how far the arms open. On the board are two angles, A and B."
+      "hi": "Angle bhujaon ki lambai nahi, ghoomne ki maatra hai: bhujayein kitna khuli hain. Board par do angle hain, P aur Q.",
+      "en": "An angle is not its arms' length but the amount of turn: how far the arms open. On the board are two angles, P and Q."
      },
      "ask": {
       "prompt": {
-       "hi": "Angle A ki bhujayein chhoti hain aur woh aadha chakkar khula hai. Angle B ki bhujayein lambi hain aur woh sirf quarter turn khula hai. Kaunsa angle bada hai, A ya B?",
-       "en": "Angle A has short arms and is open a half turn. Angle B has long arms and is open only a quarter turn. Which angle is bigger, A or B?"
+       "hi": "Angle P ki bhujayein chhoti hain aur woh aadha chakkar khula hai. Angle Q ki bhujayein lambi hain aur woh sirf quarter turn khula hai. Kaunsa angle bada hai, P ya Q?",
+       "en": "Angle P has short arms and is open a half turn. Angle Q has long arms and is open only a quarter turn. Which angle is bigger, P or Q?"
       },
-      "key": "A",
+      "key": "P",
       "why": {
-       "hi": "A aadha chakkar khula hai, jo quarter turn ka dugna hai, aur bhujaon ki lambai angle nahi badalti",
-       "en": "A is open a half turn, twice a quarter turn, and arm length does not change an angle"
+       "hi": "P aadha chakkar khula hai, jo quarter turn ka dugna hai, aur bhujaon ki lambai angle nahi badalti",
+       "en": "P is open a half turn, twice a quarter turn, and arm length does not change an angle"
       },
-      "accept": ["angle A", "A wala", "A bada hai", "chhoti bhujayon wala", "the short-armed one", "A is bigger"],
+      "accept": ["angle P", "P wala", "P bada hai", "chhoti bhujayon wala", "the short-armed one", "P is bigger"],
       "targets": "c5-maths-ch03-t01-m-angle-is-length",
-      "wrongIfMis": "B",
-      "answerBoard": {"template": "angle@1", "params": {"angles": [{"deg": 180, "name": "A", "len": "short"}, {"deg": 90, "name": "B", "len": "long"}], "mark": {"index": 0, "show": "bigger"}}},
+      "wrongIfMis": ["Q", "angle Q", "Q wala"],
+      "answerBoard": {"template": "angle@1", "params": {"angles": [{"deg": 180, "name": "P", "len": "short"}, {"deg": 90, "name": "Q", "len": "long"}], "mark": {"index": 0, "show": "bigger"}}},
       "hindi": {
-       "hi": "Pehle angle ki bhujayein nanhi par woh aadha chakkar tak khulta hai; doosre ki bhujayein lambi-lambi par woh bas quarter turn khulta hai. Kiska khulaav zyada hai, A ka ya B ka?",
-       "en": "The first angle's arms are tiny but it opens a half turn; the second's arms are long but it opens just a quarter turn. Whose opening is more, A's or B's?"
+       "hi": "Pehle angle ki bhujayein nanhi par woh aadha chakkar tak khulta hai; doosre ki bhujayein lambi-lambi par woh bas quarter turn khulta hai. Kiska khulaav zyada hai, P ka ya Q ka?",
+       "en": "The first angle's arms are tiny but it opens a half turn; the second's arms are long but it opens just a quarter turn. Whose opening is more, P's or Q's?"
       },
       "reask": {
-       "hi": "Chhoti bhujaon wala A aadha chakkar khula hai aur lambi bhujaon wala B quarter turn: kaunsa angle bada hai?",
-       "en": "Short-armed A is open a half turn and long-armed B a quarter turn: which angle is bigger?"
+       "hi": "Chhoti bhujaon wala P aadha chakkar khula hai aur lambi bhujaon wala Q quarter turn: kaunsa angle bada hai?",
+       "en": "Short-armed P is open a half turn and long-armed Q a quarter turn: which angle is bigger?"
       },
       "whyAlt": {
        "hi": "khulaav dekho: aadha chakkar seedhi line jitna khulta hai, quarter turn bas ek kone jitna; bhujaon ki lambai se khulaav nahi badalta",
@@ -323,12 +323,12 @@
       "en": "Don't look at the arms; look at the opening between them. The one that opens wider is the bigger angle."
      },
      "viewCaption": {
-      "hi": "Yahan dono angle, A aur B, ke kone par ek tester rakha hai: kaagaz ka ek seedha kona, quarter turn jitna.",
-      "en": "Here a tester, a paper corner as wide as a quarter turn, sits in the corner of both angles, A and B."
+      "hi": "Yahan dono angle, P aur Q, ke kone par ek tester rakha hai: kaagaz ka ek seedha kona, quarter turn jitna.",
+      "en": "Here a tester, a paper corner as wide as a quarter turn, sits in the corner of both angles, P and Q."
      },
      "pointAlt": {
-      "hi": "Ek pencil ko kaagaz par kone se ghumao: pencil chhoti ho ya lambi, jitna ghumaoge utna hi angle banega. Board par A aur B, dono ko unke khulaav se dekho.",
-      "en": "Turn a pencil on paper about one end: short or long, the angle is just as much as you turn it. On the board, look at both A and B by how far they open."
+      "hi": "Ek pencil ko kaagaz par kone se ghumao: pencil chhoti ho ya lambi, jitna ghumaoge utna hi angle banega. Board par P aur Q, dono ko unke khulaav se dekho.",
+      "en": "Turn a pencil on paper about one end: short or long, the angle is just as much as you turn it. On the board, look at both P and Q by how far they open."
      }
     }
    ],
