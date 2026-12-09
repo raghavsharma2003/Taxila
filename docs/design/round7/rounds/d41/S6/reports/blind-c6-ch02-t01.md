@@ -17,3 +17,10 @@ scratch `S6/blind-c6-ch02-t01/answers.json`.
   - s1/rem2 "givesAway" (torch → lighthouse). Kept: a follow-up card is a near case of what the remediation just said, by
     design (the same method on new numbers or objects).
 - Rewritten cards are solved again by a fresh solver after the fixer's pass.
+
+## Re-solve after the fourth pass (script at 3d0abc2f)
+Packet remade from 3d0abc2f: 23 questions, 3 worked examples (scratch `S6/blind2-c6-ch02-t01/`). A fresh solver (agent
+a756e3c890a424d54), q.json only. 23/23 agree; 3/3 worked ok. The rewritten s1/e2 and s3/e2 are no longer flagged.
+Flags: s1/rem1 "ambiguous" again (second solver: "is its length still 6 cm?" — the drawn AB part is still 6 cm). **Two
+solvers flag it: to be rewritten** (ask about the line, not the drawn part). s1/e3, s2/e1, s2/e2 "givesAway": each is an
+explain check asked right after the point that teaches it (the lesson's design: point, then a quick check of it); kept.
