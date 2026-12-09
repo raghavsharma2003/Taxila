@@ -167,3 +167,23 @@ fd6ebee3, plus this report.
 - G4 copy (assert on): 24/24, no row of this script.
 - C1: the Hindi form says "khada", not "seedha", for upright.
 - Seven modes as before; gate shows steering 16 and stuck 52 only.
+
+## Eighth pass (M20)
+No letter labels remain. Labels are colours, one scheme per skill: A/P → laal (red), B/Q → hara (green), C → neela (blue). Each label changed in the prompt, hindi, reask, why, whyAlt, captions, board and answerBoard names, accept, wrongIfMis and wrongAnswers.
+- **s1 rem0.then:** A/B/C → laal/hara/neela; key B → hara. Named wrong answers: "laal aur hara" (pair) and "neela". Not pehla/doosra, which would clash with "doosri bhuja".
+- **s2:**
+  - e1 and e2 (example A, card B) → laal, hara;
+  - c2: key A → laal;
+  - rem1.then: key P → laal, Q → hara.
+- **s3:**
+  - e1, e2: A → laal; e3: B → hara;
+  - c1: A/B → laal/hara; c2: P/Q → laal/hara, key hara;
+  - rem0.then: P → laal; rem1.then: A/B → laal/hara.
+- W5 needs a drawn label's word in its line. So the s2 e1/e2 reasons, s3 e1/e2/c1/rem1.then reasons and the s1 bridge now name the colours. The turns stay within their limits.
+- Accept lists gained the spoken and English forms ("hara kona", "green", "the red one"…). No number spellings were added (M21).
+- Re-solved: each key holds at the same angles.
+- Probe: every way of saying the right colour grades right; no wrong colour grades right.
+- G4 copy (assert on): 24/24.
+- Modes: plain, --standard, --d36, --d33, --d34, --d35 at 0; --d32 4 (PICTURE_NONE). `--all` exits 0.
+- Gate: steering 16 and stuck 52 only.
+- Heard: steady 10–82, stuck 40–48, offtopic 34–78, steering 26–48.
