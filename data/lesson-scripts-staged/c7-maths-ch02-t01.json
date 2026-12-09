@@ -4,37 +4,369 @@
  "version": 2.3,
  "status": "draft",
  "terms": [
-  { "hi": "vyanjak / expression", "en": "expression" },
-  { "hi": "value / maan", "en": "value" },
-  { "hi": "jod", "en": "sum / add" },
-  { "hi": "ghatana / antar", "en": "subtract / difference" },
-  { "hi": "guna", "en": "multiply" },
-  { "hi": "bhaag / barabar baantna", "en": "divide / share equally" },
-  { "hi": "bracket / koshthak", "en": "brackets" },
-  { "hi": "hissa", "en": "part (of an expression)" },
-  { "hi": "se kam", "en": "less than" },
-  { "hi": "se zyada", "en": "more than" },
-  { "hi": "tulna karna", "en": "compare" },
-  { "hi": "kahani / sthiti", "en": "story / situation" }
- ], "greetSimpler": { "hi": "Aaj hum ek kahani ke hisaab ko numbers aur nishaanon mein likhenge.", "en": "Today we write a story's sum in numbers and signs." }, "joints": {"asidePark":[{ "hi": "Yeh kaam khatam hote hi {aside} ki baat zaroor karenge.", "en": "Once we finish this bit of work, we will surely talk about {aside}." },{ "hi": "{aside} ki baat bhi hogi, bas yeh kaam khatam ho jaaye.", "en": "We'll talk about {aside} too, right after this bit of work." },{"hi":"Achha, {aside} wali baat main yaad rakhti hoon, thodi der mein usi par aayenge.","en":"Okay, I'll keep the {aside} bit in mind, and we'll come back to it soon."}],"asideReturn":[{"hi":"{aside} mein tum kya-kya ginte ho?","en":"What do you count in {aside}?"},{"hi":"Ab tumhari {aside} wali baat, usmein tumhe sabse achha kya lagta hai?","en":"Now your {aside}: what do you like most about it?"},{"hi":"Ab {aside} ki baari, uske baare mein thoda aur batao na?","en":"Now it's {aside}'s turn: will you tell me a bit more about it?"}],"hindiSwitch":[{"hi":"Theek hai, main yeh Hindi mein bolti hoon.","en":"Sure, I'll say it in Hindi."},{"hi":"Haan, Hindi mein samjhaati hoon.","en":"Yes, I'll explain it in Hindi."},{"hi":"Achha, isko Hindi mein bolti hoon.","en":"Okay, I'll say this one in Hindi."}],"askAgain":[{"hi":"Ek baar aur batao.","en":"Tell me once more."},{"hi":"Phir se batao, aaram se.","en":"Tell me again, take your time."},{"hi":"Apna jawab dobara batao.","en":"Tell me your answer again."}],"backTo":[{"hi":"Chalo, ab pichhle sawaal par wapas chalte hain.","en":"Okay, let's go back to the earlier question."},{"hi":"Achha, ab pehle wale sawaal ko phir se dekhte hain.","en":"Okay, let's look at the earlier question again."},{"hi":"Chalo, pehle wale sawaal ki taraf wapas aate hain.","en":"Let's come back to the earlier question."}]},
+  {
+   "hi": "vyanjak / expression",
+   "en": "expression"
+  },
+  {
+   "hi": "value / maan",
+   "en": "value"
+  },
+  {
+   "hi": "jod",
+   "en": "sum / add"
+  },
+  {
+   "hi": "ghatana / antar",
+   "en": "subtract / difference"
+  },
+  {
+   "hi": "guna",
+   "en": "multiply"
+  },
+  {
+   "hi": "bhaag / barabar baantna",
+   "en": "divide / share equally"
+  },
+  {
+   "hi": "bracket / koshthak",
+   "en": "brackets"
+  },
+  {
+   "hi": "hissa",
+   "en": "part (of an expression)"
+  },
+  {
+   "hi": "se kam",
+   "en": "less than"
+  },
+  {
+   "hi": "se zyada",
+   "en": "more than"
+  },
+  {
+   "hi": "tulna karna",
+   "en": "compare"
+  },
+  {
+   "hi": "kahani / sthiti",
+   "en": "story / situation"
+  }
+ ],
+ "greetSimpler": {
+  "hi": "Aaj hum ek kahani ke hisaab ko numbers aur nishaanon mein likhenge.",
+  "en": "Today we write a story's sum in numbers and signs."
+ },
+ "joints": {
+  "asidePark": [
+   {
+    "hi": "Yeh kaam khatam hote hi {aside} ki baat zaroor karenge.",
+    "en": "Once we finish this bit of work, we will surely talk about {aside}."
+   },
+   {
+    "hi": "{aside} ki baat bhi hogi, bas yeh kaam khatam ho jaaye.",
+    "en": "We'll talk about {aside} too, right after this bit of work."
+   },
+   {
+    "hi": "Achha, {aside} wali baat main yaad rakhti hoon, thodi der mein usi par aayenge.",
+    "en": "Okay, I'll keep the {aside} bit in mind, and we'll come back to it soon."
+   }
+  ],
+  "asideReturn": [
+   {
+    "hi": "{aside} mein tum kya-kya ginte ho?",
+    "en": "What do you count in {aside}?"
+   },
+   {
+    "hi": "Ab tumhari {aside} wali baat, usmein tumhe sabse achha kya lagta hai?",
+    "en": "Now your {aside}: what do you like most about it?"
+   },
+   {
+    "hi": "Ab {aside} ki baari, uske baare mein thoda aur batao na?",
+    "en": "Now it's {aside}'s turn: will you tell me a bit more about it?"
+   }
+  ],
+  "hindiSwitch": [
+   {
+    "hi": "Theek hai, main yeh Hindi mein bolti hoon.",
+    "en": "Sure, I'll say it in Hindi."
+   },
+   {
+    "hi": "Haan, Hindi mein samjhaati hoon.",
+    "en": "Yes, I'll explain it in Hindi."
+   },
+   {
+    "hi": "Achha, isko Hindi mein bolti hoon.",
+    "en": "Okay, I'll say this one in Hindi."
+   }
+  ],
+  "askAgain": [
+   {
+    "hi": "Ek baar aur batao.",
+    "en": "Tell me once more."
+   },
+   {
+    "hi": "Phir se batao, aaram se.",
+    "en": "Tell me again, take your time."
+   },
+   {
+    "hi": "Apna jawab dobara batao.",
+    "en": "Tell me your answer again."
+   }
+  ],
+  "backTo": [
+   {
+    "hi": "Chalo, ab pichhle sawaal par wapas chalte hain.",
+    "en": "Okay, let's go back to the earlier question."
+   },
+   {
+    "hi": "Achha, ab pehle wale sawaal ko phir se dekhte hain.",
+    "en": "Okay, let's look at the earlier question again."
+   },
+   {
+    "hi": "Chalo, pehle wale sawaal ki taraf wapas aate hain.",
+    "en": "Let's come back to the earlier question."
+   }
+  ],
+  "easierWords": [
+   {
+    "hi": "Aasaan shabdon mein kehti hoon.",
+    "en": "I'll say it in easier words."
+   },
+   {
+    "hi": "Achha, ise aur seedhe tareeke se bolti hoon.",
+    "en": "Okay, I'll say it more plainly."
+   },
+   {
+    "hi": "Theek hai, chhote-chhote shabdon mein samjhati hoon.",
+    "en": "Alright, I'll explain it in simple words."
+   }
+  ],
+  "helpSpent": [
+   {
+    "hi": "Koi baat nahi, isse aasaan shabd abhi mere paas nahi hain.",
+    "en": "That's all right; I don't have easier words for this just now."
+   },
+   {
+    "hi": "Yahi sabse seedha tareeka hai jo mere paas hai, koi baat nahi.",
+    "en": "This is the plainest way I have; that's all right."
+   },
+   {
+    "hi": "Main ise aur aasaan nahi bol paa rahi, koi baat nahi.",
+    "en": "I can't put this any more simply; that's all right."
+   }
+  ],
+  "afterKeyGoOn": [
+   {
+    "hi": "Koi baat nahi, is sawaal ko yahin rakhte hain aur aage chalte hain.",
+    "en": "That's okay, let's leave this question here and move on."
+   },
+   {
+    "hi": "Theek hai, ab agli baat dekhte hain.",
+    "en": "Alright, let's look at the next thing now."
+   },
+   {
+    "hi": "Achha, chalo ab aage badhte hain.",
+    "en": "Okay, come, let's move ahead now."
+   }
+  ],
+  "afterAside": [
+   {
+    "hi": "Ab wahin wapas aate hain jahan hum the.",
+    "en": "Now back to where we were."
+   },
+   {
+    "hi": "Achha, ab phir se apni padhai shuru karte hain.",
+    "en": "Okay, now let's pick our lesson up again."
+   },
+   {
+    "hi": "Theek hai, ab phir se kaam par aate hain.",
+    "en": "Alright, back to our work again."
+   }
+  ],
+  "beforeRemediation": [
+   {
+    "hi": "Ise alag tareeke se dekhte hain.",
+    "en": "Let's look at this another way."
+   },
+   {
+    "hi": "Ek doosri tarah se samajhte hain.",
+    "en": "Let's understand it a different way."
+   },
+   {
+    "hi": "Isko ek naye dhang se dekhein.",
+    "en": "Come, let's see this in a new way."
+   }
+  ],
+  "afterTryFirst": [
+   {
+    "hi": "Yeh raha sawaal.",
+    "en": "Here is the question."
+   },
+   {
+    "hi": "Toh suno, sawaal yeh hai.",
+    "en": "So listen, here is the question."
+   },
+   {
+    "hi": "Achha, ab dhyaan se suno.",
+    "en": "Okay, now listen carefully."
+   }
+  ],
+  "afterAiLine": [
+   {
+    "hi": "Ab apni padhai par lautte hain.",
+    "en": "Now let's return to our lesson."
+   },
+   {
+    "hi": "Achha, ab wapas apne kaam par.",
+    "en": "Okay, back to our work now."
+   },
+   {
+    "hi": "Toh ab hum wahin se aage badhte hain.",
+    "en": "So now we carry on from there."
+   }
+  ],
+  "afterKeyReturn": [
+   {
+    "hi": "Theek hai; chalo, ab pichhle sawaal ko phir se dekhte hain.",
+    "en": "All right; come, let's look at the earlier question again now."
+   },
+   {
+    "hi": "Achha, ab pehle wala sawaal saath mein phir se dekhte hain.",
+    "en": "Okay, now let's look at the earlier question again together."
+   },
+   {
+    "hi": "Koi baat nahi, pichhla sawaal phir se ek baar dekhte hain.",
+    "en": "No problem, let's look at the earlier question once again."
+   }
+  ],
+  "tiredBye": [
+   {
+    "hi": "Thakaan ho toh aaram karna bilkul theek hai.",
+    "en": "If you feel tired, it is completely fine to rest."
+   },
+   {
+    "hi": "Thak jaana theek hai; thoda aaram karo aur paani pi lo.",
+    "en": "Getting tired is okay; rest a little and drink some water."
+   }
+  ],
+  "beforeWorked": [
+   {
+    "hi": "Ab ek sawaal saath mein karte hain.",
+    "en": "Now let's do one question together."
+   },
+   {
+    "hi": "Agla sawaal hum milkar karenge.",
+    "en": "We will do the next question together."
+   },
+   {
+    "hi": "Yeh sawaal kadam-kadam saath karte hain.",
+    "en": "Let's take this question step by step together."
+   }
+  ],
+  "afterPark": [
+   {
+    "hi": "Theek hai, ab padhai par dhyaan dete hain.",
+    "en": "Alright, back to our lesson now."
+   },
+   {
+    "hi": "Chalo, pehle yahan se aage badhte hain.",
+    "en": "Come, first let's carry on from here."
+   },
+   {
+    "hi": "Abhi apne kaam par wapas chalte hain.",
+    "en": "For now, let's get back to our work."
+   }
+  ],
+  "startAnyway": [
+   {
+    "hi": "Chalo, main batati hoon.",
+    "en": "Okay, I'll tell you."
+   },
+   {
+    "hi": "Theek hai, main shuru karti hoon.",
+    "en": "Alright, I'll start."
+   },
+   {
+    "hi": "Achha, pehle main dikhati hoon.",
+    "en": "Okay, I'll show you first."
+   }
+  ],
+  "afterWorked": [
+   {
+    "hi": "Ab ek sawaal tum akele karo.",
+    "en": "Now one on your own."
+   },
+   {
+    "hi": "Chalo, ab tumhari apni baari.",
+    "en": "Now it is your turn."
+   },
+   {
+    "hi": "Ab agla sawaal tumhare liye.",
+    "en": "The next one is yours."
+   }
+  ],
+  "stepMiss": [
+   {
+    "hi": "Nahi, yeh nahi hai.",
+    "en": "No, it isn't that."
+   },
+   {
+    "hi": "Yeh jawab nahi hai.",
+    "en": "That's not the answer."
+   },
+   {
+    "hi": "Nahi, kuch aur hai.",
+    "en": "No, it's something else."
+   }
+  ],
+  "noPicture": [
+   {
+    "hi": "Iski aur koi tasveer mere paas nahi hai.",
+    "en": "I don't have any other picture of this."
+   },
+   {
+    "hi": "Is sawaal ki aur koi drawing mere paas nahi hai.",
+    "en": "I don't have any other drawing for this question."
+   },
+   {
+    "hi": "Isse alag koi chitra mere paas nahi hai.",
+    "en": "I don't have a different picture of this."
+   }
+  ],
+  "yourTurn": [
+   {
+    "hi": "Ab tum batao, main sun rahi hoon.",
+    "en": "Now you tell me, I am listening."
+   },
+   {
+    "hi": "Jo bhi socha hai, woh bol do.",
+    "en": "Say whatever you have thought."
+   },
+   {
+    "hi": "Apna jawab bolo, galat ho toh bhi chalega.",
+    "en": "Say your answer; it is fine even if it is wrong."
+   }
+  ]
+ },
  "skills": [
   {
    "skillId": "c7-maths-ch02-t01-s1",
    "hook": {
-    "convey": "a bill or a score is many small amounts joined by operations → one line of numbers and signs that stands for the total = an expression; cricket runs from fours and sixes, a kitchen shopping list",
+    "convey": "a bill is many small amounts joined by operations → one line of numbers and signs; a canteen after a match, a shop for the kitchen",
     "interestSlots": [
      {
       "interest": "cricket",
       "use": {
-       "hi": "Cricket mein ek batsman ne 3 chauke aur 2 chhakke maare. Uske run ko ek line mein likh sakte ho: 3 × 4 + 2 × 6. Yeh line hi ek expression hai.",
-       "en": "In cricket a batsman hit 3 fours and 2 sixes. You can write his runs in one line: 3 × 4 + 2 × 6. That line is an expression."
+       "hi": "Cricket match ke baad canteen se samose aur chai lo, toh bill banta hai.",
+       "en": "Buy samosas and chai at the canteen after a cricket match, and a bill is made."
       }
      },
      {
       "interest": "cooking",
       "use": {
-       "hi": "Kitchen ke liye 2 packet atta aur 5 packet maggi lene hain. Har cheez ka daam guna se aur poora bill jod se ek hi expression mein aa jaata hai.",
-       "en": "For the kitchen you need 2 packets of flour and 5 packets of maggi. Each item's cost by multiplying, and the whole bill by adding, fit into one expression."
+       "hi": "Kitchen ke liye dukaan se saamaan lo, toh daam jodkar bill banta hai.",
+       "en": "Buy things for the kitchen at a shop, and the prices add up to a bill."
       }
      }
     ]
@@ -42,187 +374,1149 @@
    "explain": [
     {
      "id": "e1",
-     "convey": "expression = numbers joined by operations that stands for a value; bill: 3 samosas at ₹15 and 2 chai at ₹10 → each item = count × price → join with + → 3 × 15 + 2 × 10",
+     "convey": "expression = numbers and signs that stand for one value; bill: 3 samosas at ₹15 and 2 chai at ₹10 → count × price for each → joined by + → 3 × 15 + 2 × 10",
      "mustSay": [
-      { "hi": "expression", "en": "expression" },
-      { "hi": "3 × 15 + 2 × 10", "en": "3 × 15 + 2 × 10" }
+      {
+       "hi": "expression",
+       "en": "expression"
+      },
+      {
+       "hi": "3 × 15 + 2 × 10",
+       "en": "3 × 15 + 2 × 10"
+      }
      ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "Bill", "items": ["3 samose, ₹15 wale", "2 chai, ₹10 wali"] }, "right": { "title": "Expression", "items": ["3 × 15", "2 × 10", "3 × 15 + 2 × 10"] } } },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Bill",
+        "items": [
+         "3 samose, ₹15 wale",
+         "2 chai, ₹10 wali"
+        ]
+       },
+       "right": {
+        "title": "Expression",
+        "items": [
+         "3 × 15",
+         "2 × 10",
+         "3 × 15 + 2 × 10"
+        ]
+       }
+      }
+     },
      "point": {
-      "hi": "Ek stall par 3 samose ₹15 wale liye, toh unka daam 3 × 15. Saath mein 2 chai ₹10 wali, toh 2 × 10. Dono ko jodo, toh poora bill: 3 × 15 + 2 × 10. Numbers aur chinh milkar ek value batate hain, isi ko expression kehte hain.",
-      "en": "At a stall, 3 samosas at ₹15 each were bought, so their cost is 3 × 15. With them, 2 chai at ₹10 each, so 2 × 10. Join the two and the whole bill is 3 × 15 + 2 × 10. Numbers and signs together stand for one value; that is called an expression."
+      "hi": "Bill: 3 samose ₹15 wale, 2 chai ₹10 wali, yaani 3 × 15 + 2 × 10. Aisi line ko expression kehte hain.",
+      "en": "The bill: 3 samosas at ₹15 and 2 chai at ₹10, that is 3 × 15 + 2 × 10. A line like this is called an expression."
+     },
+     "pointAlt": {
+      "hi": "Socho dukaan wala parchi par likhta hai: samose ka 3 × 15, chai ka 2 × 10, aur beech mein jod. Poori parchi ek hi value batati hai, aur wahi expression hai.",
+      "en": "Picture the shopkeeper writing on a slip: 3 × 15 for the samosas, 2 × 10 for the chai, and a plus between. The whole slip stands for one value, and that is the expression."
+     },
+     "simpler": {
+      "hi": "Har cheez ka daam alag likho: kitni cheezein, guna ek ka daam. Phir dono daam ke beech jod ka nishaan lagao.",
+      "en": "Write each item's cost on its own: how many, times the price of one. Then put a plus sign between the two costs."
      },
      "ask": {
-      "prompt": { "hi": "Agle din isi stall par 4 samose aur 3 chai li, daam wahi. Us din ke bill ka expression kya hoga?", "en": "The next day 4 samosas and 3 chai were bought at the same stall, same prices. What is the expression for that day's bill?" },
+      "prompt": {
+       "hi": "Agle din 4 samose aur 3 chai, daam wahi: us din ke bill ka expression kya hai?",
+       "en": "The next day 4 samosas and 3 chai, same prices: what is the expression for that day's bill?"
+      },
+      "reask": {
+       "hi": "₹15 wale 4 samose aur ₹10 wali 3 chai ke bill ka expression kya hai?",
+       "en": "What is the expression for the bill of 4 samosas at ₹15 and 3 chai at ₹10?"
+      },
+      "hindi": {
+       "hi": "Wahi daam par 4 samose aur 3 chai lene ka bill, guna aur jod ke nishaan se kaise likhoge?",
+       "en": "At the same prices, how will you write the bill for 4 samosas and 3 chai, with times and plus signs?"
+      },
       "key": "4 × 15 + 3 × 10",
-      "accept": ["4×15+3×10", "4 x 15 + 3 x 10", "4*15+3*10", "3 × 10 + 4 × 15", "15 × 4 + 10 × 3"],
-      "why": { "hi": "4 samose ₹15 wale aur 3 chai ₹10 wali hain, aur dono daam jodne hain", "en": "it is 4 samosas at ₹15 and 3 chai at ₹10, and both costs are added" }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "4 samose", "items": ["₹15 wale"]}, "right": {"title": "3 chai", "items": ["₹10 wali"]}} }, "board": { "template": "compare@1", "params": {"left": {"title": "4 samose", "items": ["₹15 wale"]}, "right": {"title": "3 chai", "items": ["₹10 wali"]}} }
+      "accept": [
+       "4×15+3×10",
+       "4 x 15 + 3 x 10",
+       "4*15+3*10",
+       "3 × 10 + 4 × 15",
+       "15 × 4 + 10 × 3"
+      ],
+      "why": {
+       "hi": "4 samose ₹15 wale aur 3 chai ₹10 wali hain, aur dono daam jodne hain",
+       "en": "it is 4 samosas at ₹15 and 3 chai at ₹10, and both costs are added"
+      },
+      "whyShort": {
+       "hi": "samose ka 4 × 15, chai ka 3 × 10, dono jude",
+       "en": "4 × 15 for samosas, 3 × 10 for chai, both added"
+      },
+      "whyAlt": {
+       "hi": "Har cheez ki ginti ko uske ek ke daam se guna karte hain, aur alag cheezon ke daam jodte hain.",
+       "en": "Each item's count is multiplied by the price of one, and the costs of different items are added."
+      },
+      "did": {
+       "hi": "samose aur chai ke bill ka expression likha",
+       "en": "wrote the expression for a bill of samosas and chai"
+      },
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "4 samose",
+         "items": [
+          "₹15 wale"
+         ]
+        },
+        "right": {
+         "title": "3 chai",
+         "items": [
+          "₹10 wali"
+         ]
+        }
+       }
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "4 samose",
+         "items": [
+          "₹15 wale"
+         ]
+        },
+        "right": {
+         "title": "3 chai",
+         "items": [
+          "₹10 wali"
+         ]
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Samose",
+         "items": [
+          "₹15",
+          "₹15",
+          "₹15",
+          "₹15"
+         ]
+        },
+        "right": {
+         "title": "Chai",
+         "items": [
+          "₹10",
+          "₹10",
+          "₹10"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan har samose ka ₹15 alag likha hai, aur har chai ka ₹10.",
+       "en": "Here each samosa's ₹15 is written on its own, and each chai's ₹10."
+      },
+      "viewCaption": {
+       "hi": "Board par 4 samose ₹15 wale aur 3 chai ₹10 wali likhe hain.",
+       "en": "The board shows 4 samosas at ₹15 and 3 chai at ₹10."
+      }
      },
-     "simpler": { "hi": "3 samose ₹15 wale, toh 3 × 15. 2 chai ₹10 wali, toh 2 × 10, aur dono ko jodkar poora bill banta hai.", "en": "3 samosas at ₹15 make 3 × 15. 2 chai at ₹10 make 2 × 10, and adding the two gives the whole bill." }
+     "viewCaption": {
+      "hi": "Baayein bill hai, 3 samose aur 2 chai; daayein uska expression, 3 × 15 + 2 × 10.",
+      "en": "On the left is the bill, 3 samosas and 2 chai; on the right its expression, 3 × 15 + 2 × 10."
+     }
     },
     {
      "id": "e2",
-     "convey": "'7 less than 30' → find what it is less than (30) = the start → take 7 away → 30 − 7; the words say 7 first, the expression starts with 30",
+     "convey": "'7 less than 30' in the book → 7 is said first, but it is 30 that becomes less = the start → 30 − 7; in Hindi '30 se 7 kam' already says 30 first",
      "mustSay": [
-      { "hi": "30 se 7 kam", "en": "7 less than 30" },
-      { "hi": "shuru", "en": "start" },
-      { "hi": "30 − 7", "en": "30 − 7" }
+      {
+       "hi": "7 less than 30",
+       "en": "7 less than 30"
+      },
+      {
+       "hi": "shuru",
+       "en": "start"
+      },
+      {
+       "hi": "30 − 7",
+       "en": "30 − 7"
+      }
      ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "Bolte hain", "items": ["30 se 7 kam"] }, "right": { "title": "Expression", "items": ["30 − 7"] } } },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Kitaab mein",
+        "items": [
+         "7 less than 30"
+        ]
+       },
+       "right": {
+        "title": "Expression",
+        "items": [
+         "30 − 7"
+        ]
+       }
+      }
+     },
      "point": {
-      "hi": "'30 se 7 kam' mein pehle dekho ki kis number se kam hai: 30 se. Shuru wahi number hai, aur usmein se 7 ghatate hain: 30 − 7. Angrezi mein 7 pehle bolte hain, par expression 30 se shuru hota hai.",
-      "en": "In '7 less than 30', first see what it is less than: 30. That number is the start, and 7 is taken away from it: 30 − 7. In English the 7 is said first, but the expression starts with 30."
+      "hi": "Kitaab ke '7 less than 30' mein kam 30 hota hai, toh expression 30 se shuru: 30 − 7.",
+      "en": "In the book's '7 less than 30' it is 30 that becomes less, so the expression starts at 30: 30 − 7."
+     },
+     "pointAlt": {
+      "hi": "Hindi mein yahi baat '30 se 7 kam' hai, aur usmein 30 pehle aata hai. Expression bhi isi kram mein likhte hain: pehle 30, phir minus 7.",
+      "en": "In Hindi the same thing is '30 se 7 kam', and there 30 comes first. The expression is written in this order too: 30 first, then minus 7."
+     },
+     "simpler": {
+      "hi": "Dekho kis number mein se kuch kam ho raha hai: wahi shuru hai. Pehle use likho, phir minus, phir jitna kam hua.",
+      "en": "See which number something is being taken from: that is the start. Write it first, then minus, then the amount taken off."
      },
      "ask": {
-      "prompt": { "hi": "Isi tarah, '45 se 9 kam' ka expression kya hai?", "en": "In the same way, what is the expression for '9 less than 45'?" },
+      "prompt": {
+       "hi": "Kitaab mein '9 less than 45' likha ho, toh uska expression kya hoga?",
+       "en": "If the book says '9 less than 45', what is its expression?"
+      },
+      "reask": {
+       "hi": "'9 less than 45' ko expression mein kaise likhenge?",
+       "en": "How do we write '9 less than 45' as an expression?"
+      },
+      "hindi": {
+       "hi": "'45 se 9 kam' ko numbers aur minus ke nishaan se kaise likhoge?",
+       "en": "How will you write '45 se 9 kam' with numbers and a minus sign?"
+      },
       "key": "45 − 9",
-      "accept": ["45-9", "45 - 9"],
+      "accept": [
+       "45-9",
+       "45 - 9"
+      ],
       "targets": "c7-maths-ch02-t01-m-words-order",
       "wrongIfMis": "9 − 45",
-      "why": { "hi": "30 − 7 jaisa hi: kam 45 se hona hai, toh 45 se shuru karke 9 ghatate hain", "en": "just like 30 − 7: it is 9 less than 45, so we start at 45 and take away 9" }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "30 se 7 kam", "items": ["30 − 7"]}, "right": {"title": "45 se 9 kam", "items": ["45 − 9", "9 − 45"]}, "mark": {"side": "right", "item": 0}} }, "board": { "template": "compare@1", "params": {"left": {"title": "30 se 7 kam", "items": ["30 − 7"]}, "right": {"title": "45 se 9 kam", "items": ["45 − 9", "9 − 45"]}} }
+      "why": {
+       "hi": "9 kam 45 mein se hota hai, toh shuru 45 se: 45 − 9",
+       "en": "9 comes off 45, so it starts at 45: 45 − 9"
+      },
+      "whyShort": {
+       "hi": "kam 45 hota hai, toh shuru 45 se",
+       "en": "45 becomes less, so it starts at 45"
+      },
+      "whyAlt": {
+       "hi": "9 − 45 ulta hai: wahan 45 ko 9 se ghataya. Kitaab ke shabdon mein 9 hi 45 se kam ho raha hai.",
+       "en": "9 − 45 is the wrong way round: there 45 is taken from 9. In the book's words, it is 9 that comes off 45."
+      },
+      "did": {
+       "hi": "'less than' wale shabdon ka expression sahi kram mein likha",
+       "en": "wrote a 'less than' phrase as an expression in the right order"
+      },
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "7 less than 30",
+         "items": [
+          "30 − 7"
+         ]
+        },
+        "right": {
+         "title": "9 less than 45",
+         "items": [
+          "45 − 9",
+          "9 − 45"
+         ]
+        }
+       }
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "7 less than 30",
+         "items": [
+          "30 − 7"
+         ]
+        },
+        "right": {
+         "title": "9 less than 45",
+         "items": [
+          "45 − 9",
+          "9 − 45"
+         ]
+        },
+        "mark": {
+         "side": "right",
+         "item": 0
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "number-line-hop@1",
+       "params": {
+        "start": 30,
+        "hops": [
+         -7
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan number line par 30 se 7 peeche chale: yahi 30 − 7 hai.",
+       "en": "Here on the number line we went 7 back from 30: that is 30 − 7."
+      },
+      "viewCaption": {
+       "hi": "Baayein '7 less than 30' aur uska 30 − 7 hai; daayein '9 less than 45' ke neeche do tarah ke expression likhe hain.",
+       "en": "On the left is '7 less than 30' with its 30 − 7; on the right, under '9 less than 45', two kinds of expression are written."
+      }
      },
-     "simpler": { "hi": "'30 se 7 kam' mein dekho kis number se kam hai: 30. Shuru 30 se karo aur usmein se 7 ghatao: 30 − 7.", "en": "In '7 less than 30', see what it is less than: 30. Start at 30 and take 7 away: 30 − 7." }
+     "viewCaption": {
+      "hi": "Baayein kitaab ke shabd hain, '7 less than 30'; daayein unka expression, 30 − 7.",
+      "en": "On the left are the book's words, '7 less than 30'; on the right their expression, 30 − 7."
+     }
     },
     {
      "id": "e3",
      "convey": "a total shared equally → add first, then divide → the part done first goes in brackets: (300 + 60) ÷ 4; pizza ₹300 and cold drink ₹60 shared by 4 friends",
      "mustSay": [
-      { "hi": "bracket", "en": "brackets" },
-      { "hi": "(300 + 60) ÷ 4", "en": "(300 + 60) ÷ 4" }
+      {
+       "hi": "bracket",
+       "en": "brackets"
+      },
+      {
+       "hi": "(300 + 60) ÷ 4",
+       "en": "(300 + 60) ÷ 4"
+      }
      ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "Kharcha", "items": ["pizza ₹300", "cold drink ₹60"] }, "right": { "title": "Baantna", "items": ["4 dost", "barabar baant-te"] } } },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Kharcha",
+        "items": [
+         "pizza ₹300",
+         "cold drink ₹60"
+        ]
+       },
+       "right": {
+        "title": "Baantna",
+        "items": [
+         "4 dost, barabar",
+         "(300 + 60) ÷ 4"
+        ]
+       }
+      }
+     },
      "point": {
-      "hi": "4 dost ₹300 ka pizza aur ₹60 ki cold drink ka kharcha barabar baant-te hain. Pehle poora kharcha jodna hai, phir use 4 mein baantna hai. Jo kaam pehle hota hai, use bracket mein likhte hain: (300 + 60) ÷ 4.",
-      "en": "4 friends share the cost of a ₹300 pizza and a ₹60 cold drink equally. First the whole cost is added, then it is divided by 4. The part done first goes in brackets: (300 + 60) ÷ 4."
+      "hi": "4 dost ₹300 ka pizza aur ₹60 ki cold drink ka kharcha barabar baant-te hain. Pehle jod, phir 4 se bhaag; jo pehle hota hai, woh bracket mein: (300 + 60) ÷ 4.",
+      "en": "4 friends share the cost of a ₹300 pizza and a ₹60 cold drink equally. First add, then divide by 4; what is done first goes in brackets: (300 + 60) ÷ 4."
+     },
+     "pointAlt": {
+      "hi": "Bracket ek ghera hai jo kehta hai: yeh kaam pehle karo. Yahan ghere mein pizza aur cold drink ka jod hai, aur bahar ÷ 4, jo poore jod ko chaar doston mein baant-ta hai.",
+      "en": "A bracket is a ring that says: do this first. Here the ring holds the pizza and cold drink added, and outside it is ÷ 4, which shares the whole sum among four friends."
+     },
+     "simpler": {
+      "hi": "Doston ko poora kharcha baantna hai, sirf ek cheez ka nahi. Isliye pehle dono daam jodo, phir baanto.",
+      "en": "The friends share the whole cost, not just one item's. So add both prices first, then share."
      },
      "ask": {
-      "prompt": { "hi": "Is expression ki value nikaalo: har dost ka hissa kitne rupaye ka hai?", "en": "Find the value of this expression: how many rupees is each friend's share?" },
+      "prompt": {
+       "hi": "₹300 aur ₹60 ka kharcha 4 dost barabar baantein: har dost ke kitne rupaye lagenge?",
+       "en": "4 friends share the ₹300 and ₹60 cost equally: how many rupees does each friend pay?"
+      },
+      "reask": {
+       "hi": "₹300 ka pizza aur ₹60 ki cold drink 4 dost barabar baantein, toh ek dost kitne rupaye dega?",
+       "en": "If 4 friends share a ₹300 pizza and a ₹60 cold drink equally, how many rupees does one friend pay?"
+      },
+      "hindi": {
+       "hi": "₹300 aur ₹60 ka kharcha 4 doston mein barabar bate, toh ek dost ko apni taraf se kitne rupaye dene padenge?",
+       "en": "If the ₹300 and ₹60 cost is split equally among 4 friends, how many rupees must one friend pay from their side?"
+      },
       "key": "₹90",
-      "accept": ["90", "90 rupaye", "Rs 90", "90 rupees"],
-      "why": { "hi": "pehle 300 + 60 = 360 jodo, phir 360 ÷ 4 = 90 hota hai", "en": "first add 300 + 60 = 360, then 360 ÷ 4 = 90" }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehle jodo", "items": ["300 + 60"]}, "right": {"title": "phir ÷ 4", "items": ["(300 + 60) ÷ 4"]}} }, "board": { "template": "compare@1", "params": {"left": {"title": "pehle jodo", "items": ["300 + 60"]}, "right": {"title": "phir ÷ 4", "items": ["(300 + 60) ÷ 4"]}} }
+      "accept": [
+       "90",
+       "90 rupaye",
+       "Rs 90",
+       "90 rupees"
+      ],
+      "why": {
+       "hi": "pehle 300 + 60 = 360 jodo, phir 360 ÷ 4 = 90",
+       "en": "first add 300 + 60 = 360, then 360 ÷ 4 = 90"
+      },
+      "whyShort": {
+       "hi": "₹90, yaani poore ₹360 ka chauthai",
+       "en": "₹90, a quarter of ₹360"
+      },
+      "whyAlt": {
+       "hi": "Poora kharcha ₹360 hai, pizza aur cold drink milakar. Yahi ₹360 chaar doston mein barabar batte hain.",
+       "en": "The whole cost is ₹360, pizza and cold drink together. That ₹360 is split equally among the four friends."
+      },
+      "wrongAnswers": [
+       {
+        "answer": "315",
+        "accept": [
+         "₹315",
+         "315 rupaye"
+        ],
+        "why": {
+         "hi": "315 tab aata hai jab sirf cold drink ke ₹60 baante; pizza ke ₹300 bhi baantne hain, isliye jod bracket mein pehle hota hai.",
+         "en": "315 comes when only the cold drink's ₹60 is shared; the pizza's ₹300 is shared too, so the sum in brackets comes first."
+        }
+       }
+      ],
+      "did": {
+       "hi": "bracket wala jod pehle karke har dost ka kharcha nikala",
+       "en": "did the sum in brackets first and found each friend's cost"
+      },
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehle jodo",
+         "items": [
+          "300 + 60"
+         ]
+        },
+        "right": {
+         "title": "phir ÷ 4",
+         "items": [
+          "(300 + 60) ÷ 4"
+         ]
+        }
+       }
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehle jodo",
+         "items": [
+          "300 + 60"
+         ]
+        },
+        "right": {
+         "title": "phir ÷ 4",
+         "items": [
+          "(300 + 60) ÷ 4"
+         ]
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Poora kharcha",
+         "items": [
+          "pizza ₹300",
+          "cold drink ₹60"
+         ]
+        },
+        "right": {
+         "title": "Kaun dega",
+         "items": [
+          "dost 1",
+          "dost 2",
+          "dost 3",
+          "dost 4"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Ek taraf poora kharcha hai, doosri taraf chaar dost jo use barabar denge.",
+       "en": "On one side is the whole cost, on the other the four friends who will pay it equally."
+      },
+      "viewCaption": {
+       "hi": "Baayein pehle ka jod 300 + 60 hai, daayein phir ÷ 4 wala poora expression.",
+       "en": "On the left is the sum done first, 300 + 60; on the right the whole expression with ÷ 4 after it."
+      }
      },
-     "simpler": { "hi": "Pehle pizza aur drink ka poora kharcha jodo, 300 + 60. Phir use 4 doston mein baanto, isliye jod bracket mein jaata hai.", "en": "First add the whole cost of pizza and drink, 300 + 60. Then share it among 4 friends, so the sum goes in brackets." }
+     "viewCaption": {
+      "hi": "Baayein kharcha hai, pizza ke 300 aur cold drink ke 60 rupaye; daayein 4 doston mein baantne ka expression.",
+      "en": "On the left is the cost, 300 rupees for the pizza and 60 for the cold drink; on the right the expression for sharing it among 4 friends."
+     }
     }
    ],
    "workedExample": {
     "problem": {
-     "hi": "Raju 2 kg chawal ₹55 kilo ke bhaav se aur biscuit ke 3 packet ₹20 wale khareedta hai. Woh ₹500 ka note deta hai. Use wapas milne wale paison ka expression likho aur uski value nikaalo.",
-     "en": "Raju buys 2 kg of rice at ₹55 per kg and 3 packets of biscuits at ₹20 each. He pays with a ₹500 note. Write an expression for the change he gets, and find its value."
-    }, "simpler": { "hi": "Pehle chawal ke paise nikalo, phir biscuit ke. Dono jodo, aur ₹500 mein se ghatao.", "en": "First find the cost of the rice, then of the biscuits. Add them, and take the total from ₹500." },
+     "hi": "Raju ne 2 kg chawal ₹55 kilo wale aur biscuit ke 3 packet ₹20 wale liye, aur ₹500 ka note diya. Wapas ke paison ka expression aur value chahiye.",
+     "en": "Raju bought 2 kg of rice at ₹55 a kilo and 3 packets of biscuits at ₹20, and paid ₹500. We need the change's expression and value."
+    },
+    "problemAlt": {
+     "hi": "Socho tum dukaan par ho: 2 kilo chawal, ₹55 ka ek kilo, aur 3 biscuit packet, ₹20 ka ek. Tum ₹500 ka note dete ho; dukaan wala jitna lautayega, uska expression aur value chahiye.",
+     "en": "Picture yourself at the shop: 2 kilos of rice at ₹55 a kilo, and 3 packets of biscuits at ₹20 each. You hand over a ₹500 note; we need the expression and value of what the shopkeeper gives back."
+    },
+    "simpler": {
+     "hi": "Wapas ke paise tab pata chalte hain jab pata ho ki ₹500 mein se kitna bill gaya.",
+     "en": "The change is known once we know how much of the ₹500 went on the bill."
+    },
     "givens": [
-     { "hi": "2 kg chawal, ₹55 ka ek kilo", "en": "2 kg of rice at ₹55 per kg" },
-     { "hi": "biscuit ke 3 packet, ₹20 wale", "en": "3 packets of biscuits at ₹20 each" },
-     { "hi": "₹500 ka note diya", "en": "paid with a ₹500 note" }
+     {
+      "hi": "2 kg chawal, ₹55 ka ek kilo",
+      "en": "2 kg of rice at ₹55 per kg"
+     },
+     {
+      "hi": "biscuit ke 3 packet, ₹20 wale",
+      "en": "3 packets of biscuits at ₹20 each"
+     },
+     {
+      "hi": "₹500 ka note diya",
+      "en": "paid with a ₹500 note"
+     }
     ],
-    "find": { "hi": "wapas milne wale paison ka expression aur uski value", "en": "an expression for the change, and its value" },
+    "find": {
+     "hi": "wapas milne wale paison ka expression aur uski value",
+     "en": "an expression for the change, and its value"
+    },
     "steps": [
      {
-      "do": { "hi": "Chawal ka daam likho", "en": "Write the cost of the rice" },
-      "result": "2 × 55",
-      "why": { "hi": "2 kilo hain aur har kilo ₹55 ka hai", "en": "there are 2 kg and each kg costs ₹55" },
-      "simpler": { "hi": "Har kg ₹55 ka hai aur chawal 2 kg hai. Isliye chawal ka daam 2 × 55.", "en": "Each kg costs ₹55 and there are 2 kg of rice. So the rice costs 2 × 55." }
+      "ask": {
+       "prompt": {
+        "hi": "Wapas ke paise nikaalne se pehle kya pata karna hoga?",
+        "en": "Before finding the change, what do we need to know?"
+       },
+       "reask": {
+        "hi": "₹500 mein se kuch ghatane se pehle, Raju ke saamaan ka kya nikaalna hoga?",
+        "en": "Before taking anything from ₹500, what must we work out about Raju's shopping?"
+       },
+       "hindi": {
+        "hi": "Kitne paise lautenge, yeh jaanne ke liye sabse pehle kis cheez ka hisaab lagega?",
+        "en": "To know how much money comes back, what must be worked out first?"
+       },
+       "key": "poora bill",
+       "accept": [
+        "bill",
+        "kul bill",
+        "pura bill",
+        "total bill",
+        "bill kitna hua",
+        "kharcha",
+        "poora kharcha",
+        "kul kharcha",
+        "saamaan ka daam",
+        "saamaan ka kul daam",
+        "the bill",
+        "the total cost"
+       ],
+       "right": {
+        "hi": "Haan, pehle poora bill, chawal aur biscuit dono ka.",
+        "en": "Yes, the whole bill first, rice and biscuits both."
+       },
+       "pictureBoard": {
+        "template": "compare@1",
+        "params": {
+         "left": {
+          "title": "Chawal",
+          "items": [
+           "1 kilo ₹55",
+           "1 kilo ₹55"
+          ]
+         },
+         "right": {
+          "title": "Biscuit",
+          "items": [
+           "packet ₹20",
+           "packet ₹20",
+           "packet ₹20"
+          ]
+         }
+        }
+       },
+       "pictureCaption": {
+        "hi": "Yahan chawal ka har kilo aur biscuit ka har packet alag-alag likha hai, apne daam ke saath.",
+        "en": "Here each kilo of rice and each packet of biscuits is written on its own, with its price."
+       }
+      },
+      "do": {
+       "hi": "Pehle poora bill likho",
+       "en": "First write the whole bill"
+      },
+      "result": "poora bill, 2 × 55 + 3 × 20",
+      "why": {
+       "hi": "wapas wahi milta hai jo bill dene ke baad bachta hai",
+       "en": "the change is what remains after the bill is paid"
+      },
+      "simpler": {
+       "hi": "Socho dukaan wala paise lautane se pehle kya jodta hai.",
+       "en": "Think what the shopkeeper adds up before giving any money back."
+      },
+      "told": {
+       "hi": "Pehle poora bill chahiye: chawal ka 2 × 55 aur biscuit ka 3 × 20, dono jodkar.",
+       "en": "First we need the whole bill: 2 × 55 for the rice and 3 × 20 for the biscuits, added."
+      }
      },
      {
-      "do": { "hi": "Biscuit ka daam likho", "en": "Write the cost of the biscuits" },
-      "result": "3 × 20",
-      "why": { "hi": "3 packet hain aur har packet ₹20 ka hai", "en": "there are 3 packets and each costs ₹20" },
-      "simpler": { "hi": "Har packet ₹20 ka hai aur packet 3 hain. Isliye biscuit ka daam 3 × 20.", "en": "Each packet costs ₹20 and there are 3 packets. So the biscuits cost 3 × 20." }
-     },
-     {
-      "do": { "hi": "Poore bill ko bracket mein rakhkar ₹500 mein se ghatao", "en": "Put the whole bill in brackets and take it away from ₹500" },
+      "do": {
+       "hi": "Bill ko bracket mein rakhkar ₹500 mein se ghatao",
+       "en": "Put the bill in brackets and take it from ₹500"
+      },
       "result": "500 − (2 × 55 + 3 × 20)",
-      "why": { "hi": "wapas wahi milta hai jo poora bill dene ke baad bachta hai", "en": "the change is what remains after the whole bill is paid" },
-      "simpler": { "hi": "Poora bill bracket mein rakho. Use ₹500 mein se ghatao, jo bacha wahi change hai.", "en": "Put the whole bill in brackets. Take it away from ₹500; what is left is the change." }
+      "why": {
+       "hi": "poora bill ek saath ₹500 mein se jaata hai",
+       "en": "the whole bill goes out of ₹500 at once"
+      },
+      "simpler": {
+       "hi": "Bill ke dono daam ek saath note mein se jaate hain, isliye unhe ek ghere mein rakho.",
+       "en": "Both costs of the bill leave the note together, so keep them in one ring."
+      },
+      "told": {
+       "hi": "Yeh bill ek saath ₹500 mein se jaata hai: 500 − (2 × 55 + 3 × 20).",
+       "en": "This bill leaves ₹500 all at once: 500 − (2 × 55 + 3 × 20)."
+      }
      },
      {
-      "do": { "hi": "Bracket ke andar ka bill nikaalo", "en": "Work out the bill inside the brackets" },
+      "do": {
+       "hi": "Bracket ke andar ka bill nikaalo",
+       "en": "Work out the bill inside the brackets"
+      },
       "result": "110 + 60 = 170",
-      "why": { "hi": "2 × 55 = 110 aur 3 × 20 = 60 hai", "en": "2 × 55 = 110 and 3 × 20 = 60" },
-      "simpler": { "hi": "Bracket ke andar pehle guna karo: 2 × 55 aur 3 × 20. Phir dono jawab jodo.", "en": "Inside the brackets, multiply first: 2 × 55 and 3 × 20. Then add the two answers." }
+      "why": {
+       "hi": "2 × 55 = 110 aur 3 × 20 = 60 hai",
+       "en": "2 × 55 = 110 and 3 × 20 = 60"
+      },
+      "simpler": {
+       "hi": "Bracket ke andar pehle dono guna karo, phir unke jawab jodo.",
+       "en": "Inside the brackets, do both multiplications first, then add their answers."
+      },
+      "told": {
+       "hi": "Bracket ke andar 110 + 60, yaani bill ₹170.",
+       "en": "Inside the brackets 110 + 60, so the bill is ₹170."
+      }
      }
     ],
     "yourStep": {
-     "prompt": { "hi": "Ab ₹500 mein se poora bill ₹170 ghatao. Raju ko kitne rupaye wapas milenge?", "en": "Now take the whole bill of ₹170 away from ₹500. How many rupees does Raju get back?" },
+     "prompt": {
+      "hi": "₹500 ka note diya aur bill ₹170 bana: Raju ko kitne rupaye wapas milenge?",
+      "en": "A ₹500 note was paid and the bill came to ₹170: how many rupees does Raju get back?"
+     },
+     "reask": {
+      "hi": "₹170 ke bill par ₹500 diye, toh kitne rupaye wapas aaye?",
+      "en": "₹500 was paid for a ₹170 bill: how many rupees came back?"
+     },
+     "hindi": {
+      "hi": "₹500 ke note se ₹170 ka saamaan liya, toh dukaan wala Raju ko kitne rupaye lautayega?",
+      "en": "₹170 of shopping was paid with a ₹500 note: how many rupees will the shopkeeper give Raju back?"
+     },
      "key": "₹330",
-     "accept": ["330", "330 rupaye", "Rs 330", "330 rupees"],
-     "simpler": { "hi": "₹500 mein se ₹170 ghatao. Jo bacha, wahi Raju ko wapas milta hai.", "en": "Take ₹170 away from ₹500. What is left is what Raju gets back." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "bill", "items": ["110 + 60 = 170"]}, "right": {"title": "wapas", "items": ["500 − 170"]}} }, "why": { "hi": "bill 110 + 60 = 170 hai, aur 500 − 170 = 330 wapas milte hain", "en": "the bill is 110 + 60 = 170, and 500 − 170 = 330 comes back" }, "board": { "template": "compare@1", "params": {"left": {"title": "bill", "items": ["110 + 60 = 170"]}, "right": {"title": "wapas", "items": ["500 − 170"]}} }
+     "accept": [
+      "330",
+      "330 rupaye",
+      "Rs 330",
+      "330 rupees"
+     ],
+     "simpler": {
+      "hi": "Note ke ₹500 mein se jitna bill gaya, utna kam karo; jo bache, wahi wapas aata hai.",
+      "en": "Take the bill out of the note's ₹500; what is left is what comes back."
+     },
+     "why": {
+      "hi": "₹500 ke note mein se ₹170 ka bill gaya: 500 − 170 = 330",
+      "en": "the ₹170 bill came out of the ₹500 note: 500 − 170 = 330"
+     },
+     "whyAlt": {
+      "hi": "Bill ke ₹170 Raju ke ₹500 mein se jaate hain; jo bacha, wahi dukaan wala lautata hai.",
+      "en": "The bill's ₹170 goes out of Raju's ₹500; what is left is what the shopkeeper gives back."
+     },
+     "wrongAnswers": [
+      {
+       "answer": "670",
+       "accept": [
+        "₹670",
+        "670 rupaye"
+       ],
+       "why": {
+        "hi": "670 tab aata hai jab bill ko ₹500 mein joda; bill dene par paise kam hote hain, isliye ghatana hai.",
+        "en": "670 comes when the bill is added to ₹500; paying a bill leaves less money, so it is taken away."
+       }
+      }
+     ],
+     "did": {
+      "hi": "₹500 mein se poora bill ghatakar wapas ke paise nikale",
+      "en": "took the whole bill from ₹500 and found the change"
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Bill",
+        "items": [
+         "₹170"
+        ]
+       },
+       "right": {
+        "title": "Note",
+        "items": [
+         "₹500"
+        ]
+       }
+      }
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Bill",
+        "items": [
+         "₹170"
+        ]
+       },
+       "right": {
+        "title": "Note",
+        "items": [
+         "₹500"
+        ]
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Note",
+        "items": [
+         "₹500"
+        ]
+       },
+       "right": {
+        "title": "Bill mein gaya",
+        "items": [
+         "chawal ₹110",
+         "biscuit ₹60"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek taraf ₹500 ka note hai, doosri taraf bill ke do daam: chawal ke ₹110 aur biscuit ke ₹60.",
+      "en": "On one side is the ₹500 note, on the other the bill's two costs: ₹110 for rice and ₹60 for biscuits."
+     },
+     "viewCaption": {
+      "hi": "Baayein bill ke ₹170 hain, daayein note ke ₹500.",
+      "en": "On the left is the bill's ₹170, on the right the note's ₹500."
+     }
     },
-    "answer": { "hi": "expression 500 − (2 × 55 + 3 × 20) hai, aur Raju ko ₹330 wapas milenge", "en": "the expression is 500 − (2 × 55 + 3 × 20), and Raju gets ₹330 back" },
+    "answer": {
+     "hi": "expression 500 − (2 × 55 + 3 × 20) hai, aur Raju ko ₹330 wapas milenge",
+     "en": "the expression is 500 − (2 × 55 + 3 × 20), and Raju gets ₹330 back"
+    },
     "why": {
-     "hi": "har cheez ka daam guna se, poora bill jod se bana, aur bracket ne poora bill ek saath ₹500 mein se ghataya",
-     "en": "each item's cost came from multiplying, the bill from adding, and the brackets took the whole bill from ₹500 at once"
+     "hi": "bracket ne ₹170 ka poora bill ek saath note mein se ghataya",
+     "en": "the brackets took the whole ₹170 bill out of the note at once"
     },
-    "board": { "template": "compare@1", "params": { "left": { "title": "Raju", "items": ["2 kg chawal, ₹55 kilo", "3 packet biscuit, ₹20"] }, "right": { "title": "Deta hai", "items": ["₹500 ka note"] } } }
+    "board": {
+     "template": "compare@1",
+     "params": {
+      "left": {
+       "title": "Raju ne liya",
+       "items": [
+        "2 kg chawal, ₹55 kilo",
+        "3 packet biscuit, ₹20"
+       ]
+      },
+      "right": {
+       "title": "Note",
+       "items": [
+        "₹500 ka note"
+       ]
+      }
+     }
+    },
+    "viewCaption": {
+     "hi": "Baayein Raju ka saamaan hai, 2 kg chawal aur 3 packet biscuit; daayein ₹500 ka note.",
+     "en": "On the left is Raju's shopping, 2 kg of rice and 3 packets of biscuits; on the right the ₹500 note."
+    }
    },
    "checks": [
     {
      "id": "c1",
-     "prompt": { "hi": "Hum bolte hain '90 se 14 kam'. Mohit ne ise 90 − 14 likha. Kya Mohit sahi hai: haan ya nahi?", "en": "We say '14 less than 90'. Mohit wrote it as 90 − 14. Is Mohit right: yes or no?" },
+     "prompt": {
+      "hi": "Kitaab mein likha hai '14 less than 90'. Mohit ne iska expression 90 − 14 likha. Kya Mohit sahi hai, haan ya nahi?",
+      "en": "The book says '14 less than 90'. Mohit wrote its expression as 90 − 14. Is Mohit right, yes or no?"
+     },
+     "reask": {
+      "hi": "'14 less than 90' ke liye Mohit ka 90 − 14 theek hai, haan ya nahi?",
+      "en": "For '14 less than 90', is Mohit's 90 − 14 right, yes or no?"
+     },
+     "hindi": {
+      "hi": "'90 se 14 kam' ko Mohit ne 90 − 14 likha; kya usne theek likha, haan ya nahi?",
+      "en": "Mohit wrote '90 se 14 kam' as 90 − 14; did he write it right, yes or no?"
+     },
      "key": "haan",
-     "accept": ["yes", "ha", "sahi hai", "haan, sahi hai"],
+     "accept": [
+      "yes",
+      "ha",
+      "sahi hai",
+      "haan, sahi hai",
+      "haan sahi hai",
+      "haan, theek hai"
+     ],
      "targets": "c7-maths-ch02-t01-m-words-order",
      "wrongIfMis": "nahi",
-     "board": { "template": "compare@1", "params": {"left": {"title": "Bolte hain", "items": ["90 se 14 kam"]}, "right": {"title": "Mohit ne likha", "items": ["90 − 14"]}} },
-     "why": { "hi": "jaisa bolte hain, kam 90 se hona hai, isliye 90 − 14 hi banta hai; Mohit ne theek likha", "en": "as we say it, 90 becomes less, so it is 90 − 14; Mohit wrote it the right way round" },
-     "simpler": { "hi": "'90 se 14 kam' mein socho kis number se kam hona hai. Mohit ne kis number se shuru kiya, dekho.", "en": "In '14 less than 90', think which number becomes less. See which number Mohit started with." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "Bolte hain", "items": ["90 se 14 kam"]}, "right": {"title": "Mohit ne likha", "items": ["90 − 14"]}} }
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Kitaab mein",
+        "items": [
+         "14 less than 90"
+        ]
+       },
+       "right": {
+        "title": "Mohit ne likha",
+        "items": [
+         "90 − 14"
+        ]
+       }
+      }
+     },
+     "why": {
+      "hi": "kitaab ke '14 less than 90' mein 14 ghatta 90 se hai; Mohit ne 90 − 14 theek likha",
+      "en": "in the book's '14 less than 90', 14 comes off 90; Mohit wrote 90 − 14 right"
+     },
+     "whyShort": {
+      "hi": "Mohit ka 90 − 14 theek: 14 ghatta 90 se hai",
+      "en": "Mohit's 90 − 14 is right: 14 comes off 90"
+     },
+     "whyAlt": {
+      "hi": "Shabdon mein 14 pehle aaya, par 14 ghatta 90 mein se hai; isliye likhte waqt 90 aage aata hai.",
+      "en": "In the words 14 came first, but 14 comes off 90; so when written, 90 goes in front."
+     },
+     "did": {
+      "hi": "Mohit ka expression jaancha ki woh sahi number se shuru hua",
+      "en": "checked that Mohit's expression starts with the right number"
+     },
+     "simpler": {
+      "hi": "Socho 14 kis number mein se kam ho raha hai, aur dekho Mohit ne kis number se likhna shuru kiya.",
+      "en": "Think which number 14 is being taken from, and see which number Mohit started writing with."
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Kitaab mein",
+        "items": [
+         "14 less than 90"
+        ]
+       },
+       "right": {
+        "title": "Mohit ne likha",
+        "items": [
+         "90 − 14"
+        ]
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "number-line-hop@1",
+      "params": {
+       "start": 90,
+       "hops": [
+        -14
+       ],
+       "hideResult": true
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan number line par 90 se 14 peeche chalna dikhaya hai.",
+      "en": "Here the number line shows going 14 back from 90."
+     },
+     "viewCaption": {
+      "hi": "Baayein kitaab ke shabd '14 less than 90' hain, daayein Mohit ka likha 90 − 14.",
+      "en": "On the left are the book's words '14 less than 90', on the right what Mohit wrote, 90 − 14."
+     }
     },
     {
      "id": "c2",
-     "prompt": { "hi": "Sohan ke paas ₹1000 the. Usne ₹120 wali 4 tickets li aur ₹50 ki popcorn. Bache hue paison ka expression likho.", "en": "Sohan had ₹1000. He bought 4 tickets at ₹120 each and a ₹50 popcorn. Write an expression for the money left." },
+     "prompt": {
+      "hi": "Sohan ke paas ₹1000 the. Usne ₹120 wali 4 tickets li aur ₹50 ka popcorn. Bache hue paison ka expression likho.",
+      "en": "Sohan had ₹1000. He bought 4 tickets at ₹120 each and a ₹50 popcorn. Write an expression for the money left."
+     },
+     "reask": {
+      "hi": "₹1000 mein se ₹120 wali 4 tickets aur ₹50 ka popcorn gaya: bache paison ka expression kya hai?",
+      "en": "4 tickets at ₹120 and a ₹50 popcorn came out of ₹1000: what is the expression for the money left?"
+     },
+     "hindi": {
+      "hi": "Sohan ke ₹1000 mein se ₹120 ki ek ticket ke hisaab se 4 tickets aur ₹50 ka popcorn gaya; bache paise kaise likhoge?",
+      "en": "Out of Sohan's ₹1000 went 4 tickets at ₹120 a ticket and a ₹50 popcorn; how will you write the money left?"
+     },
      "key": "1000 − 4 × 120 − 50",
-     "accept": ["1000-4×120-50", "1000 - 4 x 120 - 50", "1000 − (4 × 120 + 50)", "1000 − 50 − 4 × 120", "1000 − 120 × 4 − 50"],
+     "accept": [
+      "1000-4×120-50",
+      "1000 - 4 x 120 - 50",
+      "1000 − (4 × 120 + 50)",
+      "1000 − 50 − 4 × 120",
+      "1000 − 120 × 4 − 50"
+     ],
      "targets": "c7-maths-ch02-t01-m-words-order",
      "wrongIfMis": "4 × 120 + 50 − 1000",
-     "board": { "template": "compare@1", "params": {"left": {"title": "paas the", "items": ["₹1000"]}, "right": {"title": "li", "items": ["₹120 wali 4 tickets", "₹50 ki popcorn"]}} },
-     "why": { "hi": "paas ₹1000 the; ₹120 wali 4 tickets, yaani 4 × 120, aur ₹50 ki popcorn li, toh dono usmein se ghatte hain", "en": "₹1000 was there; 4 tickets at ₹120, that is 4 × 120, and a ₹50 popcorn come out of it" },
-     "simpler": { "hi": "4 tickets ka daam ek block hai, 4 × 120. Yeh block aur popcorn ke ₹50, dono Sohan ke paison mein se ghatao.", "en": "The cost of 4 tickets is one block, 4 × 120. Take this block and the popcorn's ₹50 away from Sohan's money." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "paas the", "items": ["₹1000"]}, "right": {"title": "li", "items": ["₹120 wali 4 tickets", "₹50 ki popcorn"]}} }
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "paas the",
+        "items": [
+         "₹1000"
+        ]
+       },
+       "right": {
+        "title": "li",
+        "items": [
+         "₹120 wali 4 tickets",
+         "₹50 ka popcorn"
+        ]
+       }
+      }
+     },
+     "why": {
+      "hi": "paas ₹1000 the; ₹120 wali 4 tickets, yaani 4 × 120, aur ₹50 ka popcorn, dono usmein se ghatte hain",
+      "en": "₹1000 was there; 4 tickets at ₹120, that is 4 × 120, and a ₹50 popcorn both come out of it"
+     },
+     "whyShort": {
+      "hi": "₹1000 se shuru, phir tickets aur popcorn ghate",
+      "en": "starts at ₹1000, then tickets and popcorn come off"
+     },
+     "whyAlt": {
+      "hi": "Paise pehle ₹1000 the, toh expression ₹1000 se shuru hota hai; jo kharch hua, woh minus ke baad aata hai.",
+      "en": "The money was ₹1000 to begin with, so the expression starts at ₹1000; what was spent comes after the minus."
+     },
+     "did": {
+      "hi": "tickets aur popcorn ke baad bache paison ka expression likha",
+      "en": "wrote the expression for the money left after tickets and popcorn"
+     },
+     "simpler": {
+      "hi": "4 tickets ka daam ek saath likho, 4 × 120. Phir socho, yeh aur popcorn ke ₹50 kis rakam mein se kam hue.",
+      "en": "Write the 4 tickets' cost as one, 4 × 120. Then think which amount this and the popcorn's ₹50 came out of."
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "paas the",
+        "items": [
+         "₹1000"
+        ]
+       },
+       "right": {
+        "title": "li",
+        "items": [
+         "₹120 wali 4 tickets",
+         "₹50 ka popcorn"
+        ]
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Tickets",
+        "items": [
+         "₹120",
+         "₹120",
+         "₹120",
+         "₹120"
+        ]
+       },
+       "right": {
+        "title": "Popcorn",
+        "items": [
+         "₹50"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan chaar tickets ke ₹120 alag-alag likhe hain, aur popcorn ke ₹50.",
+      "en": "Here the four tickets' ₹120 are written one by one, and the popcorn's ₹50."
+     },
+     "viewCaption": {
+      "hi": "Baayein Sohan ke ₹1000 hain; daayein jo liya: ₹120 wali 4 tickets aur ₹50 ka popcorn.",
+      "en": "On the left is Sohan's ₹1000; on the right what he bought: 4 tickets at ₹120 and a ₹50 popcorn."
+     }
     }
    ],
    "ladder": [
-    { "itemId": "c7-maths-ch02-t01-rl-o1", "why": "first straight sum of a fixed charge and count × price: metro card and 5 rides" },
-    { "itemId": "c7-maths-ch02-t01-i12", "why": "'12 less than 40' → start at 40, the order-of-words trap on its own" },
-    { "itemId": "c7-maths-ch02-t01-i02", "why": "money left after buying: start amount − count × price" },
-    { "itemId": "c7-maths-ch02-t01-i09", "why": "auto fare: a first-km charge plus 6 more km, the child finds the 6 first" },
-    { "itemId": "c7-maths-ch02-t01-rl-h1", "why": "pool, a group fee, then sharing: brackets around the part done first" }
+    {
+     "itemId": "c7-maths-ch02-t01-rl-o1",
+     "why": "first straight sum of a fixed charge and count × price: metro card and 5 rides"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-i12",
+     "why": "'12 less than 40' → start at 40, the order-of-words trap on its own"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-i02",
+     "why": "money left after buying: start amount − count × price"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-i09",
+     "why": "auto fare: a first-km charge plus 6 more km, the child finds the 6 first"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-rl-h1",
+     "why": "pool, a group fee, then sharing: brackets around the part done first"
+    }
    ],
    "remediation": [
     {
      "targets": "c7-maths-ch02-t01-m-words-order",
-     "move": "act the phrase on a number line: find what it is less than → put the dot there (the start) → jump back the other number; the start is written first",
-     "say": { "hi": "Jab koi kahe 'ek number se kuch kam', toh pehle socho kis number se kam hona hai: wahi shuru hai. Us number par khade hokar peeche chalo. Jahan se shuru kiya, wahi expression mein pehle aata hai, aur jitna kam hua, woh minus ke baad.", "en": "When someone says 'some amount less than a number', first think which number becomes less: that is the start. Stand on that number and walk back. Where you started comes first in the expression, and the amount taken off comes after the minus." },
-     "simpler": { "hi": "Jisse kam hona hai, use pehle likho. Jitna kam hua, woh minus ke baad aata hai.", "en": "Write first the number that becomes less. The amount taken off comes after the minus." },
-     
+     "move": "act a 'less than' phrase as a walk: stand on the number that becomes less (the start) → walk back the other number; the start is written first",
+     "say": {
+      "hi": "'5 less than 20' mein 20 par khade ho, aur 5 peeche chalo. Jahan khade the, wahi pehle likha jaata hai: 20 − 5.",
+      "en": "In '5 less than 20', stand on 20 and walk 5 back. Where you stood is written first: 20 − 5."
+     },
+     "sayAlt": {
+      "hi": "Kam hamesha kisi number mein se hota hai; woh number shuru hai aur minus se pehle aata hai. Jo nikla, woh minus ke baad.",
+      "en": "Less is always taken from some number; that number is the start and comes before the minus. What came off goes after the minus."
+     },
+     "simpler": {
+      "hi": "Jis number mein se kam hua, use pehle likho; jitna kam hua, woh minus ke baad.",
+      "en": "Write first the number that something came off; the amount that came off goes after the minus."
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "5 less than 20",
+        "items": [
+         "20 par khade",
+         "5 peeche chale"
+        ]
+       },
+       "right": {
+        "title": "Expression",
+        "items": [
+         "20 − 5"
+        ]
+       }
+      }
+     },
      "then": {
-      "prompt": { "hi": "{friendF} ke Papa 42 saal ke hain. Uski umar Papa se 25 saal kam hai. {friendF} ki umar ka expression likho.", "en": "{friendF}'s Papa is 42 years old. Her age is 25 years less than Papa's. Write an expression for {friendF}'s age." },
+      "prompt": {
+       "hi": "{friendF} ke Papa 42 saal ke hain, aur uski umar Papa se 25 saal kam hai. {friendF} ki umar ka expression likho.",
+       "en": "{friendF}'s Papa is 42 years old, and her age is 25 years less than Papa's. Write an expression for {friendF}'s age."
+      },
+      "reask": {
+       "hi": "Papa ke 42 saal se 25 saal kam umar ka expression kya hai?",
+       "en": "What is the expression for an age 25 years less than Papa's 42?"
+      },
+      "hindi": {
+       "hi": "Papa 42 saal ke, aur {friendF} unse 25 saal chhoti; {friendF} ki umar numbers aur minus se kaise likhoge?",
+       "en": "Papa is 42 and {friendF} is 25 years younger; how will you write {friendF}'s age with numbers and a minus?"
+      },
       "key": "42 − 25",
-      "accept": ["42-25", "42 - 25"],
+      "accept": [
+       "42-25",
+       "42 - 25"
+      ],
       "targets": "c7-maths-ch02-t01-m-words-order",
       "wrongIfMis": "25 − 42",
-      "board": { "template": "compare@1", "params": {"left": {"title": "Papa", "items": ["42 saal"]}, "right": {"title": "umar", "items": ["25 − 42", "42 − 25"]}} },
-      "why": { "hi": "umar Papa ke 42 saal se 25 kam hai, toh 42 se shuru karke 25 ghatate hain", "en": "her age is 25 less than Papa's 42 years, so we start at 42 and take away 25" },
-      "simpler": { "hi": "Kam Papa ki umar se hona hai. Isliye expression Papa ki umar se shuru hoga.", "en": "It is Papa's age that becomes less. So the expression starts with Papa's age." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "Papa", "items": ["42 saal"]}, "right": {"title": "umar", "items": ["25 − 42", "42 − 25"]}, "mark": {"side": "right", "item": 1}} }
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Papa",
+         "items": [
+          "42 saal"
+         ]
+        },
+        "right": {
+         "title": "umar",
+         "items": [
+          "25 − 42",
+          "42 − 25"
+         ]
+        }
+       }
+      },
+      "why": {
+       "hi": "umar Papa ke 42 saal se 25 kam hai, toh pehle 42, phir minus 25",
+       "en": "her age is 25 less than Papa's 42 years, so 42 first, then minus 25"
+      },
+      "whyShort": {
+       "hi": "Papa ke 42 se 25 kam, toh 42 pehle",
+       "en": "25 less than Papa's 42, so 42 first"
+      },
+      "whyAlt": {
+       "hi": "25 − 42 likhne ka matlab hoga 25 se 42 lena; umar toh Papa ke 42 saal se 25 kam hai.",
+       "en": "Writing 25 − 42 would mean taking 42 from 25; but the age is 25 less than Papa's 42 years."
+      },
+      "simpler": {
+       "hi": "Kam Papa ki umar se ho raha hai. Isliye expression Papa ki umar se shuru hoga.",
+       "en": "It is Papa's age that becomes less. So the expression starts with Papa's age."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Papa",
+         "items": [
+          "42 saal"
+         ]
+        },
+        "right": {
+         "title": "umar",
+         "items": [
+          "25 − 42",
+          "42 − 25"
+         ]
+        },
+        "mark": {
+         "side": "right",
+         "item": 1
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "number-line-hop@1",
+       "params": {
+        "start": 42,
+        "hops": [
+         -20,
+         -5
+        ],
+        "hideResult": true
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan Papa ki umar se peeche chalna dikhaya hai, pehle 20 saal, phir 5.",
+       "en": "Here we walk back from Papa's age, first 20 years, then 5."
+      },
+      "viewCaption": {
+       "hi": "Baayein Papa ki umar 42 saal hai; daayein umar ke liye do tarah ke expression likhe hain.",
+       "en": "On the left is Papa's age, 42 years; on the right two kinds of expression for the age are written."
+      }
+     },
+     "viewCaption": {
+      "hi": "Baayein '5 less than 20' hai: 20 par khade, 5 peeche chale. Daayein uska expression, 20 − 5.",
+      "en": "On the left is '5 less than 20': standing on 20, walking 5 back. On the right its expression, 20 − 5."
      }
     }
    ],
-   "bridgeToNext": { "hi": "Ab expression likhna aa gaya. Agle hisse mein do expressions ki tulna karenge, bina poora calculate kiye, sirf unke hisse dekhkar.", "en": "Now you can write an expression. In the next part we will compare two expressions without working them out fully, just by looking at their parts.", "simpler": {"hi": "Ab do expressions ko poora jode bina tulna karenge. Board par do jode ke expressions saath-saath rakhe hain.", "en": "Now we compare two expressions without adding them fully. On the board two addition expressions sit side by side."} }
+   "covered": {
+    "hi": "Pehle dekha ki kahani ke daam aur ginti, numbers aur nishaanon ki ek line yaani expression mein likhe jaate hain.",
+    "en": "First we saw that a story's prices and counts are written as one line of numbers and signs, an expression."
+   },
+   "bridgeToNext": {
+    "hi": "Ab do expressions ki tulna karenge, kabhi poora hisaab lagaye bina.",
+    "en": "Next we compare two expressions, sometimes without working them out fully.",
+    "simpler": {
+     "hi": "Expression numbers aur nishaanon ki ek line hai jo ek value batati hai. Ab aisi do lines ko unke hisse dekhkar milayenge.",
+     "en": "An expression is a line of numbers and signs that stands for one value. Now we set two such lines side by side by looking at their parts."
+    }
+   }
   },
   {
    "skillId": "c7-maths-ch02-t01-s2",
    "hook": {
-    "convey": "two totals made of parts → look at how each part changed instead of adding; one part up and the other down by the same amount → same total; taking away more from the same start → less left; two batsmen's runs, coins spent in a game",
+    "convey": "two totals made of parts → look at how each part changed instead of adding; two players' runs or scores",
     "interestSlots": [
      {
       "interest": "cricket",
       "use": {
-       "hi": "Cricket match mein ek batsman ne do innings mein 23 aur 48 run banaye, doosre ne 24 aur 47. Kisne zyada banaye, yeh bina jode bhi pata chal sakta hai.",
-       "en": "In a cricket match one batsman scored 23 and 48 runs in two innings, another scored 24 and 47. Who scored more can be found without adding."
+       "hi": "Cricket mein do khiladiyon ke run ki tulna kabhi bina jode bhi ho jaati hai.",
+       "en": "In cricket two players' runs can sometimes be compared without adding."
       }
      },
      {
       "interest": "games",
       "use": {
-       "hi": "Game mein tumhare paas 1000 coins hain. Ek level par 345 coins kharch ho sakte hain, doosre par 354. Kahan zyada coins bachenge, yeh ghataye bina socha ja sakta hai.",
-       "en": "In a game you have 1000 coins. One level could cost 345 coins, another 354. Where more coins are left can be worked out without subtracting."
+       "hi": "Game mein do khiladiyon ke score ki tulna kabhi bina jode bhi ho jaati hai.",
+       "en": "In a game two players' scores can sometimes be compared without adding."
       }
      }
     ]
@@ -232,106 +1526,786 @@
      "id": "e1",
      "convey": "23 + 48 vs 24 + 47 → part by part: 23 → 24 is up 1, 48 → 47 is down 1 → the +1 and −1 cancel → same total, no adding needed",
      "mustSay": [
-      { "hi": "hissa", "en": "part" },
-      { "hi": "1 badha", "en": "up by 1" },
-      { "hi": "1 ghata", "en": "down by 1" }
+      {
+       "hi": "hissa",
+       "en": "part"
+      },
+      {
+       "hi": "1 badha",
+       "en": "up by 1"
+      },
+      {
+       "hi": "1 ghata",
+       "en": "down by 1"
+      }
      ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "Pehla", "items": ["23 + 48"] }, "right": { "title": "Doosra", "items": ["24 + 47"] } } },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "pehla",
+        "items": [
+         "23 + 48"
+        ]
+       },
+       "right": {
+        "title": "doosra",
+        "items": [
+         "24 + 47"
+        ]
+       }
+      }
+     },
      "point": {
-      "hi": "Dono ke hisse milao. Pehla hissa 23 se 24 hua, yaani 1 badha. Doosra hissa 48 se 47 hua, yaani 1 ghata.",
-      "en": "Match the parts of the two. The first part went from 23 to 24, so it is up by 1. The second part went from 48 to 47, so it is down by 1."
+      "hi": "Do khiladiyon ke run: pehle ke 23 + 48, doosre ke 24 + 47. Pehla hissa 23 se 24, yaani 1 badha; doosra hissa 48 se 47, yaani 1 ghata.",
+      "en": "Two players' runs: the first's 23 + 48, the second's 24 + 47. The first part went 23 to 24, so up by 1; the second part 48 to 47, so down by 1."
+     },
+     "pointAlt": {
+      "hi": "Number line par 23 se ek kadam aage 24 aata hai, aur 48 se ek kadam peeche 47. Ek hissa jitna aage gaya, doosra utna hi peeche aaya.",
+      "en": "On the number line, one step forward from 23 is 24, and one step back from 48 is 47. One part went forward exactly as far as the other went back."
+     },
+     "simpler": {
+      "hi": "Pehle khiladi ke dono hisse doosre ke hisson ke saamne rakho, aur har jodi mein dekho kaun kitna badla.",
+      "en": "Put the first player's two parts opposite the second player's, and see in each pair how much it changed."
      },
      "ask": {
-      "prompt": { "hi": "Toh bina jode batao: 23 + 48 aur 24 + 47 mein kaun bada hai, ya dono barabar hain?", "en": "So without adding, which is bigger, 23 + 48 or 24 + 47, or are they equal?" },
+      "prompt": {
+       "hi": "Toh bina jode batao: 23 + 48 aur 24 + 47 mein kiske run zyada hain, ya dono ke barabar?",
+       "en": "So without adding: of 23 + 48 and 24 + 47, whose runs are more, or are both equal?"
+      },
+      "reask": {
+       "hi": "Pehle khiladi ke 23 aur 48, doosre ke 24 aur 47: bina jode, kaun aage hai, ya dono barabar?",
+       "en": "The first player's 23 and 48, the second's 24 and 47: without adding, who is ahead, or are they equal?"
+      },
+      "hindi": {
+       "hi": "Bina jode batao, 23 aur 48 ka jod zyada hai, 24 aur 47 ka, ya dono ek jitne?",
+       "en": "Without adding, is 23 and 48 together more, or 24 and 47, or are they the same?"
+      },
       "key": "barabar",
-      "accept": ["equal", "same", "dono barabar", "both equal", "they are equal"],
+      "accept": [
+       "equal",
+       "same",
+       "dono barabar",
+       "both equal",
+       "they are equal",
+       "dono ke barabar",
+       "barabar hain"
+      ],
       "targets": "c7-maths-ch02-t01-m-must-calc",
-      "wrongIfMis": "jode bina pata nahi",
-      "why": { "hi": "23 se 24, 1 badha, aur 48 se 47, 1 ghata, toh pehla aur doosra jod barabar", "en": "23 rose 1 to 24 and 48 fell 1 to 47, so the first and second sums are equal" }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehla", "items": ["23 + 48"]}, "right": {"title": "doosra", "items": ["24 + 47"]}} }, "board": { "template": "compare@1", "params": {"left": {"title": "pehla", "items": ["23 + 48"]}, "right": {"title": "doosra", "items": ["24 + 47"]}} }
+      "wrongIfMis": "pehle jodna padega",
+      "why": {
+       "hi": "pehla hissa 1 badha aur doosra 1 ghata, toh pehla aur doosra jod barabar",
+       "en": "the first part went up 1 and the second down 1, so the first and second sums are equal"
+      },
+      "whyShort": {
+       "hi": "dono barabar: ek hissa 1 badha, doosra 1 ghata",
+       "en": "both equal: one part up 1, the other down 1"
+      },
+      "whyAlt": {
+       "hi": "Jo 1 pehle hisse mein juda, wahi doosre hisse se nikla; kul utna hi raha, jode bina.",
+       "en": "The 1 that joined the first part left the second part; the total stayed the same, without adding."
+      },
+      "did": {
+       "hi": "do jod ke hisse milakar bina jode unki tulna ki",
+       "en": "matched the parts of two sums and compared them without adding"
+      },
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehla",
+         "items": [
+          "23 + 48"
+         ]
+        },
+        "right": {
+         "title": "doosra",
+         "items": [
+          "24 + 47"
+         ]
+        }
+       }
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehla",
+         "items": [
+          "23 + 48"
+         ]
+        },
+        "right": {
+         "title": "doosra",
+         "items": [
+          "24 + 47"
+         ]
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "table@1",
+       "params": {
+        "head": [
+         "jod",
+         "hissa 1",
+         "hissa 2"
+        ],
+        "rows": [
+         [
+          "pehla",
+          "23",
+          "48"
+         ],
+         [
+          "doosra",
+          "24",
+          "47"
+         ]
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan dono jod ke hisse ek ke neeche ek likhe hain: upar pehla, neeche doosra.",
+       "en": "Here the parts of both sums are written one under the other: the first above, the second below."
+      },
+      "viewCaption": {
+       "hi": "Board par wahi do jod hain: 23 + 48 aur 24 + 47.",
+       "en": "The board has the same two sums: 23 + 48 and 24 + 47."
+      }
      },
-     "simpler": { "hi": "23 aur 24 mein 1 ka farq hai, aur 24 bada hai. 48 aur 47 mein bhi 1 ka farq hai, par yahan doosra chhota hai.", "en": "23 and 24 differ by 1, and 24 is bigger. 48 and 47 differ by 1 too, but here the second is smaller." }
+     "viewCaption": {
+      "hi": "Baayein pehla jod 23 + 48 hai, daayein doosra 24 + 47.",
+      "en": "On the left is the first sum, 23 + 48; on the right the second, 24 + 47."
+     }
     },
     {
      "id": "e2",
      "convey": "100 − 37 vs 100 − 29 → same start 100 → which takes away more → taking away more leaves less; a box of 100 toffees, 37 taken out once, 29 another time",
      "mustSay": [
-      { "hi": "shuru dono mein 100", "en": "both start at 100" },
-      { "hi": "nikaali", "en": "taken out" }
+      {
+       "hi": "shuru 100",
+       "en": "start at 100"
+      },
+      {
+       "hi": "nikaali",
+       "en": "taken out"
+      }
      ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "Pehle mein", "items": ["100 − 37"] }, "right": { "title": "Doosre mein", "items": ["100 − 29"] } } },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pehli baar",
+        "items": [
+         "100 − 37"
+        ]
+       },
+       "right": {
+        "title": "Doosri baar",
+        "items": [
+         "100 − 29"
+        ]
+       }
+      }
+     },
      "point": {
-      "hi": "Dono mein shuru 100 se hai, jaise 100 toffee ka ek dabba. Pehle mein dabbe se 37 toffee nikaali, doosre mein 29 toffee nikaali.",
-      "en": "Both start at 100, like a box of 100 toffees. In the first, 37 toffees are taken out of the box; in the second, 29 are taken out."
+      "hi": "Toffee ka dabba dono baar shuru 100 se: pehli baar usmein se 37 toffee nikaali, doosri baar 29.",
+      "en": "The toffee box starts at 100 both times: the first time 37 toffees are taken out, the second time 29."
+     },
+     "pointAlt": {
+      "hi": "Socho tum 100 rupaye lekar do baar bazaar gaye: ek baar 37 kharch hue, ek baar 29. Ab socho, kis baar jeb mein zyada bacha hoga.",
+      "en": "Picture going to the market twice with 100 rupees: once 37 is spent, once 29. Now think which time more is left in your pocket."
+     },
+     "simpler": {
+      "hi": "Dono baar dabba 100 se hi shuru hota hai. Ab sirf yeh dekho ki kis baar kam toffee nikaali.",
+      "en": "Both times the box starts at 100. Now just see which time fewer toffees were taken out."
      },
      "ask": {
-      "prompt": { "hi": "Bina ghataye batao: dabbe mein zyada toffee kab bachengi, pehle mein ya doosre mein?", "en": "Without subtracting, when are more toffees left in the box, in the first or in the second?" },
-      "key": "doosre mein",
-      "accept": ["doosra", "doosre", "second", "the second", "100 − 29", "100 - 29"],
+      "prompt": {
+       "hi": "Bina ghataye batao: 100 mein se 37 nikli ya 29, kis baar dabbe mein zyada toffee bachi, pehli ya doosri?",
+       "en": "Without subtracting: 37 out of 100 or 29, which time were more toffees left in the box, the first or the second?"
+      },
+      "reask": {
+       "hi": "Ek baar 37 toffee nikli aur ek baar 29, dono baar 100 mein se: pehli baar zyada bachi ya doosri baar?",
+       "en": "37 toffees came out once and 29 once, both from 100: were more left the first time or the second?"
+      },
+      "hindi": {
+       "hi": "100 toffee mein se ek baar 37 nikaali aur ek baar 29; ghataye bina batao, kis baar dabbe mein zyada reh gayi?",
+       "en": "From 100 toffees, 37 were taken once and 29 once; without subtracting, which time did more stay in the box?"
+      },
+      "key": "doosri baar",
+      "accept": [
+       "doosri",
+       "doosre",
+       "doosre mein",
+       "second",
+       "the second",
+       "the second time",
+       "100 − 29",
+       "100 - 29"
+      ],
       "targets": "c7-maths-ch02-t01-m-sub-bigger-bigger",
-      "wrongIfMis": "pehle mein",
-      "why": { "hi": "dono 100 se shuru hain, aur pehle mein 37 nikli par doosre mein sirf 29", "en": "both start at 100, and 37 came out in the first but only 29 in the second" }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehle mein", "items": ["100 − 37"]}, "right": {"title": "doosre mein", "items": ["100 − 29"]}, "mark": {"side": "right"}} }, "board": { "template": "compare@1", "params": {"left": {"title": "pehle mein", "items": ["100 − 37"]}, "right": {"title": "doosre mein", "items": ["100 − 29"]}} }
+      "wrongIfMis": "pehli baar",
+      "why": {
+       "hi": "dono baar 100 se shuru, aur doosri baar sirf 29 nikli, pehli baar 37",
+       "en": "both times it starts at 100, and only 29 came out the second time, 37 the first"
+      },
+      "whyShort": {
+       "hi": "doosri baar sirf 29 nikli, 37 se kam",
+       "en": "the second time only 29 came out, fewer than 37"
+      },
+      "whyAlt": {
+       "hi": "37 bada number hai, par woh nikli hui toffee hai; zyada nikli toh dabbe mein kam bachi.",
+       "en": "37 is the bigger number, but those are toffees taken out; more out means fewer left in the box."
+      },
+      "did": {
+       "hi": "ek hi shuru se ghataye bina bataya ki kahan zyada bacha",
+       "en": "told, without subtracting, where more was left from the same start"
+      },
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehli baar",
+         "items": [
+          "100 − 37"
+         ]
+        },
+        "right": {
+         "title": "doosri baar",
+         "items": [
+          "100 − 29"
+         ]
+        }
+       }
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehli baar",
+         "items": [
+          "100 − 37"
+         ]
+        },
+        "right": {
+         "title": "doosri baar",
+         "items": [
+          "100 − 29"
+         ]
+        },
+        "mark": {
+         "side": "right"
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "bar-chart@1",
+       "params": {
+        "bars": [
+         {
+          "label": "pehli baar nikli",
+          "value": 37
+         },
+         {
+          "label": "doosri baar nikli",
+          "value": 29
+         }
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan dono baar nikli toffee ki ginti dikhai hai: 37 aur 29.",
+       "en": "Here the toffees taken out each time are shown: 37 and 29."
+      },
+      "viewCaption": {
+       "hi": "Board par dono baar ka hisaab hai: 100 − 37 aur 100 − 29.",
+       "en": "The board has both times worked out: 100 − 37 and 100 − 29."
+      }
      },
-     "simpler": { "hi": "Dono 100 toffee se shuru hote hain. Ek baar 37 nikaali, ek baar 29, toh dekho kab kam toffee nikaali.", "en": "Both start with 100 toffees. Once 37 are taken out, once 29, so see when fewer were taken out." }
+     "viewCaption": {
+      "hi": "Baayein pehli baar ka 100 − 37 hai, daayein doosri baar ka 100 − 29.",
+      "en": "On the left is the first time's 100 − 37, on the right the second time's 100 − 29."
+     }
     }
    ],
    "workedExample": {
-    "problem": { "hi": "Bina jode batao: pehla 247 + 389 hai aur doosra 250 + 386. Kaun bada hai, ya dono barabar hain?", "en": "Without adding, tell me: the first is 247 + 389 and the second is 250 + 386. Which is bigger, or are they equal?" }, "simpler": { "hi": "Dekho 247 se 250 banne mein kitna badha. Aur 389 se 386 banne mein kitna ghata.", "en": "See how much 247 grew to become 250. And how much 389 went down to become 386." },
+    "problem": {
+     "hi": "Bina jode dekhna hai: 247 + 389 aur 250 + 386 mein kaun bada hai, ya dono barabar.",
+     "en": "Without adding, we find which is bigger, 247 + 389 or 250 + 386, or whether they are equal."
+    },
+    "problemAlt": {
+     "hi": "Socho do thailon mein 247 aur 389 kanche hain, aur do aur thailon mein 250 aur 386. Bina gine dekhna hai, kis jodi mein kanche zyada hain.",
+     "en": "Picture two bags with 247 and 389 marbles, and two more bags with 250 and 386. Without counting, we find which pair has more marbles."
+    },
+    "simpler": {
+     "hi": "Dono jod ke pehle hisse aamne-saamne rakho, aur doosre hisse aamne-saamne; phir har jodi ka badlaav dekho.",
+     "en": "Put the first parts of the two sums opposite each other, and the second parts too; then see the change in each pair."
+    },
     "givens": [
-     { "hi": "pehla expression 247 + 389 hai", "en": "the first expression is 247 + 389" },
-     { "hi": "doosra expression 250 + 386 hai", "en": "the second expression is 250 + 386" }
-    ],
-    "find": { "hi": "kaun bada hai, bina poora jode", "en": "which is bigger, without adding fully" },
-    "steps": [
      {
-      "do": { "hi": "Pehle hisse milao, 247 aur 250", "en": "Match the first parts, 247 and 250" },
-      "result": "250, 247 se 3 zyada hai",
-      "why": { "hi": "247 se 250 tak 3 aage jaate hain", "en": "from 247 to 250 is 3 forward" },
-      "simpler": { "hi": "247 se 250 tak gino: 3 aage. Toh 250, 247 se 3 zyada hai.", "en": "Count from 247 to 250: 3 forward. So 250 is 3 more than 247." }
+      "hi": "pehla expression 247 + 389 hai",
+      "en": "the first expression is 247 + 389"
      },
      {
-      "do": { "hi": "Ab doosre hisse milao, 389 aur 386", "en": "Now match the second parts, 389 and 386" },
-      "result": "386, 389 se 3 kam hai",
-      "why": { "hi": "389 se 386 tak 3 peeche aate hain", "en": "from 389 to 386 is 3 back" },
-      "simpler": { "hi": "389 se 386 tak gino: 3 peeche. Toh 386, 389 se 3 kam hai.", "en": "Count from 389 to 386: 3 back. So 386 is 3 less than 389." }
+      "hi": "doosra expression 250 + 386 hai",
+      "en": "the second expression is 250 + 386"
+     }
+    ],
+    "find": {
+     "hi": "kaun bada hai, bina poora jode",
+     "en": "which is bigger, without adding fully"
+    },
+    "steps": [
+     {
+      "ask": {
+       "prompt": {
+        "hi": "Pehle hisse milao: 247 se 250 banne mein kitna badha?",
+        "en": "Match the first parts: how much did 247 go up to become 250?"
+       },
+       "reask": {
+        "hi": "247 se 250 tak pahunchne mein kitne aage gaye?",
+        "en": "How far forward is it from 247 to 250?"
+       },
+       "hindi": {
+        "hi": "247 se chal kar 250 tak pahunchne mein kitne aage jaana padta hai?",
+        "en": "Going from 247 to 250, how far forward do you have to go?"
+       },
+       "key": "3",
+       "accept": [
+        "3 badha",
+        "teen",
+        "teen badha",
+        "3 zyada",
+        "three",
+        "3 aage",
+        "+3"
+       ],
+       "right": {
+        "hi": "Haan, 3 badha: 247 se 250.",
+        "en": "Yes, up by 3: 247 to 250."
+       },
+       "pictureBoard": {
+        "template": "table@1",
+        "params": {
+         "head": [
+          "hissa",
+          "jod 1",
+          "jod 2"
+         ],
+         "rows": [
+          [
+           "hissa 1",
+           "247",
+           "250"
+          ],
+          [
+           "hissa 2",
+           "389",
+           "386"
+          ]
+         ]
+        }
+       },
+       "pictureCaption": {
+        "hi": "Yahan dono jod ke hisse aamne-saamne likhe hain, pehla hissa upar, doosra neeche.",
+        "en": "Here the parts of the two sums are written opposite each other, the first part above, the second below."
+       }
+      },
+      "do": {
+       "hi": "Pehle hisse milao, 247 aur 250",
+       "en": "Match the first parts, 247 and 250"
+      },
+      "result": "3 badha",
+      "why": {
+       "hi": "247 se 250 tak 3 aage jaate hain",
+       "en": "from 247 to 250 is 3 forward"
+      },
+      "simpler": {
+       "hi": "247 aur 250 ka farq dekho, ek ko doosre se ghata kar.",
+       "en": "Look at the gap between 247 and 250, taking one from the other."
+      },
+      "told": {
+       "hi": "Pehla hissa 247 se 250 hua, toh 3 badha.",
+       "en": "The first part went from 247 to 250, so it is up by 3."
+      }
+     },
+     {
+      "do": {
+       "hi": "Ab doosre hisse milao, 389 aur 386",
+       "en": "Now match the second parts, 389 and 386"
+      },
+      "result": "3 ghata",
+      "why": {
+       "hi": "389 se 386 tak 3 peeche aate hain",
+       "en": "from 389 to 386 is 3 back"
+      },
+      "simpler": {
+       "hi": "389 aur 386 ka farq dekho, ek ko doosre se ghata kar.",
+       "en": "Look at the gap between 389 and 386, taking one from the other."
+      },
+      "told": {
+       "hi": "Doosra hissa 389 se 386 hua, yaani 3 kam.",
+       "en": "The second part went from 389 to 386, that is 3 less."
+      }
      }
     ],
     "yourStep": {
-     "prompt": { "hi": "Ek hissa 3 badha aur doosra 3 ghata. Toh 247 + 389 aur 250 + 386 mein kaun bada hai, ya dono barabar hain?", "en": "One part went up by 3 and the other went down by 3. So which is bigger, 247 + 389 or 250 + 386, or are they equal?" },
+     "prompt": {
+      "hi": "Ab dono badlaav saath rakho: pehla jod bada hai, doosra, ya dono barabar?",
+      "en": "Now put both changes together: is the first sum bigger, the second, or are they equal?"
+     },
+     "reask": {
+      "hi": "247 + 389 aur 250 + 386, bina jode: kaun bada hai, ya dono barabar?",
+      "en": "247 + 389 and 250 + 386, without adding: which is bigger, or are they equal?"
+     },
+     "hindi": {
+      "hi": "Dono badlaav milakar dekho: ab kaunsa jod zyada hai, ya dono ek jitne?",
+      "en": "Look at both changes together: which sum is more now, or are they the same?"
+     },
      "key": "barabar",
-     "accept": ["equal", "same", "dono barabar", "both equal", "they are equal"],
+     "accept": [
+      "equal",
+      "same",
+      "dono barabar",
+      "both equal",
+      "they are equal",
+      "barabar hain",
+      "dono jod barabar"
+     ],
      "targets": "c7-maths-ch02-t01-m-must-calc",
-     "wrongIfMis": "jode bina pata nahi",
-     "simpler": { "hi": "Teen ka badhna aur teen ka ghatna saath rakh kar dekho. Socho, kul jod par iska kya asar hua.", "en": "Put the rise of 3 and the drop of 3 side by side. Think what that does to the total." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehla", "items": ["247 + 389"]}, "right": {"title": "doosra", "items": ["250 + 386"]}} }, "why": { "hi": "247 se 250, 3 badha, aur 389 se 386, 3 ghata, toh pehla aur doosra jod barabar", "en": "247 rose 3 to 250 and 389 fell 3 to 386, so the first and second sums are equal" }, "board": { "template": "compare@1", "params": {"left": {"title": "pehla", "items": ["247 + 389"]}, "right": {"title": "doosra", "items": ["250 + 386"]}} }
+     "wrongIfMis": "pehle jodna padega",
+     "simpler": {
+      "hi": "Ek hisse mein jo 3 jude, doosre se wahi 3 nikle; ab socho kul jod ka kya hua.",
+      "en": "The 3 that joined one part left the other; now think what happened to the total."
+     },
+     "why": {
+      "hi": "Pehla hissa jitna badha, doosra hissa utna hi ghata, 3; toh kul jod wahi raha",
+      "en": "The first part went up exactly as much as the second part went down, 3; so the total stayed the same"
+     },
+     "whyAlt": {
+      "hi": "Jode bina bhi pata chalta hai: 3 ki badhat aur 3 ki ghatat aapas mein barabar ho jaati hain.",
+      "en": "You can tell without adding: a rise of 3 and a drop of 3 balance each other out."
+     },
+     "did": {
+      "hi": "hisson ka badlaav dekhkar do bade jod bina jode milaaye",
+      "en": "compared two big sums without adding, by the change in their parts"
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pehla hissa",
+        "items": [
+         "247 → 250: 3 badha"
+        ]
+       },
+       "right": {
+        "title": "Doosra hissa",
+        "items": [
+         "389 → 386: 3 ghata"
+        ]
+       }
+      }
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pehla hissa",
+        "items": [
+         "247 → 250: 3 badha"
+        ]
+       },
+       "right": {
+        "title": "Doosra hissa",
+        "items": [
+         "389 → 386: 3 ghata"
+        ]
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pehle jod se",
+        "items": [
+         "247",
+         "389"
+        ]
+       },
+       "right": {
+        "title": "Doosre jod mein",
+        "items": [
+         "247 + 3",
+         "389 − 3"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan doosre jod ke hisse pehle jod ke hisson se likhe hain: ek mein 3 juda, ek se 3 gaya.",
+      "en": "Here the second sum's parts are written from the first sum's: 3 added to one, 3 taken from the other."
+     },
+     "viewCaption": {
+      "hi": "Baayein pehle hisse ka badlaav hai, 247 se 250; daayein doosre ka, 389 se 386.",
+      "en": "On the left is the first part's change, 247 to 250; on the right the second's, 389 to 386."
+     }
     },
-    "answer": { "hi": "247 + 389 aur 250 + 386 barabar hain", "en": "247 + 389 and 250 + 386 are equal" },
+    "answer": {
+     "hi": "247 + 389 aur 250 + 386 barabar hain",
+     "en": "247 + 389 and 250 + 386 are equal"
+    },
     "why": {
-     "hi": "jitna ek hissa badha, utna hi doosra hissa ghata, isliye jod wahi raha",
-     "en": "one part went up by exactly as much as the other went down, so the total stayed the same"
+     "hi": "3 ki badhat aur 3 ki ghatat ne kul ko wahi rakha",
+     "en": "a rise of 3 and a drop of 3 kept the total where it was"
     },
-    "board": { "template": "compare@1", "params": { "left": { "title": "Pehla", "items": ["247 + 389"] }, "right": { "title": "Doosra", "items": ["250 + 386"] } } }
+    "board": {
+     "template": "compare@1",
+     "params": {
+      "left": {
+       "title": "Pehla",
+       "items": [
+        "247 + 389"
+       ]
+      },
+      "right": {
+       "title": "Doosra",
+       "items": [
+        "250 + 386"
+       ]
+      }
+     }
+    },
+    "viewCaption": {
+     "hi": "Baayein pehla jod 247 + 389 hai, daayein doosra 250 + 386.",
+     "en": "On the left is the first sum, 247 + 389; on the right the second, 250 + 386."
+    }
    },
    "checks": [
     {
      "id": "c1",
-     "prompt": { "hi": "Pehli dukaan ka bill 486 + 239 hai, doosri ka 485 + 241. Bina jode batao, kis dukaan ka bill zyada hai, ya dono barabar?", "en": "The first shop's bill is 486 + 239, the second's is 485 + 241. Without adding, whose bill is bigger, or are they equal?" },
+     "prompt": {
+      "hi": "Pehli dukaan ka bill 486 + 239 hai, doosri ka 485 + 241. Bina jode batao, kis dukaan ka bill zyada hai, ya dono barabar?",
+      "en": "The first shop's bill is 486 + 239, the second's is 485 + 241. Without adding, whose bill is bigger, or are they equal?"
+     },
+     "reask": {
+      "hi": "486 + 239 aur 485 + 241 mein, bina jode, kaunsa bill zyada hai, ya dono barabar?",
+      "en": "Of 486 + 239 and 485 + 241, without adding, which bill is bigger, or are they equal?"
+     },
+     "hindi": {
+      "hi": "486 aur 239 ka bill, ya 485 aur 241 ka bill: bina jode kaunsa zyada hai, ya dono ek jitne?",
+      "en": "The bill of 486 and 239, or the bill of 485 and 241: without adding, which is more, or are they the same?"
+     },
      "key": "doosri dukaan",
-     "accept": ["doosri", "doosri ka", "doosra", "second", "the second", "the second shop", "485 + 241"],
+     "accept": [
+      "doosri",
+      "doosri ka",
+      "doosra",
+      "second",
+      "the second",
+      "the second shop",
+      "485 + 241",
+      "doosri dukaan ka"
+     ],
      "targets": "c7-maths-ch02-t01-m-must-calc",
-     "wrongIfMis": "jode bina pata nahi",
-     "board": { "template": "compare@1", "params": {"left": {"title": "pehli dukaan", "items": ["486 + 239"]}, "right": {"title": "doosri dukaan", "items": ["485 + 241"]}} },
-     "why": { "hi": "486 se 485, 1 ghata, par 239 se 241, 2 badhe, toh doosri dukaan ka bill pehli se 1 zyada", "en": "486 fell 1 to 485 but 239 rose 2 to 241, so the second shop's bill is 1 more than the first" },
-     "simpler": { "hi": "486 se 485 kitna ghata, aur 239 se 241 kitna badha, dono gino. Jo badlaav bada hai, wahi faisla karta hai.", "en": "Count how much 486 to 485 went down and how much 239 to 241 went up. The bigger change decides it." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehli dukaan", "items": ["486 + 239"]}, "right": {"title": "doosri dukaan", "items": ["485 + 241"]}, "mark": {"side": "right"}} }
+     "wrongIfMis": "pehle jodna padega",
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "pehli dukaan",
+        "items": [
+         "486 + 239"
+        ]
+       },
+       "right": {
+        "title": "doosri dukaan",
+        "items": [
+         "485 + 241"
+        ]
+       }
+      }
+     },
+     "why": {
+      "hi": "pehli dukaan ke 486 se 485 mein 1 ghata, par 239 se 241 mein 2 badhe; doosri dukaan ka bill 1 zyada",
+      "en": "the first shop's 486 to 485 is 1 down, 239 to 241 is 2 up: the second shop's bill is 1 more"
+     },
+     "whyShort": {
+      "hi": "doosri dukaan mein 2 badhe aur sirf 1 ghata",
+      "en": "the second shop: 2 up and only 1 down"
+     },
+     "whyAlt": {
+      "hi": "Bina jode bhi faisla hota hai: ek hissa 1 ghata aur doosra 2 badha, toh badhat aage nikal gayi.",
+      "en": "It can be decided without adding: one part fell 1 and the other rose 2, so the rise wins."
+     },
+     "did": {
+      "hi": "do bill ke hisson ka badlaav dekhkar bada bill pehchana",
+      "en": "found the bigger bill from how the parts of two bills changed"
+     },
+     "simpler": {
+      "hi": "Pehle hisse 486 aur 485 milao, phir doosre hisse 239 aur 241; har jodi mein badlaav dekho.",
+      "en": "Match the first parts 486 and 485, then the second parts 239 and 241; see the change in each pair."
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "pehli dukaan",
+        "items": [
+         "486 + 239"
+        ]
+       },
+       "right": {
+        "title": "doosri dukaan",
+        "items": [
+         "485 + 241"
+        ]
+       },
+       "mark": {
+        "side": "right"
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "table@1",
+      "params": {
+       "head": [
+        "bill",
+        "hissa 1",
+        "hissa 2"
+       ],
+       "rows": [
+        [
+         "pehla",
+         "486",
+         "239"
+        ],
+        [
+         "doosra",
+         "485",
+         "241"
+        ]
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan dono dukaanon ke bill ke hisse ek ke neeche ek rakhe hain.",
+      "en": "Here the parts of both shops' bills are set one under the other."
+     },
+     "viewCaption": {
+      "hi": "Baayein pehli dukaan ka bill 486 + 239 hai, daayein doosri ka 485 + 241.",
+      "en": "On the left is the first shop's bill, 486 + 239; on the right the second's, 485 + 241."
+     }
     },
     {
      "id": "c2",
-     "prompt": { "hi": "Pehla 500 − 168 hai, doosra 500 − 186. Ghataye bina batao, kis expression ki value zyada hai: pehle ki ya doosre ki?", "en": "The first is 500 − 168, the second 500 − 186. Without subtracting, which expression has the bigger value: the first or the second?" },
+     "prompt": {
+      "hi": "Pehla 500 − 168 hai, doosra 500 − 186. Ghataye bina batao, kis expression ki value zyada hai: pehle ki ya doosre ki?",
+      "en": "The first is 500 − 168, the second 500 − 186. Without subtracting, which expression has the bigger value: the first or the second?"
+     },
+     "reask": {
+      "hi": "500 − 168 aur 500 − 186 mein, ghataye bina, kiski value zyada hai?",
+      "en": "Of 500 − 168 and 500 − 186, without subtracting, whose value is bigger?"
+     },
+     "hindi": {
+      "hi": "500 mein se 168 nikalo ya 500 mein se 186, kis mein zyada bachega?",
+      "en": "Take 168 from 500 or 186 from 500: which leaves more?"
+     },
      "key": "pehle ki",
-     "accept": ["pehla", "pehle", "pehle mein", "first", "the first", "500 − 168", "500 - 168"],
+     "accept": [
+      "pehla",
+      "pehle",
+      "pehle mein",
+      "first",
+      "the first",
+      "500 − 168",
+      "500 - 168"
+     ],
      "targets": "c7-maths-ch02-t01-m-sub-bigger-bigger",
      "wrongIfMis": "doosre ki",
-     "board": { "template": "compare@1", "params": {"left": {"title": "pehle mein", "items": ["500 − 168"]}, "right": {"title": "doosre mein", "items": ["500 − 186"]}} },
-     "why": { "hi": "dono 500 se shuru hain, aur pehle mein sirf 168 nikle par doosre mein 186", "en": "both start at 500, and only 168 came out in the first but 186 in the second" },
-     "simpler": { "hi": "Dono 500 se shuru hote hain. Dekho kismein kam nikala gaya, 168 ya 186.", "en": "Both start at 500. See which one takes out less, 168 or 186." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehle mein", "items": ["500 − 168"]}, "right": {"title": "doosre mein", "items": ["500 − 186"]}, "mark": {"side": "left"}} }
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "pehla",
+        "items": [
+         "500 − 168"
+        ]
+       },
+       "right": {
+        "title": "doosra",
+        "items": [
+         "500 − 186"
+        ]
+       }
+      }
+     },
+     "why": {
+      "hi": "pehla aur doosra dono 500 se shuru; pehla sirf 168 ghatata hai, doosra 186",
+      "en": "the first and the second both start at 500; the first takes away only 168, the second 186"
+     },
+     "whyShort": {
+      "hi": "pehle mein sirf 168 nikla, 186 se kam",
+      "en": "only 168 came out of the first, less than 186"
+     },
+     "whyAlt": {
+      "hi": "Dono 500 se chalte hain; jismein 186 ghatta hai, wahan 168 wale se kam bachta hai.",
+      "en": "Both start from 500; where 186 is taken off, less is left than where 168 is."
+     },
+     "did": {
+      "hi": "ek hi shuru wale do expressions mein badi value pehchani",
+      "en": "found the bigger value of two expressions with the same start"
+     },
+     "simpler": {
+      "hi": "Dono 500 se shuru hote hain. Dekho kis mein kam nikala gaya, 168 ya 186.",
+      "en": "Both start at 500. See which one takes out less, 168 or 186."
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "pehla",
+        "items": [
+         "500 − 168"
+        ]
+       },
+       "right": {
+        "title": "doosra",
+        "items": [
+         "500 − 186"
+        ]
+       },
+       "mark": {
+        "side": "left"
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "bar-chart@1",
+      "params": {
+       "bars": [
+        {
+         "label": "pehle mein nikla",
+         "value": 168
+        },
+        {
+         "label": "doosre mein nikla",
+         "value": 186
+        }
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan dono mein nikli rakam ki lambai hai: 168 aur 186.",
+      "en": "Here are the lengths of the amounts taken out in each: 168 and 186."
+     },
+     "viewCaption": {
+      "hi": "Baayein 500 − 168 hai, daayein 500 − 186.",
+      "en": "On the left is 500 − 168, on the right 500 − 186."
+     }
     },
     {
      "id": "c3",
@@ -339,153 +2313,1136 @@
       "hi": "Pehla 73 + 45 hai, doosra 75 + 42. Bina jode batao, kaun bada hai: pehla ya doosra?",
       "en": "The first is 73 + 45, the second 75 + 42. Without adding, which is bigger: the first or the second?"
      },
+     "reask": {
+      "hi": "73 + 45 aur 75 + 42 mein, bina jode, kaunsa bada hai?",
+      "en": "Of 73 + 45 and 75 + 42, without adding, which is bigger?"
+     },
+     "hindi": {
+      "hi": "73 aur 45 ka jod, ya 75 aur 42 ka jod: bina jode kaun zyada hai?",
+      "en": "73 and 45 together, or 75 and 42 together: without adding, which is more?"
+     },
      "key": "pehla",
-     "accept": ["pehle", "first", "the first", "73 + 45", "73+45"],
+     "accept": [
+      "pehle",
+      "first",
+      "the first",
+      "73 + 45",
+      "73+45",
+      "pehla bada"
+     ],
      "targets": "c7-maths-ch02-t01-m-must-calc",
-     "wrongIfMis": "jode bina pata nahi",
-     "board": { "template": "compare@1", "params": {"left": {"title": "pehla", "items": ["73 + 45"]}, "right": {"title": "doosra", "items": ["75 + 42"]}} },
-     "why": { "hi": "pehle se doosra banne mein 73 se 75, 2 badhe, par 45 se 42, 3 ghate, toh doosra 1 kam hai", "en": "from first to second, 73 rose 2 to 75 but 45 fell 3 to 42, so the second is 1 less" },
-     "simpler": { "hi": "73 se 75 kitna badha, aur 45 se 42 kitna ghata, dono gino. Phir dekho badhat zyada hai ya ghatat.", "en": "Count how much 73 to 75 went up, and how much 45 to 42 went down. Then see which change is bigger." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehla", "items": ["73 + 45"]}, "right": {"title": "doosra", "items": ["75 + 42"]}, "mark": {"side": "left"}} }
+     "wrongIfMis": "pehle jodna padega",
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "pehla",
+        "items": [
+         "73 + 45"
+        ]
+       },
+       "right": {
+        "title": "doosra",
+        "items": [
+         "75 + 42"
+        ]
+       }
+      }
+     },
+     "why": {
+      "hi": "73 se 75 tak 2 ki badhat, par 45 se 42 tak 3 ki ghatat; toh doosra 1 kam",
+      "en": "73 to 75 is a rise of 2, but 45 to 42 a drop of 3; so the second is 1 less"
+     },
+     "whyShort": {
+      "hi": "doosre mein 3 ghate, 2 hi badhe: pehla bada",
+      "en": "the second lost 3, gained 2: the first is bigger"
+     },
+     "whyAlt": {
+      "hi": "Doosre mein ek hissa 2 badha, par doosra 3 ghata; ghatat badi hai, toh doosra chhota padta hai.",
+      "en": "In the second, one part rose 2 but the other fell 3; the drop is bigger, so the second comes out smaller."
+     },
+     "did": {
+      "hi": "badhat aur ghatat milakar bataya ki kaunsa jod bada hai",
+      "en": "weighed a rise against a drop to tell which sum is bigger"
+     },
+     "simpler": {
+      "hi": "73 aur 75 ka farq, aur 45 aur 42 ka farq, dono dekho; phir socho kaunsa badlaav bada hai.",
+      "en": "Look at the gap between 73 and 75, and between 45 and 42; then think which change is bigger."
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "pehla",
+        "items": [
+         "73 + 45"
+        ]
+       },
+       "right": {
+        "title": "doosra",
+        "items": [
+         "75 + 42"
+        ]
+       },
+       "mark": {
+        "side": "left"
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "table@1",
+      "params": {
+       "head": [
+        "jod",
+        "hissa 1",
+        "hissa 2"
+       ],
+       "rows": [
+        [
+         "pehla",
+         "73",
+         "45"
+        ],
+        [
+         "doosra",
+         "75",
+         "42"
+        ]
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan dono jod ke hisse ek ke neeche ek likhe hain, taaki har jodi saamne dikhe.",
+      "en": "Here the parts of both sums are written one under the other, so each pair is in view."
+     },
+     "viewCaption": {
+      "hi": "Baayein 73 + 45 hai, daayein 75 + 42.",
+      "en": "On the left is 73 + 45, on the right 75 + 42."
+     }
     }
    ],
-   "ladder": [{"itemId": "c7-maths-ch02-t01-i04", "why": "predict first: one part up 1, the other down 1, then check by adding"}, {"itemId": "c7-maths-ch02-t01-i08", "why": "products: split 64 × 11 and 65 × 10 into 640 and a bit, compare the bits"}, {"itemId": "c7-maths-ch02-t01-i05", "why": "same start, more taken away: 1000 − 345 against 1000 − 354, without subtracting"}],
+   "ladder": [
+    {
+     "itemId": "c7-maths-ch02-t01-i04",
+     "why": "predict first: one part up 1, the other down 1, then check by adding"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-i08",
+     "why": "products: split 64 × 11 and 65 × 10 into 640 and a bit, compare the bits"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-i05",
+     "why": "same start, more taken away: 1000 − 345 against 1000 − 354, without subtracting"
+    }
+   ],
    "remediation": [
     {
      "targets": "c7-maths-ch02-t01-m-must-calc",
-     "move": "bar split into two matching parts: move one small block from one part to the other → the whole bar does not change → totals compared by the parts, not by adding",
-     "say": { "hi": "Do tokriyon mein aam socho. Ek tokri se kuch aam uthakar doosri mein rakh do, toh kul aam utne hi rehte hain. Isliye jod ki tulna hisson ke badlaav se hoti hai: ek hissa jitna badha aur doosra jitna ghata, dono milao.", "en": "Picture mangoes in two baskets. Move some mangoes from one basket to the other, and the total stays the same. So sums are compared by how the parts changed: match how much one part went up with how much the other went down." },
-     "simpler": { "hi": "Aam ek tokri se doosri mein gaye, toh kul utne hi rahe. Hisson ka badlaav milao.", "en": "Mangoes moved between baskets, so the total stayed. Match how the parts changed." },
-     
+     "move": "move a few things from one group to the other → the total does not change → totals compared by how the parts changed, not by adding",
+     "say": {
+      "hi": "Do plate mein laddoo hain. Ek plate se 2 laddoo uthakar doosri mein rakho: plate badli, par kul laddoo utne hi rahe.",
+      "en": "There are laddoos on two plates. Lift 2 laddoos from one plate onto the other: the plates changed, but the total stayed the same."
+     },
+     "sayAlt": {
+      "hi": "Kul jaanne ke liye dono badlaav saath rakho: ek hisse ki badhat aur doosre ki ghatat, kaun badi hai.",
+      "en": "To know the total, put both changes side by side: one part's rise and the other's drop, which is bigger."
+     },
+     "simpler": {
+      "hi": "Laddoo idhar se udhar gaye, par plate se bahar koi nahi gaya. Hisson ka badlaav milao.",
+      "en": "The laddoos moved across, but none left the plates. Match how the parts changed."
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pehli plate",
+        "items": [
+         "2 laddoo gaye"
+        ]
+       },
+       "right": {
+        "title": "Doosri plate",
+        "items": [
+         "2 laddoo aaye"
+        ]
+       }
+      }
+     },
      "then": {
-      "prompt": { "hi": "Do tokriyon mein pehle 68 aur 17 aam the, ab 70 aur 16 hain. Bina jode batao, kul aam badhe, ghate ya utne hi rahe?", "en": "Two baskets had 68 and 17 mangoes; now 70 and 16. Without adding, did the total go up, go down or stay the same?" },
+      "prompt": {
+       "hi": "Tokriyon mein pehle 68 aur 17 aam the, ab 70 aur 16. Bina jode batao: kul aam badhe, ghate ya utne hi rahe?",
+       "en": "The baskets had 68 and 17 mangoes, now 70 and 16. Without adding: did the total go up, go down or stay the same?"
+      },
+      "reask": {
+       "hi": "68 + 17 se 70 + 16 hue: kul aam badhe, ghate ya utne hi rahe?",
+       "en": "68 + 17 became 70 + 16: did the total go up, down or stay the same?"
+      },
+      "hindi": {
+       "hi": "Tokriyon mein 68 aur 17 aam se 70 aur 16 aam ho gaye; bina jode, kul aam pehle se adhik hue, kam hue, ya utne hi?",
+       "en": "The baskets went from 68 and 17 mangoes to 70 and 16; without adding, did the total become more than before, less, or the same?"
+      },
       "key": "badhe",
-      "accept": ["badh gaye", "zyada hue", "went up", "up", "more", "1 badha"],
+      "accept": [
+       "badh gaye",
+       "zyada hue",
+       "went up",
+       "up",
+       "more",
+       "1 badha",
+       "kul aam badhe"
+      ],
       "targets": "c7-maths-ch02-t01-m-must-calc",
-      "wrongIfMis": "jode bina pata nahi",
-      "board": { "template": "compare@1", "params": {"left": {"title": "pehle", "items": ["68 + 17"]}, "right": {"title": "ab", "items": ["70 + 16"]}} },
-      "why": { "hi": "pehle 68 se 70, 2 badhe, par 17 se 16, sirf 1 ghata, toh kul aam 1 badhe", "en": "from before to now, 68 rose 2 to 70 but 17 fell only 1 to 16, so the total went up 1" },
-      "simpler": { "hi": "68 se 70 tak kitna farq hai, aur 17 se 16 tak kitna, gino. Dono badlaav aapas mein milao.", "en": "Count the change from 68 to 70 and from 17 to 16. Compare the two changes." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehle", "items": ["68 + 17"]}, "right": {"title": "ab", "items": ["70 + 16"]}} }
+      "wrongIfMis": "pehle jodna padega",
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehle",
+         "items": [
+          "68 + 17"
+         ]
+        },
+        "right": {
+         "title": "ab",
+         "items": [
+          "70 + 16"
+         ]
+        }
+       }
+      },
+      "why": {
+       "hi": "pehle 68 se ab 70 mein 2 badhe, par 17 se 16 mein sirf 1 ghata, toh kul aam 1 badhe",
+       "en": "from before to now, 68 rose 2 to 70 but 17 fell only 1 to 16, so the total went up 1"
+      },
+      "whyShort": {
+       "hi": "kul aam badhe: 2 aaye, 1 hi gaya",
+       "en": "the total went up: 2 came, only 1 went"
+      },
+      "whyAlt": {
+       "hi": "Pehli tokri ko 2 aam mile aur doosri se 1 gaya; aane wale zyada the, jaane wale kam.",
+       "en": "The first basket got 2 mangoes and the second lost 1; more came in than went out."
+      },
+      "simpler": {
+       "hi": "68 se 70 tak ka farq aur 17 se 16 tak ka farq alag-alag dekho, phir dono milao.",
+       "en": "Look at the change from 68 to 70 and from 17 to 16 one by one, then put them together."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "pehle",
+         "items": [
+          "68 + 17"
+         ]
+        },
+        "right": {
+         "title": "ab",
+         "items": [
+          "70 + 16"
+         ]
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "table@1",
+       "params": {
+        "head": [
+         "kab",
+         "tokri 1",
+         "tokri 2"
+        ],
+        "rows": [
+         [
+          "pehle",
+          "68",
+          "17"
+         ],
+         [
+          "ab",
+          "70",
+          "16"
+         ]
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan har tokri ke aam pehle aur ab, ek ke neeche ek likhe hain.",
+       "en": "Here each basket's mangoes, before and now, are written one under the other."
+      },
+      "viewCaption": {
+       "hi": "Baayein tokriyon ke pehle wale aam hain, 68 + 17; daayein ab wale, 70 + 16.",
+       "en": "On the left are the baskets' mangoes before, 68 + 17; on the right now, 70 + 16."
+      }
+     },
+     "viewCaption": {
+      "hi": "Baayein pehli plate se 2 laddoo gaye, daayein doosri plate mein 2 laddoo aaye.",
+      "en": "On the left, 2 laddoos left the first plate; on the right, 2 laddoos came onto the second."
      }
     },
     {
      "targets": "c7-maths-ch02-t01-m-sub-bigger-bigger",
-     "move": "two equal bars of 200 → take 58 off one and 49 off the other → compare what is left; the bigger piece taken off leaves the shorter leftover",
-     "say": { "hi": "Do jebein socho, dono mein barabar paise hain. Jis jeb se zyada paise nikle, usmein kam bachenge. Shuru ek jaisa ho, toh jo zyada ghatata hai, uska jawab chhota hota hai.", "en": "Picture two pockets with the same money in each. The pocket that more money came out of has less left. When the start is the same, the one that takes away more gives the smaller answer." },
-     "simpler": { "hi": "Shuru barabar ho, toh zyada nikalne par kam bachta hai.", "en": "With the same start, taking out more leaves less." },
-     
+     "move": "two equal bottles of water → more drunk from one → less left in it; same start, bigger amount taken away, smaller result",
+     "say": {
+      "hi": "Do ek jaisi bottlon mein barabar paani hai. Jis bottle se zyada piya, usmein kam bacha.",
+      "en": "Two identical bottles hold the same water. The bottle more was drunk from has less left."
+     },
+     "sayAlt": {
+      "hi": "Shuru ek jaisa ho, toh jo zyada ghatata hai uska jawab chhota hota hai; ghatne wala number bada, bacha hua chhota.",
+      "en": "With the same start, the one that takes away more gives the smaller answer; the bigger the number taken off, the smaller what is left."
+     },
+     "simpler": {
+      "hi": "Shuru barabar ho, toh zyada nikalne par kam bachta hai.",
+      "en": "With the same start, taking out more leaves less."
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pehli bottle",
+        "items": [
+         "zyada piya"
+        ]
+       },
+       "right": {
+        "title": "Doosri bottle",
+        "items": [
+         "kam piya"
+        ]
+       }
+      }
+     },
      "then": {
-      "prompt": { "hi": "Rani ne ₹80 mein se ₹19 kharch kiye, Gita ne ₹80 mein se ₹12. Bina ghataye batao, zyada kiske paas bacha: Rani ya Gita?", "en": "Rani spent ₹19 of ₹80, Gita spent ₹12 of ₹80. Without subtracting, who has more left: Rani or Gita?" },
+      "prompt": {
+       "hi": "Rani ne ₹80 mein se ₹19 kharch kiye, Gita ne ₹80 mein se ₹12. Bina ghataye batao, zyada kiske paas bacha: Rani ya Gita?",
+       "en": "Rani spent ₹19 of ₹80, Gita spent ₹12 of ₹80. Without subtracting, who has more left: Rani or Gita?"
+      },
+      "reask": {
+       "hi": "₹80 mein se Rani ke ₹19 gaye aur Gita ke ₹12: zyada kiske paas bacha?",
+       "en": "From ₹80, Rani's ₹19 went and Gita's ₹12: who has more left?"
+      },
+      "hindi": {
+       "hi": "Dono ke ₹80 mein se Rani ne ₹19 lagaye aur Gita ne ₹12; ghataye bina, kiske paise zyada rahe, Rani ya Gita?",
+       "en": "Out of ₹80 each, Rani spent ₹19 and Gita ₹12; without subtracting, whose money stayed more, Rani or Gita?"
+      },
       "key": "Gita",
-      "accept": ["Gita ke paas", "Gita ka", "Gita ke", "80 − 12", "80 - 12"],
+      "accept": [
+       "Gita ke paas",
+       "Gita ka",
+       "Gita ke",
+       "80 − 12",
+       "80 - 12"
+      ],
       "targets": "c7-maths-ch02-t01-m-sub-bigger-bigger",
       "wrongIfMis": "Rani",
-      "board": { "template": "compare@1", "params": {"left": {"title": "Rani", "items": ["80 − 19"]}, "right": {"title": "Gita", "items": ["80 − 12"]}} },
-      "why": { "hi": "dono ke paas ₹80 the, Rani ne 19 kharch kiye par Gita ne sirf 12, toh Gita ke paas zyada bacha", "en": "both had ₹80, Rani spent 19 but Gita only 12, so Gita has more left" },
-      "simpler": { "hi": "Dono ₹80 se shuru karti hain. Dekho kisne kam kharch kiya, 19 ya 12.", "en": "Both start with ₹80. See who spent less, 19 or 12." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "Rani", "items": ["80 − 19"]}, "right": {"title": "Gita", "items": ["80 − 12"]}, "mark": {"side": "right"}} }
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Rani",
+         "items": [
+          "80 − 19"
+         ]
+        },
+        "right": {
+         "title": "Gita",
+         "items": [
+          "80 − 12"
+         ]
+        }
+       }
+      },
+      "why": {
+       "hi": "dono ke paas ₹80 the, Rani ne 19 kharch kiye par Gita ne sirf 12, toh Gita ke paas zyada bacha",
+       "en": "both had ₹80, Rani spent 19 but Gita only 12, so Gita has more left"
+      },
+      "whyShort": {
+       "hi": "Gita ne sirf ₹12 kharch kiye, Rani se kam",
+       "en": "Gita spent only ₹12, less than Rani"
+      },
+      "whyAlt": {
+       "hi": "19 bada hai, par woh Rani ka kharcha hai; jisne zyada kharch kiya, uske paas kam rehta hai.",
+       "en": "19 is bigger, but it is what Rani spent; whoever spends more keeps less."
+      },
+      "simpler": {
+       "hi": "Dono ₹80 se shuru karti hain. Dekho kisne kam kharch kiya, 19 ya 12.",
+       "en": "Both start with ₹80. See who spent less, 19 or 12."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Rani",
+         "items": [
+          "80 − 19"
+         ]
+        },
+        "right": {
+         "title": "Gita",
+         "items": [
+          "80 − 12"
+         ]
+        },
+        "mark": {
+         "side": "right"
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "bar-chart@1",
+       "params": {
+        "bars": [
+         {
+          "label": "Rani ka kharcha",
+          "value": 19
+         },
+         {
+          "label": "Gita ka kharcha",
+          "value": 12
+         }
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan dono ka kharcha lambai mein dikhaya hai: Rani ke ₹19 aur Gita ke ₹12.",
+       "en": "Here the two amounts spent are shown as lengths: Rani's ₹19 and Gita's ₹12."
+      },
+      "viewCaption": {
+       "hi": "Baayein Rani ka 80 − 19 hai, daayein Gita ka 80 − 12.",
+       "en": "On the left is Rani's 80 − 19, on the right Gita's 80 − 12."
+      }
+     },
+     "viewCaption": {
+      "hi": "Baayein pehli bottle hai jisse zyada piya, daayein doosri jisse kam piya.",
+      "en": "On the left is the first bottle, drunk from more; on the right the second, drunk from less."
      }
     }
    ],
-   "bridgeToNext": { "hi": "Ab expressions ko unke hisse dekhkar compare karna aa gaya. Agle hisse mein ulta karenge: expression diya hoga, aur tum uski kahani banaoge.", "en": "Now you can compare expressions by looking at their parts. In the next part we go the other way: you get an expression and make up its story.", "simpler": {"hi": "Ab ulta karenge: expression se kahani banayenge. Board par ek expression aur uski kahani saath-saath hain.", "en": "Now we go the other way: we make a story from an expression. On the board an expression and its story sit side by side."} }
+   "covered": {
+    "hi": "Phir do expressions ki tulna unke hisson ke badlaav se hui, poora jode ya ghataye bina.",
+    "en": "Then two expressions were compared by how their parts changed, without adding or subtracting fully."
+   },
+   "bridgeToNext": {
+    "hi": "Ab ulta chalenge: expression diya hoga, aur uski kahani banegi.",
+    "en": "Next we go the other way: an expression is given, and its story is made.",
+    "simpler": {
+     "hi": "Jod ki tulna hisson ke badlaav se ho jaati hai, poora jode bina. Ab kisi expression ke numbers aur nishaan padhkar usse milti ghatna sochenge.",
+     "en": "Sums can be compared by how their parts change, without adding fully. Now we read an expression's numbers and signs and think of an event that fits it."
+    }
+   }
   },
   {
    "skillId": "c7-maths-ch02-t01-s3",
    "hook": {
-    "convey": "an expression → a story whose events follow its grouping: a × part is one block (so many of the same thing), a bracket is done first; sixes in cricket, packets in a kitchen",
+    "convey": "an expression → a story whose events follow its grouping: a × part is one block (so many of the same thing); sixers in cricket, packets for the kitchen",
     "interestSlots": [
      {
       "interest": "cricket",
       "use": {
-       "hi": "Expression 4 × 6 + 10 ki ek cricket kahani: ek batsman ne 4 sixer maare aur baaki 10 run daud kar banaye. 4 × 6 ek hi cheez hai, chhakkon ke run.",
-       "en": "A cricket story for 4 × 6 + 10: a batsman hit 4 sixes and ran the other 10 runs. 4 × 6 is one thing, the runs from sixes."
+       "hi": "Cricket mein chaar sixer maaro, toh unke run ek saath 4 × 6 likhe jaate hain.",
+       "en": "Hit four sixers in cricket, and their runs are written together as 4 × 6."
       }
      },
      {
       "interest": "cooking",
       "use": {
-       "hi": "Kitchen ke liye ₹25 wale 3 packet maggi aur ₹40 ka ek packet doodh liya: yeh 3 × 25 + 40 ki kahani hai.",
-       "en": "For the kitchen, 3 packets of maggi at ₹25 and one ₹40 packet of milk were bought: that is a story for 3 × 25 + 40."
+       "hi": "Kitchen ke liye ₹25 wale 3 packet lo, toh daam ek saath 3 × 25 likha jaata hai.",
+       "en": "Buy 3 packets at ₹25 for the kitchen, and their cost is written together as 3 × 25."
       }
      }
     ]
    },
    "explain": [
-    { "id": "e1", "convey": "50 + 5 × 10 → the × part is one block, five ₹10 notes, named first → the story joins ₹50 and that block; not 'add 4, then 10 times'", "mustSay": [{"hi": "5 × 10 ek block", "en": "5 × 10 is one block"}, {"hi": "₹10 ke 5 note", "en": "five ₹10 notes"}], "board": {"template": "compare@1", "params": {"left": {"title": "50 + 5 × 10", "items": ["50", "5 × 10"]}, "right": {"title": "Kahani", "items": ["₹50 paas the", "₹10 ke 5 note mile"]}}}, "point": {"hi": "50 + 5 × 10 mein 5 × 10 ek block hai, yaani ₹10 ke 5 note. Toh kahani yeh hai: kisi ke paas ₹50 the, phir use ₹10 ke 5 note mile.", "en": "In 50 + 5 × 10, 5 × 10 is one block: five ₹10 notes. So the story is: someone had ₹50, then got five ₹10 notes."}, "ask": {"prompt": {"hi": "Is kahani mein aakhir mein kitne rupaye hain?", "en": "In this story, how many rupees are there at the end?"}, "key": "₹100", "accept": ["100", "100 rupaye", "Rs 100", "100 rupees"], "targets": "c7-maths-ch02-t01-m-story-left-to-right", "wrongIfMis": "₹550", "why": {"hi": "₹50 the, ₹10 ke 5 note mile: 5 × 10 = 50, aur 50 + 50 = 100", "en": "₹50 was there and five ₹10 notes came: 5 × 10 = 50, and 50 + 50 = 100"}, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "50 + 5 × 10", "items": ["₹50 the"]}, "right": {"title": "5 × 10", "items": ["₹10 ke 5 note mile"]}} }, "board": {"template": "compare@1", "params": {"left": {"title": "50 + 5 × 10", "items": ["₹50 the"]}, "right": {"title": "5 × 10", "items": ["₹10 ke 5 note mile"]}}}}, "simpler": {"hi": "5 × 10 ek block hai, yaani ₹10 ke paanch note. Kisi ke paas ₹50 the, phir yeh note mile.", "en": "5 × 10 is one block: five ₹10 notes. Someone had ₹50, then got these notes."} },
+    {
+     "id": "e1",
+     "convey": "50 + 5 × 10 → the × part is one block, five ₹10 notes → the story joins ₹50 and that block; not 'add 5, then 10 times'",
+     "mustSay": [
+      {
+       "hi": "5 × 10 ek block",
+       "en": "5 × 10 is one block"
+      },
+      {
+       "hi": "₹10 ke 5 note",
+       "en": "five ₹10 notes"
+      }
+     ],
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "50 + 5 × 10",
+        "items": [
+         "50",
+         "5 × 10"
+        ]
+       },
+       "right": {
+        "title": "Kahani",
+        "items": [
+         "₹50 paas the",
+         "₹10 ke 5 note mile"
+        ]
+       }
+      }
+     },
+     "point": {
+      "hi": "50 + 5 × 10 mein 5 × 10 ek block hai: ₹10 ke 5 note. Kahani: kisi ke paas ₹50 the, phir use ₹10 ke 5 note mile.",
+      "en": "In 50 + 5 × 10, 5 × 10 is one block: five ₹10 notes. The story: someone had ₹50, then got five ₹10 notes."
+     },
+     "pointAlt": {
+      "hi": "Cricket mein bhi aisa hi hai: 4 × 6 + 10 mein 4 × 6 chaar sixer ke run hain, ek saath. Waise hi 5 × 10 paanch note ek saath aate hain, aur ₹50 mein judte hain.",
+      "en": "Cricket is the same: in 4 × 6 + 10, 4 × 6 is the runs from four sixers, together. In the same way 5 × 10 is five notes arriving together, added to the ₹50."
+     },
+     "simpler": {
+      "hi": "5 × 10 ko ek packet jaisa socho, jiske andar ₹10 ke 5 note hain. Kahani mein yeh packet ₹50 ke saath judta hai.",
+      "en": "Think of 5 × 10 as one packet with five ₹10 notes inside. In the story this packet is added to the ₹50."
+     },
+     "ask": {
+      "prompt": {
+       "hi": "₹50 the aur ₹10 ke 5 note mile: is kahani mein aakhir mein kitne rupaye hain?",
+       "en": "There was ₹50 and five ₹10 notes came: how many rupees are there at the end of this story?"
+      },
+      "reask": {
+       "hi": "50 + 5 × 10 wali kahani ke aakhir mein kul kitne rupaye hue?",
+       "en": "At the end of the story for 50 + 5 × 10, how many rupees are there in all?"
+      },
+      "hindi": {
+       "hi": "Paas ke ₹50 mein ₹10 wale 5 note aur jude; is kahani ke khatam hone par kul kitne rupaye bane?",
+       "en": "5 notes of ₹10 were added to the ₹50 there was; when this story ends, how many rupees are there in all?"
+      },
+      "key": "₹100",
+      "accept": [
+       "100",
+       "100 rupaye",
+       "Rs 100",
+       "100 rupees"
+      ],
+      "targets": "c7-maths-ch02-t01-m-story-left-to-right",
+      "wrongIfMis": "₹550",
+      "why": {
+       "hi": "₹10 ke 5 note mile: 5 × 10 = 50, aur 50 + 50 = 100",
+       "en": "five ₹10 notes came: 5 × 10 = 50, and 50 + 50 = 100"
+      },
+      "whyShort": {
+       "hi": "₹100 mein notes ke 50 aur paas ke 50",
+       "en": "₹100: 50 from the notes and the 50 there was"
+      },
+      "whyAlt": {
+       "hi": "550 tab aata hai jab 50 aur 5 pehle jode; par 5 × 10 ek block hai, ₹10 ke 5 note, aur woh block ₹50 ke saath judta hai.",
+       "en": "550 comes when 50 and 5 are added first; but 5 × 10 is one block, five ₹10 notes, and that block is added to the ₹50."
+      },
+      "did": {
+       "hi": "guna wale block ko ek cheez maankar kahani ki value nikali",
+       "en": "took the × block as one thing and found the story's value"
+      },
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "50 + 5 × 10",
+         "items": [
+          "₹50 the"
+         ]
+        },
+        "right": {
+         "title": "5 × 10",
+         "items": [
+          "₹10 ke 5 note mile"
+         ]
+        }
+       }
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "50 + 5 × 10",
+         "items": [
+          "₹50 the"
+         ]
+        },
+        "right": {
+         "title": "5 × 10",
+         "items": [
+          "₹10 ke 5 note mile"
+         ]
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "table@1",
+       "params": {
+        "head": [
+         "note",
+         "kitne"
+        ],
+        "rows": [
+         [
+          "₹50",
+          "1"
+         ],
+         [
+          "₹10",
+          "5"
+         ]
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan note ginkar likhe hain: ₹50 ka ek note, aur ₹10 ke paanch.",
+       "en": "Here the notes are counted: one ₹50 note, and five ₹10 notes."
+      },
+      "viewCaption": {
+       "hi": "Baayein ₹50 the; daayein 5 × 10 ka block, ₹10 ke 5 note.",
+       "en": "On the left is the ₹50 there was; on the right the 5 × 10 block, five ₹10 notes."
+      }
+     },
+     "viewCaption": {
+      "hi": "Baayein 50 + 5 × 10 ke do hisse hain, 50 aur 5 × 10; daayein unki kahani.",
+      "en": "On the left are the two parts of 50 + 5 × 10, 50 and 5 × 10; on the right their story."
+     }
+    },
     {
      "id": "e2",
      "convey": "200 − 4 × 30 → two stories on the board: A takes four ₹30 books away from ₹200 (the × block taken away), B spends ₹4 and then makes the money 30 times (left to right) → only A follows the grouping",
      "mustSay": [
-      { "hi": "200 − 4 × 30", "en": "200 − 4 × 30" },
-      { "hi": "kahani A, kahani B", "en": "story A, story B" }
+      {
+       "hi": "200 − 4 × 30",
+       "en": "200 − 4 × 30"
+      },
+      {
+       "hi": "Kahani A",
+       "en": "story A"
+      }
      ],
-     "board": { "template": "compare@1", "params": { "left": { "title": "Kahani A", "items": ["₹200 the", "₹30 ki 4 kitaab li"] }, "right": { "title": "Kahani B", "items": ["₹200 the", "₹4 kharch kiye", "phir paise 30 guna"] } } },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Kahani A",
+        "items": [
+         "₹200 the",
+         "₹30 ki 4 kitaab li"
+        ]
+       },
+       "right": {
+        "title": "Kahani B",
+        "items": [
+         "₹200 the",
+         "₹4 kharch kiye",
+         "phir paise 30 guna"
+        ]
+       }
+      }
+     },
      "point": {
-      "hi": "Board par expression 200 − 4 × 30 ke liye do kahaniyan hain. Kahani A mein ₹200 the aur ₹30 wali 4 kitaab li. Kahani B mein ₹200 the, ₹4 kharch kiye, phir bache paise 30 guna ho gaye.",
-      "en": "The board has two stories for the expression 200 − 4 × 30. In story A, there was ₹200 and 4 books at ₹30 were bought. In story B, there was ₹200, ₹4 was spent, then the money left became 30 times as much."
+      "hi": "Board par 200 − 4 × 30 ki do kahaniyan hain. A: ₹200 se ₹30 wali 4 kitaab li. B: ₹200 se ₹4 kharch kiye, phir bache paise 30 guna hue.",
+      "en": "The board has two stories for 200 − 4 × 30. A: from ₹200, 4 books at ₹30 were bought. B: from ₹200, ₹4 was spent, then the money left became 30 times."
+     },
+     "pointAlt": {
+      "hi": "Guna ka nishaan apne do numbers ko ek saath baandh deta hai: yahan 4 aur 30. Jis kahani mein yeh jodi ek saath aati hai, ek hi cheez ban kar, wahi is expression ki hai.",
+      "en": "The times sign ties its two numbers together: here 4 and 30. The story in which that pair comes together, as one thing, is this expression's story."
+     },
+     "simpler": {
+      "hi": "4 × 30 ek block hai: ₹30 wali 4 kitaabein. Dekho kis kahani mein yahi block ₹200 mein se ghatta hai.",
+      "en": "4 × 30 is one block: 4 books at ₹30. See in which story this block comes out of ₹200."
      },
      "ask": {
-      "prompt": { "hi": "Kaunsi kahani 200 − 4 × 30 se match karti hai, A ya B?", "en": "Which story matches 200 − 4 × 30, A or B?" },
+      "prompt": {
+       "hi": "Kaunsi kahani 200 − 4 × 30 se match karti hai, A ya B?",
+       "en": "Which story matches 200 − 4 × 30, A or B?"
+      },
+      "reask": {
+       "hi": "₹30 wali 4 kitaab lena, ya ₹4 kharch karke 30 guna: 200 − 4 × 30 kiski kahani hai, A ya B?",
+       "en": "Buying 4 books at ₹30, or spending ₹4 and then 30 times: whose story is 200 − 4 × 30, A or B?"
+      },
+      "hindi": {
+       "hi": "200 − 4 × 30 se kaunsi kahani milti hai, A wali ya B wali?",
+       "en": "Which story fits 200 − 4 × 30, the A one or the B one?"
+      },
       "key": "A",
-      "accept": ["a", "kahani A", "story A", "(a)"],
+      "accept": [
+       "a",
+       "kahani A",
+       "story A",
+       "(a)"
+      ],
       "targets": "c7-maths-ch02-t01-m-story-left-to-right",
       "wrongIfMis": "B",
-      "why": { "hi": "A mein ₹30 wali 4 kitaab ₹200 mein se ghatti hain; B mein pehle ₹4 ghatte, phir 30 guna", "en": "in A, 4 books at ₹30 come out of ₹200; in B, ₹4 goes first and then it becomes 30 times" }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "A", "items": ["₹200 mein se", "₹30 wali 4 kitaab"]}, "right": {"title": "B", "items": ["₹200 mein se ₹4", "phir 30 guna"]}, "mark": {"side": "left"}} }, "board": { "template": "compare@1", "params": {"left": {"title": "A", "items": ["₹200 mein se", "₹30 wali 4 kitaab"]}, "right": {"title": "B", "items": ["₹200 mein se ₹4", "phir 30 guna"]}} }
+      "why": {
+       "hi": "A mein ₹30 wali 4 kitaab ₹200 mein se ghatti hain; B mein pehle ₹4 ghatte, phir 30 guna",
+       "en": "in A, 4 books at ₹30 come out of ₹200; in B, ₹4 goes first and then it becomes 30 times"
+      },
+      "whyShort": {
+       "hi": "A mein 4 × 30 ek block ki tarah ghata",
+       "en": "in A, 4 × 30 comes off as one block"
+      },
+      "whyAlt": {
+       "hi": "B mein pehle 200 − 4 hota hai, phir guna; par 4 × 30 ek block hai, toh pehle kitaabon ka poora daam banta hai.",
+       "en": "In B, 200 − 4 happens first, then the multiplying; but 4 × 30 is one block, so the books' whole cost comes first."
+      },
+      "did": {
+       "hi": "guna wale block ko dekhkar sahi kahani chuni",
+       "en": "picked the right story by looking at the × block"
+      },
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "A",
+         "items": [
+          "₹200 mein se",
+          "₹30 wali 4 kitaab"
+         ]
+        },
+        "right": {
+         "title": "B",
+         "items": [
+          "₹200 mein se ₹4",
+          "phir 30 guna"
+         ]
+        }
+       }
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "A",
+         "items": [
+          "₹200 mein se",
+          "₹30 wali 4 kitaab"
+         ]
+        },
+        "right": {
+         "title": "B",
+         "items": [
+          "₹200 mein se ₹4",
+          "phir 30 guna"
+         ]
+        },
+        "mark": {
+         "side": "left"
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "table@1",
+       "params": {
+        "head": [
+         "A",
+         "B"
+        ],
+        "rows": [
+         [
+          "₹200",
+          "₹200"
+         ],
+         [
+          "₹30 × 4",
+          "₹4 gaye"
+         ],
+         [
+          "kitaab",
+          "30 guna"
+         ]
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan dono kahaniyon ke kaam kram se likhe hain: baayein A, daayein B.",
+       "en": "Here the steps of both stories are written in order: A on the left, B on the right."
+      },
+      "viewCaption": {
+       "hi": "Board par dono kahaniyan hain: A mein ₹30 wali 4 kitaab, B mein ₹4 aur phir 30 guna.",
+       "en": "The board has both stories: in A, 4 books at ₹30; in B, ₹4 and then 30 times."
+      }
      },
-     "simpler": { "hi": "4 × 30 ek block hai: ₹30 wali 4 kitaabein. Dekho kaunsi kahani ₹200 mein se yahi block ghatati hai.", "en": "4 × 30 is one block: 4 books at ₹30. See which story takes this block away from ₹200." }
+     "viewCaption": {
+      "hi": "Baayein kahani A hai, daayein kahani B; dono ₹200 se shuru hoti hain.",
+      "en": "On the left is story A, on the right story B; both start from ₹200."
+     }
     }
    ],
    "workedExample": {
     "problem": {
-     "hi": "Expression (180 − 20) ÷ 4 se match karti ek chhoti kahani banao, aur uski value nikaalo.",
-     "en": "Make up a short story that matches the expression (180 − 20) ÷ 4, and find its value."
-    }, "simpler": { "hi": "Kahani teen hisson mein hogi: pehle ₹180 the, phir ₹20 kharch hue, phir baaki 4 logon mein baante.", "en": "The story has three parts: first there was ₹180, then ₹20 was spent, then the rest was shared among 4 people." },
+     "hi": "(180 − 20) ÷ 4 ki kahani: Dadi ke ₹180 se 4 cousins ne ₹20 ki patang li, aur baaki barabar baanta.",
+     "en": "A story for (180 − 20) ÷ 4: with Dadi's ₹180 the 4 cousins bought a ₹20 kite, and shared the rest equally."
+    },
+    "problemAlt": {
+     "hi": "Socho 4 bhai-behen ke paas milkar ₹180 hain. Pehle sab milkar ₹20 ki patang lete hain, phir jo bacha use barabar baant lete hain: yahi (180 − 20) ÷ 4 hai.",
+     "en": "Picture 4 brothers and sisters with ₹180 between them. First they all buy a ₹20 kite together, then share what is left equally: that is (180 − 20) ÷ 4."
+    },
+    "simpler": {
+     "hi": "Bracket wala kaam kahani mein sabse pehle hota hai, aur ÷ 4 uske baad, poore bache paison par.",
+     "en": "The bracket's work happens first in the story, and ÷ 4 after it, on all the money left."
+    },
     "givens": [
-     { "hi": "expression (180 − 20) ÷ 4 hai", "en": "the expression is (180 − 20) ÷ 4" }
+     {
+      "hi": "expression (180 − 20) ÷ 4 hai",
+      "en": "the expression is (180 − 20) ÷ 4"
+     },
+     {
+      "hi": "kahani: ₹180 diye, ₹20 ki patang, baaki 4 mein barabar",
+      "en": "story: ₹180 given, a ₹20 kite, the rest shared equally among 4"
+     }
     ],
-    "find": { "hi": "ek matching kahani aur expression ki value", "en": "a matching story and the expression's value" },
+    "find": {
+     "hi": "kahani kaise expression se milti hai, aur har cousin ko kitne rupaye mile",
+     "en": "how the story matches the expression, and how many rupees each cousin gets"
+    },
     "steps": [
      {
-      "do": { "hi": "Pehle bracket dekho, 180 − 20", "en": "Look at the bracket first, 180 − 20" },
-      "result": "shuru 180, usmein se 20 gaye, bache 160",
-      "why": { "hi": "bracket wala kaam sabse pehle hota hai", "en": "the bracket is done first" },
-      "simpler": { "hi": "Bracket pehle hota hai. 180 se shuru karo, 20 nikalo, toh 160 bache.", "en": "The bracket comes first. Start at 180, take out 20, and 160 is left." }
+      "ask": {
+       "prompt": {
+        "hi": "Kahani mein sabse pehle kaunsa kaam hua, jo bracket ke andar hai?",
+        "en": "Which thing happens first in the story, the one inside the brackets?"
+       },
+       "reask": {
+        "hi": "₹180 mein se pehle kya gaya, jo (180 − 20) mein dikhta hai?",
+        "en": "What went out of ₹180 first, the one shown in (180 − 20)?"
+       },
+       "hindi": {
+        "hi": "Kahani mein sabse pehle kya hua, jiska hisaab bracket ke andar likha hai?",
+        "en": "What happened first in the story, the one worked out inside the brackets?"
+       },
+       "key": "patang li",
+       "accept": [
+        "patang",
+        "₹20 ki patang",
+        "patang khareedi",
+        "patang li gayi",
+        "20 ki patang",
+        "180 − 20",
+        "180 - 20",
+        "180 mein se 20",
+        "₹20 kharch hue",
+        "20 kharch",
+        "kite",
+        "the kite",
+        "bought the kite"
+       ],
+       "right": {
+        "hi": "Haan, pehle ₹20 ki patang: 180 − 20 = 160 bache.",
+        "en": "Yes, first the ₹20 kite: 180 − 20 = 160 left."
+       },
+       "pictureBoard": {
+        "template": "flow@1",
+        "params": {
+         "steps": [
+          "₹180 mile",
+          "?",
+          "baaki 4 mein baanto"
+         ]
+        }
+       },
+       "pictureCaption": {
+        "hi": "Yahan kahani ke kaam kram se hain; beech wala kaam abhi khaali hai.",
+        "en": "Here the story's steps are in order; the middle step is still blank."
+       }
+      },
+      "do": {
+       "hi": "Pehle bracket wala kaam, 180 − 20",
+       "en": "First the bracket's work, 180 − 20"
+      },
+      "result": "₹20 ki patang, ₹160 bache",
+      "why": {
+       "hi": "bracket wala kaam sabse pehle hota hai",
+       "en": "the bracket is done first"
+      },
+      "simpler": {
+       "hi": "Kahani mein ₹180 milne ke turant baad kya hua, woh dekho.",
+       "en": "See what happened in the story right after the ₹180 was given."
+      },
+      "told": {
+       "hi": "Pehle bracket wala kaam: ₹180 mein se ₹20 ki patang, toh ₹160 bache.",
+       "en": "First the bracket's work: a ₹20 kite out of ₹180, so ₹160 is left."
+      }
      },
      {
-      "do": { "hi": "Ab ÷ 4 lagao", "en": "Now apply ÷ 4" },
+      "do": {
+       "hi": "Ab ÷ 4 lagao",
+       "en": "Now apply ÷ 4"
+      },
       "result": "bache hue 160 ko 4 mein barabar baanto",
-      "why": { "hi": "÷ 4 poore bracket par lagta hai, sirf 20 par nahi", "en": "÷ 4 applies to the whole bracket, not just to 20" },
-      "simpler": { "hi": "÷ 4 poore bracket par lagta hai, sirf 20 par nahi. Toh bache hue 160 ko 4 mein baanto.", "en": "÷ 4 works on the whole bracket, not just on 20. So share the 160 left into 4." }
-     },
-     {
-      "do": { "hi": "Is dhaanche par kahani banao", "en": "Fit a story to this shape" },
-      "result": "Dadi ne 4 cousins ko ₹180 diye, unhone milkar ₹20 ki ek patang li aur baaki paise barabar baant liye",
-      "why": { "hi": "kahani mein pehle milkar kharcha hai aur phir baantna, bilkul bracket ke order mein", "en": "the story has the shared spending first and then the sharing, in the bracket's order" },
-      "simpler": { "hi": "Kahani mein pehle milkar ₹20 kharch hote hain, phir baaki paise baante jaate hain. Yahi bracket ka kram hai.", "en": "In the story, ₹20 is spent together first, then the rest is shared. That is the bracket's order." }
+      "why": {
+       "hi": "÷ 4 poore bracket par lagta hai, sirf 20 par nahi",
+       "en": "÷ 4 applies to the whole bracket, not just to 20"
+      },
+      "simpler": {
+       "hi": "÷ 4 bracket ke bahar hai, toh woh bracket ke poore jawab ko baant-ta hai.",
+       "en": "÷ 4 is outside the brackets, so it shares the bracket's whole answer."
+      },
+      "told": {
+       "hi": "Phir ÷ 4: bache ₹160 chaar cousins mein barabar bate.",
+       "en": "Then ÷ 4: the ₹160 left is shared equally among four cousins."
+      }
      }
     ],
     "yourStep": {
-     "prompt": { "hi": "Is kahani mein har cousin ko kitne rupaye milenge?", "en": "In this story, how many rupees does each cousin get?" },
+     "prompt": {
+      "hi": "₹160 ko 4 cousins mein barabar baanta: har cousin ko kitne rupaye mile?",
+      "en": "₹160 was shared equally among 4 cousins: how many rupees did each cousin get?"
+     },
+     "reask": {
+      "hi": "Patang ke baad bache ₹160, 4 cousins mein barabar: ek cousin ko kitne?",
+      "en": "The ₹160 left after the kite, equally among 4 cousins: how much for one cousin?"
+     },
+     "hindi": {
+      "hi": "₹160 ko 4 cousins mein ek jaisa baanto, toh ek cousin ke haath kitne rupaye aayenge?",
+      "en": "Share ₹160 alike among 4 cousins: how many rupees reach one cousin?"
+     },
      "key": "₹40",
-     "accept": ["40", "40 rupaye", "Rs 40", "40 rupees"],
-     "simpler": { "hi": "Bache hue 160 rupaye 4 cousins mein baanto. Socho, 4 ko kis number se guna karein ki 160 aaye.", "en": "Share the 160 rupees left among 4 cousins. Think what number times 4 makes 160." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "pehle", "items": ["180 − 20"]}, "right": {"title": "phir", "items": ["÷ 4"]}} }, "why": { "hi": "pehle 180 − 20 = 160 bache, phir 160 ÷ 4 = 40 har cousin ko mile", "en": "first 180 − 20 = 160 is left, then 160 ÷ 4 = 40 goes to each cousin" }, "board": { "template": "compare@1", "params": {"left": {"title": "pehle", "items": ["180 − 20"]}, "right": {"title": "phir", "items": ["÷ 4"]}} }
+     "accept": [
+      "40",
+      "40 rupaye",
+      "Rs 40",
+      "40 rupees"
+     ],
+     "simpler": {
+      "hi": "Socho 4 ko kis number se guna karein ki 160 aaye; har cousin ko utne milenge.",
+      "en": "Think what number times 4 makes 160; each cousin gets that many."
+     },
+     "why": {
+      "hi": "bache ₹160 ko 4 cousins mein baanta: 160 ÷ 4 = 40",
+      "en": "the ₹160 left was shared among 4 cousins: 160 ÷ 4 = 40"
+     },
+     "whyAlt": {
+      "hi": "Patang ke baad ₹160 bache; baantna unhi ₹160 ka hai, chaar cousins mein.",
+      "en": "After the kite ₹160 was left; it is that ₹160 that is shared, among four cousins."
+     },
+     "wrongAnswers": [
+      {
+       "answer": "175",
+       "accept": [
+        "₹175",
+        "175 rupaye"
+       ],
+       "why": {
+        "hi": "175 tab aata hai jab sirf 20 ko 4 se baanta; par bracket ke baad ÷ 4 poore ₹160 par lagta hai.",
+        "en": "175 comes when only 20 is divided by 4; but after the brackets, ÷ 4 works on the whole ₹160."
+       }
+      }
+     ],
+     "did": {
+      "hi": "bracket ke baad bache paise chaar cousins mein baante",
+      "en": "shared the money left after the brackets among four cousins"
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Bache",
+        "items": [
+         "₹160"
+        ]
+       },
+       "right": {
+        "title": "Cousins",
+        "items": [
+         "4"
+        ]
+       }
+      }
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Bache",
+        "items": [
+         "₹160"
+        ]
+       },
+       "right": {
+        "title": "Cousins",
+        "items": [
+         "4"
+        ]
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Bache",
+        "items": [
+         "₹160"
+        ]
+       },
+       "right": {
+        "title": "Cousins",
+        "items": [
+         "cousin 1",
+         "cousin 2",
+         "cousin 3",
+         "cousin 4"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek taraf bache hue ₹160 hain, doosri taraf chaar cousins, jinmein yeh barabar batenge.",
+      "en": "On one side is the ₹160 left, on the other the four cousins it will be shared among equally."
+     },
+     "viewCaption": {
+      "hi": "Baayein bache hue ₹160 hain, daayein 4 cousins.",
+      "en": "On the left is the ₹160 left, on the right the 4 cousins."
+     }
     },
-    "answer": { "hi": "Dadi ne 4 cousins ko ₹180 diye, unhone ₹20 ki patang milkar li aur baaki barabar baanta, har cousin ko ₹40 mile", "en": "Dadi gave ₹180 to 4 cousins; they bought a ₹20 kite together and shared the rest equally, so each cousin got ₹40" },
+    "answer": {
+     "hi": "kahani (180 − 20) ÷ 4 ki hai, aur har cousin ko ₹40 mile",
+     "en": "the story is (180 − 20) ÷ 4's, and each cousin got ₹40"
+    },
     "why": {
-     "hi": "kahani pehle bracket wala kaam karti hai, 180 − 20, aur phir sirf bache hue 160 ko 4 mein baant-ti hai",
-     "en": "the story does the bracket first, 180 − 20, and then shares only the remaining 160 among 4"
+     "hi": "patang ka kharcha bracket mein tha, toh baantne se pehle aaya",
+     "en": "the kite's cost was in the brackets, so it came before the sharing"
     },
-    "board": { "template": "compare@1", "params": { "left": { "title": "(180 − 20) ÷ 4", "items": ["180 − 20 pehle", "÷ 4 lagao"] }, "right": { "title": "Kahani", "items": ["₹180 diye", "₹20 ki patang", "baaki 4 mein baanto"] } } }
+    "board": {
+     "template": "compare@1",
+     "params": {
+      "left": {
+       "title": "(180 − 20) ÷ 4",
+       "items": [
+        "180 − 20 pehle",
+        "phir ÷ 4"
+       ]
+      },
+      "right": {
+       "title": "Kahani",
+       "items": [
+        "₹180 diye",
+        "₹20 ki patang",
+        "baaki 4 mein baanto"
+       ]
+      }
+     }
+    },
+    "viewCaption": {
+     "hi": "Baayein (180 − 20) ÷ 4 ke do kaam hain; daayein Dadi wali kahani: ₹180, ₹20 ki patang, aur baantna.",
+     "en": "On the left are the two jobs of (180 − 20) ÷ 4; on the right Dadi's story: ₹180, a ₹20 kite, and the sharing."
+    }
    },
    "checks": [
     {
      "id": "c1",
-     "prompt": { "hi": "Kaunsi kahani 30 + 5 × 8 se match karti hai? Kahani A: ₹30 the, ₹5 aur mile, phir paise 8 guna ho gaye. Kahani B: ₹30 the, phir 5 din tak roz ₹8 mile. A ya B?", "en": "Which story matches 30 + 5 × 8? Story A: there was ₹30, ₹5 more came, then the money became 8 times as much. Story B: there was ₹30, then ₹8 came every day for 5 days. A or B?" }, "ask": { "hi": "Kaunsi kahani 30 + 5 × 8 se match karti hai, A ya B?", "en": "Which story matches 30 + 5 × 8, A or B?" },
+     "prompt": {
+      "hi": "30 + 5 × 8 ki kahani kaunsi hai? A: ₹30 the, ₹5 aur mile, phir sab 8 guna. B: ₹30 the, phir 5 din roz ₹8 mile. A ya B?",
+      "en": "Which is the story of 30 + 5 × 8? A: there was ₹30, ₹5 more came, then all of it 8 times. B: there was ₹30, then ₹8 came every day for 5 days. A or B?"
+     },
+     "ask": {
+      "hi": "30 + 5 × 8 ki kahani kaunsi hai, A ya B?",
+      "en": "Which is the story of 30 + 5 × 8, A or B?"
+     },
+     "reask": {
+      "hi": "₹5 judkar sab 8 guna, ya 5 din roz ₹8: 30 + 5 × 8 kiski kahani hai, A ya B?",
+      "en": "₹5 added and then all 8 times, or ₹8 a day for 5 days: whose story is 30 + 5 × 8, A or B?"
+     },
+     "hindi": {
+      "hi": "30 + 5 × 8 kis kahani se milta hai, A wali ya B wali?",
+      "en": "Which story does 30 + 5 × 8 fit, the A one or the B one?"
+     },
      "key": "B",
-     "accept": ["b", "kahani B", "story B", "(b)"],
+     "accept": [
+      "b",
+      "kahani B",
+      "story B",
+      "(b)"
+     ],
      "targets": "c7-maths-ch02-t01-m-story-left-to-right",
      "wrongIfMis": "A",
-     "board": { "template": "compare@1", "params": {"left": {"title": "A", "items": ["₹30 the, ₹5", "phir 8 guna"]}, "right": {"title": "B", "items": ["₹30 the", "5 din roz ₹8"]}} },
-     "why": { "hi": "B mein ₹30 the aur 5 din roz ₹8 judte hain; A mein ₹5 judte, phir 8 guna", "en": "in B, ₹30 was there and ₹8 a day for 5 days is added; in A, ₹5 is added, then 8 times" },
-     "simpler": { "hi": "5 × 8 matlab 5 baar ₹8, jo ₹30 mein judte hain. Dekho kis kahani mein ₹30 khud kabhi 8 guna nahi hota.", "en": "5 × 8 means ₹8 five times, added to ₹30. See in which story the ₹30 itself never becomes 8 times as much." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "A", "items": ["₹30 the, ₹5", "phir 8 guna"]}, "right": {"title": "B", "items": ["₹30 the", "5 din roz ₹8"]}, "mark": {"side": "right"}} }
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "A",
+        "items": [
+         "₹30 the, ₹5",
+         "phir 8 guna"
+        ]
+       },
+       "right": {
+        "title": "B",
+        "items": [
+         "₹30 the",
+         "5 din roz ₹8"
+        ]
+       }
+      }
+     },
+     "why": {
+      "hi": "B mein ₹30 the aur 5 din roz ₹8 judte hain; A mein ₹5 judte, phir 8 guna",
+      "en": "in B, ₹30 was there and ₹8 a day for 5 days is added; in A, ₹5 is added, then 8 times"
+     },
+     "whyShort": {
+      "hi": "B mein 5 × 8 hai: roz ₹8, paanch din",
+      "en": "B has 5 × 8: ₹8 a day, five days"
+     },
+     "whyAlt": {
+      "hi": "A mein ₹30 khud bhi 8 guna ho jaata hai, jo 30 + 5 × 8 mein nahi hota; wahan sirf 5 aur 8 ek saath bandhe hain.",
+      "en": "In A the ₹30 itself becomes 8 times too, which does not happen in 30 + 5 × 8; there only 5 and 8 are tied together."
+     },
+     "did": {
+      "hi": "guna wale block se do kahaniyon mein sahi kahani pehchani",
+      "en": "told the right story of two by its × block"
+     },
+     "simpler": {
+      "hi": "5 × 8 matlab 5 baar ₹8, jo ₹30 mein judte hain. Dekho kis kahani mein ₹30 khud kabhi 8 guna nahi hota.",
+      "en": "5 × 8 means ₹8 five times, added to ₹30. See in which story the ₹30 itself never becomes 8 times as much."
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "A",
+        "items": [
+         "₹30 the, ₹5",
+         "phir 8 guna"
+        ]
+       },
+       "right": {
+        "title": "B",
+        "items": [
+         "₹30 the",
+         "5 din roz ₹8"
+        ]
+       },
+       "mark": {
+        "side": "right"
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "table@1",
+      "params": {
+       "head": [
+        "A",
+        "B"
+       ],
+       "rows": [
+        [
+         "₹30 the",
+         "₹30 the"
+        ],
+        [
+         "₹5 mile",
+         "5 din"
+        ],
+        [
+         "8 guna",
+         "roz ₹8"
+        ]
+       ]
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan dono kahaniyan kram se likhi hain: baayein A, daayein B.",
+      "en": "Here both stories are written in order: A on the left, B on the right."
+     },
+     "viewCaption": {
+      "hi": "Baayein kahani A hai, daayein kahani B; dono ₹30 se shuru hoti hain.",
+      "en": "On the left is story A, on the right story B; both start from ₹30."
+     }
     },
     {
      "id": "c2",
@@ -493,31 +3450,438 @@
       "hi": "Expression 120 − 4 × 15 ki kahani: ₹120 the, aur ₹15 wali 4 copy khareedi. Kitne rupaye bache?",
       "en": "A story for the expression 120 − 4 × 15: there was ₹120, and 4 notebooks at ₹15 each were bought. How many rupees are left?"
      },
+     "reask": {
+      "hi": "₹120 mein se ₹15 wali 4 copy li, toh kitne rupaye bache?",
+      "en": "4 notebooks at ₹15 were bought out of ₹120: how many rupees are left?"
+     },
+     "hindi": {
+      "hi": "₹120 mein se ₹15 ki ek copy ke hisaab se 4 copy li; ab kitne rupaye bache?",
+      "en": "Out of ₹120, 4 notebooks at ₹15 a notebook were bought; how many rupees are left now?"
+     },
      "key": "₹60",
-     "accept": ["60", "60 rupaye", "Rs 60", "60 rupees"],
+     "accept": [
+      "60",
+      "60 rupaye",
+      "Rs 60",
+      "60 rupees"
+     ],
      "targets": "c7-maths-ch02-t01-m-story-left-to-right",
      "wrongIfMis": "₹1740",
-     "board": { "template": "compare@1", "params": {"left": {"title": "₹120 the", "items": ["120 − 4 × 15"]}, "right": {"title": "4 copy", "items": ["₹15 wali"]}} },
-     "why": { "hi": "₹120 the, ₹15 wali 4 copy: 4 × 15 = 60, aur 120 − 60 = 60 bache", "en": "₹120 was there, 4 notebooks at ₹15: 4 × 15 = 60, and 120 − 60 = 60 is left" },
-     "simpler": { "hi": "Pehle 4 copy ka daam nikalo, 4 × 15. Phir use ₹120 mein se ghatao.", "en": "First find the cost of 4 notebooks, 4 × 15. Then take it away from ₹120." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "₹120 the", "items": ["120 − 4 × 15"]}, "right": {"title": "4 copy", "items": ["₹15 wali"]}} }
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "₹120 the",
+        "items": [
+         "120 − 4 × 15"
+        ]
+       },
+       "right": {
+        "title": "4 copy",
+        "items": [
+         "₹15 wali"
+        ]
+       }
+      }
+     },
+     "why": {
+      "hi": "₹15 wali 4 copy: 4 × 15 = 60, aur 120 − 60 = 60 bache",
+      "en": "4 notebooks at ₹15: 4 × 15 = 60, and 120 − 60 = 60 is left"
+     },
+     "whyShort": {
+      "hi": "₹60 bache, copiyon ke ₹60 gaye",
+      "en": "₹60 left, the notebooks took ₹60"
+     },
+     "whyAlt": {
+      "hi": "120 − 4 pehle karne se 1740 bana; par 4 × 15 copiyon ka ek block hai, jo ₹120 mein se jaata hai.",
+      "en": "Doing 120 − 4 first made 1740; but 4 × 15 is the notebooks' one block, which comes out of ₹120."
+     },
+     "did": {
+      "hi": "guna wala block pehle karke bache rupaye bataye",
+      "en": "did the × block first and told the rupees left"
+     },
+     "simpler": {
+      "hi": "Pehle 4 copy ka daam nikalo, 4 × 15. Phir use ₹120 mein se ghatao.",
+      "en": "First find the cost of 4 notebooks, 4 × 15. Then take it away from ₹120."
+     },
+     "answerBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "₹120 the",
+        "items": [
+         "120 − 4 × 15"
+        ]
+       },
+       "right": {
+        "title": "4 copy",
+        "items": [
+         "₹15 wali"
+        ]
+       }
+      }
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Paas the",
+        "items": [
+         "₹120"
+        ]
+       },
+       "right": {
+        "title": "Copiyan",
+        "items": [
+         "₹15",
+         "₹15",
+         "₹15",
+         "₹15"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ek taraf ₹120 hain, doosri taraf chaar copiyon ke ₹15 alag-alag.",
+      "en": "On one side is the ₹120, on the other the four notebooks' ₹15 one by one."
+     },
+     "viewCaption": {
+      "hi": "Baayein ₹120 aur uska expression 120 − 4 × 15 hai; daayein ₹15 wali 4 copy.",
+      "en": "On the left is ₹120 and its expression 120 − 4 × 15; on the right 4 notebooks at ₹15."
+     }
     }
    ],
    "ladder": [
-    { "itemId": "c7-maths-ch02-t01-i13", "why": "choose between two stories for 100 − 3 × 20: the × block is taken away as one piece" },
-    { "itemId": "c7-maths-ch02-t01-i10", "why": "tell a shopping story for 5 × 12 + 20 in the child's own words" },
-    { "itemId": "c7-maths-ch02-t01-rl-h3", "why": "three stories for (240 − 3 × 40) ÷ 4: bracket and × block together" }
+    {
+     "itemId": "c7-maths-ch02-t01-i13",
+     "why": "choose between two stories for 100 − 3 × 20: the × block is taken away as one piece"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-i10",
+     "why": "tell a shopping story for 5 × 12 + 20 in the child's own words"
+    },
+    {
+     "itemId": "c7-maths-ch02-t01-rl-h3",
+     "why": "three stories for (240 − 3 × 40) ÷ 4: bracket and × block together"
+    }
    ],
    "remediation": [
     {
      "targets": "c7-maths-ch02-t01-m-story-left-to-right",
-     "move": "box the × part first → name it as one quantity (three ₹5 coins = one heap) → the story joins the start and that heap → the signs are not read one by one as events",
-     "say": { "hi": "30 + 3 × 5 mein 3 × 5 ko pehle ek block maano: ₹5 ke 3 sikke, ek dher. Kahani yeh banti hai: ₹30 the, aur ₹5 ke 3 sikke mile.", "en": "In 30 + 3 × 5, treat 3 × 5 as one block first: three ₹5 coins, one heap. The story becomes: there was ₹30, and three ₹5 coins came in." }, "board": { "template": "compare@1", "params": {"left": {"title": "30 + 3 × 5", "items": ["₹30 the"]}, "right": {"title": "3 × 5", "items": ["₹5 ke 3 sikke, ek dher"]}} },
-     "simpler": { "hi": "3 × 5 ek dher hai: ₹5 ke 3 sikke. ₹30 the, aur yeh dher mila.", "en": "3 × 5 is one heap: three ₹5 coins. There was ₹30, and this heap came in." },
-     
-     "then": { "prompt": { "hi": "{friendM} ki kahani: '₹25 the, ₹6 aur mile, phir sab 10 guna ho gaya.' Kya yeh 25 + 6 × 10 se match karti hai?", "en": "{friendM}'s story: 'There was ₹25, ₹6 more came, then it all became 10 times.' Does it match 25 + 6 × 10?" }, "key": "nahi", "accept": ["no", "nahin", "na", "match nahi karti"], "targets": "c7-maths-ch02-t01-m-story-left-to-right", "wrongIfMis": "haan", "board": { "template": "compare@1", "params": {"left": {"title": "Expression", "items": ["25 + 6 × 10"]}, "right": {"title": "Kahani", "items": ["₹25 the, ₹6 aur", "sab 10 guna"]}} }, "why": { "hi": "nahi: kahani mein sab 10 guna hua, par 6 × 10 sirf ₹10 ke 6 note hain jo ₹25 mein judte hain", "en": "no: in this story it all became 10 times, but 6 × 10 is just six ₹10 notes added to the ₹25" }, "simpler": { "hi": "6 × 10 ko ek dher maano: ₹10 ke 6 note. Socho, kahani mein yahi dher ₹25 mein judta hai, ya kuch aur hota hai.", "en": "Take 6 × 10 as one heap: six ₹10 notes. Think whether, in the story, that heap is added to ₹25, or something else happens." }, "answerBoard": { "template": "compare@1", "params": {"left": {"title": "Expression", "items": ["25 + 6 × 10"]}, "right": {"title": "Kahani", "items": ["₹25 the, ₹6 aur", "sab 10 guna"]}} } }
+     "move": "box the × part first → name it as one quantity (three ₹5 coins) → the story joins the start and that block → the signs are not read one by one as events",
+     "say": {
+      "hi": "35 + 3 × 5 mein 3 × 5 ek block hai: ₹5 ke 3 sikke. Kahani: ₹35 the, phir yeh 3 sikke mile.",
+      "en": "In 35 + 3 × 5, 3 × 5 is one block: three ₹5 coins. The story: there was ₹35, then these 3 coins came."
+     },
+     "sayAlt": {
+      "hi": "Guna wale do number ek packet ki tarah saath rehte hain; kahani mein woh packet poora ek saath aata hai, aur baaki number alag.",
+      "en": "The two numbers of a times sign stay together like one packet; in the story the packet arrives whole, and the other number on its own."
+     },
+     "simpler": {
+      "hi": "3 × 5 ek block hai: ₹5 ke 3 sikke. ₹35 the, aur yeh block mila.",
+      "en": "3 × 5 is one block: three ₹5 coins. There was ₹35, and this block came in."
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "35 + 3 × 5",
+        "items": [
+         "₹35 the"
+        ]
+       },
+       "right": {
+        "title": "3 × 5",
+        "items": [
+         "₹5 ke 3 sikke"
+        ]
+       }
+      }
+     },
+     "then": {
+      "prompt": {
+       "hi": "{friendM} ki kahani: '₹25 the, ₹6 aur mile, phir sab 10 guna ho gaya.' Kya yeh 25 + 6 × 10 se match karti hai?",
+       "en": "{friendM}'s story: 'There was ₹25, ₹6 more came, then it all became 10 times.' Does it match 25 + 6 × 10?"
+      },
+      "reask": {
+       "hi": "₹25 mein ₹6 judkar sab 10 guna hona, kya 25 + 6 × 10 ki kahani hai?",
+       "en": "₹6 added to ₹25 and then all of it 10 times: is that the story of 25 + 6 × 10?"
+      },
+      "hindi": {
+       "hi": "{friendM} ki kahani mein ₹25 mein 6 jodkar sab 10 guna hua; kya yeh 25 + 6 × 10 jaisa hai, haan ya nahi?",
+       "en": "In {friendM}'s story 6 was added to ₹25 and all of it became 10 times; is that like 25 + 6 × 10, yes or no?"
+      },
+      "key": "nahi",
+      "accept": [
+       "no",
+       "nahin",
+       "na",
+       "match nahi karti"
+      ],
+      "targets": "c7-maths-ch02-t01-m-story-left-to-right",
+      "wrongIfMis": "haan",
+      "board": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Expression",
+         "items": [
+          "25 + 6 × 10"
+         ]
+        },
+        "right": {
+         "title": "Kahani",
+         "items": [
+          "₹25 the, ₹6 aur",
+          "sab 10 guna"
+         ]
+        }
+       }
+      },
+      "why": {
+       "hi": "nahi: kahani mein sab 10 guna hua, par 6 × 10 sirf ₹10 ke 6 note hain jo ₹25 mein judte hain",
+       "en": "no: in this story it all became 10 times, but 6 × 10 is just six ₹10 notes added to the ₹25"
+      },
+      "whyShort": {
+       "hi": "25 + 6 × 10 mein ₹25 khud 10 guna nahi hota",
+       "en": "in 25 + 6 × 10, ₹25 is not 10 times"
+      },
+      "whyAlt": {
+       "hi": "Kahani mein ₹25 bhi 10 guna ho gaya; 25 + 6 × 10 mein toh 10 sirf 6 ke saath bandha hai.",
+       "en": "In the story the ₹25 became 10 times too; in 25 + 6 × 10 the 10 is tied only to the 6."
+      },
+      "simpler": {
+       "hi": "6 × 10 ko ek block maano: ₹10 ke 6 note. Socho, kahani mein yahi block ₹25 mein judta hai, ya kuch aur hota hai.",
+       "en": "Take 6 × 10 as one block: six ₹10 notes. Think whether, in the story, that block is added to ₹25, or something else happens."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Expression",
+         "items": [
+          "25 + 6 × 10"
+         ]
+        },
+        "right": {
+         "title": "Kahani",
+         "items": [
+          "₹25 the, ₹6 aur",
+          "sab 10 guna"
+         ]
+        }
+       }
+      },
+      "pictureBoard": {
+       "template": "table@1",
+       "params": {
+        "head": [
+         "kahani",
+         "hisaab"
+        ],
+        "rows": [
+         [
+          "₹25",
+          "₹25"
+         ],
+         [
+          "+ ₹6",
+          "6 note"
+         ],
+         [
+          "10 guna",
+          "₹10 ke"
+         ]
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan kahani aur hisaab aamne-saamne likhe hain: baayein kahani, daayein 25 + 6 × 10 ke kaam.",
+       "en": "Here the story and the working face each other: the story on the left, the steps of 25 + 6 × 10 on the right."
+      },
+      "viewCaption": {
+       "hi": "Baayein expression 25 + 6 × 10 hai; daayein kahani: ₹25, ₹6 aur, phir sab 10 guna.",
+       "en": "On the left is the expression 25 + 6 × 10; on the right the story: ₹25, ₹6 more, then all 10 times."
+      }
+     },
+     "viewCaption": {
+      "hi": "Baayein 35 + 3 × 5 mein ₹35 the; daayein 3 × 5 ka block, ₹5 ke 3 sikke.",
+      "en": "On the left, in 35 + 3 × 5, is the ₹35; on the right the 3 × 5 block, three ₹5 coins."
+     }
     }
    ],
+   "covered": {
+    "hi": "Aakhir mein expression se kahani bani, jismein guna wala hissa ek block hota hai aur bracket wala kaam pehle.",
+    "en": "Last, stories were made from expressions, where the × part is one block and the bracket's work comes first."
+   },
    "bridgeToNext": null
   }
- ]
+ ],
+ "teachback": {
+  "prompt": {
+   "hi": "Sonu ke paas ₹300 the, aur usne ₹45 wali 4 copiyan li. Uske paas kitne rupaye bache?",
+   "en": "Sonu had ₹300, and he bought 4 notebooks at ₹45 each. How many rupees does he have left?"
+  },
+  "reask": {
+   "hi": "₹300 mein se ₹45 wali 4 copiyan li, toh kitne rupaye bache?",
+   "en": "4 notebooks at ₹45 were bought out of ₹300: how many rupees are left?"
+  },
+  "hindi": {
+   "hi": "₹300 mein se ₹45 ki ek copy ke hisaab se 4 copiyan li; ab Sonu ke paas kitne rupaye rahe?",
+   "en": "Out of ₹300, 4 notebooks at ₹45 a notebook were bought; how many rupees does Sonu have now?"
+  },
+  "key": "₹120",
+  "accept": [
+   "120",
+   "120 rupaye",
+   "Rs 120",
+   "120 rupees",
+   "ek sau bees",
+   "one hundred twenty"
+  ],
+  "did": {
+   "hi": "copiyon ka daam ek block maankar bache paise bataye",
+   "en": "took the notebooks' cost as one block and told the money left"
+  },
+  "why": {
+   "hi": "Copiyon ka daam 4 × 45 = 180 hai, aur 300 − 180 = 120 bache.",
+   "en": "The notebooks cost 4 × 45 = 180, and 300 − 180 = 120 is left."
+  },
+  "simpler": {
+   "hi": "Pehle chaar copiyon ka daam ek block mein nikalo, phir use ₹300 mein se ghatao.",
+   "en": "First find the four notebooks' cost as one block, then take it away from ₹300."
+  },
+  "whyAlt": {
+   "hi": "Copiyon ka poora daam ek saath Sonu ke ₹300 se jaata hai: pehle chaar copiyon ka daam, phir ghatana.",
+   "en": "The notebooks' whole cost leaves Sonu's ₹300 at once: the four notebooks' cost first, then the taking away."
+  },
+  "leadIn": [
+   {
+    "hi": "Chalo, ab poore paath se ek aakhri sawaal.",
+    "en": "Now, one last question from the whole lesson."
+   },
+   {
+    "hi": "Aaj ki saari baatein ek saath laane wala ek aakhri sawaal aa raha hai.",
+    "en": "One last question is coming that brings together everything from today."
+   },
+   {
+    "hi": "Bas ek sawaal aur bacha hai, aur woh poore paath par hai.",
+    "en": "Just one more question is left, and it is about the whole lesson."
+   }
+  ],
+  "board": {
+   "template": "compare@1",
+   "params": {
+    "left": {
+     "title": "Sonu ke paas",
+     "items": [
+      "₹300"
+     ]
+    },
+    "right": {
+     "title": "Li",
+     "items": [
+      "₹45 wali 4 copiyan"
+     ]
+    }
+   }
+  },
+  "answerBoard": {
+   "template": "compare@1",
+   "params": {
+    "left": {
+     "title": "Sonu ke paas",
+     "items": [
+      "₹300"
+     ]
+    },
+    "right": {
+     "title": "Li",
+     "items": [
+      "₹45 wali 4 copiyan"
+     ]
+    }
+   }
+  },
+  "pictureBoard": {
+   "template": "compare@1",
+   "params": {
+    "left": {
+     "title": "Paas the",
+     "items": [
+      "₹300"
+     ]
+    },
+    "right": {
+     "title": "Copiyan",
+     "items": [
+      "₹45",
+      "₹45",
+      "₹45",
+      "₹45"
+     ]
+    }
+   }
+  },
+  "pictureCaption": {
+   "hi": "Ek taraf Sonu ke ₹300 hain, doosri taraf chaar copiyon ke ₹45 alag-alag.",
+   "en": "On one side is Sonu's ₹300, on the other the four notebooks' ₹45 one by one."
+  },
+  "viewCaption": {
+   "hi": "Baayein Sonu ke ₹300 hain, daayein ₹45 wali 4 copiyan.",
+   "en": "On the left is Sonu's ₹300, on the right 4 notebooks at ₹45."
+  }
+ },
+ "wrap": {
+  "covered": {
+   "hi": "Aaj dekha ki kahani ke daam aur ginti ek expression mein likhe jaate hain. Do expressions ki tulna hisse dekhkar hoti hai, aur expression se kahani bhi banti hai.",
+   "en": "Today we saw that a story's prices and counts are written as an expression. Two expressions are compared by their parts, and an expression makes a story too."
+  },
+  "goodbye": {
+   "hi": "Aaj ke liye itna hi, phir milte hain.",
+   "en": "That's all for today, see you again soon."
+  },
+  "ask": [
+   {
+    "hi": "Aaj ka paath kaisa laga?",
+    "en": "How did today's lesson feel?"
+   },
+   {
+    "hi": "Aaj ki padhai mein kuch aisa tha jo achha laga?",
+    "en": "Was there something in today's lesson you liked?"
+   },
+   {
+    "hi": "Aaj ka kaam aasaan laga ya thoda mushkil?",
+    "en": "Did today's work feel easy or a little hard?"
+   }
+  ],
+  "ack": [
+   {
+    "hi": "Achha, samajh gayi.",
+    "en": "Okay, I understand."
+   },
+   {
+    "hi": "Theek hai, batane ke liye shukriya.",
+    "en": "Alright, thanks for telling me."
+   },
+   {
+    "hi": "Hmm, ab mujhe pata chal gaya.",
+    "en": "Hmm, now I know."
+   }
+  ],
+  "didFrames": [
+   {
+    "hi": "Aaj tumne {did}.",
+    "en": "Today you {did}."
+   },
+   {
+    "hi": "Aaj ek kaam tumne khud karke dikhaya: {did}.",
+    "en": "Today you showed one thing yourself: you {did}."
+   },
+   {
+    "hi": "Aaj ke expression wale paath mein tumne {did}.",
+    "en": "In today's expressions lesson you {did}."
+   }
+  ]
+ }
 }
