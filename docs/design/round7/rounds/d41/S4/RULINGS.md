@@ -186,3 +186,8 @@ bare reask (no verdict, but no false credit) is not counted: it is fixed in the 
 - **M18 (main, 2026-12-09):** S4-R10 confirmed. The G4 wall's `STAGED` list (`tests/r8-script-cards-hear.test.mjs:132`)
   holds only the three old staged topics: do not edit the test; run it on a scratch copy with the topic added, for every
   topic before it is called ready; fix any breach; say so in the REPORT. Main adds each merged topic to the list.
+
+## S4-R11. A cold "X nahi, Y" (2026-12-09, from tenth-c4-ch04-t01's question)
+A correction counts as a bare correction (M16, the script's part) only where the wrong value X was said in that card's
+own prompt, Hindi form or reask, or is a value the card names; on a write-the-number card that stated no wrong value, a
+cold "X nahi, Y" is a multi-number reply: the grader's, listed, not a miss.
