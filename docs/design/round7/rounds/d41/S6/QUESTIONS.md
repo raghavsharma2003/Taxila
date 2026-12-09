@@ -22,3 +22,17 @@
 - What I would do: list it for the walk order (keep the board up on the go-on turn, or start e2 on the next turn), and
   count the topic's gate as met with this one row listed. If you rule it the script's, say which way (a picture on e1
   that the walk can carry, or a different e1 board).
+
+## Q3 (2026-12-09). The d32-d35 lists: is a d41 topic also held to --d32, --d34, --d35?
+- What: the three worked staged scripts (c4-ch01-t02, c4-ch06-t01, c6-ch07-t03) and the six live ones are members of
+  `D32_READY`, `D32_PICTURES_READY`, `D33_READY`, `D34_READY`, `D35_READY` as well as `STANDARD_STAGED`, so they are held to
+  Learning 020-023's rules (hindi forms that are not the card's words, rule 1; a picture for every asked/own step board with no
+  second view, rule 7; whyAltAsHelp with no wrongIfMis, 022 rule 4; a statement over a board that does not draw it, d35).
+  RULES names only plain, --standard and --d36, and M1 only STANDARD_STAGED.
+- Where (each passes plain/--standard/--d36 and --d33): c6-maths-ch07-t04 (now in STANDARD_STAGED, 920ddebc): --d32 28,
+  --d34 2, --d35 6; c6-maths-ch02-t01: --d32 41, --d34 5, --d35 11; c6-maths-ch07-t05: --d32 5, --d34 13, --d35 10. The rows
+  read as real faults (e.g. ch07-t04 s2 worked "30" stated over a board that does not draw it; hindi forms 80-100% the
+  card's words).
+- What I would do: hold every S6 topic to --d32/--d33/--d34/--d35 too (a fixer pass per topic, read like any other, blind
+  re-solve of the changed cards), and add each to those lists with STANDARD_STAGED at ready. Until you rule I go on with the
+  read loops as they are and start the remaining authors with the d32-d35 modes in their checks.
