@@ -82,3 +82,6 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
 - M17 (closing the reply-form tail): every accept form you add must pass `tests/r8-script-cards-hear.test.mjs` (the G4
   wall) and the question "could a child with the WRONG answer say exactly this?"; a form that fails is removed. Count
   the accept forms you add and say the count in your report.
+- G4 wall on a staged topic (M18): `tests/r8-script-cards-hear.test.mjs` reads only the topics on its `STAGED` list (line
+  132). Never edit it: copy the checkout's `tests/`, `scripts/`, `server/`, `shared/`, `data/` to your scratch, add your
+  topic to the copy's list, run it there, and report its result.

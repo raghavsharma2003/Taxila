@@ -183,3 +183,6 @@ A miss is (i) a right-side reply inside the script's part (M16) that is not take
 a child with the wrong answer could say (a G4-wall breach: always an A, always removed). A wrong-side reply that hears a
 bare reask (no verdict, but no false credit) is not counted: it is fixed in the closing pass where naming it is safe
 (G4-checked) and listed otherwise. What would reverse it: main counting unverdicted wrong picks as misses.
+- **M18 (main, 2026-12-09):** S4-R10 confirmed. The G4 wall's `STAGED` list (`tests/r8-script-cards-hear.test.mjs:132`)
+  holds only the three old staged topics: do not edit the test; run it on a scratch copy with the topic added, for every
+  topic before it is called ready; fix any breach; say so in the REPORT. Main adds each merged topic to the list.
