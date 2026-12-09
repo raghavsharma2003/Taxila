@@ -37,3 +37,21 @@ The meaning is kept: the parallel pair is the one with a 2 cm gap everywhere, an
 ## Hear first
 - s1 card: steady 10–11, stuck 36–42, steering 26.
 - s2 card: steady 56, offtopic 66–70.
+
+## Sixth pass: the relabel reader's A1, B1, C (commit below)
+- **A1:** the s2 then-card's Hindi form names the options as the board does and ends on "…pehli crossing ya doosri crossing?". "doosri jagah" is no longer needed. It goes to the model and is not accepted, because "jagah" could be said with either option.
+- **B1:** the prompt's last question now parses to the two options. `optionsIn` reads ["pehli crossing", "doosri crossing"], so "pehli" grades misconception at s2 as it does at s1.
+- **C2:** `joints.beforeRemediation[1]` "Ek doosri tarah se" became "Ek aur tarah se", one word.
+- **C1:** left. It is the backTo joint "pehle wale sawaal", and no one-word cure removes it.
+- **Probe:**
+  - pehli, pehli wali, pehli crossing: misconception.
+  - doosri, doosri crossing: correct.
+  - doosri jagah, jagah, crossing, pehli jagah: model.
+- **Drives re-run:**
+  - s2-hindi-jagah: the Hindi form is heard.
+  - s2-pehli: "pehli" is graded misconception.
+- **Checks:**
+  - Seven modes: only the four M8 rows.
+  - Real `--standard`: 0. `--all`: 0.
+  - Walk: only steering 16/18.
+  - G4 and W3 walls on the scratch copy: pass.
