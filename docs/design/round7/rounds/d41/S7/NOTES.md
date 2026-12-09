@@ -29,3 +29,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   started `ad4f5a781246521a0` (reports/reader-c7-ch05-t01.md).
 - c7-ch03-t01 author done (`a303909a3afbf563c`, last f859470f9): checker 0/0/0, gate one row (offtopic 28
   replyPointCardNext) → QUESTIONS Q4. Cold reader started `ac0f1c67b5cc90694`.
+- Main ruled on Q1–Q3 (RULINGS M1–M3, S1). Q4 taken under M1.
