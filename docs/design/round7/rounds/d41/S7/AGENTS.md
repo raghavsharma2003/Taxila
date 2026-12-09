@@ -52,3 +52,12 @@ batch, `check.mjs --all`), never in the background.
 ## Questions for main
 Do not message anyone. Write each question in your report under a heading "Questions for main" (what, where, the
 rows, what you would do), and go on with the rest. S7 collects them.
+
+## Checking a script as a STANDARD_STAGED member (S7 RULINGS S2, S4; main's M1)
+All four S7 topics are to join `STANDARD_STAGED`. S7 keeps an untracked, git-excluded copy of the checker with the four
+topics added to that one list: `scripts/lesson-scripts/s7-member-check.mjs` (never commit it, never edit `check.mjs`).
+As a member a script must pass all three modes:
+`LESSON_SCRIPTS_DIR=data/lesson-scripts-staged node scripts/lesson-scripts/s7-member-check.mjs [--standard|--d36] <topic>`.
+It must ALSO still pass `--standard` on the real `check.mjs`, and `node scripts/lesson-scripts/check.mjs --all` exits 0.
+The real checker's plain and `--d36` modes may fail only on the `quick`-on-every-beat lines that membership removes;
+say so in your report. Once a member, its worked examples have asked steps as the live six do (Learning 017 A.4).
