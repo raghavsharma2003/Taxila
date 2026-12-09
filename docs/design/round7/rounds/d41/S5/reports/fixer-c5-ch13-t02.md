@@ -86,3 +86,24 @@ final walk `…/a-c5-ch13-t02/w11/`, with the turns before and after it.
 - `--standard`, `--d32`, `--d33`, `--d34` and `--d35`: 0.
 - Plain and `--d36`: the 8 quick-question lines only.
 - Walk: matrix rc 0, and only the six M4 rows are gated.
+
+## Third pass (third-c5-ch13-t02.md, M16)
+| # | fixed: what is now said | heard |
+|---|---|---|
+| B1 | s3 rem0 `sayAlt` gives something to do with the card's numbers: "Ab 0 se 17-17 ki do chhalaang lagakar socho, aur dekho ki kya woh theek 34 par girti hain." It no longer repeats the simpler's rule. | w14, steady, after "B" |
+| B2 | s2 e2's second help comes in another way: "Socho, Sonu ki photo album mein do baar lag gayi, par Sonu toh wahi bachcha hai. Factor list mein har number ka naam likhte hain…" The ladder is now: the pointAlt (4 × 9 gives two new factors, the second 6 gives none), the album, then the told reason. | drive e2mis ("do baar" ×3) |
+
+**C fixed:**
+- The s2 e2 close's reason is now "6 × 6 se sirf ek factor, 6, milta hai…", in other words than its help.
+- s1 e3 `simpler`: "Dono numbers ki factor list likhkar pehchaano ki kaunsi lambi hai". The word "dekho" that drew a board claim is gone.
+- s1 rem1 `then.simpler` is one instruction with its end.
+- "guna-saathi" is now "saathi".
+
+**M16:** added the accept forms "dus" and "10 ke factors zyada" (s1 e3), "dus" (s2 rem0's follow-up), and "17 factor hai" and "17, 34 ka factor hai" (s3 rem0's follow-up). All probe correct. "34 factor hai" goes to the model and "B" reads as the mix-up.
+
+**Replies the grader marks wrong:** "8 aur 5" (s1 rem2's follow-up) and other two-number replies.
+
+**Checks:**
+- `--standard`, `--d32`, `--d33`, `--d34` and `--d35`: 0.
+- Plain and `--d36`: the 8 quick-question lines only.
+- Walk w14: matrix rc 0. Only the six M4 rows are gated.
