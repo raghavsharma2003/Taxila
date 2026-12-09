@@ -276,3 +276,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Reread ch05-t01 done (a06ab9fbcb7ab5b97): cf27a5e5, e2b41cdb. 1 A (s1 c3 help after "16" leads back to 16), 6 B. Fixer
   pass 2 sent; third read follows. Running: reader ch02-t03, fixer ch02-t02 (G4), fixer ch05-t01 p2. Queued: cold read
   ch08-t01, author ch02-t04, M16/M17 audits.
+- Cold reader ch02-t03 done (a2d0cf0a71a7293c1): 7375cfca. 1 A (scale readings said as on a board that draws none), 8 B
+  (s1 example does s2's work; s3 example never tells placement; M16; remediations hand their card the key; help ending on
+  refused sub-steps; pictures). Decision: JKL moves to s2, s1 example stops at placement. Fixer sent (a5760dca5eb7a63b2).
+  Running: fixer ch02-t02 (G4), fixer ch05-t01 p2, fixer ch02-t03. Queued: author ch02-t04, cold read ch08-t01, audits.
