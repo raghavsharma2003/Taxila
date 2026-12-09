@@ -25,7 +25,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 ## Stage per topic
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
-| c4-ch03-t01 | 888701475; v2.4 pass running (same agent) | | | | | | | |
+| c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a running | | | | | | |
 | c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a running | | | | | | |
 | c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 running | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
@@ -49,3 +49,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: main ruled on Q1 / S4-R1 / S4-R2 (RULINGS M1 to M3). c4-maths-ch03-t02 and c4-maths-ch04-t01 joined
   STANDARD_STAGED (all three modes 0 as members; `--all` 0; director30 and live-scripts tests pass). Their fixers get
   asked worked steps (M2) as main's addition.
+- 2026-12-09: author c4-ch03-t01 second pass done 1ab3c11bd (v2.4; checker 0/0/0; gate 4 lines all on steering 16: a second
+  picture request after a key moves the lesson on; same row family as ch03-t02 steering 16 and ch04-t01 steering 14/16).
+  Joined STANDARD_STAGED 03f614548. Reader started (opus, high) a6a3798ac9a09611a. Tests pinning ch03-t01's old state:
+  r8-director27-043 (stepMiss hole), r8-learning-director32 (missing noPicture joint) — named, not edited.
