@@ -239,3 +239,11 @@ Each change is the smallest that does the job.
 - `--all`: 0.
 
 **Walk** (matrix with drives): both rc 0, gated 0. Pending: 16 (pointNoFit 7, vpcWhole 3, ownStepWorkedHelp 3, thenHelpOtherBoard 2, returnColdAfterVerdict 1), the drives included.
+
+## Seventh pass (M17/M18 sample)
+- **M18 (A).** s1 step 0 drops "khaali", "khaali hai" and "khaali rahega", which now grade incorrect. "0", "zero", "shunya" and "0, khaali hai" stay correct. "7" is the misconception.
+- **M17.** The s1 follow-up card accepts "fifty thousand six hundred", "pachaas hazaar chhah sau" and "50,600", which all grade correct (so does "50600"). "5,600" and "five thousand six hundred" grade incorrect. "yes" is the misconception.
+- **Keys stand:** step 0 is 0; the follow-up card is No.
+- **G4 copy** (rightBad assert on): pass, no row of this script.
+- **Modes:** as before. `--d32` 19 (PICTURE_NONE); every other mode 0.
+- **Walk gate:** 0.
