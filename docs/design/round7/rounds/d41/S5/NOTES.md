@@ -46,4 +46,6 @@ Waiting to start: authors of c5-ch03-t02, c5-ch13-t01, c5-ch13-t02 (none has a t
 | c5-ch01-t01 | fixer pass 1 done | a5ce2e32fd319f286 | b69daa21, 96931f28 | all A/B fixed; gate 0; standard 0 |
 | c5-ch01-t01 | second reader | a3c8a0b4463fb8237 | | started |
 | c5-ch05-t01 | fixer pass 1 done | aeec24bdc3ab7b28c | 97038900, 48464e50 | all A/B fixed; gate 0 (offtopic 24/26 not on these paths); pictures on listed cards; asked worked steps s1/s2 for main's PICTURE_NONE (to REPORT) |
-| c5-ch05-t01 | second reader | (id below) | | started |
+| c5-ch05-t01 | second reader | a2af1b93df51213eb | | started |
+| c5-ch03-t01 | fixer pass 1 done | a72f99bbb50a9acd5 | 6482574e, 2ff13128 | A1-A3 + all B fixed; gate 0; second read waits for a slot |
+| c5-ch03-t02 | author | (id below) | | started (told: v2.4 set, sister readers' faults) |
