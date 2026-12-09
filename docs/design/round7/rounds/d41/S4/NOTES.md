@@ -35,3 +35,5 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 
 ## Log (newest last)
 - 2026-12-09: branch made and pushed; `npm ci` ok; briefs read; baseline above.
+- 2026-12-09: authors started (opus, medium): c4-ch03-t01 agent a1cad44da3889eb71; c4-ch03-t02 agent ae69e67a170441865;
+  c4-ch04-t01 agent ac5bca274518119b3. Standing orders for every agent: `AGENTS.md` here.
