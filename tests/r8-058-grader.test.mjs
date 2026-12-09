@@ -174,3 +174,64 @@ test("058 E: the sixteen false credits, the wall (code alone)", () => {
   const bad = FALSE16.map(([c, s]) => [c, s, code(T[c](), s)]).filter(([, , g]) => g === "correct");
   assert.deepEqual(bad, []);
 });
+
+// ───────────── Part F: Roman spellings of number words the reader's table lacked ─────────────
+// each added spelling, its number, and the nearest spelling (by edit distance) of a DIFFERENT number in the table
+const F_ADDED = [
+  ["gyara", 11, "char", 4],
+  ["gyarha", 11, "char", 4],
+  ["chodah", 14, "chhah", 6],
+  ["chaudha", 14, "chah", 6],
+  ["pandra", 15, "panch", 5],
+  ["pandara", 15, "panch", 5],
+  ["sola", 16, "one", 1],
+  ["satra", 17, "sat", 7],
+  ["athara", 18, "athasi", 88],
+  ["athrah", 18, "terah", 13],
+  ["atharha", 18, "athattar", 78],
+  ["beesh", 20, "bais", 22],
+  ["ekkis", 21, "iktis", 31],
+  ["bayees", 22, "bis", 20],
+  ["chobees", 24, "chabbis", 26],
+  ["pacchis", 25, "pachas", 50],
+  ["chhabis", 26, "chaubis", 24],
+  ["satais", 27, "battis", 32],
+  ["athaees", 28, "sattais", 27],
+  ["chattis", 36, "chaubis", 24],
+  ["artees", 38, "untis", 29],
+  ["beyalis", 42, "bais", 22],
+  ["byaalis", 42, "bais", 22],
+  ["chauwalis", 44, "chaubis", 24],
+  ["chavvalis", 44, "chalis", 40],
+  ["chiyalis", 46, "chalis", 40],
+  ["chhyalis", 46, "chalis", 40],
+  ["artalees", 48, "untalis", 39],
+  ["ekyavan", 51, "bavan", 52],
+  ["ikkyavan", 51, "bavan", 52],
+  ["chovan", 54, "char", 4],
+  ["chappan", 56, "chauvan", 54],
+  ["satavan", 57, "satrah", 17],
+  ["athavan", 58, "atharah", 18],
+  ["chosath", 64, "chhah", 6],
+  ["pensath", 65, "unsath", 59],
+  ["chhiyasat", 66, "chhiyasi", 86],
+  ["chiyasath", 66, "chausath", 64],
+  ["chiyasat", 66, "chhiyasi", 86],
+  ["arsath", 68, "unsath", 59],
+  ["pachattar", 75, "bahattar", 72],
+  ["chihattar", 76, "tihattar", 73],
+  ["chorasi", 84, "tirasi", 83],
+  ["chiyasi", 86, "chhiyalis", 46],
+  ["chiyanve", 96, "ikyanve", 91],
+  ["ninnyanve", 99, "ikyanve", 91]];
+test("058 F: each added Roman spelling reads as its number, and its nearest different number's spelling still reads as that number", async () => {
+  const { spokenNumber } = await import("../server/grading/spoken-number.js");
+  for (const [w, v, near, nv] of F_ADDED) { assert.equal(spokenNumber(w), v, w); assert.equal(spokenNumber(near), nv, `${near} (beside ${w})`); }
+  // S5's nine: read, except "tetis", one edit from "teis" (23), which is left out as heard both ways
+  for (const [w, v] of [["athara", 18], ["athrah", 18], ["chobis", 24], ["chobees", 24], ["chattis", 36], ["beyalis", 42], ["byaalis", 42], ["artalees", 48], ["chhiyasat", 66],
+    ["chiyasath", 66], ["beesh", 20], ["pandra", 15]]) assert.equal(spokenNumber(w), v, w);
+  for (const w of ["tetis", "chautis", "ikis", "batis", "tentis", "pentis", "sentis", "pentalis", "sentalis", "bara", "tera", "chauda"]) assert.equal(spokenNumber(w), null, `${w} left out`);
+  for (const [w, v] of [["teis", 23], ["chaubis", 24], ["iktis", 31], ["bais", 22], ["taintis", 33], ["paintis", 35], ["saintis", 37], ["saat", 7], ["saath", 60]]) assert.equal(spokenNumber(w), v, w);
+  // and at a real card: a right answer in such a spelling is graded right
+  assert.equal(code(T.c2_28(), "athaees"), "correct");
+});
