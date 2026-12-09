@@ -34,3 +34,8 @@ Flags and decisions:
   order** (one clause).
 - s3/we "givesAway" (the own step lists 5, 4, 3, 2, 1): kept. R10 (main) requires the asking to say the numbers its answer
   needs; the own step is the worked example's last move (the sum), as the cold reader's B11 asked.
+
+## Re-solve 4 after the sixth pass (script at 847cc507)
+Fresh solver (a47ae42c58c108899), q.json only: 23/23 agree; 3/3 worked ok; no ambiguous flags (s1/rem1 now has one
+fair answer). Four "givesAway" flags on follow-up cards and one explain check (s1/rem1, s1/rem2, s2/rem2, s2/e2): each is
+asked right after the remediation or point that teaches it, a near case by design; kept.
