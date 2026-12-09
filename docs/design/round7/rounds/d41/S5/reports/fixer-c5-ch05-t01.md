@@ -141,3 +141,12 @@ Structure errors per mode, before → after (the 8 quick-question lines are not 
   - s3 c1: the accepted forms grade correct; "kai minute" grades misconception.
 - **Modes:** as before. plain and --d36: the 8 quick-question lines. --standard, --d33, --d34, --d35: 0. --d32: 3, the PICTURE_NONE lines. `--all` 0.
 - **Walk** (`…/fx4/`): matrix rc=0, check rc=0, gated 0.
+
+## Fifth pass (test 050 W3)
+- **Cause:** the prompt of the s3 worked example's own step ended "cm, metre ya km?". `optionsIn` reads the last option, "km", as an option of its own, and a units-only option never matches the key in `sameAnswer`. So the test counted "km hoga", "km hai" and "km hogi" as dressed wrong answers.
+- **Fix:** the options were reordered: "…unit chuno: km, metre ya cm?" (en matched). Key and accept are unchanged; no accept form was added (M16, M17).
+- **Results:**
+  - Scratch test: this script's rows are gone (the W3 rows left are c5-ch03-t01's).
+  - Probe: "km hoga", "km hai" and "kilometre mein hoga" grade correct; "cm" and "metre" go to the model.
+  - Modes: --d32 has 3 (PICTURE_NONE), every other mode 0.
+  - Walk: check rc=0, gated predicates 0.
