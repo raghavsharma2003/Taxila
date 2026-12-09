@@ -1,6 +1,6 @@
 # Round d41, S6: questions for main
 
-## Q1 (2026-12-09). Plain and --d36 modes ask a quick question on every explain beat; --standard refuses one
+## Q1 (2026-12-09; answered by main: RULINGS M1). Plain and --d36 modes ask a quick question on every explain beat; --standard refuses one
 - What: once a staged script is brought to today's standard it has asked worked steps and the D27 joints (`isD27`), so the
   plain and `--d36` modes fire "every explain beat has a quick question (dc-r8-director27)" on every beat, while
   `--standard` (Learning 017 B.1) refuses a quick question on a beat that fits its turn. No script passes all three.
@@ -12,7 +12,7 @@
   pass. Until you rule, S6 holds its scripts to: --standard 0, and plain/--d36 0 apart from these quick-question rows.
   (SK edits check.mjs in parallel; the one-line list change merges trivially.)
 
-## Q2 (2026-12-09). Gated `noPictureThenBoard` on steering 14 of c6-maths-ch02-t01: the walk's?
+## Q2 (2026-12-09; answered by main: RULINGS M2). Gated `noPictureThenBoard` on steering 14 of c6-maths-ch02-t01: the walk's?
 - What: the steering child asks for a picture again at e1's check-in after its key; e1's `compare@1` boards have no second
   view, so help.js (to-brain 054 A) says the no-picture line and goes on into e2, whose board comes up mid-turn at e2's
   point (not at a card's first word, the predicate's exception).
