@@ -206,3 +206,32 @@ The 12 the step starts from is still said in the same turn, in the problem ("don
 - Tests: 57 of 58. The failure is `r8-learning-d32-lists`, from c6-maths-ch07-t05 in the lists (5b343d0f), not from this script.
 
 **Changed fields by card id:** s2 worked steps[1].ask: prompt, reask, hindi, key, accept, right.
+
+# Seventh pass (reversed letters)
+
+**Change.** I removed `s1.workedExample.yourStep.accept` "angle S T R". The spaced-letter form also matched the reversed name, so "angle R T S" (the given name, which is wrong) was read as correct. The key is still "angle STR", and the accept list is now ["STR", "∠STR"]. The close after a right answer did not change and is still true.
+
+**Probe** (`tools/probe.mjs`; for each three-letter card, every permutation was tried as "angle XYZ", "XYZ", "angle X Y Z" and "∠XYZ"):
+
+| card | read correct | everything else |
+|---|---|---|
+| s1 yourStep | angle STR, STR, ∠STR only | "angle R T S" and "RTS" are now model; TSR is misconception |
+| s1 e2 | DBC and CBD only (the same angle) | BDC is misconception; the rest are model |
+| s1 c2 | DEF and FED only | EDF is misconception; the rest are model |
+| s1 c3 | HOM and MOH only | OHM is misconception; the rest are model |
+| s3 yourStep | PQR and RQP only (the same angle) | ABC is misconception; CBA is model |
+| s1 e1 | ray OB, OB, kiran OB | ray BO is incorrect; BO and the spaced forms are model |
+| s1 rem0.then | VU/VW in either order | UV and UW are misconception or model; a single reversed ray is model |
+| s1 steps[1] | TR/TS in either order, "TR, TS" | RT/ST forms are model |
+| s3 steps[1] | QR | BC is incorrect; RQ is model |
+
+No reversed or wrong letter order reads correct.
+
+**Checks.**
+- All seven modes are 0 (the topic is a member).
+- `--all` is 0.
+- `g4.sh`: ok, 0 breaches.
+- Tests: 57 of 58. The failure is `r8-learning-d32-lists`, from c6-maths-ch07-t05 (5b343d0f), not from this script.
+- No walk: only an accept list changed.
+
+**Changed fields by card id:** s1 yourStep: accept.
