@@ -42,11 +42,41 @@ S5 runs it (S5-2): every card, especially the three merged worked examples (s3 n
 - **s3 yourStep:** its own board is removed and its answerBoard ends "km".
 - No test pins these; four staged-script tests pass (38/38).
 
-## Questions
-1. **missRemediationJoint.** It needs `joints.beforeRemediation`, which the checker refuses on v2.3. Seam kinds count only from v2.4 (teachback), and v2.4 brings the whole d22–d25 set with it. I would let the four seam joints into v2.3. The alternative is for main to rule the batch goes to v2.4.
-2. **Asked worked steps.** A `steps[].ask` turns on director27 in plain mode for scripts outside STANDARD_STAGED, so every beat needs a quick question, and --standard refuses those. So each worked example has one told step of ≤10 words, which sounds terse: "Pehle 1 km: 1000 m, kyunki chakkar metre mein hai." (steady 24/60/76). I would add the batch to STANDARD_STAGED, then ask step 1 with a `told` sentence.
-3. **"second".** HINDI_FORM_ENGLISH bans it although it is a unit, so s3 c1's Hindi form says "secondon".
+## Questions (first stage)
+1 and 2 were answered by S5-3 and S5-4 (second stage below). 3: "secondon" stands.
 
-## Rows to hear first (after-walk)
+## Rows to hear first (first-stage walk)
 - steady 2 (first turn), 4 (money picture), 24/60/76 (told steps), 30 (s1 close), 32 (curtain), 76–80 (s3 worked), 54 (e2 point over a "2 km" line)
 - stuck 22
+
+## Second stage: the v2.4 set (S5-3, S5-4)
+- **Added:**
+  - teachback: 7 km 30 m → 7030 m, new numbers, compare boards;
+  - wrap: covered, goodbye, ask and ack (R1: one ack form thanks; two note and do not thank);
+  - joints: the four seam joints, afterKeyReturn, tiredBye, beforeWorked, helpSpent, afterKeyGoOn and easierWords;
+  - each skill's covered;
+  - pointAlt and viewCaption on every beat;
+  - whyAlt, reask (where S2 asks), did and viewCaption on the cards;
+  - sayAlt on the remediations;
+  - problemAlt and viewCaption on the worked examples.
+- **Asked steps:** step 1 of the s1 and s2 worked examples is now asked, with a told sentence:
+  - s1: "Chakkar metre mein hai; 1 km ko pehle kis unit mein badlenge?" (key metre);
+  - s2: "Pehle kise metre mein badlenge, 4 km ko ya 85 m ko?" (key 4 km).
+  - s3 keeps a told step, because its board already draws the step's answer.
+- **Checker:** plain 8 / --standard 0 / --d36 8. The 8 are "every explain beat has a quick question". Under S5-4 that is a pass, and I added no quicks. `--all` exits 0.
+- **Walk gate** (scratch `…/v24a/`): matrix rc=0, check rc=1. missRemediationJoint is gone, and 3 gated rows are left, all the walk's (R4):
+  - offtopic 24 replyPointCardNext and offtopic 26 boardOfSaidPart: a picture request at e3's check-in. The walk says the point's caption and then the card, but it draws the card's line from word 0.
+  - steering 16 jointRotation: the first noPicture form, every time.
+- **Pending:** 37 → 23.
+- **Measures** (turns / mean / >45 / >60 / longest):
+  - steady 52/38.4/17/5/71
+  - stuck 34/31.1/6/0/57
+  - offtopic 37/34.3/10/1/66
+  - steering 33/31.2/7/1/65
+- **For the walk order (R1):** a reply that hears "mushkil" by name.
+- **Blind solve (S5):** the teach-back, the two asked steps, and everything in the first stage.
+- **Hear first:**
+  - steady 22–26 (s1 asked step and close)
+  - steady 60–62 (s2 asked step)
+  - steady 94–102 (teach-back and wrap)
+  - offtopic 24–26
