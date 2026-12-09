@@ -17,7 +17,7 @@ import { altCall } from "../server/stagecraft/board-first.js";
 import { drawnCounts } from "../server/studio/qa/semantics.js";
 import { boardWords } from "../server/brain/board-words.js";
 import { LIMITS, braceGeometry, opGeometry } from "../shared/whiteboard.js";
-import { BOARD_WORDS, ownWordsOf } from "../server/forge/explainer/templates.js";
+import { BOARD_WORDS, ownWordsOf, SPAN_COUNT_WORDS } from "../server/forge/explainer/templates.js";
 import { pictureTurn } from "../server/stagecraft/board-first.js";
 /** Her picture line over a held board's second view (the picture turn's own caption). */
 const viewLine = (ref) => pictureTurn({ intent: { intentId: "d41", lessonId: "d41", kind: "whiteboard", style: { band: "B3" }, boardRef: ref,
@@ -294,8 +294,11 @@ test("span: refused out of range, off the ticks, empty, three of them, the same 
 test("span: its words are template words on its own board only, the ref's numbers are drawn and freed, and there is no second view", async () => {
   // (review B2: never on every board — BOARD_WORDS is as before)
   for (const w of ["khaana", "khaane", "space", "spaces"]) assert.ok(!BOARD_WORDS.includes(w), w);
-  assert.deepEqual(ownWordsOf({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9 }] } }).sort(), ["khaana", "khaane", "space", "spaces"]);
-  for (const r of [{ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9, label: "6 cm" }] } }, { template: "number-line-scale@1", params: { from: 0, to: 10, step: 1 } }, { template: "compare@1", params: {} }])
+  // (S4 Q5, main M13: the one list of count words — the label's reader and the template's own words — on a scale with a span)
+  for (const spans of [[{ from: 3, to: 9 }], [{ from: 3, to: 9, label: "6 chhalaang" }]])
+    assert.deepEqual(ownWordsOf({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans } }), [...SPAN_COUNT_WORDS]);
+  for (const w of ["khaana", "khaane", "space", "spaces", "chhalaang", "chhalaangein", "jump", "jumps"]) assert.ok(SPAN_COUNT_WORDS.includes(w), w);
+  for (const r of [{ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1 } }, { template: "compare@1", params: {} }])
     assert.deepEqual(ownWordsOf(r), [], JSON.stringify(r));
   // the default label certifies in either language, over a line that never says "spaces"
   assert.ok((await certifyBoardRef({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, marks: [{ value: 3, label: "3" }, { value: 9, label: "9" }], spans: [{ from: 3, to: 9 }] } }, { line: "Sahi! 3 se 9 tak 6 hain, toh crayon 6 cm lamba hai." })).ok);
@@ -365,4 +368,22 @@ test("straight: the checker on a script that uses it — c7-ch05-t01 s1 e1's rea
   assert.equal(d(s).length, 1, "before: 180 is said over a crossing that does not write it");
   e1(s).answerBoard.params.straight = true;
   assert.deepEqual(d(s), []);
+});
+
+// ───────────────────────────── after the stop: S4 Q5 (main M13) ─────────────────────────────
+
+test("S4 Q5: a span label counts its spaces as jumps too — chhalaang / chhalaangein / jumps before a number is the count, as khaane", () => {
+  const scale2 = (label) => ({ template: "number-line-scale@1", from: 0, to: 20, step: 2, spans: [{ from: 4, to: 16, label }] });
+  const scale1 = (label) => ({ template: "number-line-scale@1", from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9, label }] });
+  const both = (call, want) => { assert.equal(expand(call).ok, want, `${call.spans[0].label}: expand`); assert.equal(C.rangeOk({ template: call.template, params: call }), want, `${call.spans[0].label}: checker`); };
+  for (const l of ["6 chhalaang", "6 chhalaangein", "6 jumps"]) both(scale1(l), true);
+  for (const l of ["6 chhalaang", "6 chhalaangein", "6 jumps"]) both(scale2(l), true);
+  // a count word before the length is refused: 12 over 6 spaces on a scale of 2s
+  for (const l of ["12 chhalaang", "12 chhalaangein", "12 jumps"]) { both(scale2(l), false); refused(scale2(l), "scale_span_label_value"); }
+  // a number before any other word is still the length
+  for (const l of ["12 cm", "12 m", "12 kadam"]) both(scale2(l), true);
+  for (const l of ["6 cm", "6 kadam"]) both(scale2(l), false);
+  // the drawn label is the authored one; the default stays "N khaane"
+  assert.ok(texts(ok({ ...scale1("6 chhalaang"), lang: "hi" }).script).includes("6 chhalaang"));
+  assert.ok(texts(ok({ ...scale1(undefined), spans: [{ from: 3, to: 9 }], lang: "hi" }).script).includes("6 khaane"));
 });

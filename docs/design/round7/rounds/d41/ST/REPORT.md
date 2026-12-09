@@ -153,3 +153,26 @@ the drawn values, and found it byte-identical.
 - **Not built:** wholes@1 cannot draw unequal pieces to given lengths (7, 5, 3 cm; fixer-c6-ch07-t01). That is not in
   this order.
 - **Nothing is blocked on the owner.** No keys, no model calls, no deploy.
+
+## After the stop: S4 Q5 (main's ruling M13)
+- **Asked:** c4-maths-ch04-t02 counts a scale's spaces as jumps, so "6 chhalaang" on a span was read as a length.
+- **Built:** one list of count words, `SPAN_COUNT_WORDS` in `templates.js`:
+  - khaana, khaane, khaanon;
+  - chhalaang, chhalaangein, chhalaangon;
+  - space, spaces, gap, gaps, jump, jumps.
+- **Who uses it:** the span label's reader (`spanLabelTrue`, which the template and the checker's RANGE both call) and
+  the template's own words (`ownWordsOf`, now given on any scale that has a span).
+- **The rule:** a number before a count word is the count of spaces; any other number is the length, as before. The
+  default label stays "N khaane" ("N spaces" in English).
+- **Narrower than before:** "khaan…" used to match any word starting "khaan"; now only the listed forms count. No
+  board used spans before this round, so nothing changes.
+- **Branch:** merged `origin/claude/r8-d41-tools` first (a fast-forward to `86975764`).
+- **Proof:**
+  - `tests/r8-d41-templates.test.mjs`, 20 tests, all pass. Accepted: "6 chhalaang", "6 chhalaangein" and "6 jumps" over
+    6 spaces, on a scale of 1s and of 2s. Refused by the template and the checker: "12 chhalaang", "12 chhalaangein"
+    and "12 jumps" over 6 spaces on a scale of 2s. Still read as a length: "12 cm", "12 m", "12 kadam" (accepted) and
+    "6 cm", "6 kadam" (refused).
+  - Every live and staged board ref (1480) gives identical `expand`/`altCall` output before and after (the merged head
+    exported to scratch against the working tree).
+  - The nearest test files pass: r8-d41-templates, r8-d41-checker, r7-board-ref, r8-live-scripts, 61 tests in all.
+  - `tsc -b` 0.
