@@ -137,3 +137,18 @@ Probe: all grade misconception, and keys and accept forms still grade correct (d
 - G4 scratch test: 24/24, and this script's rows are gone.
 - Probe: P, P hoga/hai/hogi, angle P, P wala and "chhoti bhujayon wala" grade correct; Q, Q hoga/hai and angle Q grade misconception.
 - Seven modes 0. Walk w13: gate 0.
+
+## Sixth pass (M20)
+
+**Change.** s1 e3's angles are now "pehla" and "doosra", in every field (board and answer-board names, point, pointAlt, prompt, reask, Hindi form, why, captions). Key: "pehla".
+- accept: pehla/pehle wala, pehla angle, first, the first one, chhoti bhujaon wala.
+- wrongIfMis: doosra, doosra/doosre wala, doosra angle, the second one, lambi bhujaon wala.
+- No number spellings were added (M21). No other card uses a single-letter label.
+
+**Re-solved.** The first angle is open a half turn, the second a quarter turn, so "pehla" is the right answer.
+
+**Checks.**
+- Probe: every pehla form grades correct; every doosra form grades misconception.
+- G4 copy: 24/24, no rows from this script.
+- Seven modes: 0 each.
+- Walk w14: gate 0. All four children reach e3 (steady 14–22, stuck 16–30, offtopic 12–14, steering 34–36).
