@@ -37,3 +37,5 @@ All six topics, base commit: `/tmp/claude-0/s/045955851473/scratchpad/d41/before
 | c5-ch05-t01 | cold reader | a634c3739d7cdf4b3 | | started |
 
 Waiting to start: authors of c5-ch03-t02, c5-ch13-t01, c5-ch13-t02 (none has a teachback: S5-3 applies to all three).
+| c5-ch03-t01 | cold reader done | a586a3d862b119880 | 5d21c12c | 3 A, 13 B, ready: no (A1 board-ref e2 bare quarters; A2 rem follow-up gives e1's key 2/4; A3 c2 wrong "4" = teachback key) |
+| c5-ch03-t01 | fixer pass 1 | a72f99bbb50a9acd5 | | started; ruling: one line in the point maps 12/3/6/9 to the cuts (no clock template) |
