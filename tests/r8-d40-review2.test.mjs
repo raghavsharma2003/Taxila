@@ -6,6 +6,10 @@
 //       read only for a row with no grade record at all (a run recorded before order 057). help-predicates.mjs namedOfRow.
 //   R15 (review-2 A3): the closing question's answer board is the closing question's own unit only on the turn that tells its answer (the
 //       key's seam), as a card's key sits on its card: orderStays's unitOf folds teachback:answer into teachback only there.
+//   R16 (review-2 A4): a wait that ends untold is flagged wherever the wrap cuts it — after its first, second or third turn, or after a
+//       try-first that follows — unless the key was said in the wait or the wrap, the child answered it right, or the wrap is the walk's
+//       stopping wrap (the child's stop or goodbye: column "stop", the walk's own record). d37b-predicates.mjs wrapCutsWait, read by
+//       waitFourNotTold.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -119,4 +123,50 @@ test("R15 pin (must stay CLEAN): the told answer at the closing question on its 
   const L = r15Run()["r-clar3"], i = closingAt(L), k = turnAfter(L, "samajh nahi aaya", turnAfter(L, "samajh nahi aaya", i) + 1);
   assert.ok((L[k].pageParts ?? []).some((p) => /teachback:answer/.test(String(p.beat ?? ""))), JSON.stringify(L[k].pageParts));
   assert.ok(!has(gated(L, S4), k, "orderStays"));
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// R16 (review-2 A4): the reviewer's cuts of r-yes4 (r10.mjs): the wrap after the wait's first turn (E), after its second (B), on a try-first
+// after its third (C) — and R10's own cut after the third (A) — each with the answer never told: flagged. r5-park-miss (a park, a miss, then
+// the right answer and the wrap) and a tired bye at an open wait (the walk's stopping wrap) read clean.
+const R16_WALKS = [{ ...C4B, name: "r-yes4", then: ["@key", "haan", "haan", "haan", "haan"] },
+  { ...C4B, name: "r5-park-miss", then: ["@key", "mujhe cricket pasand hai", "bahar niklega", "bilkul fit"] },
+  { ...C4B, name: "r-tired-bye", then: ["@key", "haan", "haan", "main thak gaya, bye"] },
+  { ...C4B, name: "r-bye1", then: ["@key", "haan", "bye"] }];
+let R16_RUN = null;
+const r16Run = () => (R16_RUN ??= walk(R16_WALKS));
+/** The reviewer's cuts of r-yes4 from its closing question at row i: rows i+1 to i+8 are four "haan" and her four wait turns. */
+function yes4Cuts(Y) {
+  const i = closingAt(Y);
+  const A = [...Y.slice(0, i + 7), ...Y.slice(i + 9)];
+  const B = [...Y.slice(0, i + 5), ...Y.slice(i + 9)];
+  const E = [...Y.slice(0, i + 3), ...Y.slice(i + 9)];
+  const C = A.map((r, k) => (k === i + 7 ? { ...r, text: "main try karta hoon", read: "no_evidence · try" } : k === i + 8 ? { ...r, cell: { ...r.cell, column: "try_first" } } : r));
+  return { i, A, B, C, E };
+}
+
+test("R16: the drives read 0 through the whole gated list; r-yes4's fourth wait turn tells the answer, and a bye at an open wait is the walk's stopping wrap", { timeout: 600_000 }, () => {
+  const R = r16Run();
+  assert.deepEqual(allGated(R, R16_WALKS), []);
+  const Y = R["r-yes4"], i = closingAt(Y);
+  assert.deepEqual([2, 4, 6, 8].map((k) => Y[i + k].cell?.column), ["yes", "yes", "yes", "yes"]);
+  assert.ok(seams(Y[i + 8]).includes("key"), seams(Y[i + 8]).join(","));
+  for (const n of ["r-tired-bye", "r-bye1"]) {
+    const L = R[n], w = L.findIndex((r) => r.who === "teacher" && r.move === "wrap");
+    assert.ok(w > closingAt(L) && L[w].cell?.column === "stop" && !seams(L[w]).includes("key"), `${n} ${w}: ${L[w]?.cell?.column} ${seams(L[w])}`);
+  }
+});
+
+test("R16 pin (must FLAG): the wrap after the wait's first, second or third turn, or on a try-first after it, with the answer never told", { timeout: 600_000 }, () => {
+  const { i, A, B, C, E } = yes4Cuts(r16Run()["r-yes4"]);
+  for (const [name, rows] of Object.entries({ A, B, C, E })) {
+    const w = rows.findIndex((r, k) => k > i && r.move === "wrap");
+    assert.ok(w > i && !seams(rows[w]).includes("key"), `${name}: the wrap at ${w}`);
+    assert.ok(has(gated(rows, S4), w, "waitFourNotTold"), `${name}: ${JSON.stringify(gated(rows, S4))}`);
+  }
+});
+
+test("R16 pin (must stay CLEAN): r5-park-miss's wrap after the right answer, and a tired bye or a bye at an open wait", { timeout: 600_000 }, () => {
+  const R = r16Run();
+  for (const n of ["r5-park-miss", "r-tired-bye", "r-bye1"]) assert.ok(!gated(R[n], S4).some((f) => f.predicate === "waitFourNotTold"), n);
 });

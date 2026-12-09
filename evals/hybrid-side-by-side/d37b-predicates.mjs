@@ -217,16 +217,25 @@ function stoodFor(L, j, script) {
   }
   return null;
 }
-/** d40 RULING R10: whether row i is a wrap turn (the walk's move, wrapTurnOf) on a wait cue whose turn before — a side-topic's turn passed
- *  over — is a wait's third turn: the wrap came where that wait's fourth turn was due. */
-function wrapInFourth(L, i, script) {
+/** d40 RULING R10, R16 (review-2 A4): the wait a wrap turn cut open — row i a wrap turn (the walk's move, wrapTurnOf) whose turn before (a
+ *  side-topic's turn and her turn on a try-first that follows the wait passed over, as waitAt does) is a wait turn: the wrap arrived after the
+ *  wait's first, second or third turn, where its next turn was due. → { P, turns } (waitAt's), or null. The rule is 054 B's: a lesson does
+ *  not end on an open question with its answer never told. */
+function wrapCutsWait(L, i, script) {
   const r = L.rows[i];
-  if (!script || r?.who !== "teacher" || !wrapTurn(script, r) || !waitCue(r) || tryCue(r)) return false;
+  if (!script || r?.who !== "teacher" || !wrapTurn(script, r)) return null;
   let j = prevTeacher(L, i);
-  while (j >= 0 && asideTurn(L.rows[j]) && !waitCue(L.rows[j])) j = prevTeacher(L, j);
+  // (a wrap turn before it — the wrap's own first turn — is never passed over: the wrap already arrived there)
+  while (j >= 0 && !wrapTurn(script, L.rows[j]) && ((asideTurn(L.rows[j]) && !waitCue(L.rows[j])) || tryPassed(L, j, script))) j = prevTeacher(L, j);
+  // (a wait already past its third turn has had its fourth, which waitFourNotTold reads itself: the cut is after the first, second or third)
   const w = j >= 0 ? waitAt(L, j, script) : null;
-  return !!w && w.turns.length === 3;
+  return w && w.turns.length <= 3 ? w : null;
 }
+/** R16: the ends of a wait cut by the wrap that the walk may rightly make without telling, each a positive record on the wrap's row — its
+ *  column "stop", the walk's stopping wrap (state.js: a child's goodbye or "bye", a tired bye, a second stop, the stop chip; OWNER RESET
+ *  2026-10-04 #7, dc-r7-stop-limits, main's 035: a goodbye is let go at once, NEVER MANIPULATE) — or the answer said in it: the key's seam,
+ *  or the child's own answer read right (column "right"). Nothing else excuses the cut. */
+const cutToldOrLetGo = (r) => ["stop", "right"].includes(String(r?.cell?.column ?? "")) || seamsOf(r).some((k) => k === "key" || k === "workedStep") || !!r?.stepAnswer?.told || !!r?.heardCap;
 /** RULING-B3: whether the turn that last said the wait's question before the wait (row `first`) ended on the question's own `reask`. */
 function reaskHeardBefore(L, first, script, P) {
   for (let k = prevTeacher(L, first); k >= 0; k = prevTeacher(L, k)) if (atQuestionOf(script, L.rows[k].text) === P) return endsOnReaskOf(script, P, L.rows[k].text);
@@ -304,7 +313,16 @@ export const D37B_PREDICATES = {
     // (d40 RULING R10, review A3: R5 stands — a wrap turn is no wait turn — but a wait whose fourth turn never comes because the wrap arrived
     // is a wait that ends untold: a wrap turn on a wait cue right after the wait's third turn (side-topic turns passed over, as waitAt does)
     // stands in the fourth turn's place, and is read so. r-yes4 with its told answer taken out flags; r5-park-miss's wrap does not)
-    if (r.who !== "teacher" || (waitPlace(L, i, ctx?.script) !== 4 && !wrapInFourth(L, i, ctx?.script))) return null;
+    // (d40 RULING R16, review-2 A4: and wherever else the wrap cuts a wait — after its first, second or third turn, or after a try-first that
+    // follows — with the key said nowhere in the wait or the wrap: the reviewer's cuts of r-yes4. The walk's stopping wrap — a tired bye, a
+    // bye — is let go (cutToldOrLetGo); r5-park-miss's wrap follows a right answer)
+    const cut = waitPlace(L, i, ctx?.script) !== 4 ? wrapCutsWait(L, i, ctx?.script) : null;
+    if (cut) {
+      if (cutToldOrLetGo(r)) return null;
+      for (let k = cut.turns[0]; k < i; k++) if (L.rows[k].who === "teacher" && cutToldOrLetGo({ ...L.rows[k], cell: null })) return null;
+      return `a wrap cut the wait at ${cut.P} after its turn ${cut.turns.length}, the answer never told: "${sentencesOf(r.text).at(-1) ?? ""}"`;
+    }
+    if (r.who !== "teacher" || waitPlace(L, i, ctx?.script) !== 4) return null;
     // (main's sixth ruling, item 7 — pr3's D: or a turn that carries the cap — a yes-or-no card's cap is said as its verdict and check-in)
     return r.stepAnswer?.told || seamsOf(r).some((k) => k === "key" || k === "workedStep") || r.heardCap ? null : `the wait's fourth turn is not the step told or the key: "${sentencesOf(r.text).at(-1) ?? ""}"`;
   },
