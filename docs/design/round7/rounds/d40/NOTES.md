@@ -60,3 +60,18 @@
   `reports/analysis-known-red.md`), the second reader of c5-maths-ch02-t02's rewrite (afc8582d66012a78e, in taxila-rw2,
   `d39b/reports/reread-c5-ch02-t02.md`). Session branch tips at the stop: c4 ee54e954c, c5 0f1f40e4e, c6 ff4a793ed,
   c7 85402a6f4, checker 300928283, templates 3ef8552da.
+- 2026-12-09 11:35 to 11:50 UTC: three reports in. (1) The analyst (`reports/analysis-known-red.md`, written into the
+  repo by main): all 52 known-red rows are a child saying one of the card's OTHER named wrong answers, and it reads all
+  three causes as the predicates' side (readings older than 053 F and 054 C2). Main does not act on that alone (the
+  round's own preamble): a verifier who did not do the analysis is trying to refute it (a92bc1fe4b1d30f21, in
+  taxila-d40a, report in scratch `d40/verify/REPORT.md`). (2) The cold review (`reports/review.md`): NOT ready. A1 a
+  negated reply at the goodbye gets the form it denies; A2 "aap AI ho?" at the closing question is not answered; A3
+  R5's correction loosened `waitFourNotTold`; B1 two gated checks fire on undriven closing-question paths; B2 to B5.
+  Rulings R8 to R12 written; builder R launched on them in taxila-d39 (aa630e664553c8247, `reports/builder-r.md`).
+  (3) The second read of the rewritten c5-maths-ch02-t02 (main/rw2, aaa336f63): not ready (A1; B1, B2, B3, B6); a
+  second fixer pass is running (adfda88a5b6e9b942, `d39b/reports/fixer2-c5-ch02-t02.md`), a third read follows.
+- Also running: a read-only diagnosis of a miss opener (a73fa708af1308ea9, in taxila-d40g, report in scratch
+  `d40/stepmiss/REPORT.md`): S4's reader found `joints.stepMiss` "Sahi jawab nahi hai." coming out of the dry walk as
+  "Haan, sahi hai nahi hai" with a throw; the live c4-maths-ch05-t01 and the production release carry that form.
+- Model use from here follows the repo's CLAUDE.md (2026-11-10): build and fix agents on the build model at medium
+  effort; main had been launching them on its own model.
