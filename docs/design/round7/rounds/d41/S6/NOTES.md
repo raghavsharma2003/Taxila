@@ -251,3 +251,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   by the chapter rule in all seven modes → r8-learning-director20 "W1: a term is glossed once per script" (fixture: this
   script) fails: for REPORT as a test pinning old words, and for main. Blind packet at 359aab46 identical to blind 5.
   Started r9 read. Running: author ch05-t01, author ch02-t03, r9 ch02-t01.
+- 13:25 main's M16 (accept lists) recorded; plan: an M16 accept-list audit of each finished topic before REPORT.

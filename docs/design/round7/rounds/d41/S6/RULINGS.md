@@ -112,3 +112,12 @@ conditions: (1) its blind solve is not "cannot tell": the solver is given the bo
 facts for that board ref, not the script's key or reason) and must reach the key from them; (2) a reader confirms the
 difference is plain to a child's eye as drawn at 360 px (openings clearly unequal, not a few degrees apart; same arm
 lengths, unless the card is about arm length on purpose and says so). A card that fails either is rewritten.
+
+## M16 (main, 2026-12-09, from S4's reads). What an accept list holds
+At a card with a short key, a reply matching no accept form is graded by code, which marks wrong a right answer said with
+its method, a yes-side reply without "haan", and a correction. Ruled: the accept list holds every form the script itself
+invites (options, hindi form, reask, a help's ending), the bare value, the short yes/no forms with and without haan/nahi,
+and the bare correction. Method-phrased answers, long reasons and multi-number replies are the grader's: list them per
+topic in REPORT.md under "Replies the grader marks wrong" (card, reply, read), keep the drives in the repo; they do not hold
+a topic back, and readers fault only misses inside the script's part. No accept form that a wrong answer could also be
+said with. (S6: the finished topics get an M16 audit of their accept lists before the report.)
