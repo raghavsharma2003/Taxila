@@ -161,3 +161,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   D32 pair at merge (s2 c1, M8). Commit below.
 - ch05-t02 fixer4 done (6dd88d3a9, S11). Fifth reader started (scoped). Running: that reader only. Next: ch05-t02 blind solve, membership, REPORT.
 - ch05-t02 fifth read (`ae3daf76349569afd`, c29b541bb): **Ready: yes**. Blind packet scratch/s7/blind-c7-ch05-t02 (at 6dd88d3a9).
+- ch05-t02 blind (`a5ba4bbb60c1088c0`): 25/25, 3/3; s1/e1 rewritten ("neeche"), fresh solver `a37512de53c8d969f` agrees. ch05-t02 JOINED four lists; D32 pair at merge (four M8 cards). Commit below. Gates (tsc, vite, test:all, budget) running in background.
