@@ -75,3 +75,10 @@ names (its other fixes stay); t02-t04 keep theirs. Reverses if main rules the ch
 - **M8.** No session adds a PICTURE_NONE entry. A gated row that is a knock-on of an M4 row goes under M4 with it, marked
   as a knock-on, if the second reader finds no script cure. `markGroundErrors` holds that a compare answer board does not
   mark.add its key: reader findings asking for one are listed, not cured.
+
+## S4 (S6, 2026-12-09). An accepted improper form is tied to the mixed form said back, in differing constructions
+c6-ch07-t05 s3: the second reader faulted one improper-form tail on six closes (a frame); the third reader faulted the
+closes without it (a whole answer in a form she did not say, LESSONS). Both hold: wherever a card accepts the improper form
+and the close says the mixed one, the close ties them, each in its own construction (e.g. "53/12, yaani 4 poore aur 5/12";
+"35/6 mein 6-6 ke paanch poore aur 5/6 bache"; "7/2 ka matlab 3 poore aur aadha"), no two neighbouring closes on one frame.
+That the walk picks one why whatever the answer's form is the walk's (listed for the walk order), not cured around.

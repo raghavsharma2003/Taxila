@@ -118,3 +118,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - M9 reader ch07-t04 done (a228dc19c14bc9dad): 1e1a8f2b, 1579224f. 0 A, 2 B (unreached hindi forms), agrees with the four
   PICTURE steps; C4 ("Paanch bata chhah" spelled out to pass the d35 drawn-number test) listed for main. Fourth (small)
   fixer pass sent; with no A and ≤3 B no further read: the orchestrator checks the fix, then blind re-solve.
+- Third reader ch07-t05 done (a95d221b67f25e623): 14e1fcc2, 68f6c29f. 0 A, 3 B (improper form not tied, steady 84 etc.;
+  s3 own step's new boards give nothing to look at; total titled beside the 1/6 strip). Ruling S4. Fixer pass 3 sent;
+  another read follows (done only when a reader says yes).
