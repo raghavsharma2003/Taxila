@@ -154,5 +154,6 @@ Structure errors per mode, before → after (the 8 quick-question lines are not 
 ## Sixth pass (M17 sample b, 0f0add5d)
 s3 c2 (key Yes): "sahi hai" and "haan, sahi hai" added to accept.
 - **Probe:** both, and "haan sahi hai", grade correct. "nahi" grades misconception; "sahi nahi hai" and "galat hai" go to the model.
-- **Knock-on:** the Hindi form's "Kya uski baat sahi hai?" now named an accepted form (Learning 019 A.1). It is now "Kya uski baat maan lein?" (en matched); "haan, maan lein" grades correct.
+- **Knock-on:** the Hindi form's "Kya uski baat sahi hai?" now named an accepted form (Learning 019 A.1). It is now "Maidan par sirf 90 dikh raha hai, unit gayab hai; {friendF} ke hisaab se 90 metre. Kya yeh theek hai, haan ya nahi?" (en matched). "haan" and "haan theek hai" grade correct; "nahi" grades misconception.
+- **Correction:** 8c503d40's "maan lein" form graded "haan, maan lein" incorrect, so I replaced it the same pass. Its report line said "correct"; that was wrong.
 - **Checks:** G4 copy (rightBad assert on): 24 pass, no row of this script. Modes as before (--d32: 3 PICTURE_NONE). Walk check rc=0.
