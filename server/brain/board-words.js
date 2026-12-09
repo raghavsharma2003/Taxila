@@ -70,7 +70,8 @@ export function boardWords(board, lang = "hinglish", key = null) {
     }
   } else if (t === "number-line-scale" && Array.isArray(p.spans) && p.spans.length) {
     // (round d41: a scale with a span named on it — what the span is, as the board writes it; a scale without one is not described)
-    const step = num(p.step), spans = p.spans.filter((x) => num(x?.from) != null && num(x?.to) != null && step);
+    // (an asked span — label "?" — is not described: its value is the card's question; review B3)
+    const step = num(p.step), spans = p.spans.filter((x) => num(x?.from) != null && num(x?.to) != null && step && x.label !== "?");
     const lab = (x) => (typeof x.label === "string" ? x.label : `${(x.to - x.from) / step} ${en ? ((x.to - x.from) / step === 1 ? "space" : "spaces") : ((x.to - x.from) / step === 1 ? "khaana" : "khaane")}`);
     bare = en ? `On the screen is a number line from ${p.from} to ${p.to}.` : `Screen par ${p.from} se ${p.to} tak ki line hai.`;
     if (spans.length) s = en ? `On the screen is a number line from ${p.from} to ${p.to}; ${list(spans.map((x) => `from ${x.from} to ${x.to} is ${lab(x)}`), lang)}.`

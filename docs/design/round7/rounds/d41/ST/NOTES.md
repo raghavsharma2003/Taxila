@@ -43,3 +43,14 @@ identical.
   describes a scale only when it has spans (a scale without one: null, as before). Second view: none (explicit in
   altCall). BOARD_REFS shape@1 text now says an oval may have no radii. Baseline identical. Tests 16 pass; tsc 0;
   12 nearest files pass.
+- Cold review (agent "reviewer", opus, high effort, built none of it): `REVIEW.md`, 1 A, 4 B, 7 C; existing boards
+  byte-identical over 2000 refs at base and head. Fixed: A1 (a span label's number read by its word: count before
+  khaane/spaces/gaps, else the length — template `spanLabelTrue` and checker RANGE), B1 (heap title: numbers N only, no
+  groups or sum), B2 (span words out of BOARD_WORDS; `ownWordsOf(ref)` gives them only to a scale with an unlabelled span,
+  in certifyBoardRef, board-sync's turn gate and the checker), B3 (an asked span not described), B4 (view caption names the
+  place only on strips; on circles the count; "tukda" singular), C1 (RANGE mirrors the template on marks null, shade null,
+  empty or numeric span labels), C2 (facts list places only up to 3), C3 (heap facts shape "drawing"; eval nouns "dher
+  heap"), C4 (`scale_span_label_room`), C5 (heap centred; under a title with no empty band). Also the unlabelled oval's
+  between radius moved from 225° to 150° (the shots showed it along the centre label's leader). Left: C6 (the checker
+  expands without a language, so it reads "6 spaces" where a Hinglish turn draws "6 khaane": both are the template's words,
+  the same as the legend rows), C7 (the pencil script still needs its own change; in REPORT). Shots retaken.

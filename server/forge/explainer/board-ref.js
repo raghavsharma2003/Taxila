@@ -7,7 +7,7 @@
 //
 // Shapes, never prose: params are numbers, short labels (≤ 18 chars, the template's fitsLabel) and closed ids. A value the
 // item asks for is never a param written as an answer: `hideResult: true` (or `"withhold": "item"`) keeps it "?".
-import { expand, BOARD_WORDS } from "./templates.js";
+import { expand, BOARD_WORDS, ownWordsOf } from "./templates.js";
 import { codePick } from "./pick.js";
 
 /** Template id → its params (type and range, as each template checks them) and one valid example. */
@@ -123,7 +123,7 @@ export async function certifyBoardRef(ref, { kit = null, item = null, line, with
   const refWords = [];
   const walk = (v) => { if (typeof v === "string") refWords.push(...(v.toLowerCase().match(/\p{L}+/gu) ?? [])); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.values(v).forEach(walk); };
   walk(r.call);
-  const g = gateWhiteboard(retimeToLine(x.script, text), { reply: text, speechMs, withhold: w, authoredRef: true, extraWords: ["barabar", "hisse", "parimap", ...BOARD_WORDS, ...refWords], ...(wn ? { wholes: wn } : {}) });
+  const g = gateWhiteboard(retimeToLine(x.script, text), { reply: text, speechMs, withhold: w, authoredRef: true, extraWords: ["barabar", "hisse", "parimap", ...BOARD_WORDS, ...ownWordsOf(r.call), ...refWords], ...(wn ? { wholes: wn } : {}) });
   // round 7 (main, director4 S2): the board must SHOW the numbers the ref authors (a template that cannot draw them, or
   // draws one as "?", fails the ref, never the child's screen)
   // (a grouped number — "4,815", "1,00,000" — is one number: place-value@1's Indian grouping failed numbers_not_shown)

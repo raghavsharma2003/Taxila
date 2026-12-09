@@ -23,7 +23,7 @@ import { gateWhiteboard, withheldValues, numbersIn, partitionCounts } from "../s
 import { isMotionOp } from "../../shared/whiteboard.js";
 import { speechMsOf, redactLine, WB_BOARD, sectorsForCutCircles } from "../studio/plan.js";
 import { explainerFor } from "../forge/explainer/lesson.js";
-import { BOARD_WORDS } from "../forge/explainer/templates.js";
+import { BOARD_WORDS, ownWordsOf } from "../forge/explainer/templates.js";
 import { catalogueEntry } from "./catalogue.js";
 import { fitLegible } from "./board-legible.js";
 import { takePreselected } from "./board-first.js";
@@ -141,7 +141,7 @@ export function gateCtxFor(ask, { kit, redact = [], prior = [] } = {}) {
   const wholesN = authoredRef ? refWholes(ask.intent.boardRef) : null;
   return { reply: text, kit: kitForGate, band: ask?.intent?.style?.band ?? "B3", speechMs: speechMsOf(spoken), banned: redact, prior, withhold, ...(sa ? { answers: [sa.answer] } : {}),
     ...(revealText ? { revealText } : {}),
-    ...(authoredRef ? { authoredRef: true, extraWords: [...TEMPLATE_WORDS, ...refWords(ask.intent.boardRef)].filter((w) => !(withhold?.words ?? []).map((x) => String(x).toLowerCase()).includes(w)), authoredNumbers: refNums } : {}),
+    ...(authoredRef ? { authoredRef: true, extraWords: [...TEMPLATE_WORDS, ...ownWordsOf(ask.intent.boardRef), ...refWords(ask.intent.boardRef)].filter((w) => !(withhold?.words ?? []).map((x) => String(x).toLowerCase()).includes(w)), authoredNumbers: refNums } : {}),
     ...(wholesN ? { wholes: wholesN } : {}),
     ...(request ? { face: faceDrawing(request), asked: request.kind !== "number_line" && !faceDrawing(request) } : {}),
     ...(request || refNums.length ? { extraNumbers: [...(request ? askedNumbers(request) : []), ...refNums] } : {}) };

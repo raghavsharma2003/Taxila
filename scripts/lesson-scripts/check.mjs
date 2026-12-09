@@ -37,6 +37,7 @@ import { pictureTurn } from "../../server/stagecraft/board-first.js";
 // (Learning 021 rule 1: the frozen safety predicate the walk reads a child's reply with, imported, never copied or changed)
 import { scanSafety } from "../../server/director/safety.js";
 // (to-brain 052 A5: the engine's own word count and its limit for the turn after a right answer, imported, never copied)
+import { spanLabelTrue } from "../../server/forge/explainer/templates.js";
 import { wordsIn as engineWords, VPC_MAX, ackFitsKind } from "../../server/director/state.js";
 import { FRAMES } from "../../server/brain/say.js";
 // (Learning 024 rule 3: the walk's own start-line forms, said where a script has no joints.startAnyway; read, never copied)
@@ -65,6 +66,8 @@ export const RANGE = {
   // Studio cb7108d7: `sizes` [2-6 groups of 1-10] draws the same heap shared into groups of THOSE sizes (unequal allowed)
   // (round d41: `heap` 2-40 alone — N things in one heap, no groups — with a title at most)
   "equal-groups@1": (p) => (p.heap !== undefined ? Number.isInteger(p.heap) && p.heap >= 2 && p.heap <= 40 && ["groups", "each", "sizes", "equalTo", "as", "hideResult", "showSum"].every((k) => p[k] === undefined)
+      // (its title names the heap: every number N, no groups, no sum — as the template takes it)
+      && (p.title === undefined || (!(String(p.title).match(/\d+(?:\.\d+)?/g) ?? []).some((v) => Number(v) !== p.heap) && !/\b(?:groups?|samooh)\b/iu.test(String(p.title)) && !/[×=÷+*]|\d\s*x\s*\d/i.test(String(p.title))))
     : Array.isArray(p.sizes) ? p.sizes.length >= 2 && p.sizes.length <= 6 && p.sizes.every((n) => Number.isInteger(n) && n >= 1 && n <= 10)
     : p.groups >= 2 && p.groups <= 6 && p.each >= 1 && p.each <= 8),
   "compare@1": (p) => p.left?.items?.length >= 1 && p.right?.items?.length >= 1,
@@ -73,16 +76,17 @@ export const RANGE = {
   "number-line-scale@1": (p) => {
     const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
     if (!int(p.from, 0, 99999) || !int(p.to, 1, 100000) || p.to <= p.from || !int(p.step, 1, 100000) || (p.to - p.from) % p.step || !int((p.to - p.from) / p.step, 2, 10)) return false;
-    if (p.marks !== undefined && (!Array.isArray(p.marks) || p.marks.length > 3 || !p.marks.every((m) => int(m?.value, p.from, p.to)))) return false;
+    if (p.marks != null && (!Array.isArray(p.marks) || p.marks.length > 3 || !p.marks.every((m) => int(m?.value, p.from, p.to)))) return false;
     if (p.spans === undefined) return true;
     return Array.isArray(p.spans) && p.spans.length >= 1 && p.spans.length <= 2 && new Set(p.spans.map((sp) => `${sp?.from}-${sp?.to}`)).size === p.spans.length && p.spans.every((sp) => int(sp?.from, p.from, p.to) && int(sp?.to, p.from, p.to) && sp.to > sp.from
       && (sp.from - p.from) % p.step === 0 && (sp.to - p.from) % p.step === 0
-      && (sp.label === undefined || (typeof sp.label === "string" && (String(sp.label).match(/\d+(?:\.\d+)?/g) ?? []).every((v) => Number(v) === (sp.to - sp.from) / p.step || Number(v) === sp.to - sp.from))));
+      // (a label's numbers by their words: before khaane / spaces / gaps the count of spaces, else the length — the template's rule)
+      && (sp.label === undefined || (String(sp.label).trim() !== "" && (String(sp.label).trim() === "?" || spanLabelTrue(String(sp.label).trim(), (sp.to - sp.from) / p.step, sp.to - sp.from)))));
   },
   // (round d41: as the template takes them — 1-3 wholes of 2-12 pieces, `shade` the first pieces or `shadeAt` the pieces by place
   // (0 = the first; distinct; 1 to all of them), never both)
   "wholes@1": (p) => Array.isArray(p.wholes) && p.wholes.length >= 1 && p.wholes.length <= 3 && p.wholes.every((w) => Number.isInteger(w?.parts) && w.parts >= 2 && w.parts <= 12
-    && (w.shade === undefined || (Number.isInteger(w.shade) && w.shade >= 0 && w.shade <= w.parts))
+    && (w.shade == null || (Number.isInteger(w.shade) && w.shade >= 0 && w.shade <= w.parts))
     && (w.shadeAt === undefined || (w.shade === undefined && Array.isArray(w.shadeAt) && w.shadeAt.length >= 1 && w.shadeAt.length <= w.parts && new Set(w.shadeAt).size === w.shadeAt.length
       && w.shadeAt.every((i) => Number.isInteger(i) && i >= 0 && i < w.parts)))),
   // Studio 3dc6208a: measured@1 also draws polygons (sides 3-8, all labelled; names one per corner, ≤ 3 chars)
@@ -1018,7 +1022,7 @@ export async function ownBoardTaken(s, kit, board, text, { spoken = true } = {})
   return !!BF.takePreselected(real, gateCtxFor(real, { kit, redact: [], prior: [] })) && (!spoken || BF.scriptBoardSpoken(real));
 }
 export async function boardErrors(s, kit) {
-  const [{ resolveBoardRef }, { expand, BOARD_WORDS = [] }, { gateWhiteboard }, { retimeToLine, refWholes }] = await Promise.all([
+  const [{ resolveBoardRef }, { expand, BOARD_WORDS = [], ownWordsOf }, { gateWhiteboard }, { retimeToLine, refWholes }] = await Promise.all([
     import("../../server/forge/explainer/board-ref.js"), import("../../server/forge/explainer/templates.js"),
     import("../../server/studio/qa/whiteboard.js"), import("../../server/stagecraft/board-sync.js")]);
   const errors = [], w6 = [];
@@ -1046,7 +1050,8 @@ export async function boardErrors(s, kit) {
     const g = gateWhiteboard(retimeToLine(expand(r.call).script, text), { reply: text, speechMs: Math.max(1500, text.split(/\s+/).length * 400), withhold: b.withhold ?? { values: [] }, kit, asked: true, ...(wn ? { wholes: wn } : {}),
       // (to-learning 010, Studio r8 board grammar: the legend Studio draws from a board's roles — "shaded part", "your answer"
       // — is the template's own words, accepted as board-sync's TEMPLATE_WORDS accepts them)
-      ...(BOARD_WORDS.length ? { extraWords: [...BOARD_WORDS] } : {}) });
+      // (round d41: and the words this board writes of its own — a scale's unlabelled span, "6 khaane" / "6 spaces")
+      ...(BOARD_WORDS.length ? { extraWords: [...BOARD_WORDS, ...(ownWordsOf ? ownWordsOf(r.call) : [])] } : {}) });
     const failed = g.checks.filter((c) => !c.pass);
     const timingOnly = (c) => c.id === "W6.timing" || (c.id === "W19.settled" && Array.isArray(c.detail) && c.detail.every((d) => d === "W6.timing"));
     const bad = failed.filter((c) => !timingOnly(c));

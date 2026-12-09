@@ -661,10 +661,11 @@ function altSay(ac0, variant = 0, { quiet = new Set() } = {}) {
   if (ac.template === "shade-grid@1") return v ? `Ab inhe ek jaal mein gino: ${ac.rows} qatarein hain, aur har qatar mein ${ac.cols}`
     : `Wahi ${NUM_HI[ac.rows] ?? ac.rows} group ab ek jaal mein hain: ${ac.rows} qatarein, har qatar mein ${ac.cols}`;
   if (ac.wholes) {
-    // (round d41: a whole that colours pieces by place — `shadeAt` — says which, by place: "3 barabar tukde, doosra tukda rangin")
+    // (round d41: a whole that colours pieces by place — `shadeAt` — says which by place on STRIPS, where "doosra" is seen (the
+    // second from the left); on circles, where no piece is first, the count, as `shade` says it — review B4)
     const ORD = ["pehla", "doosra", "teesra", "chautha", "paanchvaan", "chhatha", "saatvaan", "aathvaan", "nauvaan", "dasvaan", "gyarahvaan", "barahvaan"];
-    const placed = (at) => { const o = [...at].sort((a, b) => a - b).map((i) => ORD[i]); return o.length > 1 ? `${o.slice(0, -1).join(", ")} aur ${o.at(-1)} tukde rangin` : `${o[0]} tukda rangin`; };
-    const kind = (w) => `${w.parts} ${w.equal === false ? "alag-alag" : "barabar"} tukde${Array.isArray(w.shadeAt) && w.shadeAt.length ? `, ${placed(w.shadeAt)}` : w.shade ? `, ${w.shade} rangin` : ""}`;
+    const placed = (at) => { const o = [...at].sort((a, b) => a - b).map((i) => ORD[i]); return o.length > 1 ? `${o.slice(0, -1).join(", ")} aur ${o.at(-1)} tukda rangin` : `${o[0]} tukda rangin`; };
+    const kind = (w) => `${w.parts} ${w.equal === false ? "alag-alag" : "barabar"} tukde${Array.isArray(w.shadeAt) && w.shadeAt.length ? `, ${ac.as === "bar" ? placed(w.shadeAt) : `${w.shadeAt.length} rangin`}` : w.shade ? `, ${w.shade} rangin` : ""}`;
     const form = ac.as === "bar" ? "pattiyon" : "golon";
     // (an untitled whole is named by its place: pehle, doosre, teesre)
     const who = (w, i) => w.title ?? ["pehle", "doosre", "teesre"][i] ?? "agle";

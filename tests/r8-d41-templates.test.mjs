@@ -16,7 +16,11 @@ import { altCall } from "../server/stagecraft/board-first.js";
 import { drawnCounts } from "../server/studio/qa/semantics.js";
 import { boardWords } from "../server/brain/board-words.js";
 import { LIMITS, braceGeometry } from "../shared/whiteboard.js";
-import { BOARD_WORDS } from "../server/forge/explainer/templates.js";
+import { BOARD_WORDS, ownWordsOf } from "../server/forge/explainer/templates.js";
+import { pictureTurn } from "../server/stagecraft/board-first.js";
+/** Her picture line over a held board's second view (the picture turn's own caption). */
+const viewLine = (ref) => pictureTurn({ intent: { intentId: "d41", lessonId: "d41", kind: "whiteboard", style: { band: "B3" }, boardRef: ref,
+  scriptBeat: { kind: "check", ownBoard: true, answers: [] }, held: { board: ref, unit: "u" }, request: { kind: "show" } }, line: { text: "" }, mode: "fresh" })?.line ?? "";
 import * as C from "../scripts/lesson-scripts/check.mjs";
 
 const ok = (call) => { const x = expand(call); assert.ok(x.ok, `${JSON.stringify(call)}: ${x.errors.join()}`); assert.ok(x.script.ops.length <= LIMITS.maxOps, `${x.script.ops.length} ops`); return x; };
@@ -58,8 +62,12 @@ test("heap: N things in one heap — N dots, no group container, no sum; the tit
   const t = ok({ template: "equal-groups@1", heap: 15, title: "15 pencil" });
   assert.deepEqual(texts(t.script), ["15 pencil"]);
   // the title sits above the heap
-  const title = t.script.ops.find((o) => o.op === "text"), top = Math.min(...t.script.ops.filter((o) => o.op === "circle").map((o) => o.c[1] - o.r));
-  assert.ok(title.at[1] + 14 < top, "the title is over the heap, clear of it");
+  const title = t.script.ops.find((o) => o.op === "text"), dots = t.script.ops.filter((o) => o.op === "circle"), top = Math.min(...dots.map((o) => o.c[1] - o.r));
+  assert.ok(title.at[1] + 14 < top && top - title.at[1] < 50, "the title is over the heap, clear of it, with no empty band between");
+  // the heap is centred across the board (review C5)
+  for (const N of [2, 15, 40]) { const d = ok({ template: "equal-groups@1", heap: N }).script.ops; const xs = d.map((o) => o.c[0]);
+    assert.ok(Math.abs((Math.min(...xs) + Math.max(...xs)) / 2 - 200) < 0.6, `${N}: centred`); }
+  assert.equal(t.facts.onScreen.shape, "drawing", "Brain's screen shape for a heap is a drawing, never groups");
 });
 
 test("heap: refused out of range and with any groups' parameter", () => {
@@ -67,6 +75,12 @@ test("heap: refused out of range and with any groups' parameter", () => {
   for (const extra of [{ groups: 3 }, { each: 5 }, { sizes: [5, 5, 5] }, { as: "rows" }, { hideResult: true }, { showSum: false }, { equalTo: { groups: 3, each: 5 } }])
     refused({ template: "equal-groups@1", heap: 15, ...extra }, "heap_with_groups");
   refused({ template: "equal-groups@1", heap: 15, title: "x".repeat(40) }, "groups_title");
+  // its title names this heap: no other number, no groups, no sum (review B1)
+  for (const title of ["12 pencil", "3 groups of 5", "15 = 3 × 5", "5 samooh", "3 x 5"]) {
+    refused({ template: "equal-groups@1", heap: 15, title }, "heap_title");
+    assert.equal(C.rangeOk({ template: "equal-groups@1", params: { heap: 15, title } }), false, title);
+  }
+  for (const title of ["15 pencil", "pencil", "box mein pencil"]) assert.equal(C.rangeOk({ template: "equal-groups@1", params: { heap: 15, title } }), true, title);
   // the groups' own forms draw exactly as before (pinned in full by the snapshot tests of the live scripts)
   assert.ok(ok({ template: "equal-groups@1", groups: 3, each: 5 }).facts.counts.groups === 3);
 });
@@ -148,6 +162,12 @@ test("shadeAt: the second view is the same wholes the other way round, the same 
   const secs = ok(alt).script.ops.filter((o) => o.op === "sector");
   assert.deepEqual(secs.map((o) => [Math.round(o.fromDeg), Math.round(o.toDeg)]), [[120, 240]]);
   assert.deepEqual(C.viewOf(ref)?.kind, "circle");
+  // the caption names the place on strips (where "doosra" is the second from the left), the count on circles (review B4)
+  const onCircles = viewLine(ref);
+  assert.ok(/1 rangin/.test(onCircles) && !/doosra/.test(onCircles), onCircles);
+  const circ = (shadeAt) => ({ template: "wholes@1", params: { wholes: [{ parts: 3, shadeAt }] } });
+  assert.match(viewLine(circ([1])), /doosra tukda rangin/, "the circle's strips view names the place");
+  assert.match(viewLine(circ([0, 2])), /pehla aur teesra tukda rangin/);
   const back = altCall({ template: "wholes@1", params: alt }, {});
   assert.equal(back.as, "bar");
   assert.deepEqual(back.wholes, alt.wholes);
@@ -198,6 +218,8 @@ test("oval with no radii: its second view is the radii view — three radii unla
   assert.equal(rads.length, 3);
   const L = rads.map((r) => Math.hypot(r.to[0] - r.from[0], r.to[1] - r.from[1]));
   assert.ok(Math.abs(L[0] / L[1] - 1.5) < 0.02 && L[2] < L[0] && L[2] > L[1], `three different lengths ${L}`);
+  // the between radius points up-left, clear of the centre's label leader (bottom left)
+  assert.ok(rads[2].to[0] < rads[2].from[0] && rads[2].to[1] < rads[2].from[1]);
   for (const r of rads) assert.ok(o.points.some((p) => Math.hypot(p[0] - r.to[0], p[1] - r.to[1]) < 6), "each radius ends on the outline");
   assert.deepEqual(texts(sc).sort(), ["anda", "centre"], "no length written in the view either");
   assert.equal(C.viewOf(ref)?.view, "radii");
@@ -256,14 +278,26 @@ test("span: refused out of range, off the ticks, empty, three of them, the same 
   refused(scale({ spans: [{ from: 3, to: 9, label: "9" }] }), "scale_span_label_value");
   refused(scale({ spans: [{ from: 3, to: 9, label: "7 khaane" }] }), "scale_span_label_value");
   refused(scale({ spans: [{ from: 3, to: 9, label: "x".repeat(40) }] }), "scale_span_label");
+  // on a scale of 2s each number is read by its word: before khaane / spaces / gaps the count (6), else the length (12) — review A1
+  const two = (label) => ({ template: "number-line-scale@1", from: 0, to: 20, step: 2, spans: [{ from: 4, to: 16, label }] });
+  for (const label of ["6 khaane", "12 cm", "6 spaces, 12 cm", "12"]) { assert.ok(expand(two(label)).ok, label); assert.equal(C.rangeOk({ template: two(label).template, params: two(label) }), true, label); }
+  for (const label of ["12 khaane", "6 cm", "12 spaces", "6"]) { refused(two(label), "scale_span_label_value"); assert.equal(C.rangeOk({ template: two(label).template, params: two(label) }), false, label); }
+  // a label too wide for the room at the scale's end is refused by name (review C4)
+  refused(scale({ spans: [{ from: 9, to: 10, label: "1 khaana poora yahan" }] }), "scale_span_label_room");
   for (const label of ["9", "7 khaane"]) assert.equal(C.rangeOk({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9, label }] } }), false, label);
   assert.equal(C.rangeOk({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, marks: [{ value: 3 }], spans: [{ from: 3, to: 9, label: "6 cm" }] } }), true);
   // a scale without spans draws as before (every live and staged scale board is pinned by the scripts' own tests)
   assert.equal(ok(scale({ marks: [{ value: 3 }] })).script.ops.filter((o) => o.op === "brace").length, 0);
 });
 
-test("span: its words are template words, the ref's numbers are drawn and freed, and there is no second view", async () => {
-  for (const w of ["khaana", "khaane", "space", "spaces"]) assert.ok(BOARD_WORDS.includes(w), w);
+test("span: its words are template words on its own board only, the ref's numbers are drawn and freed, and there is no second view", async () => {
+  // (review B2: never on every board — BOARD_WORDS is as before)
+  for (const w of ["khaana", "khaane", "space", "spaces"]) assert.ok(!BOARD_WORDS.includes(w), w);
+  assert.deepEqual(ownWordsOf({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9 }] } }).sort(), ["khaana", "khaane", "space", "spaces"]);
+  for (const r of [{ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9, label: "6 cm" }] } }, { template: "number-line-scale@1", params: { from: 0, to: 10, step: 1 } }, { template: "compare@1", params: {} }])
+    assert.deepEqual(ownWordsOf(r), [], JSON.stringify(r));
+  // the default label certifies in either language, over a line that never says "spaces"
+  assert.ok((await certifyBoardRef({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, marks: [{ value: 3, label: "3" }, { value: 9, label: "9" }], spans: [{ from: 3, to: 9 }] } }, { line: "Sahi! 3 se 9 tak 6 hain, toh crayon 6 cm lamba hai." })).ok);
   const ref = { template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, marks: [{ value: 3, label: "3" }, { value: 9, label: "9" }], spans: [{ from: 3, to: 9, label: "6 khaane" }] } };
   const cert = await certifyBoardRef(ref, { line: "Sahi! 3 se 9 tak 6 khaane hain, toh crayon 6 cm lamba hai." });
   assert.ok(cert.ok, JSON.stringify(cert));
@@ -275,6 +309,8 @@ test("span: its words are template words, the ref's numbers are drawn and freed,
   assert.equal(boardWords(ref), "Screen par 0 se 10 tak ki line hai; 3 se 9 tak 6 khaane.");
   assert.equal(boardWords(ref, "english", "6"), "On the screen is a number line from 0 to 10.", "never the card's key");
   assert.equal(boardWords({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1 } }), null, "a scale without a span is not described, as before");
+  // an asked span is never said with its "?" (review B3)
+  assert.equal(boardWords({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9, label: "?" }] } }), "Screen par 0 se 10 tak ki line hai.");
 });
 
 test("span: the checker on a script that uses it — c4-ch06-t01's crayon answer board with 6 khaane on the span, not on the 9", async () => {

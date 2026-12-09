@@ -132,9 +132,19 @@ const LEGEND = {
 };
 /** A template's own focus row (a shaded part). */
 const FOCUS_ROW = { en: "shaded part", hi: "rangin hissa" };
+export const BOARD_WORDS = Object.freeze([...new Set([...Object.values(LEGEND).flatMap((l) => Object.values(l)), ...Object.values(FOCUS_ROW)].flatMap((t) => t.split(/\s+/)))]);
 /** round d41: number-line-scale@1's span label by default — its count of spaces, "6 khaane" / "6 spaces" (one, many). */
 const SPAN_WORD = { hi: ["khaana", "khaane"], en: ["space", "spaces"] };
-export const BOARD_WORDS = Object.freeze([...new Set([...Object.values(LEGEND).flatMap((l) => Object.values(l)), ...Object.values(FOCUS_ROW), ...Object.values(SPAN_WORD).flat()].flatMap((t) => t.split(/\s+/)))]);
+/**
+ * round d41 (ST review B2): the words a template writes of its own for THIS call only — a scale's span with no label writes
+ * its count of spaces in the board's language — so a gate takes them as the template's words on that board, never on every
+ * board as BOARD_WORDS. A ref ({ template, params }) or a call. → [] for anything else.
+ */
+export function ownWordsOf(ref) {
+  const p = { ...(ref ?? {}), ...(ref?.params && typeof ref.params === "object" ? ref.params : {}) };
+  if (ref?.template === "number-line-scale@1" && Array.isArray(p.spans) && p.spans.some((sp) => sp && typeof sp === "object" && sp.label === undefined)) return Object.values(SPAN_WORD).flat();
+  return [];
+}
 /** The board's language: "hi" and "hinglish" write Hinglish (as every template's own words do), anything else English. */
 const langOf = (c) => (c.lang === "hi" || c.lang === "hinglish" ? "hi" : "en");
 
@@ -339,7 +349,8 @@ function shadeAtOf(w) {
 const shadedPlaces = (w) => (Array.isArray(w.shadeAt) ? [...w.shadeAt].sort((a, b) => a - b) : Array.from({ length: w.shade ?? 0 }, (_, i) => i));
 /** A facts row's shading: "2 shaded" for the first pieces; by place "1 shaded, piece 2" / "2 shaded, pieces 1, 3" (counted
  *  from 1; the count first, as Brain's propose.js reads it). */
-const shadedFact = (w) => (Array.isArray(w.shadeAt) ? `, ${w.shadeAt.length} shaded, piece${w.shadeAt.length > 1 ? "s" : ""} ${shadedPlaces(w).map((i) => i + 1).join(", ")}` : w.shade ? `, ${w.shade} shaded` : "");
+// (review C2: the places only up to three, so a row cut at 40 characters never reads as fewer places)
+const shadedFact = (w) => (Array.isArray(w.shadeAt) ? `, ${w.shadeAt.length} shaded${w.shadeAt.length <= 3 ? `, piece${w.shadeAt.length > 1 ? "s" : ""} ${shadedPlaces(w).map((i) => i + 1).join(", ")}` : ""}` : w.shade ? `, ${w.shade} shaded` : "");
 function wholes(c, tl) {
   const list = Array.isArray(c.wholes) ? c.wholes : [];
   // (Studio 014 item 5: three wholes — the second view of a three-bar ordering card, each bar round)
@@ -970,9 +981,14 @@ function heapBoard(c, tl) {
   if (!isInt(N, 2, HEAP_MAX)) return { error: "heap_range" };
   // (a heap is no groups: it takes none of the groups' own params)
   if (["groups", "each", "sizes", "equalTo", "as", "hideResult", "showSum"].some((k) => c[k] !== undefined)) return { error: "heap_with_groups" };
+  // (review B1: its title names the heap — every number in it is N, and it names no groups and no sum)
+  if (c.title !== undefined) {
+    const t = String(c.title);
+    if ((t.match(/\d+(?:\.\d+)?/g) ?? []).some((v) => Number(v) !== N) || /\b(?:groups?|samooh)\b/iu.test(t) || /[×=÷+*]|\d\s*x\s*\d/i.test(t)) return { error: "heap_title" };
+  }
   const head = groupsTitle(c, tl);
   if (head.error) return head;
-  const r = 8, pitch = 21, cx = 200, cy = head.title ? 160 : 150;
+  const r = 8, pitch = 21;
   // the lattice points nearest the centre (ties broken by angle, so the heap is the same every time and roughly round)
   const pts = [];
   for (let j = -7; j <= 7; j++) for (let i = -9; i <= 9; i++) {
@@ -981,9 +997,13 @@ function heapBoard(c, tl) {
   }
   pts.sort((p, q) => p.d - q.d || p.a - q.a);
   const take = pts.slice(0, N).sort((p, q) => p.y - q.y || p.x - q.x);
+  // (review C5: centred on the heap's own middle; under a title, its top a fixed gap below the title — no empty band)
+  const mx = (Math.min(...take.map((p) => p.x)) + Math.max(...take.map((p) => p.x))) / 2, ys = take.map((p) => p.y), hh = (Math.max(...ys) - Math.min(...ys)) / 2;
+  const cx = 200 - mx, cy = (head.title ? 62 + r + hh : 150) - (Math.min(...ys) + Math.max(...ys)) / 2;
   const each = N > 20 ? 50 : 90;
   take.forEach((p, k) => tl.add({ id: `h${k}`, op: "circle", c: [round1(cx + p.x), round1(cy + p.y)], r, fill: "accent", ink: "accent", weight: 1 }, each, { gap: k ? 30 : 200 }));
-  return { counts: { heap: N }, facts: { ...head, heap: `${N} things in one heap`, groups: "none yet" } };
+  // (review C3: the screen's shape is a drawing, never "groups" — Brain's screen contract reads facts.shape first)
+  return { counts: { heap: N }, facts: { ...head, shape: "drawing", heap: `${N} things in one heap`, groups: "none yet" } };
 }
 function equalGroups(c, tl) {
   if (c.heap !== undefined) return heapBoard(c, tl);
@@ -1888,7 +1908,8 @@ function roundOutline(c) {
     // between, so they are seen to differ. One radius alone still cannot say which oval)
     if (!ls.length) {
       const a = 3, b = 2, r = (deg) => { const t = rad(deg); return (a * b) / Math.hypot(b * Math.cos(t), a * Math.sin(t)); };
-      return { r, radii: [], more: [0, 90, 225].map((deg) => ({ deg })), unit: "", facts: { shape: "oval, not a circle", radii: "none" } };
+      // (150°, upper left: the centre's label, bottom left, has its leader along 225°)
+      return { r, radii: [], more: [0, 90, 150].map((deg) => ({ deg })), unit: "", facts: { shape: "oval, not a circle", radii: "none" } };
     }
     const ns = ls.map((x) => x.n), a = Math.max(...ns), b = Math.min(...ns);
     if (ns.length < 2) return { error: "oval_radii" };
@@ -2421,6 +2442,14 @@ function placesBoard(c, tl) {
  * the asked one (a slot), or a short label whose every number is that count or the span's length (to − from): "6 cm",
  * "40 m". Both ends lie on ticks of the scale. A second span is drawn under the first.
  */
+/** A span label's numbers, each by the word after it: a count of spaces (khaane, spaces, gaps) is `n`, any other number `len`. */
+export function spanLabelTrue(label, n, len) {
+  for (const m of String(label).matchAll(/(\d+(?:\.\d+)?)\s*(\p{L}*)/gu)) {
+    const v = Number(m[1]), counted = /^(?:khaan\p{L}*|spaces?|gaps?)$/iu.test(m[2]);
+    if (v !== (counted ? n : len)) return false;
+  }
+  return true;
+}
 function scaleSpans(c, tl, X, y) {
   const spans = c.spans;
   if (spans === undefined) return { facts: [] };
@@ -2435,12 +2464,15 @@ function scaleSpans(c, tl, X, y) {
     else {
       label = String(sp.label).trim();
       if (label !== "?" && (!fitsLabel(label) || textProblem(label))) return { error: "scale_span_label" };
-      // (a number on the span is what the span is: its count of spaces or its length, never another — a mark's value is a mark's)
-      if (label !== "?" && (label.match(/\d+(?:\.\d+)?/g) ?? []).some((v) => Number(v) !== n && Number(v) !== b - a)) return { error: "scale_span_label_value" };
+      // (a number on the span is what the span is, by its word: before khaane / spaces / gaps the count of spaces, else the
+      // length to − from — on a scale of 2s, "12 khaane" over 6 spaces is refused; review A1)
+      if (label !== "?" && !spanLabelTrue(label, n, b - a)) return { error: "scale_span_label_value" };
     }
     if (out.some((q) => q.a === a && q.b === b)) return { error: "scale_spans_same" };
     // (under the tick labels, or under the span before it: the brace's top a little below what is drawn over that stretch)
     const top = round1(bottomOf(tl.ops, X(a) - 2, X(b) + 2) + 8);
+    // (a label wider than the room at the scale's end is refused by name, not by the validator's id: review C4)
+    { const lb = textBox(label, "m", braceLabelAt({ from: [X(a), top], to: [X(b), top], side: "down" }, label, "m")); if (lb.x < 0 || lb.x + lb.w > BOARD.w) return { error: "scale_span_label_room" }; }
     tl.add({ id: `span${k}`, op: "brace", from: [X(a), top], to: [X(b), top], side: "down", label, size: "m", ink: label === "?" ? "mark" : "accent", weight: 2, ...(label === "?" ? { role: ROLE.slot } : {}) }, 700, { gap: 400 });
     out.push({ a, b, n, label });
   }
