@@ -32,3 +32,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   --d36 8 left (quick question per beat: Q1); walk gate 28→1 gated row (steering 14 noPictureThenBoard: Q2). Chapter-2
   names: bindu, rekhakhand, rekha, kiran, endpoint. Q1 and Q2 written in QUESTIONS.md (c4333311) and sent to main.
 - Started cold reader c6-ch02-t01 (opus, high) = a00b04e1af1da7a70. Running: authors t04, t05; reader ch02-t01.
+- Main answered Q1/Q2 → RULINGS M1, M2 (941a4c3e).
+- c6-ch07-t04 author done (a732bbd51b550fe89): commits 7b2b12e6, 72b3c0e7, 7b5e393e. All three modes 0; walk gate 33→2 gated
+  rows, both steering 16 (noPictureThenBoard, noPictureAfterView), judged the walk's with M2 evidence in its report.
+  Ruling S1 (asked steps not required). Starting cold reader c6-ch07-t04.

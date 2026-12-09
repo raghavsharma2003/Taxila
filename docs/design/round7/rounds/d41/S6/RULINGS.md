@@ -19,3 +19,9 @@ row's first words; (c) nothing else is red. Main collects these into the next wa
 discipline: they are not exempted, they are owed. First case: c6-maths-ch02-t01 steering 14, `noPictureThenBoard` (a
 `pictureBoard` on e1 broke steering 16/18 orderParts, partOnce, pictureDrawn, orderDisplaced). Any agent who meets a
 gated row it judges the walk's writes the same evidence (a) in its report; the orchestrator decides.
+
+## S1 (S6, 2026-12-09). Asked worked steps are not required
+The c6-ch07-t04 author left worked steps told (one told step, then the child's own step) to avoid the quick-question
+rows (M1). With M1 those rows clear once the topic is in STANDARD_STAGED, but no rule asks for asked steps, and a shape
+rebuilt only for that is a restyle (RULES 6). The author's shape stands unless a reader finds a particular told step that
+the child should have been asked; then the fixer may ask it.
