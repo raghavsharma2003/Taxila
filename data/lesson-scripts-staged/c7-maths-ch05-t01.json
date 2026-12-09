@@ -59,7 +59,7 @@
    { "hi": "Achha, ab aage chalte hain.", "en": "Okay, let's go on." }
   ],
   "afterAside": [
-   { "hi": "Achha, ab wapas apne sawaal par chalte hain.", "en": "Okay, back to our question now." },
+   { "hi": "Achha, ab wapas padhai par chalte hain.", "en": "Okay, back to our lesson now." },
    { "hi": "Achha, ab phir se apni padhai shuru karte hain.", "en": "Okay, let's start our lesson again." },
    { "hi": "Theek hai, ab phir se kaam par aate hain.", "en": "Okay, back to work then." }
   ],
@@ -225,7 +225,7 @@
        "right": { "hi": "Haan, 150°: patri ke 180° mein se bade angle ka extra 30° hat gaya.", "en": "Yes, 150°: the big angle's extra 30° came out of the track's 180°." },
        "hindi": { "hi": "Seedhi patri ke 180° mein se bade wale ka faltu 30° nikaal do. Ab kitne degree reh gaye?", "en": "Remove the big one's spare 30° from the straight track's 180°. How many degrees remain?" }
       },
-      "resultBoard": { "template": "lines@1", "params": {"kind": "cross", "deg": 30, "straight": true, "angles": [{"at": 1, "value": 30}, {"at": 2, "value": 150}]} }
+      "resultBoard": { "template": "compare@1", "params": {"left": {"title": "Seedhi patri", "items": ["180°"]}, "right": {"title": "Extra 30° hatakar", "items": ["180° − 30° = 150°"]}} }
      },
      {
       "do": { "hi": "150° ko do barabar hisson mein baanto", "en": "Share 150° into two equal parts" },
@@ -373,7 +373,7 @@
       "hindi": { "hi": "Ek seedhi line par 37° ka angle bana hai. Uske saath wala doosra angle kitne degree ka hai?", "en": "On a straight line there is a 37° angle. How many degrees is the other angle beside it?" },
       "whyShort": { "hi": "143° aur 37° milkar 180°", "en": "143° and 37° make 180°" },
       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 37}, {"deg": 180, "name": "seedhi line"}]} },
-      "pictureCaption": { "hi": "Yahan 37° ka angle aur seedhi line ka aadha chakkar alag-alag bane hain; 37° us aadhe chakkar ka chhota hissa hai.", "en": "Here a 37° angle and a straight line's half turn are drawn apart; 37° is a small part of that half turn." }
+      "pictureCaption": { "hi": "Ek taraf 37° ka angle bana hai, aur doosri taraf poori seedhi line ka aadha chakkar.", "en": "On one side is the 37° angle, and on the other the half turn of a whole straight line." }
      },
      "sayAlt": { "hi": "Ek angle 10° badhe toh uske bagal wala 10° ghat jaata hai, taaki dono ka jod 180° hi rahe.", "en": "If one angle grows by 10°, its partner shrinks by 10°, so that the two still add to 180°." }
     }
@@ -455,7 +455,7 @@
       "hindi": { "hi": "Upar ka angle 115° ka hai. Uske dono taraf ke angle jodo, toh kitne degree?", "en": "The top angle is 115°. Add the angles on its two sides: how many degrees?" },
       "whyShort": { "hi": "dono 65° hain, aur 65° + 65° = 130°", "en": "both are 65°, and 65° + 65° = 130°" },
       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 115, "name": "upar"}, {"deg": 180, "name": "seedhi line"}]} },
-      "pictureCaption": { "hi": "Yahan upar ka 115° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the top 115° angle and a straight line's half turn are drawn apart." }
+      "pictureCaption": { "hi": "Is drawing mein upar ka 115° angle akela hai, aur uske paas seedhi line ka poora aadha chakkar.", "en": "In this drawing the top 115° angle stands alone, and beside it a straight line's whole half turn." }
      },
      "simpler": { "hi": "Daayein wala aur baayein wala, dono hi 115° ke saath milkar 180° banate hain. Isliye dono angle barabar hote hain.", "en": "The right angle and the left angle each make 180° together with the 115°. That is why the two are equal." },
      "pointAlt": { "hi": "Line ghumao toh upar wala badhta hai aur daayein-baayein dono ek saath ghatte hain, kyunki dono ke bagal mein wahi ek upar wala angle hai.", "en": "Turn a line and the top angle grows while the right and left ones shrink together, because both have the same top angle as partner." },
@@ -492,7 +492,7 @@
     }
    ],
    "workedExample": {
-    "problem": { "hi": "Do seedhi lakdiyan AB aur CD, bindu O par kat-ti hain, aur angle AOC 58° hai. Uske aar-paar wala angle BOD nikaalna hai.", "en": "Two straight sticks AB and CD cross at point O, and angle AOC is 58°. We need angle BOD, the one across from it." },
+    "problem": { "hi": "Do seedhi lakdiyan AB aur CD, bindu O par kat-ti hain, aur angle AOC 58° hai. Pehle COB, phir uske bagal wala BOD nikaalenge.", "en": "Two straight sticks AB and CD cross at point O, and angle AOC is 58°. We find COB first, then BOD beside it." },
     "simpler": { "hi": "Pehle woh angle dekho jo AOC ke saath seedhi line AB par hai. Wahi angle BOD ke saath bhi ek seedhi line par hai.", "en": "First look at the angle that sits with AOC on straight line AB. That same angle sits on one straight line with BOD too." },
     "givens": [
      { "hi": "AB aur CD seedhi lines hain jo O par crossing banati hain", "en": "AB and CD are straight lines crossing at O" },
@@ -557,7 +557,7 @@
      "did": { "hi": "baayein ke 45° se upar wala angle nikala", "en": "found the top angle from the left one's 45°" },
      "viewCaption": { "hi": "Is X mein baayein wale angle par 45° likha hai, aur upar wale par sawaal ka nishaan.", "en": "In this X the left angle says 45°, and the top one has a question mark." },
      "whyAlt": { "hi": "Upar wala baayein ke saath ek bhuja share karta hai; aise bagal wale angle milkar 180° bante hain, aur barabar sirf tab hote hain jab dono 90° hon.", "en": "The top one shares an arm with the left one; such neighbours add to 180°, and are equal only when both are 90°." },
-     "hindi": { "hi": "Do dhaage X ki tarah kat-te hain, aur baayein taraf ka khula hissa 45° hai. Uske theek upar wala khula hissa kitne degree ka hai?", "en": "Two threads cross like an X, and the opening on the left is 45°. How many degrees is the opening just above it?" },
+     "hindi": { "hi": "Do dhaage X ki tarah kat-te hain, aur baayein taraf ka angle 45° hai. Uske theek upar wala angle kitne degree ka hai?", "en": "Two threads cross like an X, and the angle on the left is 45°. How many degrees is the angle just above it?" },
      "whyShort": { "hi": "135° aur 45° bagal wale, milkar 180°", "en": "135° and 45° are neighbours, together 180°" },
      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 45, "name": "baayein"}, {"deg": 180, "name": "seedhi line"}]} },
      "pictureCaption": { "hi": "Yahan baayein ka 45° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the left 45° angle and a straight line's half turn are drawn apart." }
@@ -577,7 +577,7 @@
      "did": { "hi": "upar-neeche ke jod se daayein wala angle nikala", "en": "found the right angle from the top-and-bottom sum" },
      "viewCaption": { "hi": "Is X mein daayein wale angle par sawaal ka nishaan hai.", "en": "In this X the right angle has a question mark." },
      "whyAlt": { "hi": "Daayein wala, upar wale ke bagal mein hai, saamne nahi; isliye woh upar ke barabar nahi.", "en": "The right one is beside the top one, not across; so it is not equal to the top, it is its partner." },
-     "hindi": { "hi": "Chauraahe par ek-doosre ke saamne wale do khule hisse jodkar 268° bante hain. Inke bagal ka ek khula hissa kitne degree ka hai?", "en": "At the chowk two openings facing each other add up to 268°. How many degrees is one opening beside them?" },
+     "hindi": { "hi": "Chauraahe par ek-doosre ke saamne wale do angle jodkar 268° bante hain. Inke bagal ka ek angle kitne degree ka hai?", "en": "At the chowk two angles facing each other add up to 268°. How many degrees is one angle beside them?" },
      "whyShort": { "hi": "har ek 134°, toh daayein 180° − 134° = 46°", "en": "each is 134°, so the right is 180° − 134° = 46°" },
      "pictureBoard": { "template": "lines@1", "params": {"kind": "cross", "deg": 46, "angles": [{"at": 2, "name": "x"}, {"at": 4, "name": "x"}]} },
      "pictureCaption": { "hi": "Yahan upar aur neeche ke dono angle ek hi naam x se likhe hain, kyunki dono barabar hain.", "en": "Here the top and bottom angles carry the one name x, because they are equal." }
@@ -597,7 +597,7 @@
      "did": { "hi": "letters se angle POR ka saamne wala angle pehchana", "en": "named the angle across from angle POR by its letters" },
      "viewCaption": { "hi": "Yahan PQ aur RS ka X hai, aur beech ka bindu O hai.", "en": "Here is the X of PQ and RS, with O the point in the middle." },
      "whyAlt": { "hi": "ROQ ki bhuja OR, angle POR mein bhi hai, toh ROQ uske bagal mein hai.", "en": "OR, an arm of ROQ, is in angle POR too, so ROQ is beside it." },
-     "hindi": { "hi": "Do lakdiyan PQ aur RS, beech ke bindu O par ek-doosre ko kaat-ti hain. POR ke bilkul saamne, bindu ke us paar jo khula hissa hai, woh kaunsa hai: QOS ya ROQ?", "en": "Two sticks PQ and RS cross each other at the middle point O. Which opening is right opposite POR, beyond the point: QOS or ROQ?" },
+     "hindi": { "hi": "Do lakdiyan PQ aur RS, beech ke bindu O par ek-doosre ko kaat-ti hain. POR ke bilkul saamne, bindu ke us paar jo angle hai, woh kaunsa hai: QOS ya ROQ?", "en": "Two sticks PQ and RS cross each other at the middle point O. Which angle is right opposite POR, beyond the point: QOS or ROQ?" },
      "whyShort": { "hi": "QOS ki bhujayein OQ aur OS, POR ki ulti rays", "en": "QOS's arms OQ and OS are POR's opposite rays" },
      "pictureBoard": { "template": "lines@1", "params": {"kind": "cross", "deg": 120, "ends": ["P", "Q", "R", "S"], "point": "O", "angles": []} },
      "pictureCaption": { "hi": "Yahan wahi PQ aur RS doosre jhukaav se bani hain; letters wahi hain.", "en": "Here the same PQ and RS are drawn at another slant; the letters are the same." }
@@ -632,9 +632,9 @@
       "hindi": { "hi": "X par daayein ka angle 40° ka hai. Uske neeche wala angle kitne degree ka?", "en": "On the X the right angle is 40°. How many degrees is the angle below it?" },
       "whyShort": { "hi": "140° aur 40° bagal wale, jod 180°", "en": "140° and 40° are neighbours, sum 180°" },
       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 40, "name": "daayein"}, {"deg": 180, "name": "seedhi line"}]} },
-      "pictureCaption": { "hi": "Yahan daayein ka 40° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the right 40° angle and a straight line's half turn are drawn apart." }
+      "pictureCaption": { "hi": "Ek taraf daayein ka 40° angle bana hai, aur doosri taraf poori seedhi line ka aadha chakkar.", "en": "On one side is the right 40° angle, and on the other the half turn of a whole straight line." }
      },
-     "sayAlt": { "hi": "Aar-paar wale angle hamesha ek jaise rehte hain; jo angle ek bhuja share kare, woh bagal wala hai aur uske saath 180° poora karta hai.", "en": "Angles across stay alike; an angle that shares an arm is a neighbour and completes 180° with it." }
+     "sayAlt": { "hi": "Kisi ek line par khade hokar dekho: uske ek taraf ke do angle milkar poori seedhi line, 180°, bharte hain. Toh diya hua angle 180° mein se nikaalo.", "en": "Stand on one of the lines and look: the two angles on one side of it fill the whole straight line, 180°. So take the given angle out of 180°." }
     },
     {
      "targets": "c7-maths-ch05-t01-m-all-equal",
@@ -654,7 +654,7 @@
       "reask": { "hi": "Upar-neeche ka jod 292° ho, toh baayein wala angle kitne degree ka hai?", "en": "If the top and bottom add to 292°, how many degrees is the left angle?" },
       "viewCaption": { "hi": "Is X mein baayein wale angle par sawaal ka nishaan hai.", "en": "In this X the left angle has a question mark." },
       "whyAlt": { "hi": "Baayein wala upar ke aar-paar nahi, bagal mein hai, isliye woh 146° ke barabar nahi.", "en": "The left one is not across from the top one but beside it, so it is the partner, not equal." },
-      "hindi": { "hi": "Chauraahe par aamne-saamne ke do khule hisse milkar 292° ke hain. Unke beech mein jo khula hissa hai, woh kitne degree ka?", "en": "At the chowk two facing openings make 292° together. How many degrees is an opening between them?" },
+      "hindi": { "hi": "Chauraahe par aamne-saamne ke do angle milkar 292° ke hain. Unke beech mein jo angle hai, woh kitne degree ka?", "en": "At the chowk two facing angles make 292° together. How many degrees is an angle between them?" },
       "whyShort": { "hi": "har ek 146°, toh baayein 180° − 146° = 34°", "en": "each is 146°, so the left is 180° − 146° = 34°" },
       "pictureBoard": { "template": "lines@1", "params": {"kind": "cross", "deg": 34, "angles": [{"at": 2, "name": "x"}, {"at": 4, "name": "x"}]} },
       "pictureCaption": { "hi": "Yahan upar aur neeche ke dono angle ek hi naam x se likhe hain, kyunki dono barabar hain.", "en": "Here the top and bottom angles carry the one name x, because they are equal." }
@@ -709,7 +709,7 @@
       "hindi": { "hi": "Daayein ka angle 62° hai. Uske upar wala angle kitne degree ka?", "en": "The right angle is 62°. How many degrees is the angle above it?" },
       "whyShort": { "hi": "118° aur 62° bagal wale, milkar 180°", "en": "118° and 62° are neighbours, together 180°" },
       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 62, "name": "daayein"}, {"deg": 180, "name": "seedhi line"}]} },
-      "pictureCaption": { "hi": "Yahan daayein ka 62° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the right 62° angle and a straight line's half turn are drawn apart." }
+      "pictureCaption": { "hi": "Is drawing mein daayein ka 62° angle akela hai, aur uske paas seedhi line ka poora aadha chakkar.", "en": "In this drawing the right 62° angle stands alone, and beside it a straight line's whole half turn." }
      },
      "simpler": { "hi": "Saamne wala angle barabar hota hai, toh baayein wala bhi 62° hai. Bagal wala angle 62° ke saath milkar poori seedhi line banata hai.", "en": "The opposite angle is equal, so the left one is also 62°. A neighbouring angle makes a whole straight line together with the 62°." },
      "pointAlt": { "hi": "62° ka saamne wala, crossing ke us paar, utna hi khula hai. Upar aur neeche wale 62° ke bagal mein hain, jo uske saath seedhi line poori karte hain.", "en": "The one across from 62°, beyond the crossing, is open just as much. The top and bottom ones are partners of 62°, completing the straight line with it." },
@@ -736,8 +736,8 @@
       "whyAlt": { "hi": "Chaaron angle crossing bindu ke ird-gird ek poora chakkar ghoom lete hain.", "en": "The four angles go all the way round the crossing point, one full turn." },
       "hindi": { "hi": "Do angle 35° ke, do angle 145° ke. Sab jodo toh kitne degree?", "en": "Two angles of 35°, two of 145°. Added together, how many degrees?" },
       "whyShort": { "hi": "do baar 35° aur do baar 145°: poora chakkar", "en": "35° twice and 145° twice: a full turn" },
-      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 180, "name": "upar ke do"}, {"deg": 180, "name": "neeche ke do"}]} },
-      "pictureCaption": { "hi": "Yahan do aadhe chakkar hain: ek upar ke do angle ka, ek neeche ke do angle ka.", "en": "Here are two half turns: one of the two top angles, one of the two bottom angles." }
+      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 35}, {"deg": 145}]} },
+      "pictureCaption": { "hi": "Yahan 35° aur 145° ke angle alag-alag bane hain; is X par aisi do jodiyan hain.", "en": "Here the 35° and 145° angles are drawn apart; this X has two such pairs." }
      },
      "simpler": { "hi": "Saamne wale angle barabar hote hain. Toh chaaron angle hain 35°, 145°, 35° aur 145°.", "en": "Opposite angles are equal. So the four angles are 35°, 145°, 35° and 145°." },
      "pointAlt": { "hi": "Saamne wale jode ek jaise hain: daayein-baayein dono 35°, upar-neeche dono 145°.", "en": "The opposite pairs match: right and left both 35°, top and bottom both 145°." },
@@ -814,7 +814,7 @@
      "hindi": { "hi": "Gate ke X par ek angle 25° ka hai. Uske saath wale se ghoom kar baaki teen angle kitne degree ke hain?", "en": "On the gate's X one angle is 25°. Going round from the one beside it, how many degrees are the other three?" },
      "whyShort": { "hi": "bagal wale 155°, aar-paar wala 25°", "en": "the neighbours 155°, the one across 25°" },
      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 25}, {"deg": 180, "name": "seedhi line"}]} },
-     "pictureCaption": { "hi": "Yahan 25° ka angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here a 25° angle and a straight line's half turn are drawn apart." }
+     "pictureCaption": { "hi": "Ek taraf 25° ka angle bana hai, aur doosri taraf poori seedhi line ka aadha chakkar.", "en": "On one side is the 25° angle, and on the other the half turn of a whole straight line." }
     },
     {
      "id": "c2",
@@ -831,10 +831,10 @@
      "did": { "hi": "patang ki dor ke crossing par upar wala angle nikala", "en": "found the top angle where the kite strings cross" },
      "viewCaption": { "hi": "Is X mein baayein wale angle par 64° likha hai, aur upar wale par sawaal ka nishaan.", "en": "In this X the left angle says 64°, and the top one has a question mark." },
      "whyAlt": { "hi": "Upar aur baayein milkar ek right angle nahi, poori seedhi line bharte hain.", "en": "The top and left together fill not a right angle but a whole straight line." },
-     "hindi": { "hi": "Patang ki dor ke X par ulte haath ka khula hissa 64° hai. Uske theek upar wala khula hissa kitne degree ka?", "en": "On the kite strings' X the opening on the left-hand side is 64°. How many degrees is the opening above it?" },
+     "hindi": { "hi": "Patang ki dor ke X par ulte haath ka angle 64° hai. Uske theek upar wala angle kitne degree ka?", "en": "On the kite strings' X the angle on the left-hand side is 64°. How many degrees is the angle above it?" },
      "whyShort": { "hi": "116° + 64° = 180°, ek seedhi line", "en": "116° + 64° = 180°, one straight line" },
      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 64, "name": "baayein"}, {"deg": 180, "name": "seedhi line"}]} },
-     "pictureCaption": { "hi": "Yahan baayein ka 64° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the left 64° angle and a straight line's half turn are drawn apart." }
+     "pictureCaption": { "hi": "Is drawing mein baayein ka 64° angle akela hai, aur uske paas seedhi line ka poora aadha chakkar.", "en": "In this drawing the left 64° angle stands alone, and beside it a straight line's whole half turn." }
     },
     {
      "id": "c3",
@@ -851,7 +851,7 @@
      "did": { "hi": "upar ke 125° se baayein wala angle nikala", "en": "found the left angle from the top one's 125°" },
      "viewCaption": { "hi": "Is X mein upar wale angle par 125° likha hai, aur baayein wale par sawaal ka nishaan.", "en": "In this X the top angle says 125°, and the left one has a question mark." },
      "whyAlt": { "hi": "Baayein wala upar ke aar-paar nahi, uske bagal mein hai, isliye 125° ke barabar nahi.", "en": "The left one is not across from the top but beside it, so it is not equal to 125°." },
-     "hindi": { "hi": "Chauraahe par seedha khada khula hissa 125° ka hai. Usse sate, ulte haath wale khule hisse mein kitne degree hain?", "en": "At the chowk the opening standing up is 125°. How many degrees are in the opening next to it on the left-hand side?" },
+     "hindi": { "hi": "Chauraahe par sabse upar wala angle 125° ka hai. Usse sata, ulte haath wala angle kitne degree ka hai?", "en": "At the chowk the topmost angle is 125°. How many degrees is the angle touching it on the left-hand side?" },
      "whyShort": { "hi": "55° aur 125° ek line par saath, jod 180°", "en": "55° and 125° sit together on one line, sum 180°" },
      "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 125, "name": "upar"}, {"deg": 180, "name": "seedhi line"}]} },
      "pictureCaption": { "hi": "Yahan upar ka 125° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the top 125° angle and a straight line's half turn are drawn apart." }
@@ -886,7 +886,7 @@
       "hindi": { "hi": "X par ek angle 42° ka hai. Uske saath wale se ghoom kar baaki teen angle kitne degree ke hain?", "en": "On the X one angle is 42°. Going round from the one beside it, how many degrees are the other three?" },
       "whyShort": { "hi": "42° ka aar-paar 42°, aur dono bagal wale 138°", "en": "across from 42° is 42°, and both neighbours 138°" },
       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 42}, {"deg": 180, "name": "seedhi line"}]} },
-      "pictureCaption": { "hi": "Yahan 42° ka angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here a 42° angle and a straight line's half turn are drawn apart." }
+      "pictureCaption": { "hi": "Ek taraf 42° ka angle bana hai, aur doosri taraf poori seedhi line ka aadha chakkar.", "en": "On one side is the 42° angle, and on the other the half turn of a whole straight line." }
      },
      "sayAlt": { "hi": "Jo angle crossing ke us paar hai, woh utna hi khula hai. Jo angle ek bhuja share karta hai, woh baaki bachi seedhi line bharta hai.", "en": "The angle beyond the crossing is open just as much. An angle that shares an arm fills the rest of the straight line." }
     },
@@ -911,7 +911,7 @@
       "hindi": { "hi": "{friend} ne kaha ki baayein ka angle 30° hai aur upar ka 150°. Kya yeh dono angle saath mein ho sakte hain?", "en": "{friend} said the left angle is 30° and the top one 150°. Can these two angles go together?" },
       "whyShort": { "hi": "30° aur 150° milkar poori seedhi line", "en": "30° and 150° together make the whole straight line" },
       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 30, "name": "baayein"}, {"deg": 180, "name": "seedhi line"}]} },
-      "pictureCaption": { "hi": "Yahan baayein ka 30° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the left 30° angle and a straight line's half turn are drawn apart." }
+      "pictureCaption": { "hi": "Is drawing mein baayein ka 30° angle akela hai, aur uske paas seedhi line ka poora aadha chakkar.", "en": "In this drawing the left 30° angle stands alone, and beside it a straight line's whole half turn." }
      },
      "sayAlt": { "hi": "Right angle aadhi seedhi line tak hi jaata hai. Bagal wale dono angle milkar poori line bharte hain, yaani 180°.", "en": "A right angle goes only halfway along a straight line. The two neighbouring angles together fill the whole line, that is 180°." }
     },
@@ -933,7 +933,7 @@
       "reask": { "hi": "Daayein wala angle 78° ho, toh crossing par neeche wala kitne degree ka hai?", "en": "If the right angle is 78°, how many degrees is the bottom one at the crossing?" },
       "viewCaption": { "hi": "Is X mein daayein wale angle par 78° likha hai, aur neeche wale par sawaal ka nishaan.", "en": "In this X the right angle says 78°, and the bottom one has a question mark." },
       "whyAlt": { "hi": "Neeche wala daayein ke aar-paar nahi; dono ek bhuja share karte hain, toh milkar 180° hain.", "en": "The bottom one is not across from the right one; they share an arm, so together they are 180°." },
-      "hindi": { "hi": "Seedhe haath wala khula hissa 78° ka hai. Uske theek neeche, usse sata hua khula hissa kitne degree ka hai?", "en": "The opening on the right-hand side is 78°. How many degrees is the opening just below it, touching it?" },
+      "hindi": { "hi": "Seedhe haath wala angle 78° ka hai. Uske theek neeche, usse sata hua angle kitne degree ka hai?", "en": "The angle on the right-hand side is 78°. How many degrees is the angle just below it, touching it?" },
       "whyShort": { "hi": "102° aur 78° ek bhuja share karte hain: 180°", "en": "102° and 78° share an arm: 180°" },
       "pictureBoard": { "template": "angle@1", "params": {"angles": [{"deg": 78, "name": "daayein"}, {"deg": 180, "name": "seedhi line"}]} },
       "pictureCaption": { "hi": "Yahan daayein ka 78° angle aur seedhi line ka aadha chakkar alag-alag bane hain.", "en": "Here the right 78° angle and a straight line's half turn are drawn apart." }
