@@ -187,3 +187,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | fourth reader done | a010c0f2bd210b559 | 5d5bd16a | READY: YES (no A/B) |
 | c5-ch13-t02 | blind solver | (agent) | | started: 26 + teach-back, 3 worked |
 | c5-ch13-t02 | blind solve | a46206504fa969d32 | | 27/27 agree, 3/3 worked; 1 flag (teach-back ambiguous: 44 in one box) → fixer rewrites the prompt, then a fresh solver and a hearing |
+| c5-ch13-t01 | fifth reader done | aa440f043fef9e10c | 4ae96e7b, 9d09eb73 | READY: YES (no A/B) |
+| c5-ch13-t01 | blind solver | (agent) | | started: 24 + teach-back, 3 worked |
