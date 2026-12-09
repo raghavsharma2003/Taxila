@@ -129,3 +129,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   (steering 16 orderStays, partOnce: author's M2/M4 kind (a) evidence in its report); tests 58/58. Started cold reader
   ch02-t02 (id next line). Running: fixer ch07-t05 pass 3, r4 read ch07-t04, reader ch02-t02.
   Cold reader ch02-t02 = a5d8923b28d7eab17.
+- r4 read ch07-t04 done (aa2af7bd2c812118e): 24269977, 7908ffd6. 1 A (s2 own-step hindi marks true counts wrong), 3 B (hindi
+  forms whose options misroute). Fifth pass (hindi/routing only, each option classified) sent to a732bbd51b550fe89; then a
+  read. Blind keys unaffected (no card words/keys in that pass) unless the fixer changes one.
