@@ -8,7 +8,7 @@ import { missesOnQuestion } from "./d29-predicates.mjs";
 import { hindiFormSaid, hindiFormAt } from "./d30-predicates.mjs";
 import { compiledFor } from "../../server/director/compile.js";
 import { canon, sameAnswer, wrongList } from "../../server/grading/script-answer.js";
-import { helpPart, ladderOf, sameSentence, normSentence, sentencesOf, at, FALLBACK_JOINTS, keyLine, goOnPlain } from "../../server/director/help.js";
+import { helpPart, ladderOf, sameSentence, normSentence, sentencesOf, at, FALLBACK_JOINTS, keyLine, goOnPlain, whyNamesKey } from "../../server/director/help.js";
 /** main's ruling of 2026-11-23 on to-brain 049 B6.4: a bridge's give-up (or clarify) is led by a go-on form that names no question and
  *  promises nothing; where the script has none, the turn goes on to the next point and its card with no joint (the staged and live
  *  c6-ch07 scripts: every afterKeyGoOn form promises). The laws that ask for a word to the child first excuse that turn. */
@@ -287,6 +287,20 @@ export function otherNamedReasonAt(L, i, ctx, partId) {
   const w = part ? at(ctx.script, part.path)?.wrongAnswers?.[last.n - 1]?.why : null;
   const t = w && typeof w === "object" ? w.hi ?? w.en : w;
   return t && String(t).trim() ? String(t) : null;
+}
+/** RULING-E2 item 3 (d26 goOnAfterKey, d27 requestHelped): a key said as its why alone is recorded so — the record's keyWhy with a key seam. */
+export const keyWhySeam = (r) => !!r?.keyWhy && (r.seams ?? []).some((x) => x.right === "key");
+/** to-brain 057 A4 (keyAfterFive): a told answer in the form 054 C2 gives it — keyWhySeam, ONLY where the walk's keyLine(part) for the turn's card
+ *  takes its reason-alone branch (no "Iska jawab hai" head), and the turn carries the value: every number of the key said (help.js whyNamesKey,
+ *  the walk's own test), or for a yes-or-no key its why said. */
+export function keyToldAsWhy(r, script) {
+  if (!keyWhySeam(r) || !script) return false;
+  let part = null;
+  try { part = helpPart(script, String(r.cell?.part ?? "")); } catch { part = null; }
+  const k = part ? keyLine(part) : null;
+  if (!k || /^(?:Iska jawab hai|The answer is) /.test(k.text)) return false;
+  if (/^(?:haan|ha|nahi|nahin|yes|no)$/i.test(String(part.key).trim())) return !!k.why && normSentence(r.text).includes(normSentence(k.why).slice(0, 40));
+  return whyNamesKey(part.key, r.text);
 }
 /** Whether a card's marked `whyAlt` is due as help at row i (the ruling above): marked, and its last answer was its named wrong answer. */
 export function ownReasonDue(L, i, ctx, partId) {

@@ -143,12 +143,29 @@ test("pin 5: a key seam with keyWhy that does not carry the value, or at a card 
   assert.deepEqual(kaf(noSeam, small(WHY)), [noSeam.length - 1]);
 });
 
+test("pin 6 (A4): the key said as its why alone, keyLine's reason-alone branch, carrying the value, meets the fifth miss", () => {
+  const told = [...fiveMisses, at("Nahi. Do aur do milkar chaar hote hain, yaani 4. Yahan tak theek hai?", KEY_WHY)];
+  assert.deepEqual(kaf(told, small(WHY)), []);
+});
+
 test("A1: the child row records the grader's wrongNamed and misconceptionId — 4 at s2 e3 is wrongAnswers[0] (1), no mix-up id", { timeout: 180_000 }, () => {
   const rows = run()["k-e3four"], i0 = caseStart(rows, "4", E3);
   assert.equal(rows[i0].wrongNamed, 1);
   assert.equal(rows[i0].misconceptionId, null);
   const r750 = run()["k-750"], j0 = caseStart(r750, "750", C2);
   assert.equal(r750[j0].wrongNamed, 1);
+});
+
+test("pin 6 (A2, A3, A4): the known-red source rows are clean through the whole gated list — e3four (helpLadder, helpNotOwn, skillRemediation, keyAfterFive) and s3c2-750 (helpLadder, skillRemediation)", { timeout: 180_000 }, () => {
+  const R = run();
+  assert.deepEqual(gated(R["k-e3four"], S5).map((f) => `${f.row} ${f.predicate}`), []);
+  assert.deepEqual(gated(R["k-750"], S6).map((f) => `${f.row} ${f.predicate}`), []);
+});
+
+test("A2 requestHelped, driven: a wrongAnswers answer (4) then \"pata nahi\" three times at s2 e3 — every gated predicate 0", { timeout: 180_000 }, () => {
+  const rows = run()["k-e3req"], i0 = caseStart(rows, "4", E3);
+  assert.equal(rows[i0 + 2].text, "pata nahi");
+  assert.deepEqual(gated(rows, S5).map((f) => `${f.row} ${f.predicate}`), []);
 });
 
 test("A2 requestHelped, made rows: after 4 (wrongAnswers[0]) a give-up answered with that answer's own reason is help; with the card's whyAlt it is not", { timeout: 180_000 }, () => {
