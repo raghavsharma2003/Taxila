@@ -25,3 +25,9 @@ The c6-ch07-t04 author left worked steps told (one told step, then the child's o
 rows (M1). With M1 those rows clear once the topic is in STANDARD_STAGED, but no rule asks for asked steps, and a shape
 rebuilt only for that is a restyle (RULES 6). The author's shape stands unless a reader finds a particular told step that
 the child should have been asked; then the fixer may ask it.
+
+## S2 (S6, 2026-12-09). Chapter 7: "tulna" for compare
+The live c6-maths-ch07-t01 says "milao" for compare; the worked c6-maths-ch07-t03 says "tulna" for compare and "milana"
+for merging. In c6-ch07-t04 and c6-ch07-t05 a compare is "tulna" ("tulna karo", "tulna karni hai"); "milao/milana" is kept
+only where parts are put together. Lines that already say "tulna" are not restyled. (Reader c6-ch07-t04 B2.) The live
+t01 is not this session's to change: listed for main in REPORT.md.

@@ -44,3 +44,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   every gated predicate 0. New numbers s1 c2 (5/8), s2 c1 (3/5 + 1/3). It reports tests/r8-picture-turn.test.mjs test 41
   failing on a c6-ch02 script: passed to the ch02-t01 fixer.
 - Started cold reader c6-ch07-t05 (opus, high) = a4f4f5751a9af384b. Running: fixer ch02-t01, readers ch07-t04, ch07-t05.
+- Reader c6-ch07-t04 done (aa1e861bb60dacce4): 598fbc81. 4 A (A1-A3 captions/marks untrue of the drawn view; A4 s3 rem[0]
+  say does not speak its own board → r7-board-ref fails when live), 10 B, not ready. All stand. Ruling S2 (tulna).
+  Sent to the author as fixer (a732bbd51b550fe89).
