@@ -831,12 +831,12 @@
       "en": "Write each place's digit in one line from lakhs to ones, with 0 in the empty places."
      },
      "why": {
-      "hi": "lakh ka 1, hazaar ka group 07, aur baaki 040: 1,07,040",
-      "en": "the lakh 1, the thousand group 07, and the rest 040: 1,07,040"
+      "hi": "lakh mein 1, das-hazaar mein 0, hazaar mein 7, sau mein 0, dahai mein 4, ikai mein 0: 1,07,040",
+      "en": "1 in the lakhs, 0 in the ten thousands, 7 in the thousands, 0 hundreds, 4 tens, 0 ones: 1,07,040"
      },
      "hindi": {
-      "hi": "Ek lakh saat hazaar chaalees ko ankon mein kaise dikhaoge?",
-      "en": "How will you show one lakh seven thousand forty in digits?"
+      "hi": "Ek lakh saat hazaar chaalees ko ankon mein badlo toh kya milega?",
+      "en": "Turn one lakh seven thousand forty into digits: what do you get?"
      },
      "reask": {
       "hi": "Ek lakh saat hazaar chaalees ko ankon mein kaise likhoge?",
@@ -867,6 +867,12 @@
      "viewCaption": {
       "hi": "Board par number ka naam do hisson mein hai: baayein ek lakh aur saat hazaar, daayein baaki, chaalees.",
       "en": "On the board the number's name is in two parts: one lakh and seven thousand on the left, the rest, forty, on the right."
+     },
+     "answerBoard": {
+      "template": "place-value@1",
+      "params": {
+       "value": 107040
+      }
      }
     },
     "answer": {
@@ -2016,8 +2022,8 @@
       "en": "the rest group is 125, the thousands 06, and the 8 left of the second comma is lakh"
      },
      "simpler": {
-      "hi": "Right se pehla group baaki hai, aur har comma par naya naam shuru hota hai; 8 ka naam wahi hai jo doosre comma ke baad shuru hota hai.",
-      "en": "From the right the first group is the rest, and a new name begins at each comma; 8's name is the one that begins after the second comma."
+      "hi": "Right se pehla group baaki hai, aur har comma par naya naam shuru hota hai; 8 ka naam wahi hai jo doosre comma ke left shuru hota hai.",
+      "en": "From the right the first group is the rest, and a new name begins at each comma; 8's name is the one that begins left of the second comma."
      },
      "answerBoard": {
       "template": "compare@1",
@@ -2493,8 +2499,8 @@
        "en": "when the lakhs are equal, the next place must be looked at"
       },
       "told": {
-       "hi": "A aur B dono ka lakh ka ank 2 hai, barabar, toh agla khaana dekhna hai.",
-       "en": "A and B both have 2 in the lakhs, the same, so the next place must be looked at."
+       "hi": "A aur B dono do lakh se upar hain, lakh barabar, toh agla khaana dekhna hai.",
+       "en": "A and B are both over two lakh, the lakhs equal, so the next place must be looked at."
       },
       "simpler": {
        "hi": "Lakh ka ank sabse left wala ank hai. Dono ka ek jaisa ho, toh faisla agle khaane se hota hai.",
@@ -2665,8 +2671,8 @@
       }
      },
      "hindi": {
-      "hi": "96,800 aur 1,04,500 ki aabaadi mein badi kaun si hai, pehle shehar ki ya doosre ki?",
-      "en": "Of populations 96,800 and 1,04,500, which is bigger, the first town's or the second's?"
+      "hi": "96,800 aur 1,04,500 ki aabaadi mein badi kaun si hai, pehle ki ya doosre ki?",
+      "en": "Of populations 96,800 and 1,04,500, which is bigger, the first or the second?"
      },
      "reask": {
       "hi": "96,800 log wala pehla shehar ya 1,04,500 log wala doosra: kismein zyada log hain?",
@@ -2754,8 +2760,8 @@
       }
      },
      "hindi": {
-      "hi": "4,35,000 aur 4,53,000 mein se badi ginti kaun si hai, pehle gaane ki ya doosre ki?",
-      "en": "Of 4,35,000 and 4,53,000, which figure is bigger, the first song's or the second's?"
+      "hi": "4,35,000 aur 4,53,000 mein se badi ginti kaun si hai, pehle ki ya doosre ki?",
+      "en": "Of 4,35,000 and 4,53,000, which figure is bigger, the first or the second?"
      },
      "reask": {
       "hi": "4,35,000 views wala pehla gaana ya 4,53,000 views wala doosra: kise zyada views mile?",
@@ -2788,7 +2794,10 @@
      "accept": [
       "truck Y",
       "Y ne",
-      "Y truck"
+      "Y truck",
+      "Y ki doori",
+      "Y ki",
+      "truck Y ki"
      ],
      "targets": "c5-maths-ch01-t01-m-first-digit-compare",
      "wrongIfMis": "X",
@@ -2847,8 +2856,8 @@
       }
      },
      "hindi": {
-      "hi": "X ki doori 1,08,000, Y ki 98,500, Z ki 1,80,000: kaunsi gaadi ki doori chhoti se chhoti hai?",
-      "en": "X's distance is 1,08,000, Y's 98,500, Z's 1,80,000: whose distance is the very shortest?"
+      "hi": "Truck X ne 1,08,000 kilometre, Y ne 98,500 aur Z ne 1,80,000 chalaye: chhoti se chhoti doori kiski hai?",
+      "en": "Truck X ran 1,08,000 kilometres, Y 98,500 and Z 1,80,000: whose distance is the very shortest?"
      },
      "reask": {
       "hi": "X ke 1,08,000 km, Y ke 98,500 km aur Z ke 1,80,000 km mein sabse kam kis truck ne chalaya?",
