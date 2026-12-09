@@ -40,3 +40,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t01 cold read (`ad4f5a781246521a0`, 9b734438c): 2 A, 15 B, not ready. All stand. Fixer = author
   `afa2cae990a9ee022` resumed, with asked steps for membership.
 - ch05-t02 author started `ae42cb6a3dd90c0ac` (target: membership). ch02 cold read waits for a slot.
+- ch03-t01 cold read (`ac0f1c67b5cc90694`, 769d6e935): 1 A, 13 B, not ready; all stand; its grid question ruled S5.
+  Fixer = author `a303909a3afbf563c` resumed, with asked steps. ch02 cold read waits (three agents running).

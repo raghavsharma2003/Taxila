@@ -42,3 +42,8 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   it all; the fixer checks it as a member. The fixer checks membership by a temporary copy-edit-restore of `check.mjs` (never committed;
   `git diff scripts/lesson-scripts/check.mjs` empty before every commit); S7 itself makes the one commit that adds a topic.
 - **S3. The ch02 card quoting the book's English ("9 less than 45").** Left to the readers to hear; not ruled.
+- **S5. No template draws a 10 × 10 grid (c7-ch03-t01 reader, B1 and its question).** Not a question for main: no
+  sentence points at a grid that is not on screen ("yeh row", "board par khaane"); a grid may be spoken of as something
+  to picture ("socho ek 10 × 10 ka grid…"), true over any screen; draw what a template can (tenths on
+  `number-line-zoom@1`, a part shaded on `fraction-parts@1`, up to its limits) and let the captions name what is drawn.
+  The template gap is noted for ST in QUESTIONS (no answer needed).

@@ -53,3 +53,7 @@ S7's measurement in Q5 was wrong: the sed that added the topics matched six list
 two topics. With `STANDARD_STAGED` (line 1604) alone, c7-ch03-t01 and c7-ch05-t01 pass all three modes as members with
 0 errors; c7-ch02-t01 too after its Hindi fix (026440d11). No picture or template-blocked rows remain. All three join
 under main's M1 when their read loop says ready; ch03 and ch05 get asked steps in their fixer pass.
+
+## Q6 (for ST, the record; no answer needed). No template draws a 10 × 10 grid
+c7-ch03-t01's hundredths are taught with a rangoli of 100 khaane; area-grid stops at 12 × 8 and fraction-parts at 12
+parts. S7 rules (S5) that the words speak of a grid to picture and the boards draw what templates can.
