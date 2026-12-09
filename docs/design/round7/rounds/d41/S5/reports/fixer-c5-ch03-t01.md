@@ -128,3 +128,12 @@ Probe: all grade misconception, and keys and accept forms still grade correct (d
 - s2 e3 whyAlt is now in quarters: "wahi 3 clockwise taraf 12 ke pehle quarter ke ant par hai".
 - s1 rem1.then hindi says "deewar ghadi … haath ghadi … Kis ghadi ki sui …" (drive rem1-hi).
 - s2 e3 accepts "ek quarter" (it went to the model).
+
+## Fifth pass (G4 wall, 050 W3)
+
+**Cause.** The grader's `canon("A")` is empty: it reads "a" as the article. The prompt's option "A" never matched the key, so the wall dressed it as a wrong option.
+**Fix.** s1 e3's angles are renamed P and Q everywhere in that beat (board, answerBoard, point, pointAlt, prompt, reask, hindi, why, accept, captions). The key is P. wrongIfMis is now ["Q", "angle Q", "Q wala"], and no accept form was added (M16/M17).
+**Checks.**
+- G4 scratch test: 24/24, and this script's rows are gone.
+- Probe: P, P hoga/hai/hogi, angle P, P wala and "chhoti bhujayon wala" grade correct; Q, Q hoga/hai and angle Q grade misconception.
+- Seven modes 0. Walk w13: gate 0.
