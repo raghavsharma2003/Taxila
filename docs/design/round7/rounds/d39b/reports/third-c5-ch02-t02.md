@@ -23,13 +23,10 @@ None.
 - Steady 110: "Imran ke hisse do guna bade hain, isliye zyada usne liya": twice whose? ("Anjali walon ke" dropped).
 - Steady 78, stuck 68: the walk's "kyunki" before a reason with its own "isliye".
 - r-s1c1-pic 16 (older than this pass): "wahi roti 5 hisson mein kati socho" pictures a roti the board draws.
-- s3e1-pn 46: one strip is up while "doosri" is spoken; the card's strips come with the card.
 
-Sound: steady 12, 46, 58, 60, 96; both `hindi` forms (the card's question, its numbers); s2 rem1 then `whyAlt` (true of
-unshaded bars); s3 e3 `whyAlt`, `simpler` (hears the 9; another way in); s3 c3 picture (parts left coloured; draws the
-givens); s1 c1 picture (strips, split); s3 rem2 caption, reason. Unreached: s2 rem2 `sayAlt.viewCaption` (true of its
-board), s2 e2 `whyShort`. Nothing changed depends on a step's `wrongIfMis` (the problem `simpler` is heard at the
-yourStep, where "Meena" hears her mistake, f2-s2ys-mis 32).
+Sound: steady 12, 46, 58, 60, 96; both `hindi` forms; s2 rem1 then `whyAlt`; s3 e3 help; s3 c3 and s1 c1 pictures; s3 rem2.
+Unreached, true of their boards: s2 rem2 `sayAlt.viewCaption`, s2 e2 `whyShort`. Nothing changed depends on a step's
+`wrongIfMis` (the problem `simpler` is heard at the yourStep, which reads "Meena": f2-s2ys-mis 32).
 
 ## The second reader's rows
 | Row | Now |
