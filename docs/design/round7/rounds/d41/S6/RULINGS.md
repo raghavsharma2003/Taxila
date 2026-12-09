@@ -104,3 +104,11 @@ cards: the figure stays on the card's own held board, the prompt points at it ("
 every other given is spoken. Each such card's held board must decide the answer (a reader checks it on the walk's held
 board). A prompt that does not point at the board (s3 e3 "Draw a very big arc on M…") is rewritten to point at it. Such a
 blind flag is checked against the held board, not rewritten away. Reverses if main rules otherwise.
+
+## M15 (main, 2026-12-09, answer to Q4; S5 stands)
+A card whose answer is read off a figure by eye (two drawn angles, no degrees yet) need not be answerable by ear: the figure
+is the card's held board, the prompt points at it and names what is compared, nothing in the prompt says the key. Two
+conditions: (1) its blind solve is not "cannot tell": the solver is given the board's own drawn parameters (the template's
+facts for that board ref, not the script's key or reason) and must reach the key from them; (2) a reader confirms the
+difference is plain to a child's eye as drawn at 360 px (openings clearly unequal, not a few degrees apart; same arm
+lengths, unless the card is about arm length on purpose and says so). A card that fails either is rewritten.

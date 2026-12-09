@@ -216,3 +216,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   to main (b4f8f20f).
 - Fixer ch02-t01 pass 5 done: 1712ac0c (B1, B2, rem0 follow-up rewritten). Started r6 read (a2bf30b890c876016) and blind 3
   (ac2902b07a70c70b8). Running: author ch05-t01, r4 ch02-t02, r6 ch02-t01 (+ blind).
+- Main answered Q4 → M15 (S5 stands; by-eye cards: blind solve with the board's drawn params; reader checks 360 px).
