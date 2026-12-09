@@ -133,3 +133,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | cold reader | aba3145de129b6c92 | | started (also the four extra modes, steering 16 rows, 4 PICTURE_NONE) |
 | c5-ch03-t01 | fourth reader done | ad5dd7961e4c1e30f | 818804e9 | 3rd read's rows cured; 3 B (repeat simpler; step picture = e3 answer board, gated pictureSame in a drive; close untrue of held board); wrongIfMis spoken-form lists cure 3 grader rows |
 | c5-ch03-t01 | fixer pass 4 | a72f99bbb50a9acd5 | | started |
+| c5-ch03-t01 | fixer pass 4 done | a72f99bbb50a9acd5 | fd2fe88f, da80c23b | B1-B3 fixed (B1's new simpler unheard on any path); wrongIfMis lists; drives clean; seven modes 0 |
+| c5-ch03-t01 | fifth reader | (agent below) | | started on fd2fe88f |
