@@ -1,0 +1,19 @@
+# Blind solve: c6-maths-ch02-t01 (round d41 S6, 2026-12-09)
+
+Script at 571ecb55 (fixer's third pass, M9). Packet: `check.mjs c6-maths-ch02-t01 --blind q.json --keys k.json` (staged
+dir): 23 questions, 3 worked examples. Solver: a separate agent (a30066ed070f8efef) that read only q.json; answers in
+scratch `S6/blind-c6-ch02-t01/answers.json`.
+
+- Questions: 23 / 23 agree with the key or an accept form. Worked examples: 3 / 3 ok.
+- Flags (4), the orchestrator's decision on each:
+  - s1/e2 "ambiguous" (a 5 cm and a 50 cm piece of line MN: "is the blackboard's line longer?"; a child shown the two
+    drawn pieces could fairly say yes). **To be rewritten**: the question must ask about the line, not the drawn pieces,
+    so that "nahi" is the one fair answer.
+  - s3/e2 "givesAway" (the point lists 4, 3, 2 and 1; the card asks their total: a bare sum, LESSONS "a reason that names
+    every addend"). **To be rewritten**: the point leaves her a move (e.g. gives A's and B's, and she goes on).
+  - s1/rem1 "ambiguous" (6 cm segment, arrows added: is its length still 6 cm?). Kept: the remediation just said only what
+    stops at both ends can be measured; with arrows it is a line; "nahi" is the lesson's one answer. A reader may say
+    otherwise.
+  - s1/rem2 "givesAway" (torch → lighthouse). Kept: a follow-up card is a near case of what the remediation just said, by
+    design (the same method on new numbers or objects).
+- Rewritten cards are solved again by a fresh solver after the fixer's pass.
