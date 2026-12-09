@@ -27,7 +27,7 @@ c5-maths-ch01-t01 (Indian place-value commas): the reader takes "723,50" as 7235
 (before-walk steady 48, 68; offtopic 60). The author rewrote those cards to ask a group, a count or a choice. A card that
 tests comma placement needs the grader to read commas first; S5 leaves it to main.
 
-## Q4 (2026-12-09): two gated walk rows no script field can cure (c5-maths-ch05-t01)
+## Q4 (2026-12-09, ANSWERED by main 06:11 UTC: M4, list them, see RULINGS): two gated walk rows no script field can cure (c5-maths-ch05-t01)
 What: the walk gate (RULES: every gated predicate 0) fires twice at one turn of the offtopic child, and the cold reader
 and the author both trace it to the walk. At e3 of skill 1 (`c5-maths-ch05-t01-s1`), the child asks for a picture at the
 point's check-in after an aside reply. D2 holds e3's card behind the aside-reply point; for a picture request the walk

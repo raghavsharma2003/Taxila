@@ -39,3 +39,17 @@ holds until then. Once a topic is a member, its worked examples get asked steps 
 017 A.4), as the live six do. The v2.4 fields (teachback, wrap and what they switch on) are added where a script lacks
 them (S5-3): the gate cannot reach 0 without them.
 S5 adds each topic at the end of its read loop (the comment names the verdict); S5 alone edits the list.
+
+## M2 to M6: main's round rulings (docs/design/round7/rounds/d41/MAIN-RULINGS.md on branch claude/r8-d40), binding here
+Read that file (`git show origin/claude/r8-d40:docs/design/round7/rounds/d41/MAIN-RULINGS.md`). In short:
+- M1 as above; join when all three modes pass as a member AND the read loop says ready.
+- M2: the v2.4 fields are the standard; each new field is solved blind and read in the loop.
+- M3: the checker reads the view the walk would HOLD; a caption with no view laid out at any band is dead text (info)
+  and is still refused if untrue of the held board.
+- M4 (also main's answer to S5 Q4, 06:11 UTC): a gated row on a child's walk shown to be the walk's (predicate text,
+  rows, why no field cures it at no cost) does not hold the topic back; it is listed in REPORT under "Gated rows that are
+  the walk's", nothing else red. c5-maths-ch05-t01 offtopic 24 replyPointCardNext (marked "may be the predicate's":
+  BEFORE_HELD_CARD knows no caption) and offtopic 26 boardOfSaidPart are such rows. Rows of this kind need no question.
+- M5: `lines@1` draws no 180°; no card needing one is posed on it.
+- M6: the target is membership with asked steps; staying out is only an interim where a blocker outside the script
+  stops membership, every blocked error listed with "joins when …".
