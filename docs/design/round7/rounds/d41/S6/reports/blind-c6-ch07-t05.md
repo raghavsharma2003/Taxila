@@ -15,3 +15,7 @@ agent (ae96bca34899adbbd) that read only q.json; answers in scratch `S6/blind-c6
 Packet remade from 4d9fd526: 24 questions, 3 worked examples (scratch `S6/blind2-c6-ch07-t05/`). A fresh solver (agent
 a63e8623438442473), q.json only. 24/24 agree; 3/3 worked ok. Flags: s1/e2 "ambiguous" (2/10 or 1/5: both in accept, key
 2/10, so not a fault); s3/we "givesAway" (the own step's last move, by design, as before). Keys kept: all.
+
+## After the sixth pass (01dff0af)
+The packet remade at 01dff0af is byte-identical to the one solved at 4d9fd526 (q.json and k.json, `cmp`): blind re-solve 2
+(24/24) stands for every card.
