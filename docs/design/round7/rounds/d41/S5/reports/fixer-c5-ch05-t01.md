@@ -75,3 +75,52 @@ Walk `…/fx2/`: matrix rc=0, check rc=0, gated 0, 18 pending. Drives: the reade
 - The four children's walk is 0.
 
 **Checker:** --standard 0. Plain and --d36 give 8 each, all quick questions (S5-4). `--all` 0.
+
+## Third pass (M9's seven modes)
+Structure errors per mode, before → after (the 8 quick-question lines are not counted, S5-4):
+
+| mode | before | after |
+|---|---|---|
+| plain | 0 | 0 |
+| --standard | 0 | 0 |
+| --d36 | 0 | 0 |
+| --d32 | 21 | 3 |
+| --d33 | 0 | 0 |
+| --d34 | 2 | 0 |
+| --d35 | 3 | 0 |
+
+`--all` exits 0.
+
+**Fixed:**
+- **d32 rule 1 (13 Hindi forms):** rewritten in other words. Each says "metre" for "m" and uses other objects, e.g. c2 "Khidki pe 3 metre ka kapda latka hai. Cm mein yeh kitna hua?" and teachback "Saikil chalate hue 7 km 30 metre poore kiye…". Each form keeps the card's numbers and slots.
+- **d32 rule 5:** three last sentences are now each card's own:
+  - s2 rem0.then: "Nahar ki lambai kitne metre hai?"
+  - s2 rem1.then: "Poori daud kitne metre ki hai?"
+  - s2 c3: "Gaon ki sadak kitne km ki hai?"
+- **d32 rule 6 and d34:** two points cut.
+  - s2 e2 (40 → 34): "…jaise 2 km 50 m = 2050 m. Bache metre sau se kam hon, toh sau ki jagah 0 aata hai."
+  - s3 e2 (43 → 31): "1 km chalne mein lagbhag 12 minute lagte hain, isliye km jagahon ki doori ke liye hai, jaise ghar se market. Oonchai ke liye socho: kuch kadam, ya minuton ki chaal."
+- **d35 rule 1:**
+  - The s2 worked step gets a resultBoard "4 km: 4000 m | 85 m: pehle se metre".
+  - The s2 own step's why is now "4000 + 85 = 4085, aur sau ki jagah 0 rehta hai".
+- **d35 rule 4:** s1 e1 gets the reask "100 m wali kitni daud milkar 1 km banti hain?"
+
+**For main's PICTURE_NONE (the 3 d32 lines left; M10 fails for each):**
+- s1 worked steps[0].ask (key "metre"): any drawing of the round and the km shows the unit. Another number's picture shows the same unit by analogy.
+- s2 worked steps[0].ask (key "4 km"): any drawing marks which part is not yet in metres. Another number (3 km 20 m) gives it by analogy.
+- s3 e2 (key "kam"): any drawing puts the tower and 1 km in one unit. Another height, e.g. 100 m against 1000 strides, gives "kam" by analogy. It is also an explain card, not a check or then-card.
+
+**Grader probe (S5-5):** the changed cards were probed with classifyFast (s1 e1, s2 rem0.then, rem1.then, c3). Every key and accept form grades correct, and every named wrong answer grades as the misconception.
+
+**Walk** (`…/fx3/`): matrix rc=0, check rc=0, every gated predicate 0; pending 18 → 17.
+
+**Drives** (`…/d3/`, the reader's drive.json): one gated predicate fires on the named wrong answers, skillRemediation, the same rows as in the second pass. They are for the third reader to judge:
+- e2cm2000 6/8/10
+- c2cm3000 16/18/20
+- e3six2 26/28/30
+- e3pic 28/30
+
+**Heard with the turn before:**
+- steady 10, 42, 52, 62, 68
+- stuck 8, 56
+- offtopic 50, 78

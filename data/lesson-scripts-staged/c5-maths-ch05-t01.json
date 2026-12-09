@@ -457,6 +457,10 @@
       "pictureCaption": {
        "hi": "Yahan 5 daud se 500 m bante dikhaye hain, aur 1000 m ke aage sawaal hai.",
        "en": "Here 5 races make 500 m, and there is a question beside 1000 m."
+      },
+      "reask": {
+       "hi": "100 m wali kitni daud milkar 1 km banti hain?",
+       "en": "How many 100 m races together make 1 km?"
       }
      },
      "simpler": {
@@ -557,8 +561,8 @@
        }
       },
       "hindi": {
-       "hi": "Kapde ka ek tukda 2 m ka hai. Isme kitne cm honge?",
-       "en": "A piece of cloth is 2 m. How many cm is that?"
+       "hi": "2 metre ke kapde ko cm mein naapo toh kitne aayenge?",
+       "en": "Measure 2 metres of cloth in cm: how many will you get?"
       },
       "reask": {
        "hi": "2 m kitne cm hote hain?",
@@ -1007,8 +1011,8 @@
       }
      },
      "hindi": {
-      "hi": "{friend} ke ghar se market tak 4 km hai. Metre mein yeh kitna hua?",
-      "en": "From {friend}'s house to the market is 4 km. How much is that in metres?"
+      "hi": "{friend} ka 4 km ka raasta metre mein bolo toh kitna banega?",
+      "en": "Say {friend}'s 4 km route in metres: how much will it be?"
      },
      "reask": {
       "hi": "4 km kitne metre hote hain?",
@@ -1104,8 +1108,8 @@
       }
      },
      "hindi": {
-      "hi": "Khidki ka parda 3 m ka hai. Cm mein yeh kitna lamba hua?",
-      "en": "The window curtain is 3 m. How long is that in cm?"
+      "hi": "Khidki pe 3 metre ka kapda latka hai. Cm mein yeh kitna hua?",
+      "en": "A 3 metre cloth hangs at the window. How much is that in cm?"
      },
      "whyAlt": {
       "hi": "ek metre sau cm ka hai, toh teen metre teen sau cm",
@@ -1217,8 +1221,8 @@
       }
      },
      "hindi": {
-      "hi": "6 km aur 600 m mein se zyada lambi doori kaunsi hai?",
-      "en": "Of 6 km and 600 m, which distance is longer?"
+      "hi": "6 km aur 600 metre mein se kis par zyada chalna padega?",
+      "en": "Of 6 km and 600 metres, on which must you walk more?"
      },
      "whyAlt": {
       "hi": "600 m toh ek km se bhi kam hai, jabki 6 km chhah poore km hain",
@@ -1449,8 +1453,8 @@
        }
       },
       "hindi": {
-       "hi": "5000 m lambi sadak ko km mein naapo toh kitne km aayenge?",
-       "en": "Measure a 5000 m road in km: how many km do you get?"
+       "hi": "5000 metre ki doori ko km mein bolo toh kitne km banenge?",
+       "en": "Say a 5000 metre distance in km: how many km will it make?"
       },
       "reask": {
        "hi": "5000 m kitne km hote hain?",
@@ -1695,8 +1699,8 @@
       }
      },
      "point": {
-      "hi": "km aur metre wali doori mein pehle km ko metre banao, phir bache metre jodo: jaise 2 km 50 m = 2000 + 50 = 2050 m. Bache metre sau se kam hon, toh sau ki jagah 0 aata hai; use chhodna mat.",
-      "en": "In a distance in km and metres, change the km to metres first, then add the metres left over: like 2 km 50 m = 2000 + 50 = 2050 m. If the leftover metres are fewer than a hundred, a 0 goes in the hundreds place; don't drop it."
+      "hi": "km aur metre ki doori mein pehle km ko metre banao, phir bache metre jodo: jaise 2 km 50 m = 2050 m. Bache metre sau se kam hon, toh sau ki jagah 0 aata hai.",
+      "en": "In a distance in km and metres, change the km to metres first, then add the metres left over: like 2 km 50 m = 2050 m. If the leftover metres are fewer than a hundred, a 0 goes in the hundreds place."
      },
      "ask": {
       "prompt": {
@@ -1875,8 +1879,8 @@
        }
       },
       "hindi": {
-       "hi": "Sadak 6200 m lambi hai. Ise kitne km aur kitne metre bolenge?",
-       "en": "The road is 6200 m long. How many km and how many metres is that?"
+       "hi": "6200 metre mein kitne poore km aur kitne bache metre hain?",
+       "en": "In 6200 metres, how many whole km and how many leftover metres are there?"
       },
       "reask": {
        "hi": "6200 m kitne km aur kitne metre hote hain?",
@@ -2006,6 +2010,23 @@
       "told": {
        "hi": "85 m pehle se metre mein hai, toh 4 km ko badlo: 4 km = 4000 m.",
        "en": "85 m is already in metres, so change the 4 km: 4 km = 4000 m."
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "4 km",
+         "items": [
+          "4000 m"
+         ]
+        },
+        "right": {
+         "title": "85 m",
+         "items": [
+          "pehle se metre"
+         ]
+        }
+       }
       }
      }
     ],
@@ -2057,8 +2078,8 @@
       }
      },
      "why": {
-      "hi": "4 km = 4000 m hai, aur 4000 + 85 = 4085",
-      "en": "4 km = 4000 m, and 4000 + 85 = 4085"
+      "hi": "4000 + 85 = 4085, aur sau ki jagah 0 rehta hai",
+      "en": "4000 + 85 = 4085, and the hundreds place keeps a 0"
      },
      "hindi": {
       "hi": "4000 m mein 85 m aur milao. Poora raasta kitne metre ka hua?",
@@ -2277,8 +2298,8 @@
       }
      },
      "hindi": {
-      "hi": "Metro ki line 10 km 60 m lambi hai. Ise sirf metre mein bolo toh kitna hoga?",
-      "en": "The metro line is 10 km 60 m long. Said only in metres, how much is it?"
+      "hi": "Metro 10 km 60 metre tak jaati hai. Sab milakar kitne metre hue?",
+      "en": "The metro goes 10 km 60 metres. How many metres is that in all?"
      },
      "reask": {
       "hi": "10 km 60 m kitne metre hote hain?",
@@ -2321,8 +2342,8 @@
     {
      "id": "c3",
      "prompt": {
-      "hi": "Ek gaon ki sadak 11000 m lambi hai. Yeh kitne km hai?",
-      "en": "A village road is 11000 m long. How many km is this?"
+      "hi": "Ek gaon ki sadak 11000 m lambi hai. Gaon ki sadak kitne km ki hai?",
+      "en": "A village road is 11000 m long. How many km is the village road?"
      },
      "key": "11 km",
      "why": {
@@ -2371,8 +2392,8 @@
       }
      },
      "hindi": {
-      "hi": "Gaon ki sadak 11000 m ki hai. Km mein yeh kitni hui?",
-      "en": "The village road is 11000 m. How much is it in km?"
+      "hi": "11000 metre chalna ho toh kitne km chalna hua?",
+      "en": "If you must walk 11000 metres, how many km is that?"
      },
      "reask": {
       "hi": "11000 m kitne km hote hain?",
@@ -2449,8 +2470,8 @@
      },
      "then": {
       "prompt": {
-       "hi": "Ek nahar 12 km lambi hai. Woh kitne metre lambi hai?",
-       "en": "A canal is 12 km long. What is its length in metres?"
+       "hi": "Ek nahar 12 km lambi hai. Nahar ki lambai kitne metre hai?",
+       "en": "A canal is 12 km long. How many metres is the canal's length?"
       },
       "key": "12000 m",
       "why": {
@@ -2571,8 +2592,8 @@
      },
      "then": {
       "prompt": {
-       "hi": "Ek daud 1 km 5 m lambi hai. Woh kitne metre lambi hai?",
-       "en": "A race is 1 km 5 m long. How long is it in metres?"
+       "hi": "Ek daud 1 km 5 m lambi hai. Poori daud kitne metre ki hai?",
+       "en": "A race is 1 km 5 m long. How many metres is the whole race?"
       },
       "key": "1005 m",
       "why": {
@@ -2621,8 +2642,8 @@
        }
       },
       "hindi": {
-       "hi": "Daud 1 km 5 m ki hai. Poori daud metre mein kitni hui?",
-       "en": "The race is 1 km 5 m. How long is the whole race in metres?"
+       "hi": "1 km 5 metre ki race ko sirf metre mein bolo toh kitna hua?",
+       "en": "Say a 1 km 5 metre race in metres only: how much is it?"
       },
       "reask": {
        "hi": "1 km 5 m kitne metre hote hain?",
@@ -2895,8 +2916,8 @@
        }
       },
       "hindi": {
-       "hi": "Rubber kitna lamba hai, yeh naapne ke liye cm lenge ya metre?",
-       "en": "To find how long an eraser is, will we take cm or metres?"
+       "hi": "Haath mein aane wali rubber ke liye kaunsa unit, cm ya metre?",
+       "en": "For an eraser that fits in your hand, which unit, cm or metres?"
       },
       "reask": {
        "hi": "Rubber ki lambai ke liye cm lenge ya metre?",
@@ -2977,8 +2998,8 @@
       }
      },
      "point": {
-      "hi": "1 m lagbhag ek lamba kadam hai, aur 1 km chalne mein lagbhag 12 minute lagte hain. Isliye km jagahon ki doori ke liye hai, jaise ghar se market. Kisi cheez ki oonchai ke liye socho: kuch kadam, ya bahut minute ki chaal.",
-      "en": "1 m is about one big stride, and walking 1 km takes about 12 minutes. So km is for distance between places, like home to the market. For the height of a thing, think: a few strides, or many minutes of walking."
+      "hi": "1 km chalne mein lagbhag 12 minute lagte hain, isliye km jagahon ki doori ke liye hai, jaise ghar se market. Oonchai ke liye socho: kuch kadam, ya minuton ki chaal.",
+      "en": "Walking 1 km takes about 12 minutes, so km is for distances between places, like home to market. For a height, think: a few strides, or minutes of walking."
      },
      "ask": {
       "prompt": {
@@ -3034,8 +3055,8 @@
        }
       },
       "hindi": {
-       "hi": "Tower lagbhag 40 m ooncha hai. Uski oonchai 1 km se kam hogi ya zyada?",
-       "en": "The tower is about 40 m tall. Will its height be less than 1 km, or more?"
+       "hi": "Socho, 40 metre ooncha tower aur 1 km paidal raasta: tower ki chadhai 1 km se kam padegi ya zyada?",
+       "en": "Picture a 40 metre tall tower and a 1 km walk: will the tower's climb be less than 1 km, or more?"
       },
       "reask": {
        "hi": "40 m ooncha tower 1 km se kam hai ya zyada?",
@@ -3269,8 +3290,8 @@
       }
      },
      "hindi": {
-      "hi": "Aam ka 15 m ooncha ped gir kar zameen par pada hai. Uske saath-saath chalna kuch secondon ka kaam hai, ya kai minute ka?",
-      "en": "A mango tree 15 m tall has fallen on the ground. Is walking along it a matter of a few seconds, or of many minutes?"
+      "hi": "15 metre lambe gire hue darakht ke ek sire se doosre tak paidal jao: kuch secondon ka kaam hai, ya kai minute ka?",
+      "en": "Walk from one end of a fallen 15 metre tree to the other: a matter of a few seconds, or many minutes?"
      },
      "reask": {
       "hi": "15 m lambe gire ped ke saath chalne mein kuch second lagenge ya kai minute?",
@@ -3516,8 +3537,8 @@
        }
       },
       "hindi": {
-       "hi": "{friend} ke hisaab se bijli ka khamba 9 km ooncha hai. Yeh unit galat ho toh sahi unit kaunsa hoga?",
-       "en": "By {friend}'s reckoning the electric pole is 9 km tall. If that unit is wrong, which unit is right?"
+       "hi": "{friend} ki copy mein gali ke khambe ki oonchai 9 km likhi hai. Iski jagah kaunsa unit hona chahiye?",
+       "en": "In {friend}'s copy the street pole's height is written as 9 km. Which unit should be there instead?"
       },
       "reask": {
        "hi": "Bijli ke 9 km oonche khambe ke liye sahi unit kaunsa hai?",
@@ -3576,8 +3597,8 @@
    "en": "A cycle track is 7 km 30 m long. How many metres is the track?"
   },
   "hindi": {
-   "hi": "Cycle ka raasta 7 km 30 m ka hai. Sirf metre mein bolo toh kitna hua?",
-   "en": "The cycle track is 7 km 30 m. Said only in metres, how much is it?"
+   "hi": "Saikil chalate hue 7 km 30 metre poore kiye. Sab metre mein bolo toh kitna hua?",
+   "en": "Riding a bicycle, you covered 7 km 30 metres. Said all in metres, how much is it?"
   },
   "reask": {
    "hi": "7 km 30 m ko sirf metre mein likho toh kitne metre hue?",
