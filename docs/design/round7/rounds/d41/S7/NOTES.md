@@ -152,3 +152,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   leans to "0 paise"); agrees s2 c1 M8. fixer5 (author id) on that one field → a sixth read of it.
 - ch02 fourth read (`a9d35b70e277f5ef7`, 86fd405ff): **Ready: yes**. S7 applied its two one-word C rows (commit below).
   Blind packet scratch/s7/blind-c7-ch02-t01. ch03 fixer5 done (2a5a36437, the gullak help only) → sixth read of it.
+- ch02 blind solver `ac45b0291e783906f` (21 q, 3 worked); ch03 sixth reader `a494e2a20497c8202` (one field). Running: ch05-t02 fourth, ch02 blind, ch03 sixth.
