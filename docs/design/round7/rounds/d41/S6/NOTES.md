@@ -298,3 +298,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   queued (next slot). Started third reader ch05-t01. Running: author ch02-t04, fixer ch08-t01, third ch05-t01.
 - Third reader ch05-t01 done (a73589a73798cf771): 2a88482f. **Ready: yes.** Reply-form pass sent (s1 c2 invited forms, C1);
   then an M17 sample (≥100 forms) before it joins the lists.
+- Fixer ch05-t01 pass 3 (reply forms) done: 14029c0a (4 forms added; bare "bhar jaayenge"/"poore bhar jaayenge" refused by
+  rule 019 A.1 because the hindi states them: M16 vs 019 A.1, listed, like Q5). Started M17 sample on ch05-t01 (opus
+  medium, light) and ch02-t03 fixer pass 2. Running: author ch02-t04, fixer ch08-t01, fixer ch02-t03 p2, m17 ch05-t01.
