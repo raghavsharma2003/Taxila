@@ -123,3 +123,7 @@ final walk `…/a-c5-ch13-t02/w11/`, with the turns before and after it.
   - s1 yourStep: "do, chaar, aath" reads as the mix-up; "ek, do, chaar, aath" goes to the model.
 - **G4 wall** (S5's six-topic copy, line 293 on): 24/24, no row of this script.
 - **Checks:** all seven modes are 0. Walk w16 gates only the six M4 rows.
+
+## Sixth pass (M17 sample d)
+- **Accepted:** "tetis" on s2 rem1's follow-up card; "pandra" on s3 c3. Both probe correct, and no wrong number grades right.
+- **Checks:** the G4 wall (six-topic copy, line 293 on) passes 24/24 with no row of this script. All seven modes are 0. Walk w17 gates only the six M4 rows.
