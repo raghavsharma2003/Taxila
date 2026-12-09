@@ -4,6 +4,7 @@
 import { readFileSync as readScriptFile, readdirSync } from "fs";
 import { belowLevel, rateAsFraction, looksEnglish } from "../brain/say.js";
 import { INTERESTS } from "../persona/signals.js";
+import { canon, sameAnswer } from "../grading/script-answer.js";
 export { rateAsFraction };
 
 const SAY_KINDS = new Set(["why", "practice", "near_transfer", "far_transfer", "contrast", "error_spot", "predict", "translate_rep", "retrieval"]);
@@ -14,6 +15,20 @@ const SPOKEN = /^\s*(?:let'?s|chalo|good job|well done|shabash|hello|hi\b|namast
 
 const nums = (s) => String(s ?? "").match(/\d+(?:\.\d+)?(?:\/\d+)?/g) ?? [];
 const firstNum = (s) => String(s ?? "").match(/\d+(?:\.\d+)?(?:\/\d+)?/)?.[0] ?? null;
+/** MAIN-RULINGS M19 (round d41, S5 Q6, c5-maths-ch13-t02 s1 c3 keyed "1, 3, 9, 27"): whether a check's `wrongIfMis` is its key. A key that is
+ *  a list — a comma and two or more numbers by the grader's own reader — is judged as a whole list, as the grader judges it: the wrong form
+ *  is the key when the grader would credit it, the same answer (`canon` / `sameAnswer`, server/grading/script-answer.js) as the key or one of
+ *  its accept forms. The honest wrong list "1, 3, 27" is no longer refused for starting with the key's "1"; a factor card's reordered key is
+ *  refused through its accept forms ("27, 9, 3, 1"); an ordering card's reversed list, its own mix-up, is not (c5-ch02-t02 c1 "4/5, 4/7,
+ *  4/9" to "4/9, 4/7, 4/5" — a list read in any order would call it the key). Any other key keeps the first-number reading ("15 cm" is "15"). */
+export function wrongIsKey(wrong, key, accept = []) {
+  const k = /,/.test(String(key ?? "")) ? canon(String(key)) : null;
+  if (k && k.nums.length >= 2) {
+    const right = [key, ...(Array.isArray(accept) ? accept : [])].filter((f) => f != null && String(f).trim()).map((f) => canon(String(f)));
+    return (Array.isArray(wrong) ? wrong : [wrong]).some((w) => { const c = canon(String(w ?? "")); return right.some((f) => sameAnswer(c, f)); });
+  }
+  return !!firstNum(wrong) && firstNum(wrong) === firstNum(key);
+}
 /** The key's number when it is one number and the question is not a choice among options (where the key is legitimately named). */
 const keyLeaks = (key, q) => (/^\s*\d+(?:\.\d+)?(?:\/\d+)?\s*\p{L}{0,6}\.?\s*$/u.test(String(key ?? "")) && !/\bor\b|\byaa?\b|\bki\b.*\bya\b|order|kram|,\s*\d/i.test(String(q ?? "")) && !/^\s*(yes|no|haan|nahi)\b/i.test(String(key)) ? nums(key)[0] : null);
 /** A calculation "4 + 5 = 9 m", "2 × (50 + 30) = 2 × 80 = 160": every "=" link evaluates to the same number. null: not arithmetic. */
@@ -90,7 +105,7 @@ export function validateSkillScript(sk, kit, { classLevel } = {}) {
     if (!misIds.has(c?.targets)) err(`checks[${i}].targets: ${c?.targets} is not a kit misconception`);
     // (d35 follow-up 1: a check whose named wrong answers are all `wrongAnswers` entries, no `wrongIfMis`, still names one)
     if (!String(c?.wrongIfMis ?? "").trim() && !wrongAnswersOf(c).length) err(`checks[${i}].wrongIfMis: the answer the misconception gives`);
-    if (firstNum(c?.wrongIfMis) && firstNum(c?.wrongIfMis) === firstNum(c?.key)) err(`checks[${i}]: wrongIfMis equals the key`);
+    if (wrongIsKey(c?.wrongIfMis, c?.key, c?.accept)) err(`checks[${i}]: wrongIfMis equals the key`);
     const k = keyLeaks(c?.key, c?.prompt);
     if (k && new RegExp(`(?<![\\d./])${k.replace(/[./]/g, "\\$&")}(?![\\d/])`).test(String(c?.prompt ?? ""))) err(`checks[${i}]: its key ${k} is inside its question`);
     if (rateAsFraction(c?.prompt)) err(`checks[${i}]: reads a rate as a fraction`);
@@ -215,7 +230,7 @@ export function validateSkillScriptV2(sk, kit, { classLevel, version: v21 = 2, r
     if (!misIds.has(c?.targets)) err(`checks[${i}].targets: ${c?.targets} is not a kit misconception`);
     // (d35 follow-up 1: a check whose named wrong answers are all `wrongAnswers` entries, no `wrongIfMis`, still names one)
     if (!String(c?.wrongIfMis ?? "").trim() && !wrongAnswersOf(c).length) err(`checks[${i}].wrongIfMis: the answer the misconception gives`);
-    if (firstNum(c?.wrongIfMis) && firstNum(c?.wrongIfMis) === firstNum(c?.key)) err(`checks[${i}]: wrongIfMis equals the key`);
+    if (wrongIsKey(c?.wrongIfMis, c?.key, c?.accept)) err(`checks[${i}]: wrongIfMis equals the key`);
   }
   // ladder
   const items = new Map((kit?.items ?? []).map((it) => [it.id, it]));

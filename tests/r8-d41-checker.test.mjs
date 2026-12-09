@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { remediationCardValueHits, wrongIsNextKeyHits, answerLabelHits, remediationBarsUnsaidHits, remediationWordNumberHits, captionViewOf,
-  d30Errors, d41Errors, d41Hits, d41ReportLines, D41_SEEN, numbersSaid, numberWordsSaid, fractionsNamed, keyValueOf, walkCards, routedCards, askingNumberHits, deadCaptionLines, askingReadLines } from "../scripts/lesson-scripts/check.mjs";
+  d30Errors, d41Errors, d41Hits, d41ReportLines, D41_SEEN, numbersSaid, numberWordsSaid, fractionsNamed, keyValueOf, walkCards, routedCards, askingNumberHits, deadCaptionLines, askingReadLines, canonFormHits } from "../scripts/lesson-scripts/check.mjs";
 import { scriptBoardSpoken, scriptLineSays, altCall } from "../server/stagecraft/board-first.js";
 
 const LIVE = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01", "c6-maths-ch07-t01"];
@@ -277,4 +277,38 @@ test("d41 M12: director10 cause #2 reads a compare@1 answer board filling the po
   assert.equal(at(card({ template: "number-line-scale@1", params: { from: 0, to: 30, step: 5, marks: [{ value: 8 }, { value: 15 }] } })).length, 1, "another figure");
   assert.equal(filledSlotFigure(ans(["Theek neeche 15 tareekh"]), { template: "compare@1", params: { left: { title: "Friday", items: ["8"] }, right: { title: "Theek neeche", items: ["Theek neeche ?"] } } }), true, "an item ending in ? keeps its words");
   assert.equal(filledSlotFigure(ans(["?"]), posing), false, "nothing filled");
+});
+
+// ---- MAIN-RULINGS M19 (S5 Q6): the walk's validator judges a list key as a whole list (server/director/script.js wrongIsKey)
+test("d41 M19: wrongIfMis equals a list key only when the grader would credit it (the key or an accept form); every other key as before", async () => {
+  const { wrongIsKey, validateSkillScriptV2 } = await import("../server/director/script.js");
+  assert.equal(wrongIsKey("1, 3, 27", "1, 3, 9, 27"), false, "an honest wrong list");
+  assert.equal(wrongIsKey("27, 9, 3, 1", "1, 3, 9, 27", ["27, 9, 3, 1"]), true, "the key's own list reordered, an accept form");
+  assert.equal(wrongIsKey("4/5, 4/7, 4/9", "4/9, 4/7, 4/5", ["4/9 4/7 4/5", "4/9 < 4/7 < 4/5"]), false, "an ordering card's reversed list is its mix-up (c5-ch02-t02 s3 c1)");
+  assert.equal(wrongIsKey("1, 3, 9, 27", "1, 3, 9, 27"), true);
+  assert.equal(wrongIsKey("15", "15 cm"), true, "'15 cm' against '15' still refused");
+  assert.equal(wrongIsKey("16", "15 cm"), false);
+  assert.equal(wrongIsKey("1,07,040", "1,07,040"), true, "a lakh-grouped key is one number, read as before");
+  // (s1 c3 of S5's c5-maths-ch13-t02 as a fixture: the honest list passes the validator, the key's list reordered does not)
+  const { kitTopic } = await import("../scripts/lesson-scripts/check.mjs");
+  const kit = kitTopic("c5-maths-ch13-t02"), s = load("lesson-scripts-staged", "c5-maths-ch13-t02"), k = s.skills[0];
+  const c = k.checks[k.checks.length - 1]; c.key = "1, 3, 9, 27"; c.accept = ["1 3 9 27", "27, 9, 3, 1"];
+  const errs = () => { const r = validateSkillScriptV2(k, kit, { classLevel: s.classLevel, version: s.version }); return (Array.isArray(r) ? r : r?.errors ?? []).map(String).filter((e) => /wrongIfMis equals the key/.test(e)); };
+  c.wrongIfMis = "1, 3, 27"; assert.deepEqual(errs(), []);
+  c.wrongIfMis = "27, 9, 3, 1"; assert.equal(errs().length, 1);
+});
+
+// ---- MAIN-RULINGS M20 (S7 G4): forms the grader reads as nothing, or as the question's own phrase with a label letter dropped
+test("d41 M20: an empty-canon key or accept form fails (rule 8); a form that drops its label letter into a question phrase fails (rule 9)", () => {
+  const s = load("lesson-scripts-staged", "c7-maths-ch02-t01"), e2 = s.skills[2].explain.find((b) => b.id === "e2").ask;
+  e2.prompt = { hi: "Kaunsi kahani 200 − 4 × 30 se match karti hai, A ya B?", en: "Which story matches 200 − 4 × 30, A or B?" };
+  e2.key = "A"; e2.accept = ["a", "kahani A", "story A", "(a)"];
+  const h = canonFormHits(s).filter((x) => x.at.endsWith("/e2"));
+  assert.deepEqual(h.filter((x) => x.kind === "empty").map((x) => x.form), ["A", "a", "(a)"]);
+  assert.deepEqual(h.filter((x) => x.kind === "lost").map((x) => [x.form, x.phrase]), [["kahani A", "kahani"], ["story A", "story"]]);
+  assert.ok(d41Errors(s).some((e) => /e2: its accept form "kahani A" is read as "kahani".*\(round d41 rule 9\)$/.test(e)));
+  assert.ok(d41Errors(s).some((e) => /e2: its key "A" is nothing to the grader.*\(round d41 rule 8\)$/.test(e)));
+  // (named another way, the forms pass; a filler the grader drops — "B wali" read as "B" — is the same answer, never a hit)
+  e2.key = "pehli"; e2.accept = ["pehli kahani", "kahani B wali nahi"]; e2.prompt.hi = "Kaunsi kahani match karti hai, pehli ya doosri?";
+  assert.deepEqual(canonFormHits(s).filter((x) => x.at.endsWith("/e2") && x.kind !== "echo"), []);
 });

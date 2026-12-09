@@ -34,6 +34,7 @@ import { expand as expandBoard } from "../../server/forge/explainer/templates.js
 import { toSpoken } from "../../server/voice/spoken.js";
 // (Learning 018, A.1: the view a picture turn draws beside a board is read from the same call Studio draws it with — read-only)
 import { pictureTurn, altCall, scriptLineSays } from "../../server/stagecraft/board-first.js";
+import { canon as gradeCanon, sameAnswer as gradeSame } from "../../server/grading/script-answer.js";
 // (Learning 021 rule 1: the frozen safety predicate the walk reads a child's reply with, imported, never copied or changed)
 import { scanSafety } from "../../server/director/safety.js";
 // (to-brain 052 A5: the engine's own word count and its limit for the turn after a right answer, imported, never copied)
@@ -3386,6 +3387,40 @@ export function askingNumberHits(s) {
   return out;
 }
 
+// ---- d41 MAIN-RULINGS M20: forms the grader reads as nothing, or as a phrase of the card's own question
+/** S7's G4 run (accept forms "kahani A" and "story A" read as "kahani" / "story": the grader drops "a" as an English article, so a bare
+ *  "kahani" was graded right; canon("A") is empty). With the grader's own normal form (`canon` of server/grading/script-answer.js, never a
+ *  copy): (1) a card's key or accept form whose normal form is EMPTY — it says nothing the grader can hear; (2) an accept form whose normal
+ *  form is the same answer (`sameAnswer`) as a phrase of the card's own prompt (one to four words) that is not itself one of the card's
+ *  forms — a child who reads that phrase of the question back is credited. Every card d32Cards names (cards, follow-ups, checks, steps,
+ *  the closing question). → [{ at, kind: "empty" | "echo", form, phrase? }] */
+export function canonFormHits(s) {
+  const out = [], tx = (t) => d27Norm(t);
+  for (const c of d32Cards(s)) {
+    const forms = [c.card.key, ...(c.card.accept ?? [])].filter((f) => f != null && String(f).trim()).map(String);
+    const texts = new Set(forms.map(tx));
+    forms.forEach((f, i) => { if (!gradeCanon(f).seq.length) out.push({ at: c.at, kind: "empty", form: f, field: i ? "accept" : "key" }); });
+    const words = [c.card.prompt?.hi, c.card.prompt?.en].filter(Boolean).flatMap((t) => [tx(t).split(" ").filter(Boolean)]);
+    const phrases = new Set(words.flatMap((w) => w.flatMap((_, i) => [1, 2, 3, 4].map((n) => w.slice(i, i + n)).filter((x, n) => x.length === n + 1).map((x) => x.join(" ")))));
+    for (const f of forms.slice(1)) {
+      const cf = gradeCanon(f);
+      if (!cf.seq.length) continue;
+      const hit = [...phrases].find((p) => !texts.has(p) && gradeCanon(p).seq.length && gradeSame(gradeCanon(p), cf));
+      if (!hit) continue;
+      // (the fault itself: the phrase is the form with words the grader drops taken out — "kahani" inside "kahani A", the "A" read as an
+      // English article. Any other echo — "haan" against "hain haan", "the first" against "the first is", "0.30" against "0.3" — is the
+      // question's own words for the answer, and is listed as info)
+      // (a label letter only: the grader keeps "B" and "C" and drops "A" and "I" as English words; a filler it drops — "wali", "hai", "the" —
+      // says the same answer, measured at 95 such forms on the 34 scripts, all honest)
+      const fw = tx(f).split(" "), label = (w) => new RegExp(`(?<![\\p{L}])${w.toUpperCase()}(?![\\p{L}])`, "u").test(f);
+      const drops = (p) => { const pw = p.split(" "); const gone = fw.filter((w) => !pw.includes(w)); return pw.length < fw.length && pw.every((w) => fw.includes(w)) && gone.length > 0 && gone.every((w) => /^\p{L}$/u.test(w) && label(w) && !gradeCanon(w).seq.length); };
+      const lost = [...phrases].find((p) => !texts.has(p) && drops(p) && gradeCanon(p).seq.length && gradeSame(gradeCanon(p), cf));
+      out.push(lost ? { at: c.at, kind: "lost", form: f, phrase: lost } : { at: c.at, kind: "echo", form: f, phrase: hit });
+    }
+  }
+  return out;
+}
+
 // ---- d41: the gate
 /** Rows where a d41 rule fires on a live script or on a worked staged one (c4-maths-ch01-t02, c4-maths-ch06-t01, c6-maths-ch07-t03),
  *  found when the rules were built (2026-12-09, docs/design/round7/rounds/d41/SK/REPORT.md): each a finding for main, the script left as
@@ -3413,6 +3448,8 @@ export const D41_SEEN = [
   // rule 4
   { topicId: "c5-maths-ch02-t03", rule: 4, at: "c5-maths-ch02-t03-s2/remediation[0].say", values: ["1/3", "2/6"], seen: "\"Patti ka har hissa 2 mein kaato…\" over 1/3 and 2/6 bars: neither is named" },
   { topicId: "c6-maths-ch07-t03", rule: 4, at: "c6-maths-ch07-t03-s1/remediation[1].say", values: ["4/8"], seen: "\"Aadhi rangeen patti ke har hisse ko chaar mein kaato…\" over 1/2 and 4/8: 4/8 is not named" },
+  // rule 8 (MAIN-RULINGS M20 (1))
+  { topicId: "c5-maths-ch02-t03", rule: 8, at: "c5-maths-ch02-t03-s3/c2.accept", values: ["bilkul"], seen: "accept form \"bilkul\": canon empty (a filler); the grader reads a bare \"bilkul\" as \"haan\" before canon (BARE_YES, to-brain 052 B5), so the form is dead text, not a fault in grading" },
   // rule 6
   { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s1/remediation[0].simpler", values: ["2", "3"], seen: "the source row: \"do gaps … teen gaps … do marks\" (the fixer kept the field, third pass)" },
   { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s2/remediation[2].simpler", values: ["2"], seen: "\"do number mein bolo … do jagah … do alag number\" (2; the say has none)" },
@@ -3427,6 +3464,8 @@ export function d41Hits(s) {
     ...answerLabelHits(s).map((h) => ({ rule: 3, at: h.at, vals: [h.fraction], msg: `${h.at}: "${h.label}" names ${h.fraction} over ${h.parts} parts, and no whole or bar of the board has ${h.fraction.split("/")[1]}: an answer board's title or label names only what it draws${r(3)}` })),
     ...remediationBarsUnsaidHits(s).map((h) => ({ rule: 4, at: h.at, vals: h.missing, msg: `${h.at}: says nothing of ${h.missing.join(", ")}, drawn on its ${h.board} board: over bars or wholes the say names each drawing — its coloured parts of its parts, as the fraction or as the two counts${r(4)}` })),
     ...askingNumberHits(s).filter((h) => !h.read).map((h) => ({ rule: 7, at: h.at, vals: h.missing, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
+    ...canonFormHits(s).filter((h) => h.kind === "empty").map((h) => ({ rule: 8, at: `${h.at}.${h.field}`, vals: [h.form], msg: `${h.at}: its ${h.field === "key" ? "key" : "accept form"} "${h.form}" is nothing to the grader (canon empty, server/grading/script-answer.js): no reply can match it — write the answer the child says (MAIN-RULINGS M20)${r(8)}` })),
+    ...canonFormHits(s).filter((h) => h.kind === "lost").map((h) => ({ rule: 9, at: `${h.at}.accept`, vals: [h.form], msg: `${h.at}: its accept form "${h.form}" is read as "${h.phrase}" — the grader drops its label letter — so a child who reads "${h.phrase}" back from the question is credited: name the option another way ("pehli", "B wali" …) (MAIN-RULINGS M20)${r(9)}` })),
     ...remediationWordNumberHits(s).map((h) => ({ rule: 6, at: h.at, vals: h.numbers, msg: `${h.at}${h.lang === "en" ? " (en)" : ""}: says ${h.numbers.join(", ")} in words, outside its givens (its say): a number word is a number${r(6)}` })),
   ];
 }
@@ -3438,6 +3477,10 @@ export function d41Errors(s) {
   return e;
 }
 /** The listed rows, for --d41: N41 lines. */
+/** M20 (2)'s broad reading — an accept form the same answer as any other phrase of its question — as info lines (--d41-echo): measured at
+ *  618 on the 34 scripts, nearly all honest (a yes/no card's "haan" against "… hain haan?", "the first" against "the first is", "0.30" against
+ *  "0.3"): too often for a rule, so only the label-letter collapse (rule 9) is held. */
+export const canonEchoLines = (s) => canonFormHits(s).filter((h) => h.kind === "echo").map((h) => `E41 ${h.at}: accept form "${h.form}" is the grader's same answer as "${h.phrase}" in its own question (M20 (2), info)`);
 /** Rule 7's read-aloud and place-value cards (M7): numbers their board writes that the turn does not say — the number read stays on the
  *  board; any other given among them should be said. Info lines. */
 export const askingReadLines = (s) => askingNumberHits(s).filter((h) => h.read).map((h) => `R41 ${h.at}: a card that asks how a number on its ${h.board} board is read or placed; the turn does not say ${h.missing.join(", ")} (M7: the number read stays on the board, any other given is said; read by hand)`);
@@ -3495,6 +3538,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (args.includes("--d36")) for (const m of d36ReportLines(scriptOf(t))) console.log(`  ${m}`);
     // (round d41: the rows D41_SEEN lists — findings on live and worked scripts the rules skip — as N41 lines, only with --d41)
     if (args.includes("--d41")) for (const m of d41ReportLines(scriptOf(t))) console.log(`  ${m}`);
+    if (args.includes("--d41-echo")) for (const m of canonEchoLines(scriptOf(t))) console.log(`  ${m}`);
     if (args.includes("--manual")) { const sc = scriptOf(t); for (const m of sc && (sc.version ?? 1) >= 2.3 ? whyVerbErrors(sc) : []) console.log(`  M ${m}`); }
     if (!r.ok) bad++;
     if (opt("--blind")) {
