@@ -112,4 +112,4 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   lessons for later authors. Supplement builder: scratch tools/supp.mjs.
 - 2026-12-09: author c4-ch04-t02 started a5d76c4af88c26ca7 (opus, medium), told to go straight to the full standard.
 - 2026-12-09: fixer 2 c4-ch03-t01 done 10442614b, 3e9ca250f (problems state the task; simplers end on the doing; stepMiss form; heap boards; drives no longer throw). Third reader started ac5679fa8923d6d7c.
-- 2026-12-09: fixer 2 c4-ch04-t01 done 8cf316d81, c4252480d (A1-A3, B1-B5; s3 e3 new card key 8070; 12 picture-less cards listed with reasons, M8a). Third reader started.
+- 2026-12-09: fixer 2 c4-ch04-t01 done 8cf316d81, c4252480d (A1-A3, B1-B5; s3 e3 new card key 8070; 12 picture-less cards listed with reasons, M8a). Third reader started a844e4b8d026877b5.
