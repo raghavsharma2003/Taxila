@@ -204,3 +204,17 @@ None new.
 **Checks:** six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0. dry.sh is red only at steering 16 and 18. The four tests: 58 pass.
 
 **Question for main:** on the drives, B1's named wrong answer trips `skillRemediation` (d1 to d4, dh, dh2). The predicate takes the card's `targets` (face-value) and asks for its remediation. But classify.js records a `wrongAnswers` pick with no misconception id ("its own mistake… its reason is the help"). The walk is right and the predicate does not read `wrongNamed`. What I would do: leave the script as it is; the predicate should skip a row whose `cell.wrongNamed` ≥ 1. No child of the matrix reaches it.
+
+## Sixth pass (after sixth-c4-ch04-t01)
+
+| # | Status | What changed (drives `f-c4-ch04-t01/drv6`) |
+|---|---|---|
+| A1 | fixed | s1 rem[0].then accepts "haan, theek hai", "haan, theek", "haan ji", "sahi likha", "theek likha" and their variants. "haan, theek hai" is heard as right plain (r0a) and after the Hindi form (r0ha); so are "haan, sahi likha" (r0b) and "haan ji" (r0hb). Its wrong side, "nahi, galat hai", is now named and heard as the miss (r0w). |
+| C3 | fixed | Every yes/no card now takes the short right-side forms and names the wrong-side ones. s1 c3 takes "nahi, sahi nahi bola", "galat padha" and "theek nahi padha", right plain and after Hindi (c3a, c3b, c3h); "haan, sahi bola" is the miss (c3w). s2 c3 takes "nahi maan sakte" and "nahi, galat hai" (s2a, s2b, s2h); "haan, maan sakte hain" is the miss (s2w). No wrong form holds every word of a right one. |
+| C1 | fixed | The own step's picture is now 7350, with its 0 in the ones: "…jahan ikai khaali hai, wahan 0" (pic17). It no longer looks like 6402. |
+| C2 | fixed | The teach-back's Hindi form: "Ek badi library ki almaariyon mein kul chaar hazaar chhe sau aath kitaabein hain. Yeh sankhya ankon mein kaise likhoge?" (tbA; the words-form answer is right). |
+
+**Checks:**
+- Checker: six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
+- dry.sh: red only at steering 16 and 18.
+- The four tests: 58 pass.
