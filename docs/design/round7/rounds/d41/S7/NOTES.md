@@ -139,3 +139,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   the six live scripts and the rewritten staged one…"; "021 rule 3 and 5: D33_READY holds the nine rewrites…"; "022:
   D34_READY is the nine scripts…"; "023: D35_READY holds the nine scripts of round d35…" (5 of 103 in the list tests).
 - ch03 fifth reader started `a79b75333b5667ff5`. Running: ch05-t02 third, ch02 fourth, ch03 fifth.
+- ch05-t02 third read (`a47d3817dd298f747`, 1e673ff7a): A cured; agrees with all four M8 listings; 3 B (one help
+  wording each) → fixer3 (author id) then a fourth read. Note from the reader: with listed picture cards, `--d32` fails
+  even without the pictures list, so D32_READY membership makes the real `--d32` show the listed rows until main
+  enters them (true of ch05-t01 since 5f5eaba4e: real `--d32` 1 line) → say so in REPORT.
