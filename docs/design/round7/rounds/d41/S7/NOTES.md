@@ -163,3 +163,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t02 fifth read (`ae3daf76349569afd`, c29b541bb): **Ready: yes**. Blind packet scratch/s7/blind-c7-ch05-t02 (at 6dd88d3a9).
 - ch05-t02 blind (`a5ba4bbb60c1088c0`): 25/25, 3/3; s1/e1 rewritten ("neeche"), fresh solver `a37512de53c8d969f` agrees. ch05-t02 JOINED four lists; D32 pair at merge (four M8 cards). Commit below. Gates (tsc, vite, test:all, budget) running in background.
 - Gates run (tsc 0, vite 0, budget PASS, test:all 9 suites failing, all accounted for in REPORT). REPORT final.
+- 13:56 UTC main's M18: G4 wall on a scratch copy (STAGED = the four). G4 (048) passes for all four after removing
+  "kahani A"/"story A" from ch02 s3 e2 accept (a bare "kahani" was read correct). W3 (050): three rows on the key-"A"
+  card, the key itself with fillers (canon("A") empty) → Q7 to main. One-card fresh blind solve running.

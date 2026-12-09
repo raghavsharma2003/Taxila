@@ -57,3 +57,15 @@ under main's M1 when their read loop says ready; ch03 and ch05 get asked steps i
 ## Q6 (for ST, the record; no answer needed). No template draws a 10 × 10 grid
 c7-ch03-t01's hundredths are taught with a rangoli of 100 khaane; area-grid stops at 12 × 8 and fraction-parts at 12
 parts. S7 rules (S5) that the words speak of a grid to picture and the boards draw what templates can.
+
+## Q7. The W3 wall and a letter key "A" (c7-ch02-t01 s3 e2; sent 2026-12-09)
+`tests/r8-script-cards-hear.test.mjs` with the four S7 topics added to its `STAGED` (scratch copy, M18): test 048 (G4)
+passes for all four after one fix (the "kahani A" accept, a real breach, removed). Test 050 W3 lists three rows, all on
+s3 e2, key "A": said "A hoga", "A hogi", "A hai" → correct. They are the KEY with a filler, not a wrong reply:
+`canon("A")` is empty (the grader drops "a" as the English article), so `sameAnswer("A","A")` is false and the wall
+takes the prompt's option "A" for a wrong option. No wrong reply on that card is read correct (probe: "B", "B hoga",
+"a b" → misconception; "kahani", "hoga", "haan" → not correct). Also seen, not failing: on the key-"B" card s3 c1,
+"a b" → correct (the "a" dropped). Script cure if wanted: relabel the two stories away from the letter A (all of s3 e2
+and s3 c1's boards, words, accepts; a read loop and a blind solve). What I would do: leave the script; the wall's
+`optionsIn`/`canon` treatment of a bare letter "A" is for the grader's owner. The rows will fail when main adds the
+topic to the test's `STAGED` at merge.
