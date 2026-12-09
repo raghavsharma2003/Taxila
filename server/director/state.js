@@ -4994,7 +4994,11 @@ function stepCells(prev, input) {
   if (out?.state && input?.event === "turn") {
     // (the same part: the one her last re-explanation was about is the one they still do not get)
     const partKey = partOf(prev, prev?.lastMove);
-    const clar = out.move?.request === "clarify" || input.cls?.request?.type === "clarify" || SAYS_CLARIFY.test(String(input.text ?? ""));
+    // (d40 RULING R11, review B1: a picture asked for is no clarify — help plans a picture with nothing new to draw as request "clarify", and
+    // at the closing question, whose turns all hold one beat, the second no-picture turn was recorded clarifyN 2 (r-pic3 58); a card's same
+    // turn never was. The child's own request decides: a visual request is not counted in the run)
+    const visual = input.cls?.request?.type === "visual";
+    const clar = (out.move?.request === "clarify" && !visual) || input.cls?.request?.type === "clarify" || SAYS_CLARIFY.test(String(input.text ?? ""));
     if (clar) {
       const n = prev?.clarifyRun?.key === partKey ? prev.clarifyRun.n + 1 : 1;
       // (C1: a clarify answered by moving on to another part leaves that part fresh — its first clarify is a first, never a second)

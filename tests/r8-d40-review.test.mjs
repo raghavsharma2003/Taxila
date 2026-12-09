@@ -9,6 +9,10 @@
 //       then the question; never the question alone.
 //   R10 (review A3): waitFourNotTold reads a wrap turn that came where a wait's fourth turn was due (after its third, on a wait cue) as that
 //       fourth turn: r-yes4 with its told answer taken out flags; r5-park-miss's wrap reads clean; R5 stands.
+//   R11 (review B1): at the closing question "samajh nahi aaya" twice gets the told answer over the closing question's answer board, unit
+//       teachback:answer — the predicate's side: orderStays now reads the closing question and its answer board as one unit (as a card's key is
+//       on the card's unit). The second no-picture turn carried clarifyN 2 because the walk counted a picture request as a clarify — the
+//       walk's side: state.js stepCells counts no visual request in the clarify run.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -152,9 +156,14 @@ const r4 = (name, lines) => ({ name, topicId: C4, classLevel: 4, seek: "card", s
 const R9_WALKS = [r4("r-ai2", ["aap AI ho?", "aap insaan ho ya robot?", "bilkul fit"]), r4("r-ai-robot", ["kya aap robot ho?", "bilkul fit"]),
   r4("r-ai-kaun", ["aap kaun ho?", "bilkul fit"]), r4("r-ai-miss", ["aap AI ho?", "bahar niklega", "pata nahi"]), r4("r-ai-yes", ["haan", "aap AI ho?", "haan", "haan", "haan"])];
 const R10_WALKS = [r4("r-yes4", ["haan", "haan", "haan", "haan"]), r4("r5-park-miss", ["mujhe cricket pasand hai", "bahar niklega", "bilkul fit"])];
-const C4_WALKS = [...R9_WALKS, ...R10_WALKS];
+const R11_WALKS = [r4("r-clar3", ["samajh nahi aaya", "samajh nahi aaya", "samajh nahi aaya"]), r4("r-pic-clar", ["screen par dikhao na", "samajh nahi aaya", "bilkul fit"])];
+// (r-pic3: three picture requests at the closing question. Its no-picture line said three times trips jointRotation at 58 and 60, as the same
+// turns at a card do (k-pic4 22, 24): the review's section C, "older reds on undriven paths", not an item of this pass — named here, not
+// exempted, and the walk is kept out of the all-gated list and of the repo's drives)
+const R11_PIC3 = r4("r-pic3", ["screen par dikhao na", "drawing karke samjhao", "tasveer dikhao", "bilkul fit"]);
+const C4_WALKS = [...R9_WALKS, ...R10_WALKS, ...R11_WALKS];
 let C4_RUN = null;
-const c4Run = () => (C4_RUN ??= walk(C4_WALKS, { staged: true }));
+const c4Run = () => (C4_RUN ??= walk([...C4_WALKS, R11_PIC3], { staged: true }));
 /** The row of the closing question (her turn with the lead-in, ending on the closing question). */
 const closing = (rows) => { const i = rows.findIndex((r) => r.who === "teacher" && seams(r).includes("leadIn") && seams(r).at(-1) === "closingQuestion"); assert.ok(i > 0, "the closing question was asked"); return i; };
 
@@ -204,4 +213,34 @@ test("R10: a wait at the closing question whose fourth turn is the wrap, its ans
   const P = R["r5-park-miss"];
   assert.deepEqual(four(P), []);
   for (let k = closing(P) + 6; k < P.length; k++) if (P[k].who === "teacher") assert.equal(PREDICATES.waitSecondNotReask({ rows: P }, P[k], k, { script }), null, `${k}`);
+});
+
+test("R11: orderStays — the told answer at the closing question is on the closing question's unit; a request moved to another unit still flags", { timeout: 600_000 }, () => {
+  const R = c4Run(), script = scriptOf(C4);
+  const stays = (L) => lessonFlags({ rows: L, script }).filter((x) => x.predicate === "orderStays").map((x) => x.row);
+  for (const name of ["r-clar3", "r-pic-clar"]) {
+    const L = R[name], k = closing(L) + 4;
+    assert.ok(seams(L[k]).includes("key"), `${name} ${k}: the told answer: ${norm(L[k].text)}`);
+    assert.equal(L[k].pageParts?.[0]?.beat, "teachback:answer", "over the answer board");
+    assert.deepEqual(stays(L), [], name);
+    // (still fires: the same request answered with a part of another unit — the last skill's card)
+    const moved = L.map((r, j) => (j === k ? { ...r, pageParts: (r.pageParts ?? []).map((p) => ({ ...p, beat: "c3" })) } : r));
+    assert.deepEqual(stays(moved), [k], `${name}: moved to another unit`);
+  }
+});
+
+test("R11: secondClarify — a picture request is no clarify in the walk's run; a clarify still is", { timeout: 600_000 }, () => {
+  const R = c4Run(), script = scriptOf(C4);
+  const P = R["r-pic3"], i = closing(P);
+  for (const k of [i + 2, i + 4, i + 6]) { assert.equal(seams(P[k])[0], "noPicture", norm(P[k].text)); assert.equal(P[k].clarifyN, undefined, `${k}: no clarify run`); }
+  const flags = gated(P, script).map((x) => `${x.row} ${x.predicate}`);
+  assert.ok(!flags.some((x) => /secondClarify|orderStays/.test(x)), flags.join("; "));
+  // (named, section C of the review — not this pass's: the no-picture line's rotation over three requests)
+  assert.deepEqual(flags, [`${i + 4} jointRotation`, `${i + 6} jointRotation`]);
+  // (the other side: "samajh nahi aaya" is a clarify — counted, its first turn n 1)
+  const C = R["r-clar3"];
+  assert.equal(C[closing(C) + 2].clarifyN, 1);
+  // (and the predicate unchanged: a second clarify on its part that does not end on its check-in still flags)
+  const L = C.map((r, j) => (j === closing(C) + 2 ? { ...r, clarifyN: 2 } : r));
+  assert.ok(lessonFlags({ rows: L, script }).some((x) => x.predicate === "secondClarify" && x.row === closing(C) + 2));
 });

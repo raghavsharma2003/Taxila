@@ -789,7 +789,10 @@ export const ORDER_LAWS = {
     // (Brain 044 T1: after the greeting's simpler wording, a request gets the "nothing easier" line and the lesson starts — hook, point, card)
     if ((ctx.prevT.seams ?? []).some((x) => x.right === "greetSimpler") && (r.seams ?? []).some((x) => ["helpSpent", "startAnyway"].includes(x.joint))) return null;
     // (one unit: a remediation and its then-card; the worked problem, its steps and the child's own step)
-    const unitOf = (b) => (/^worked/.test(b) ? "worked" : /^(?:rem|then):/.test(b) ? `rem:${b.replace(/^(?:rem|then):/, "")}` : b);
+    // (d40 RULING R11, review B1: and the closing question and its answer board — the told answer at the closing question is said over its
+    // answer board, unit teachback:answer (say.js's authored end, T1), as a card's key is said on the card's own unit: r-clar3 58, r-pic-clar
+    // 58. A request answered there with a card, a point or another unit still moves)
+    const unitOf = (b) => (/^worked/.test(b) ? "worked" : /^(?:rem|then):/.test(b) ? `rem:${b.replace(/^(?:rem|then):/, "")}` : /^teachback(?::answer)?$/.test(b) ? "teachback" : b);
     const asked = new Set([...(ctx.prevT.pageParts ?? []).map(beatOfPart), liveBeatOf(ctx.prevT)].filter(Boolean).map(unitOf));
     // (a turn that teaches nothing — the break offer — is asked about the unit it held)
     // (the unit's local name after its skill — "rem:<mix-up>", not the mix-up alone; a help wording's own page is its unit's)
