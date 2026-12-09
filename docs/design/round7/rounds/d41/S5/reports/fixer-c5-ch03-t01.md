@@ -75,3 +75,31 @@ predicate 0. Pending 15 → 13 (pointNoFit 7, thenHelpOtherBoard 6).
 **For the walk order:** classifyFast grades "3 quarter turns" at s2 e3 as the misconception (fuzzy match with wrongIfMis). So its named reason in wrongAnswers is reached only if the grader reads it as named. Its routing to the direction remediation is the grader's.
 
 **Rows a third reader should hear first:** steady 40–60 (the twelve-part clock), steady 80–82, stuck 38–42, offtopic 54–62.
+
+## Third pass (third read 9704aa0a)
+
+**Checks.**
+- Seven modes: 0 error lines each (plain and --d36 show only S5-4's 8 quick lines). `--all` 0.
+- Walk w11: rc 0/0, every gated predicate 0. Pending 13 (pointNoFit 7, thenHelpOtherBoard 6).
+
+| finding | fix | heard at |
+|---|---|---|
+| A1 s2 e2 simpler | "Board par rangin teen hisse ek quarter turn hain, 12 se 3 tak. Clockwise matlab…" | (second "nahi" path; not in w11) |
+| A2 s1 rem1.then hindi | Asks the amount of turn and keeps both clocks: "…Kis sui ka ghoomna zyada hai, lambi wali ka, nanhi wali ka, ya barabar?" | probe |
+| B1 one frame in every reason | Each reason in its own words: "teen number aage, 12 hisson ka ek quarter" (s2 e2); "barah barabar hisson ka chauthai" (s2 c1); "12 hisse wale gol par sui teen number aage gayi" (rem then); "12 barabar hisson wali ghadi par…" (s3 c2); "12 mein se 9 hisse" (s3 c1). The worked why no longer repeats "gol ke 12 hisson". | steady 46–82 |
+| B2 s2 e3 whyAlt | On a clock: "ghadi par 12 se teen quarter anticlockwise chalo, sui 3 par aati hai; wahi 3 clockwise taraf 12 ke bilkul paas hai" | steady 50 |
+| B3 s1 rem0.then simpler | "Socho tumhari naak jis cheez ki taraf hai aur peeth jis cheez ki taraf. Aadha chakkar in dono ko aapas mein badal deta hai." | steady 6, stuck 38, steering 12 |
+| B4 s2 step 1 picture | FP 4 parts, 1 quarter: "Yeh ek aur ghoomna hai: chaar hisson ke gol par sirf ek quarter turn rangin." The number 6 cannot be read from it. | not walked |
+
+**C.**
+- Fixed:
+  - resultCaption removed.
+  - s1 e3 hindi now says "angle… bhujayein".
+- Invited words: adding "peeth ki taraf", "chhat ki taraf", "ek jaisa" and "ek jitna" to the accept lists made the Hindi forms "name the answer" (019 A.1). Instead, the forms now offer the prompt's own words ("peeche", "upar", "barabar"). Those all grade correct; the old words go to the model.
+- Left: strip views lighting both ends of 11→2 and 5→2.
+
+**Probe (classifyFast), every changed card.** Keys and accept forms are correct; named wrong answers are misconception. Two answers grade only incorrect, for the walk order:
+- "bagal mein" at s1 e2 (wrongIfMis "at the side")
+- "khidki" at s1 rem0.then
+
+**Commits.** This pass's script commit, and this report.
