@@ -252,3 +252,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   script) fails: for REPORT as a test pinning old words, and for main. Blind packet at 359aab46 identical to blind 5.
   Started r9 read. Running: author ch05-t01, author ch02-t03, r9 ch02-t01.
 - 13:25 main's M16 (accept lists) recorded; plan: an M16 accept-list audit of each finished topic before REPORT.
+- c6-maths-ch02-t01 r9 read (abfbb3ce0610810b8): **Ready: yes** (82894781, 2a45f76d). Packet at 359aab46 = blind 5 (23/23).
+  **Joined STANDARD_STAGED, D33-35_READY**; D32 lists at the merge (18 PICTURE cards). ch02-t01 DONE.
