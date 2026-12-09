@@ -2,7 +2,14 @@
 
 Bind S7's agents together with d41 RULES.md and d39 RULINGS R1 to R10. Main's rulings win over these.
 
-## Main's rulings (received 2026-12-09 06:02 UTC, answer to QUESTIONS Q1 to Q3)
+## Main's rulings (received 2026-12-09 06:02 and 06:07 UTC)
+Main keeps them in `docs/design/round7/rounds/d41/MAIN-RULINGS.md` on `claude/r8-d40`, numbered there M1 to M5 for all
+sessions. Below, S7's M1 = main's M4 (gated rows that are the walk's; Q1 and Q4), S7's M2 = main's M1 (membership,
+including: once a member, worked examples get asked steps as the live six have, Learning 017 A.4), S7's M3 = main's M5;
+main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads the view the walk would hold) bind too.
+- **Q4 (c7-ch03-t01 offtopic 28 replyPointCardNext):** under M1, listed in REPORT marked "may be the predicate's" (a
+  caption then the card is the request answered; `BEFORE_HELD_CARD` lacks "caption"). Do not change the predicate. Rows
+  of this kind: apply M1 and list them, no need to ask.
 - **M1 (Q1, and by the same reading Q4): a gated row that is the walk's.** It does not hold a topic back IF (a) S7 has
   shown it is the walk's: the predicate's own text, the rows, and why no script field cures it at no cost (d39 R4's
   exception); (b) it is listed in REPORT.md under "Gated rows that are the walk's" with topic, child, row, predicate,
