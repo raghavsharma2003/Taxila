@@ -247,3 +247,24 @@ Each change is the smallest that does the job.
 - **G4 copy** (rightBad assert on): pass, no row of this script.
 - **Modes:** as before. `--d32` 19 (PICTURE_NONE); every other mode 0.
 - **Walk gate:** 0.
+
+## Eighth pass (M20)
+All single-letter labels are now words a child says aloud. Each skill uses one naming; s3's ordinals match its shehar, gaana and mela cards.
+
+| Card | Old → new labels | Key |
+|---|---|---|
+| s2.c2 | A / B → laal / neela, on the board, captions and reasons | B → "neele mein"; wrongIfMis "laal mein" |
+| s3 worked example (problem, givens, steps, board, answer, why) | trains A / B / C → pehli / doosri / teesri | step 0 C → "teesri"; own step B → "doosri" |
+| s3.c3 (prompt, Hindi form, reask, reasons, boards) | trucks X / Y / Z → pehla / doosra / teesra | Y → "doosre ne" |
+
+**Probes (`classifyFast`)**
+- Correct: "neele mein", "neela", "blue"; "teesri", "third"; "doosri", "second"; "doosre ne", "doosra".
+- Misconception: "laal mein", "pehli", "teesri" (own step), "pehle ne".
+- `accept` adds the English ordinals and "blue". No number spellings were added (M21).
+
+**Checks**
+- Re-solved from words and board: every key stands.
+- G4 copy (rightBad assert on): no row of this script.
+- Modes: `--d32` 19 (PICTURE_NONE); every other mode 0.
+- Walk gate: 0.
+- Heard in the walk: steady 60–62, 72–75 and 80–81.
