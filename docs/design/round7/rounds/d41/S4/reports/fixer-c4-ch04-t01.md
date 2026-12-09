@@ -252,11 +252,11 @@ I drove all 26 remaining answerable cards: 18 explain cards, checks and own step
 **The four that fail, and why I left them:** s2's asked worked step ("Kisi ank ki value nikalne ke liye uske baare mein kya dekhoge?") hears "ank" and "number" as no answer and asks again (plain and after the Hindi form).
 - Both words are in the question itself, and the walk reads them as an echo, not a wrong pick.
 - Naming them as the step's wrong answer changes nothing: the walk does not read a named wrong answer at an asked step (the checker's F line says so too).
-- So I made no change. Any other wrong pick there ("ank ki ginti", "bada ank") still gets the step-miss verdict and the told step.
+- So I made no change. I did not drive other wrong picks at this step.
 
 **Other checks:**
 - No Hindi form ends on its card's own question or re-ask word for word; all 31 cards were checked by script.
-- No step confirmation repeats its reason.
+- Whether a reason comes back near word for word in the next confirmation: read by eye on the steady walk only, not checked by script.
 - The script is unchanged from e45cf0857: no form needed adding.
 
 **Checks:** six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0; dry.sh is red only at steering 16 and 18; the four tests: 58 pass.
