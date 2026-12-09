@@ -101,3 +101,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t01 third read (`a2cb0658e5a42c851`, 54fec7dac): 1 A, 2 B (+C) → fixer3 then a fourth read of fixer3's diff.
   s1 c3 picture agreed M8's case. ch02 fixer2 started (author id). Running: ch05-t02 reread, ch03 third, ch02 fixer2.
   Queue: ch05-t01 fixer3.
+- ch03 third read (`a46d460d1e772407d`, e3e45d5b2): 1 A, 4 B → fixer3 then a fourth read. ch05-t01 fixer3 started
+  (author id). Running: ch05-t02 reread, ch02 fixer2, ch05-t01 fixer3. Queue: ch03 fixer3.
