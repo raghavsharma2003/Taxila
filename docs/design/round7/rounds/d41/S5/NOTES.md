@@ -227,3 +227,7 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | M17 third sample | (agent) | | started |
 | c5-ch13-t01 | M17 third sample | ad79867b6a4851f3e | be467daf8, ef26f9f29, a7943be93 | 20 misses (8 reply forms incl. Hindi form's "ek din"; 12 spellings); M18: "2 factor hai", "21 tareekh" to remove → pass 7; Q7 to main (spellings) |
 | c5-ch13-t01 | fixer pass 7 | add0e5aa92990247f | | started |
+| c5-ch13-t01 | fixer pass 7 done | add0e5aa92990247f | bffcf4811 | M18 removals; reply forms; "ek din" gone; s1 c1 lists pehli/doosri (M20); G4 clean → fourth sample (queued) |
+| c5-ch01-t01 | fixer pass 8 (M20) | a5ce2e32fd319f286 | | running |
+| c5-ch03-t02 | fixer pass 8 (M20) | a454f819f58a5e1b2 | | running |
+| c5-ch03-t01 | fixer pass 6 (M20) | a72f99bbb50a9acd5 | | started |
