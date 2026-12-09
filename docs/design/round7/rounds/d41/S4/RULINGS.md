@@ -105,3 +105,11 @@ heaped, a scale) is the first choice where it draws neither the key nor a lean t
 look at that the card's board did not (LESSONS; Learning 020 rule 7). Readers hold each such picture to that; where it
 draws or leans to the key (third and fourth reads of c4-ch03-t01 found three), it changes to another number under S4-R6
 with main's conditions, or the card goes on the M8a list.
+
+## Main's M12 on Q4 (main session, 2026-12-09)
+The two rules cannot both be met on `compare@1` today. SK is asked to let a "?" item the answer board fills count as
+the same item (nothing wider), if the walk's gated checks read 0 on a scratch copy of c4-ch03-t02 with s3 c1 back on "?".
+Meanwhile S4 keeps its present cure (boards name the cell, reasons name the date) and does not go back to "?" this round
+unless a reader faults the present form. Note: joining `STANDARD_STAGED` early (for asked steps) is tolerable while the
+topic passes as a member, but list membership is not the signal of ready: the REPORT says "ready" only after a topic's
+read loop says yes and its blind solve is done (M1, M9).
