@@ -288,3 +288,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch05-t01 pass 2 done: ab7e4e5b (A1, B1-B6; g4 0). Started blind solve ch05-t01 at ab7e4e5b (afad6d78fd796dac0) and
   cold reader ch08-t01 (a781039d77beff544). Running: fixer ch02-t03, author ch02-t04, reader ch08-t01 (+ blind). Queued:
   third read ch05-t01, ch02-t02 read+sample, audits.
+- Fixer ch02-t03 pass 1 done: 5658a989 (A1, B1-B8; worked examples restructured; g4 0; walk 0 gated). Started second reader
+  ch02-t03 (id next turn). Running: author ch02-t04, reader ch08-t01, reread ch02-t03. Queued: third read ch05-t01,
+  ch02-t02 read+sample, audits, blind ch02-t03 (by-eye facts: s2 e2 angle AOB 50°, s2 c2 angle 35°).
