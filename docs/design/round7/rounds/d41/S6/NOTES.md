@@ -77,3 +77,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   (a732bbd51b550fe89); a third read follows (an A).
 - Reread ch02-t01 done (ad298f05b15bcdd36): d2ba0da4, f000c1ce. 0 A, 5 B (>3 → third read). All first-reader rows cured
   (B5 by something worse → B1). Fixer pass 2 sent (a1c77432274d6cbb2).
+- Fixer ch07-t04 pass 2 done: 7bcef086. A1, B1-B3 fixed; checks clean (std 0, plain/d36 9 M1 rows, tests 58/58, walk only
+  steering 16). Started third reader ch07-t04 (see next line for id).
