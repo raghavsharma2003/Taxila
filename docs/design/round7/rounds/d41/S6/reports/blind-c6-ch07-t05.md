@@ -10,3 +10,8 @@ agent (ae96bca34899adbbd) that read only q.json; answers in scratch `S6/blind-c6
 - Flag: 1, s3/we "givesAway" (the own step is asked after the shown steps give 7/6 = 1 1/6, so 1 1/6 + 1 is left). This is
   the worked example's design (told and asked steps, then her own last move: adding the whole); not a rewrite.
 - Rewrites: none. Keys kept: all. To be re-run on any card a later pass changes.
+
+## Re-solve after the fourth and fifth passes (script at 4d9fd526)
+Packet remade from 4d9fd526: 24 questions, 3 worked examples (scratch `S6/blind2-c6-ch07-t05/`). A fresh solver (agent
+a63e8623438442473), q.json only. 24/24 agree; 3/3 worked ok. Flags: s1/e2 "ambiguous" (2/10 or 1/5: both in accept, key
+2/10, so not a fault); s3/we "givesAway" (the own step's last move, by design, as before). Keys kept: all.
