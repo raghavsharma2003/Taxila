@@ -75,3 +75,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Reread ch07-t04 done (a425fec43ba32c456): b363e27a, eb012b0c. 1 A (rem[1] "warna zyada" false at exactly half: B3 cured by
   something worse), 3 B; first reader's A2 confirmed dead text under M3 (fixer right). Not ready. Fixer pass 2 sent
   (a732bbd51b550fe89); a third read follows (an A).
+- Reread ch02-t01 done (ad298f05b15bcdd36): d2ba0da4, f000c1ce. 0 A, 5 B (>3 → third read). All first-reader rows cured
+  (B5 by something worse → B1). Fixer pass 2 sent (a1c77432274d6cbb2).
