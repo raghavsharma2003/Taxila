@@ -411,14 +411,18 @@
       },
       "key": "4",
       "why": {
-       "hi": "ek quarter turn poore chakkar ka 1/4 hai, toh 4 quarter milkar poora chakkar banate hain",
-       "en": "a quarter turn is 1/4 of a full turn, so 4 quarters together make the full turn"
+       "hi": "4 quarter turn milkar ek poora chakkar banate hain",
+       "en": "4 quarter turns together make one full turn"
       },
       "accept": [
        "chaar",
        "four",
        "4 kone",
-       "4 corners"
+       "4 corners",
+       "4 quarter turn",
+       "chaar quarter turn",
+       "4 quarter",
+       "4 quarter turns"
       ],
       "board": {
        "template": "fraction-parts@1",
@@ -453,8 +457,8 @@
        "en": "Here the circle has become a straight strip in equal parts, with one part filled."
       },
       "answerViewCaption": {
-       "hi": "Patti ke saare hisse ab bhare hain: yahi poora chakkar hai.",
-       "en": "All the strip's parts are filled now: that is the full turn."
+       "hi": "Patti ke saare hisse ab bhare hain.",
+       "en": "All the strip's parts are filled now."
       },
       "pictureBoard": {
        "template": "angle@1",
@@ -477,8 +481,8 @@
       }
      },
      "simpler": {
-      "hi": "Paper corner gole ka ek hissa bharta hai. Ab dekho poora gola kitne aise hisson se banta hai.",
-      "en": "A paper corner fills one part of the circle. Now see how many such parts make the whole circle."
+      "hi": "Paper corner gole ka ek hissa bharta hai. Ab socho ki poora gola kitne aise hisson se banta hai.",
+      "en": "A paper corner fills one part of the circle. Now think how many such parts make the whole circle."
      },
      "pointAlt": {
       "hi": "Notebook ke kone par do kinaare seedhe milte hain, woh bhi aisa hi kona hai. Aise kone ko right angle kehte hain: poore chakkar ka chauthai hissa.",
@@ -528,8 +532,8 @@
       },
       "key": "chhoti",
       "why": {
-       "hi": "samosa ki nok par paper corner ki doosri bhuja kinaare tak nahi pahunchi, andar gap reh gaya, toh nok kam khuli hai",
-       "en": "on the samosa tip the other arm did not reach the edge and left a gap, so the tip opens less"
+       "hi": "samosa ki doosri bhuja paper ke andar ruki, toh nok kam khuli hai",
+       "en": "the samosa's other arm stopped inside the paper, so the tip opens less"
       },
       "accept": [
        "chhoti hai",
@@ -612,8 +616,8 @@
       }
      },
      "point": {
-      "hi": "Baayein seedhi tile hai, daayein wahi tile ghumi hui, tirchhi tile. Dono ke kone mein paper corner fit hota hai, kyunki ghumane se khulaav nahi badalta.",
-      "en": "On the left is an upright tile, on the right the same tile turned, the tilted tile. The paper corner fits both corners, because turning does not change the opening."
+      "hi": "Baayein seedhi tile, daayein wahi tile ghumakar, tirchhi tile. Dono mein paper corner fit hota hai, kyunki ghumane se khulaav nahi badalta.",
+      "en": "On the left an upright tile, on the right the same tile turned, the tilted tile. The paper corner fits both, because turning does not change the opening."
      },
      "ask": {
       "prompt": {
@@ -622,13 +626,18 @@
       },
       "key": "yes",
       "why": {
-       "hi": "tile wahi hai, sirf uski disha badli, uske kone utne hi khule hain",
-       "en": "it is the same tile with only its direction changed, so its corners are open just as much"
+       "hi": "kone ab bhi right angle hain, kyunki tile wahi hai, sirf uski disha badli",
+       "en": "the corners are still right angles, because it is the same tile with only its direction changed"
       },
       "accept": [
        "haan",
        "haan, ab bhi right angle",
-       "yes, still right angles"
+       "yes, still right angles",
+       "right angle hain",
+       "haan, abhi bhi",
+       "abhi bhi",
+       "haan abhi bhi right angle",
+       "ab bhi"
       ],
       "targets": "c5-maths-ch03-t02-m-prototype-right",
       "wrongIfMis": "no",
@@ -640,8 +649,8 @@
        }
       },
       "hindi": {
-       "hi": "Tedhi tile ko aur ghuma do, koi kinaara na khada rahe na leta. Kya uske kone ab bhi seedhe kone hain, haan ya nahi?",
-       "en": "Turn the slanted tile more, so no edge stands or lies down. Are its corners still right angles, yes or no?"
+       "hi": "Tedhi patthar ki patti ko thoda aur pherte jao. Kya iske nukkad ab bhi pehle jaise seedhe chaukor bane rahenge, haan ya nahi?",
+       "en": "Keep turning the slanted stone slab a little more. Will its corners still stay square as before, yes or no?"
       },
       "reask": {
        "hi": "Kisi bhi taraf ghumi square tile ke kone kya ab bhi right angle hain, haan ya nahi?",
@@ -657,8 +666,8 @@
       "en": "Turning a tile keeps its corner open just as wide. So the paper corner fits the corner of both the upright and the tilted tile."
      },
      "pointAlt": {
-      "hi": "Ek dabba table par kisi bhi taraf ghumao: uske kone ki deewarein saath-saath ghoomti hain. Kona kahin bhi muh kare, beech ki jagah utni hi rehti hai.",
-      "en": "Turn a box on a table any way you like: the walls at its corner turn together. Wherever the corner faces, the space between stays the same."
+      "hi": "Ek photo frame ko deewar par tirchha taango: uske kone wahi rehte hain. Kona kahin bhi muh kare, beech ki jagah utni hi rehti hai.",
+      "en": "Hang a photo frame tilted on the wall: its corners stay the same. Wherever a corner faces, the space between stays the same."
      },
      "viewCaption": {
       "hi": "Dono tile ek hi square hain, bas daayein wali ghumi hui hai.",
@@ -725,6 +734,26 @@
        "right": {
         "hi": "Haan, patang ki nok: wahan doosri bhuja andar ruki.",
         "en": "Yes, the kite's tip: there the other arm stopped inside."
+       },
+       "pictureBoard": {
+        "template": "angle@1",
+        "params": {
+         "angles": [
+          {
+           "deg": 90,
+           "name": "note ka kona"
+          },
+          {
+           "deg": 45,
+           "name": "patang ki nok"
+          }
+         ],
+         "tester": true
+        }
+       },
+       "pictureCaption": {
+        "hi": "Yahan note ke kone aur patang ki nok par paper corner rakha hai, jaisa sawaal mein bataya.",
+        "en": "Here a paper corner lies on the note's corner and the kite's tip, as the problem says."
        }
       },
       "told": {
@@ -745,13 +774,17 @@
       "simpler": {
        "hi": "Note aur deewar ke kone par dono kinaare milte hain. Isliye yeh dono kone paper corner jaise right angle hain.",
        "en": "On the note's and the wall's corners both edges match. So these two corners are right angles like the paper corner."
+      },
+      "told": {
+       "hi": "Note aur deewar ke kone par dono kinaare milte hain, toh woh right angle hain.",
+       "en": "On the note's and the wall's corners both edges match, so they are right angles."
       }
      }
     ],
     "yourStep": {
      "prompt": {
-      "hi": "Note aur deewar wale kone right angle hain, patang ki nok nahi. Toh teeno mein se kitne kone right angle hain?",
-      "en": "The note's and the wall's corners are right angles, the kite's tip is not. So how many of the three corners are right angles?"
+      "hi": "Toh teeno mein se kitne kone right angle hain?",
+      "en": "So how many of the three corners are right angles?"
      },
      "key": "2",
      "accept": [
@@ -809,8 +842,8 @@
       "en": "the note's corner and the wall corner match the paper corner exactly, but the kite's tip does not"
      },
      "hindi": {
-      "hi": "Teeno mein se kitne kone mude kaagaz ke kone jaise seedha kona nikle?",
-      "en": "Of the three corners, how many turned out right angles like the folded paper's corner?"
+      "hi": "Teeno mein se kitne nukkad poore seedhe chaukor nikle?",
+      "en": "How many of the three corners turned out fully square?"
      },
      "reask": {
       "hi": "Note, patang ki nok aur deewar ke kone mein se kitne right angle hain?",
@@ -820,9 +853,33 @@
       "hi": "teen mein se ek, patang ki nok, paper corner par nahi baithi; baaki dono baithe",
       "en": "one of the three, the kite's tip, did not sit on the paper corner; the other two did"
      },
+     "pictureBoard": {
+      "template": "angle@1",
+      "params": {
+       "angles": [
+        {
+         "deg": 90,
+         "name": "note ka kona"
+        },
+        {
+         "deg": 45,
+         "name": "patang ki nok"
+        },
+        {
+         "deg": 90,
+         "name": "deewar ka kona"
+        }
+       ],
+       "tester": true
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan teeno par paper corner rakha hai, jaisa sawaal mein bataya.",
+      "en": "Here a paper corner lies on all three, as the problem says."
+     },
      "viewCaption": {
       "hi": "Yahan teeno par ek jaisa halka paper corner rakha hai.",
-      "en": "Here the same light paper corner lies on all three corners."
+      "en": "Here the same light paper corner lies on all three."
      },
      "answerViewCaption": {
       "hi": "Note aur deewar ke kone par paper corner bilkul baithta hai, patang ki nok par nahi.",
@@ -830,8 +887,8 @@
      }
     },
     "answer": {
-     "hi": "2 kone right angle hain, ₹10 ke note ka kona aur deewar aur zameen ka kona, patang ki nok nahi",
-     "en": "2 corners are right angles, the corner of the ₹10 note and the wall–floor corner, not the kite's tip"
+     "hi": "do kone right angle hain, note ka kona aur deewar ka kona; patang ki nok nahi",
+     "en": "2 corners are right angles, the note's corner and the wall's corner; not the kite's tip"
     },
     "why": {
      "hi": "right angle tabhi hai jab paper corner ki dono bhujayein milein, aur patang ki nok par doosri bhuja andar reh gayi",
@@ -862,7 +919,7 @@
     },
     "viewCaption": {
      "hi": "Yahan teeno par ek jaisa halka paper corner rakha hai.",
-     "en": "Here the same light paper corner lies on all three corners."
+     "en": "Here the same light paper corner lies on all three."
     }
    },
    "checks": [
@@ -920,8 +977,8 @@
       }
      },
      "hindi": {
-      "hi": "Ek kone par mude kaagaz ka kona rakha; ek taraf barabar mila, par doosri taraf kona kaagaz se aage nikal gaya. Yeh kona seedha kona se chhota hai, barabar hai ya bada?",
-      "en": "The folded paper's corner was set on a corner; one side lined up, but on the other side the corner went past the paper. Is it smaller than, equal to or bigger than a right angle?"
+      "hi": "Mude kaagaz ki nok ek nukkad mein lagayi; ek lakeer uske kinaare se chipki, dusri uske aage tak chali gayi. Yeh nukkad seedhe chaukor se chhota hai, barabar hai ya bada?",
+      "en": "The folded paper's tip was set in a corner; one line hugged its edge, the other ran on past it. Is this corner smaller than, equal to or bigger than a square corner?"
      },
      "reask": {
       "hi": "Jis kone ki doosri bhuja paper ke bahar nikal jaaye, kya kona right angle se chhota hai, barabar hai ya bada?",
@@ -987,8 +1044,8 @@
       }
      },
      "hindi": {
-      "hi": "Rangoli mein tedha bana chaukor, koi kinaara na khada na leta. Uske kitne kone seedhe kone hain?",
-      "en": "A square drawn slanted in a rangoli, no edge standing or lying. How many of its corners are right angles?"
+      "hi": "Rangoli mein ek chaukor tedha banaya gaya hai. Uske nukkadon mein se kitne poore seedhe nukkad hain?",
+      "en": "A square is drawn slanted in a rangoli. How many of its corners are fully square?"
      },
      "reask": {
       "hi": "Tirchhe bane square ke kitne kone right angle hain?",
@@ -1047,8 +1104,8 @@
       "en": "The test is complete only when both arms match. Only if the remaining arm also meets its edge is it a right angle."
      },
      "simpler": {
-      "hi": "Pehli bhuja sirf paper corner ko jagah par bithati hai. Jawab bachi hui bhuja deti hai: kinaare par mile toh right angle.",
-      "en": "The first arm only seats the paper corner. The remaining arm gives the answer: if it meets the edge, it is a right angle."
+      "hi": "Kitaab ke kone par paper corner ke dono kinaare chipak jaate hain. Kainchi ki nok par ek kinaara chipakta hai, doosre ke saath gap rehta hai.",
+      "en": "On a book's corner both edges of the paper corner lie flush. On a scissors' tip one edge lies flush and the other leaves a gap."
      },
      "then": {
       "prompt": {
@@ -1111,8 +1168,8 @@
        }
       },
       "hindi": {
-       "hi": "Teeno par ek taraf mel khaya; doosri taraf A mein kaagaz ke andar, B mein kinaare par, C mein bahar. Seedha kona kaunsa hai, A, B ya C?",
-       "en": "On all three one side lined up; on the other side A is inside the paper, B on the edge, C outside. Which is the right angle, A, B or C?"
+       "hi": "Teeno nukkadon par ek taraf ki lakeer barabar baith gayi; dusri lakeer A par kaagaz ke bheetar, B par theek kinaare pe, C par baahar nikal gayi. Inmein poora seedha chaukor nukkad kaun sa hai, A, B ya C?",
+       "en": "On all three corners one line sat flush; the second line went within the paper on A, right on the edge on B, out past it on C. Which is the fully square corner, A, B or C?"
       },
       "reask": {
        "hi": "Doosri bhuja A mein andar, B mein kinaare par, C mein bahar ho, toh right angle kaunsa hai, A, B ya C?",
@@ -1129,7 +1186,23 @@
       "answerViewCaption": {
        "hi": "Sirf B par paper corner ke dono kinaare bhujaon par baithte hain.",
        "en": "Only on B do both edges of the paper corner sit on the arms."
-      }
+      },
+      "wrongAnswers": [
+       {
+        "answer": "A aur B",
+        "accept": [
+         "A, B",
+         "B aur C",
+         "B, C",
+         "A aur C",
+         "A, C"
+        ],
+        "why": {
+         "hi": "Right angle sirf wahi hai jahan doosri bhuja kinaare par mile, aur aisa ek hi kona hai.",
+         "en": "A right angle is only where the other arm meets the edge, and only one corner is like that."
+        }
+       }
+      ]
      },
      "sayAlt": {
       "hi": "Paper corner ka ek kinaara kisi bhi kone ki ek bhuja par baith jaata hai. Faisla bacha hua kinaara karta hai.",
@@ -1191,8 +1264,8 @@
        }
       },
       "hindi": {
-       "hi": "Kitaab mez par tedhi rakh di. Uske kone ki khuli jagah kam hui, utni hi rahi, ya badh gayi?",
-       "en": "The book was put slanted on the table. Did the open space at its corner get smaller, stay as it was, or grow?"
+       "hi": "Mez par kitaab ko tedha karke rakha. Iske nukkad ki chaudaai ghati, jaisi thi waisi rahi, ya badh gayi?",
+       "en": "The book was put slanted on the table. Did its corner's width shrink, stay as it was, or grow?"
       },
       "reask": {
        "hi": "Tirchhi rakhi kitaab ke kone ka khulaav kam hua, wahi raha, ya badh gaya?",
@@ -1287,8 +1360,8 @@
       },
       "key": "acute",
       "why": {
-       "hi": "B ki doosri bhuja paper ke andar reh gayi, yaani B right angle se chhota hai",
-       "en": "B's other arm stays inside the paper, so B is smaller than a right angle"
+       "hi": "B ki doosri bhuja andar rahi, toh B right angle se chhota hai",
+       "en": "B's other arm stayed inside, so B is smaller than a right angle"
       },
       "accept": [
        "acute angle",
@@ -1325,8 +1398,8 @@
        "en": "the paper corner's edge reached past the arm, so B opens less than the paper corner"
       },
       "answerViewCaption": {
-       "hi": "B par bhi paper corner ki doosri bhuja angle se bahar dikhti hai.",
-       "en": "On B too the paper corner's other arm shows outside the angle."
+       "hi": "B ki doosri bhuja bhi paper corner ke andar hai.",
+       "en": "B's other arm too lies inside the paper corner."
       }
      },
      "simpler": {
@@ -1371,8 +1444,8 @@
       }
      },
      "point": {
-      "hi": "Ab angle A par paper corner rakho: doosri bhuja paper ke bahar nikal jaati hai, yaani right angle se bada, par seedhi line nahi. Aise angle ko obtuse angle kehte hain.",
-      "en": "Now put the paper corner on angle A: the other arm goes outside the paper, so it is bigger than a right angle, but not a straight line. Such an angle is called an obtuse angle."
+      "hi": "Angle A par doosri bhuja paper ke bahar nikalti hai: A right angle se bada, par seedhi line nahi. Aise angle ko obtuse kehte hain.",
+      "en": "On angle A the other arm goes outside the paper: A is bigger than a right angle, but not a straight line. Such an angle is called obtuse."
      },
      "ask": {
       "prompt": {
@@ -1381,8 +1454,8 @@
       },
       "key": "obtuse",
       "why": {
-       "hi": "B ki doosri bhuja paper corner ke bahar gayi, par bhujayein seedhi line tak nahi khulin",
-       "en": "B's other arm goes outside the paper corner, but the arms have not opened to a straight line"
+       "hi": "B paper corner se zyada khula hai, par seedhi line tak nahi",
+       "en": "B opens wider than the paper corner, but not to a straight line"
       },
       "accept": [
        "obtuse angle",
@@ -1405,8 +1478,8 @@
        }
       },
       "hindi": {
-       "hi": "B ki doosri bhuja bhi mude kaagaz ke kone se bahar jaati hai, aur dono bhujayein seedhi nahi hotin. B acute hai ya obtuse?",
-       "en": "B's other arm also goes past the folded paper's corner, and the two arms are not straight. Is B acute or obtuse?"
+       "hi": "B par bhi dusri lakeer mude kaagaz se aage nikal jaati hai, par dono lakeerein ek seedh mein nahi aatin. B acute hai ya obtuse?",
+       "en": "On B too the second line runs past the folded paper, but the two lines do not come into one line. Is B acute or obtuse?"
       },
       "reask": {
        "hi": "Jis angle ki doosri bhuja paper ke bahar jaaye par seedhi line na bane, kya angle acute hai ya obtuse?",
@@ -1463,8 +1536,8 @@
       }
      },
      "point": {
-      "hi": "Baayein ek obtuse angle hai. Daayein bhujayein itni khul gayi ki dono ek seedhi line mein aa gayi, yeh aadha chakkar hai. Obtuse angle right angle se bada hota hai, aur aadhe chakkar se chhota.",
-      "en": "On the left is an obtuse angle. On the right the arms have opened so far that they lie in one straight line; this is a half turn. An obtuse angle is bigger than a right angle, and smaller than a half turn."
+      "hi": "Baayein obtuse angle hai. Daayein bhujayein ek seedhi line mein aa gayi: yeh aadha chakkar hai. Obtuse right angle se bada, aur aadhe chakkar se chhota hota hai.",
+      "en": "On the left is an obtuse angle. On the right the arms have come into one straight line: that is a half turn. Obtuse is bigger than a right angle and smaller than a half turn."
      },
      "ask": {
       "prompt": {
@@ -1473,14 +1546,17 @@
       },
       "key": "no",
       "why": {
-       "hi": "6 baje suiyan seedhi line mein hain, yaani aadha chakkar, jo obtuse se bada hai",
-       "en": "at 6 o'clock the hands lie in a straight line, a half turn, which is more than obtuse"
+       "hi": "seedhi line aadha chakkar hai, jo obtuse se bada hai",
+       "en": "a straight line is a half turn, which is more than obtuse"
       },
       "accept": [
        "nahi",
        "nahin",
        "nahi, aadha chakkar hai",
-       "no, it is a half turn"
+       "no, it is a half turn",
+       "aadha chakkar",
+       "aadha chakkar hai",
+       "seedhi line hai"
       ],
       "targets": "c5-maths-ch03-t02-m-straight-is-obtuse",
       "wrongIfMis": "yes",
@@ -1500,8 +1576,8 @@
        }
       },
       "hindi": {
-       "hi": "6 baje ghadi ki dono suiyan ek seedh mein khadi hoti hain, board jaisi. Kya yeh obtuse angle hai, haan ya nahi?",
-       "en": "At 6 o'clock both clock hands stand in one line, like the board. Is this an obtuse angle, yes or no?"
+       "hi": "6 baje dono kaante ek seedh mein khade hote hain, jaise parde par bana hai. Kya yeh obtuse angle hai, haan ya nahi?",
+       "en": "At 6 o'clock both hands stand in one line, as drawn on the screen. Is this an obtuse angle, yes or no?"
       },
       "reask": {
        "hi": "6 baje suiyan seedhi line banati hain; kya yeh obtuse angle hai, haan ya nahi?",
@@ -1510,6 +1586,22 @@
       "whyAlt": {
        "hi": "obtuse ki hadd aadhe chakkar se pehle khatam ho jaati hai, aur seedhi line theek aadha chakkar hai",
        "en": "obtuse ends just before a half turn, and a straight line is exactly a half turn"
+      },
+      "pictureBoard": {
+       "template": "angle@1",
+       "params": {
+        "angles": [
+         {
+          "deg": 180,
+          "name": "6 baje"
+         }
+        ],
+        "tester": true
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 6 baje ki seedhi line par ek paper corner rakha hai.",
+       "en": "Here a paper corner lies on the straight line of 6 o'clock."
       }
      },
      "simpler": {
@@ -1532,13 +1624,13 @@
      "en": "At 8 o'clock the minute hand is on 12 and the hour hand on 8, between 9 and 6. Is the hands' angle acute, a right angle or obtuse?"
     },
     "simpler": {
-     "hi": "9 baje suiyan right angle banati hain. 8 baje ghante ki sui 9 se aage, 6 ki taraf hai. Ab socho, angle right angle se chhota hai ya bada.",
-     "en": "At 9 o'clock the hands make a right angle. At 8 the hour hand is past 9, towards 6. Now think whether the angle is smaller or bigger than a right angle."
+     "hi": "9 baje suiyon ke beech paper corner jitna kona banta hai. 8 baje unke beech ka khulaav usse zyada hai, par 6 baje ki seedhi line se kam.",
+     "en": "At 9 o'clock the hands make a corner as wide as a paper corner. At 8 the opening between them is wider than that, but less than the straight line of 6."
     },
     "givens": [
      {
-      "hi": "minute ki sui 12 par hai aur ghante ki sui 8 par; 12 se 9 tak sui paper corner jitna ghoomti hai; 6 baje suiyan seedhi line banati hain",
-      "en": "the minute hand is on 12 and the hour hand on 8; from 12 to 9 a hand turns as much as a paper corner; at 6 o'clock the hands make a straight line"
+      "hi": "minute ki sui 12 par hai aur ghante ki sui 8 par; 9 baje suiyon ke beech ka kona paper corner jitna hai; 6 baje suiyan seedhi line banati hain",
+      "en": "the minute hand is on 12 and the hour hand on 8; at 9 o'clock the corner between the hands is as wide as a paper corner; at 6 o'clock the hands make a straight line"
      }
     ],
     "find": {
@@ -1553,25 +1645,25 @@
       },
       "result": "9 baje suiyan right angle banati hain",
       "why": {
-       "hi": "12 se 9 tak sui paper corner jitna ghoomti hai",
-       "en": "from 12 to 9 a hand turns as much as a paper corner"
+       "hi": "9 baje suiyon ke beech ka kona paper corner jitna hota hai",
+       "en": "at 9 o'clock the corner between the hands is as wide as a paper corner"
       },
       "simpler": {
-       "hi": "12 se 9 tak sui jitna ghoomti hai, use paper corner se milao. Dekho ki dono bhujayein kinaaron par baithti hain ya nahi.",
-       "en": "Match the turn from 12 to 9 with a paper corner. See whether both arms sit on the edges or not."
+       "hi": "9 baje dono suiyon ke beech ke kone par paper corner rakh kar socho. Dekho ki dono bhujayein kinaaron par baithti hain ya nahi.",
+       "en": "Picture a paper corner on the corner between the hands at 9 o'clock. See whether both arms sit on its edges or not."
       },
       "ask": {
        "prompt": {
-        "hi": "Pehle 9 baje socho, suiyan 12 aur 9 par. Yeh angle kis type ka?",
-        "en": "First, 9 o'clock: hands on 12 and 9. What type is this angle?"
+        "hi": "Pehle 9 baje socho: suiyon ke beech ka angle kis type ka hai?",
+        "en": "First think of 9 o'clock: what type is the angle between the hands?"
        },
        "hindi": {
-        "hi": "9 baje ek sui 12 par, doosri 9 par hoti hai. In dono ke beech ka kona kaisa hai?",
-        "en": "At 9 o'clock one hand is on 12, the other on 9. What kind is the corner between them?"
+        "hi": "9 baje ke kaanton ke darmiyan jo nukkad banta hai, woh kaisa hai?",
+        "en": "What kind is the corner that forms between the hands at 9?"
        },
        "reask": {
-        "hi": "12 aur 9 par khadi suiyon ke beech ka angle kis type ka hai?",
-        "en": "What type is the angle between hands on 12 and 9?"
+        "hi": "9 baje ghadi ki suiyon ke beech ka angle kis type ka hai?",
+        "en": "What type is the angle between a clock's hands at 9 o'clock?"
        },
        "key": "right angle",
        "accept": [
@@ -1581,13 +1673,13 @@
         "samkon"
        ],
        "right": {
-        "hi": "Haan, right angle: 12 se 9 tak sui paper corner jitna ghoomti hai.",
-        "en": "Yes, a right angle: 12 to 9 is a paper corner's turn."
+        "hi": "Haan, right angle: 9 baje suiyon ke beech paper corner jitna kona hai.",
+        "en": "Yes, a right angle: at 9 the hands make a paper corner's opening."
        }
       },
       "told": {
-       "hi": "12 se 9 tak sui paper corner jitna ghoomti hai, toh 9 baje right angle hai.",
-       "en": "From 12 to 9 a hand turns as much as a paper corner, so 9 o'clock is a right angle."
+       "hi": "9 baje suiyon ke beech paper corner jitna kona hai, toh woh right angle hai.",
+       "en": "At 9 o'clock the hands make a corner as wide as a paper corner, so it is a right angle."
       }
      },
      {
@@ -1597,12 +1689,16 @@
       },
       "result": "right angle se bada, seedhi line se chhota",
       "why": {
-       "hi": "sui 9 se aage hai, par 6 se pehle",
-       "en": "the hand is past 9 but short of 6"
+       "hi": "8 baje khulaav 9 baje se zyada, par 6 baje ki seedhi line se kam",
+       "en": "at 8 the opening is wider than at 9, but less than the straight line of 6"
       },
       "simpler": {
-       "hi": "8 baje ghante ki sui 9 se aage ghoom chuki hai, toh angle right angle se bada hai. Par sui abhi 6 tak nahi pahunchi, jahan seedhi line banti.",
-       "en": "At 8 the hour hand has gone past 9, so the angle is bigger than a right angle. But it has not reached 6, where a straight line would form."
+       "hi": "8 baje suiyon ke beech ka khulaav 9 baje wale paper corner se zyada hai. Par woh 6 baje ki seedhi line tak nahi pahuncha.",
+       "en": "At 8 the opening between the hands is wider than the paper corner of 9 o'clock. But it has not reached the straight line of 6."
+      },
+      "told": {
+       "hi": "8 baje khulaav paper corner se zyada hai, par seedhi line se kam.",
+       "en": "At 8 the opening is wider than a paper corner, but less than a straight line."
       }
      }
     ],
@@ -1618,8 +1714,8 @@
       "obtuse hai"
      ],
      "simpler": {
-      "hi": "Right angle se chhota angle acute hota hai. Yeh angle right angle se bada hai, toh doosra naam socho.",
-      "en": "An angle smaller than a right angle is acute. This angle is bigger than a right angle, so think of the other name."
+      "hi": "Paper corner jitne khulaav ka apna naam hai, aur usse kam ya zyada khulaav ke alag naam. 8 baje ka khulaav paper corner se zyada hai, seedhi line se kam.",
+      "en": "A paper corner's opening has its own name, and less or more opening have other names. At 8 the opening is more than a paper corner, less than a straight line."
      },
      "board": {
       "template": "angle@1",
@@ -1724,7 +1820,9 @@
       "nahi",
       "nahin",
       "nahi, aadha chakkar hai",
-      "no, it is a half turn"
+      "no, it is a half turn",
+      "aadha chakkar",
+      "aadha chakkar hai"
      ],
      "targets": "c5-maths-ch03-t02-m-straight-is-obtuse",
      "wrongIfMis": "yes",
@@ -1740,8 +1838,8 @@
       }
      },
      "simpler": {
-      "hi": "Dono panne ek seedhi line mein hain, yeh aadha chakkar hai. Obtuse angle aadhe chakkar se chhota hota hai.",
-      "en": "Both pages lie in one straight line, which is a half turn. An obtuse angle is smaller than a half turn."
+      "hi": "Dono panne ek seedhi line mein lete hain, unke beech koi mod nahi. Obtuse angle mein hamesha thoda mod bachta hai.",
+      "en": "Both pages lie in one straight line, with no bend between them. An obtuse angle always keeps some bend."
      },
      "answerBoard": {
       "template": "angle@1",
@@ -1755,8 +1853,8 @@
       }
      },
      "hindi": {
-      "hi": "Khuli kitaab mez par puri bichhi hai, dono panne ek seedh mein. Kya panno ke beech obtuse angle hai, haan ya nahi?",
-      "en": "An open book lies spread flat on the table, both pages in one line. Is there an obtuse angle between the pages, yes or no?"
+      "hi": "Kitaab ko mez par pura phaila diya, uske dono patre ek seedh mein lete hain. Kya patron ke darmiyan obtuse angle hai, haan ya nahi?",
+      "en": "The book is spread fully on the table, its two leaves lying in one line. Is there an obtuse angle between the leaves, yes or no?"
      },
      "reask": {
       "hi": "Poori bichhi kitaab ke panno ke beech kya obtuse angle hai, haan ya nahi?",
@@ -1775,8 +1873,8 @@
       "en": "Here a light paper corner lies on the open book."
      },
      "answerViewCaption": {
-      "hi": "Kitaab ke panno ke beech paper corner ke do kone poore samaate hain: yeh aadha chakkar hai.",
-      "en": "Two paper corner corners fit whole between the book's pages: it is a half turn."
+      "hi": "Paper corner kitaab ke khulaav ka sirf aadha dhakta hai: yeh aadha chakkar hai.",
+      "en": "The paper corner covers only half of the book's opening: it is a half turn."
      }
     },
     {
@@ -1837,8 +1935,8 @@
       }
      },
      "hindi": {
-      "hi": "A par mude kaagaz ka kona rakha to doosri bhuja bahar nikli, par seedhi nahi; B ki dono bhujayein ek seedh mein hain. Obtuse kaunsa hai, A ya B?",
-      "en": "The folded paper's corner on A had the other arm go past, but not straight; B's two arms lie in one line. Which is obtuse, A or B?"
+      "hi": "A wale nukkad par mude kaagaz ki dusri lakeer aage nikal gayi, phir bhi lakeerein ek seedh mein nahi aayin; B ki lakeerein poori seedh mein leti hain. Obtuse kaunsa hai, A ya B?",
+      "en": "On corner A the folded paper's second line ran past, yet the lines did not come into one line; B's lines lie fully in one line. Which is obtuse, A or B?"
      },
      "reask": {
       "hi": "Jo angle paper corner se bada ho par seedhi line na ho, aur jo seedhi line ho, inmein obtuse kaunsa hai, A ya B?",
@@ -1912,8 +2010,8 @@
       }
      },
      "hindi": {
-      "hi": "{friend} ka kehna hai ki pankhe ki do teeliyon ke beech obtuse angle hai; mude kaagaz ka kona kone par lagao, ek teeli kinaare par. Agar yeh sach hai, toh doosri teeli andar rukegi, kinaare par milegi, ya bahar jaayegi?",
-      "en": "{friend} says a fan's two ribs make an obtuse angle; set the folded paper's corner on the corner, one rib on an edge. If that is true, will the other rib stop inside, meet the edge, or go outside?"
+      "hi": "{friend} ka kehna hai ki haath-pankhe ki do seenkon ke darmiyan obtuse angle hai. Mude kaagaz ki nok jod par lagao aur ek seenk kinaare se chipkao; {friend} theek ho toh dusri seenk bheetar thehregi, kinaare se chipkegi, ya kaagaz se aage nikal jaayegi?",
+      "en": "{friend} says there is an obtuse angle between two sticks of a hand fan. Set the folded paper's tip at the joint and lay one stick on the edge; if {friend} is right, will the other stick halt within, hug the edge, or run out past the paper?"
      },
      "reask": {
       "hi": "Obtuse angle par paper corner rakho toh doosri teeli andar rukegi, kinaare par milegi, ya bahar jaayegi?",
@@ -1968,8 +2066,8 @@
       "en": "Open two arms slowly. After the right angle, obtuse begins, and it lasts only until just before a half turn."
      },
      "simpler": {
-      "hi": "Bhujayein kholo. Right angle ke baad obtuse aata hai, aur aadhe chakkar se pehle hi woh khatam ho jaata hai.",
-      "en": "Open the arms. After the right angle comes obtuse, and it ends just before a half turn."
+      "hi": "Obtuse ki do seemayein hain: ek taraf paper corner, doosri taraf seedhi line. Dono seemayein khud obtuse nahi hain.",
+      "en": "Obtuse has two limits: the paper corner on one side, the straight line on the other. Neither limit is itself obtuse."
      },
      "then": {
       "prompt": {
@@ -2002,8 +2100,8 @@
        }
       },
       "simpler": {
-       "hi": "Obtuse mein hamesha thoda mod bachta hai. Is scale mein koi mod nahi bacha, dono hisse ek seedh mein hain.",
-       "en": "An obtuse angle always keeps some bend. This scale has no bend left; both parts lie in line."
+       "hi": "Jab tak do hisson ke beech mod dikhe, woh seedhi line nahi. Is scale ke hisson ke beech mod hai ya nahi, yahi socho.",
+       "en": "As long as a bend shows between two parts, it is not a straight line. Think whether there is a bend between this scale's parts."
       },
       "answerBoard": {
        "template": "angle@1",
@@ -2017,8 +2115,8 @@
        }
       },
       "hindi": {
-       "hi": "Mudne wala scale poora khol diya, dono hisse ek seedh mein. Yeh obtuse hai, ya aadha chakkar?",
-       "en": "A folding scale is opened all the way, both parts in one line. Is it obtuse, or a half turn?"
+       "hi": "Modne wala paimana pura phaila diya, uske dono bhaag ek seedh mein aa gaye. Yeh obtuse hai, ya aadha chakkar?",
+       "en": "The folding measure was spread out fully, its two parts came into one line. Is it obtuse, or a half turn?"
       },
       "reask": {
        "hi": "Poora khula folding scale, jiske dono hisse ek seedhi line mein hain, obtuse hai ya aadha chakkar?",
@@ -2033,8 +2131,8 @@
        "en": "Here a light paper corner lies on the opened folding scale."
       },
       "answerViewCaption": {
-       "hi": "Scale ke dono hisson ke beech paper corner ke do kone poore samaate hain: yeh aadha chakkar hai.",
-       "en": "Two paper corner corners fit whole between the scale's two parts: it is a half turn."
+       "hi": "Paper corner scale ke khulaav ka sirf aadha dhakta hai: yeh aadha chakkar hai.",
+       "en": "The paper corner covers only half of the scale's opening: it is a half turn."
       }
      },
      "sayAlt": {
@@ -2050,24 +2148,25 @@
       "en": "Match one arm, then look at the other: it stopped before the edge, met the edge, or went past it. Each place has its own name."
      },
      "simpler": {
-      "hi": "Doosri bhuja kinaare se pehle ruki, kinaare par mili, ya paar gayi: isi se angle ka naam pata chalta hai.",
-      "en": "Whether the other arm stopped before the edge, met it, or went past it tells you the angle's name."
+      "hi": "Pehli bhuja toh har baar milti hai, usse naam pata nahi chalta. Naam us bhuja se milta hai jo bachi hai.",
+      "en": "The first arm matches every time, so it gives no name. The name comes from the arm that is left."
      },
      "then": {
       "prompt": {
-       "hi": "P aur Q mein ek bhuja kinaare par mili. Doosri bhuja P mein andar ruki, Q mein bahar gayi. Obtuse kaunsa, P ya Q?",
-       "en": "P and Q each have one arm on an edge. The other arm stopped inside on P and went outside on Q. Obtuse: P or Q?"
+       "hi": "P aur Q mein ek bhuja kinaare par mili. Doosri bhuja P mein andar ruki, Q mein bahar gayi. Acute kaunsa, P ya Q?",
+       "en": "P and Q each have one arm on an edge. The other arm stopped inside on P and went outside on Q. Acute: P or Q?"
       },
-      "key": "Q",
+      "key": "P",
       "why": {
-       "hi": "Q ki doosri bhuja bahar gayi par seedhi line nahi bani, toh Q obtuse hai; P mein gap bacha, toh P acute",
-       "en": "Q's other arm went outside without making a straight line, so Q is obtuse; P left a gap, so P is acute"
+       "hi": "P ki doosri bhuja andar ruki, toh P right angle se chhota hai; Q ki bhuja bahar gayi",
+       "en": "P's other arm stopped inside, so P is smaller than a right angle; Q's arm went outside"
       },
       "accept": [
-       "sirf Q",
-       "only Q",
-       "Q obtuse hai",
-       "angle Q"
+       "sirf P",
+       "only P",
+       "P acute hai",
+       "angle P",
+       "P hai"
       ],
       "targets": "c5-maths-ch03-t02-m-fits-means-right",
       "wrongIfMis": "koi nahi",
@@ -2087,8 +2186,8 @@
        }
       },
       "simpler": {
-       "hi": "Pehli bhuja dono mein mili hai, usse kuch pata nahi chalta. Sirf doosri bhuja ki jagah dekho.",
-       "en": "The first arm matched in both, which tells you nothing. Look only at where the other arm is."
+       "hi": "Pehli bhuja dono mein mili hai, usse kuch pata nahi chalta. Sirf doosri bhuja ki jagah dekho: andar ya bahar.",
+       "en": "The first arm matched in both, which tells you nothing. Look only at where the other arm is: inside or outside."
       },
       "answerBoard": {
        "template": "angle@1",
@@ -2106,24 +2205,24 @@
        }
       },
       "hindi": {
-       "hi": "P aur Q dono par ek taraf mel khaya; doosri taraf P mein kaagaz ke andar ruki, Q mein bahar gayi. Obtuse kaunsa hai, P ya Q?",
-       "en": "On both P and Q one side lined up; on the other side P stopped within the paper and Q went outside. Which is obtuse, P or Q?"
+       "hi": "Dono nukkadon par ek lakeer kaagaz ke kinaare se chipki; dusri lakeer P par bheetar reh gayi aur Q par baahar nikli. Inmein acute kaunsa hai, P ya Q?",
+       "en": "On both corners one line hugged the paper's edge; the second line stayed within on P and came out on Q. Which of them is acute, P or Q?"
       },
       "reask": {
-       "hi": "Doosri bhuja P mein andar ruke aur Q mein bahar jaaye, toh obtuse kaunsa hai, P ya Q?",
-       "en": "If the other arm stops inside on P and goes outside on Q, which is obtuse, P or Q?"
+       "hi": "Doosri bhuja P mein andar ruke aur Q mein bahar jaaye, toh acute kaunsa hai, P ya Q?",
+       "en": "If the other arm stops inside on P and goes outside on Q, which is acute, P or Q?"
       },
       "whyAlt": {
-       "hi": "chaukhat ke bahar nikalne wali bhuja bade kone ki hai, aur Q ki bhuja hi bahar nikli",
-       "en": "an arm going outside the frame belongs to a big corner, and only Q's arm went outside"
+       "hi": "chaukhat ke andar rukne wali bhuja chhote kone ki hai, aur P ki bhuja hi andar ruki",
+       "en": "an arm stopping inside the frame belongs to a small corner, and only P's arm stopped inside"
       },
       "viewCaption": {
        "hi": "Yahan P aur Q dono par ek jaisa halka paper corner rakha hai.",
        "en": "Here the same light paper corner lies on both P and Q."
       },
       "answerViewCaption": {
-       "hi": "Q par paper corner chhota pad jaata hai, P par paper corner ke andar khaali jagah hai.",
-       "en": "On Q the paper corner falls short; on P there is empty space inside the paper corner."
+       "hi": "P ki doosri bhuja paper corner ke andar hai, Q ki bahar.",
+       "en": "P's other arm lies inside the paper corner, Q's outside."
       }
      },
      "sayAlt": {
@@ -2233,16 +2332,16 @@
        "en": "Turn the paper over and corner A opens to the left. Is A acute or obtuse now?"
       },
       "reask": {
-       "hi": "Acute angle A ko palat dein toh A acute hai ya obtuse?",
-       "en": "If acute angle A is flipped, is A acute or obtuse?"
+       "hi": "Board ka angle A palat dein, toh A acute hai ya obtuse?",
+       "en": "If the board's angle A is flipped, is A acute or obtuse?"
       },
       "whyAlt": {
        "hi": "palta hua A pehle wale A par rakho toh bilkul dhak jaata hai, toh woh utna hi chhota kona hai",
        "en": "laid on the first A, the flipped A covers it exactly, so it is just as small a corner"
       },
       "answerViewCaption": {
-       "hi": "A par paper corner ki doosri bhuja angle se bahar dikhti hai.",
-       "en": "On A the paper corner's other arm shows outside the angle."
+       "hi": "A ki doosri bhuja paper corner ke andar hai.",
+       "en": "A's other arm lies inside the paper corner."
       }
      },
      "simpler": {
@@ -2265,14 +2364,6 @@
       {
        "hi": "bhuja ki lambai",
        "en": "length of the arms"
-      },
-      {
-       "hi": "4 cm",
-       "en": "4 cm"
-      },
-      {
-       "hi": "12 cm",
-       "en": "12 cm"
       }
      ],
      "board": {
@@ -2288,8 +2379,8 @@
       }
      },
      "point": {
-      "hi": "Do angle socho, khulaav ek jaisa, par bhuja ki lambai 4 cm aur 12 cm. Lambi bhujaon se lines lambi hoti hain, khulaav nahi badalta. Board par angle A ki bhujayein chhoti hain.",
-      "en": "Picture two angles with the same opening, but arm lengths of 4 cm and 12 cm. Longer arms make longer lines; the opening does not change. On the board, angle A has short arms."
+      "hi": "Bhuja ki lambai badhane se lines lambi hoti hain, khulaav nahi badalta. Board par angle A ki bhujayein chhoti hain.",
+      "en": "Making the arms longer makes the lines longer; the opening does not change. On the board, angle A has short arms."
      },
      "ask": {
       "prompt": {
@@ -2298,8 +2389,8 @@
       },
       "key": "acute",
       "why": {
-       "hi": "khulaav wahi raha, sirf lakeerein 2 cm se 9 cm lambi hui",
-       "en": "the opening stayed the same; only the lines grew from 2 cm to 9 cm"
+       "hi": "khulaav wahi raha, sirf lakeerein lambi hui",
+       "en": "the opening stayed the same; only the lines grew longer"
       },
       "accept": [
        "acute angle",
@@ -2322,8 +2413,8 @@
        }
       },
       "hindi": {
-       "hi": "Kona A acute hai aur bhujayein 2 cm; khulaav wahi rakhkar bhujayein 9 cm lambi kar di. Ab A acute hai ya obtuse?",
-       "en": "Corner A is acute with 2 cm arms; keeping the opening, the arms are drawn 9 cm long. Is A acute or obtuse now?"
+       "hi": "A ek acute kona hai jiski lakeerein 2 cm ki hain. Munh utna hi chauda rakh kar lakeerein 9 cm lambi khinch di gayin; ab A acute hai ya obtuse?",
+       "en": "A is an acute corner whose lines are 2 cm. Keeping its mouth as wide, the lines were drawn 9 cm long; is A acute or obtuse now?"
       },
       "reask": {
        "hi": "2 cm bhujaon wale acute A ki bhujayein 9 cm kar dein, khulaav wahi rahe, toh A acute hai ya obtuse?",
@@ -2334,8 +2425,8 @@
        "en": "the paper corner sits on the corner the same way with longer arms, so A is just as small a corner"
       },
       "answerViewCaption": {
-       "hi": "A par paper corner ki doosri bhuja angle se bahar dikhti hai.",
-       "en": "On A the paper corner's other arm shows outside the angle."
+       "hi": "A ki doosri bhuja paper corner ke andar hai.",
+       "en": "A's other arm lies inside the paper corner."
       }
      },
      "simpler": {
@@ -2386,8 +2477,8 @@
       },
       "key": "right angle",
       "why": {
-       "hi": "na palatne se, na chhoti bhujaon se ghumaav badla; B ab bhi paper corner jitna khula hai",
-       "en": "neither the flip nor the shorter arms changed the turn; B still opens as wide as a paper corner"
+       "hi": "na palatne se, na chhoti bhujaon se khulaav badla; B ab bhi paper corner jitna khula hai",
+       "en": "neither the flip nor the shorter arms changed the opening; B still opens as wide as a paper corner"
       },
       "accept": [
        "right",
@@ -2414,8 +2505,8 @@
        "en": "on the flipped, short-armed B too, both edges of the paper corner sit exactly"
       },
       "hindi": {
-       "hi": "Seedha kona B ko ulta kar diya aur bhujayein chhoti kar di, khulaav wahi raha. Ab B acute hai, seedha kona ya obtuse?",
-       "en": "Right angle B was turned over and its arms shortened, the opening kept. Is B acute, a right angle or obtuse now?"
+       "hi": "B ek seedha chaukor nukkad hai; use ulat diya aur lakeerein chhoti khinch di, munh utna hi chauda raha. Ab B acute hai, seedha chaukor ya obtuse?",
+       "en": "B is a square corner; it was turned over and its lines drawn shorter, its mouth staying as wide. Is B acute, square or obtuse now?"
       },
       "reask": {
        "hi": "Palte hue, chhoti bhujaon wale right angle B ka type kya hai: acute, right angle ya obtuse?",
@@ -2467,12 +2558,12 @@
       },
       "result": "disha aur bhuja ki lambai badli, khulaav wahi raha",
       "why": {
-       "hi": "Kavya ne wahi khulaav trace kiya, sirf drawing palti aur bhujayein chhoti ki",
-       "en": "Kavya traced the same opening; she only flipped the drawing and shortened the arms"
+       "hi": "Kavya ne wahi khulaav banaya, sirf drawing palti aur bhujayein chhoti ki",
+       "en": "Kavya made the same opening; she only flipped the drawing and shortened the arms"
       },
       "simpler": {
-       "hi": "Kavya ne drawing palti aur bhujayein chhoti banayi. Par usne wahi khulaav trace kiya, aur trace karne se khulaav nahi badalta.",
-       "en": "Kavya flipped the drawing and made the arms shorter. But she traced the same opening, and tracing does not change an opening."
+       "hi": "Kavya ne drawing palti aur bhujayein chhoti banayi. Par usne khulaav wahi rakha jo Vikram ka tha.",
+       "en": "Kavya flipped the drawing and made the arms shorter. But she kept the opening Vikram had."
       },
       "ask": {
        "prompt": {
@@ -2484,8 +2575,8 @@
         "en": "Is the space between the arms of Kavya's corner less than Vikram's, the same, or more?"
        },
        "reask": {
-        "hi": "Wahi khulaav trace karke banaya Kavya ka angle Vikram ke angle se kam khula hai, barabar ya zyada?",
-        "en": "Is Kavya's angle, traced from the same opening, open less than, equal to or more than Vikram's?"
+        "hi": "Vikram wala khulaav lekar banaya Kavya ka angle Vikram ke angle se kam khula hai, barabar ya zyada?",
+        "en": "Is Kavya's angle, made with Vikram's opening, open less than, equal to or more than Vikram's?"
        },
        "key": "barabar",
        "accept": [
@@ -2498,13 +2589,13 @@
         "ek jaisa"
        ],
        "right": {
-        "hi": "Haan, barabar: Kavya ne wahi khulaav trace kiya.",
-        "en": "Yes, equal: Kavya traced the same opening."
+        "hi": "Haan, barabar: Kavya ne wahi khulaav banaya.",
+        "en": "Yes, equal: Kavya made the same opening."
        }
       },
       "told": {
-       "hi": "Kavya ne wahi khulaav trace kiya, toh khulaav barabar hai.",
-       "en": "Kavya traced the same opening, so the opening is equal."
+       "hi": "Kavya ne wahi khulaav banaya, toh khulaav barabar hai.",
+       "en": "Kavya made the same opening, so the opening is equal."
       }
      },
      {
@@ -2520,6 +2611,10 @@
       "simpler": {
        "hi": "Doosri bhuja paper ke bahar nikle toh angle right angle se bada hai. Bhujayein seedhi line na banayein toh woh aadhe chakkar se chhota hai.",
        "en": "If the other arm goes outside the paper, the angle is bigger than a right angle. If the arms make no straight line, it is smaller than a half turn."
+      },
+      "told": {
+       "hi": "Vikram ke angle par bhuja bahar nikli, seedhi line nahi bani, toh woh obtuse hai.",
+       "en": "On Vikram's angle the arm went outside with no straight line, so it is obtuse."
       }
      }
     ],
@@ -2539,8 +2634,8 @@
      "targets": "c5-maths-ch03-t02-m-arm-length",
      "wrongIfMis": "acute",
      "simpler": {
-      "hi": "Angle ka type sirf khulaav se tay hota hai. Kavya ka khulaav Vikram ke angle jitna hi hai, aur Vikram ke angle ka naam pehle mil chuka hai.",
-      "en": "Only the opening decides an angle's type. Kavya's opening is just as wide as Vikram's angle, whose name we already found."
+      "hi": "Type sirf khulaav se tay hota hai. Kavya ka khulaav Vikram wale kone jitna hi hai, aur us kone ka naam pehle mil chuka hai.",
+      "en": "Only the opening decides the type. Kavya's opening is just as wide as Vikram's corner, whose name we already found."
      },
      "board": {
       "template": "angle@1",
@@ -2624,8 +2719,8 @@
     {
      "id": "c1",
      "prompt": {
-      "hi": "Do angle ek hi size ke hain. Board par dono ek hi taraf khulte hain; ab socho ek ko palat diya, toh woh doosri taraf khulega. Kya dono ab bhi ek hi type ke hain, haan ya nahi?",
-      "en": "Two angles are the same size. On the board both open the same way; now picture one flipped, so it opens the other way. Are they still the same type, yes or no?"
+      "hi": "Do angle ka khulaav ek hi hai. Board par dono ek hi taraf khulte hain; ab socho ek ko palat diya, toh woh doosri taraf khulega. Kya dono ab bhi ek hi type ke hain, haan ya nahi?",
+      "en": "Two angles have the same opening. On the board both open the same way; now picture one flipped, so it opens the other way. Are they still the same type, yes or no?"
      },
      "key": "yes",
      "why": {
@@ -2635,7 +2730,12 @@
      "accept": [
       "haan",
       "haan, ek hi type",
-      "yes, the same type"
+      "yes, the same type",
+      "dono ek jaise",
+      "ek jaise",
+      "same type",
+      "dono acute",
+      "haan, dono ek jaise"
      ],
      "targets": "c5-maths-ch03-t02-m-orientation",
      "wrongIfMis": "no",
@@ -2655,8 +2755,8 @@
       }
      },
      "simpler": {
-      "hi": "Angle ka type uske khulaav se tay hota hai, disha se nahi. Dono angle ka size ek hi hai.",
-      "en": "An angle's type depends on its opening, not its direction. Both angles are the same size."
+      "hi": "Angle ka type uske khulaav se tay hota hai, disha se nahi. Dono angle ka khulaav ek hi hai.",
+      "en": "An angle's type depends on its opening, not its direction. Both angles have the same opening."
      },
      "answerBoard": {
       "template": "angle@1",
@@ -2674,12 +2774,12 @@
       }
      },
      "hindi": {
-      "hi": "Do kone ek hi naap ke hain aur board par ek taraf khulte hain; ek ko ulta karo toh woh doosri taraf khulega. Kya dono ab bhi ek hi type ke hain, haan ya nahi?",
-      "en": "Two corners are the same size and open one way on the board; turn one over and it opens the other way. Are both still the same type, yes or no?"
+      "hi": "Do nukkadon ka munh barabar chauda hai aur parde par dono ek disha mein khulte hain. Ek ko ulat do toh woh ulti disha mein khulega; kya dono phir bhi ek hi kism ke rahenge, haan ya nahi?",
+      "en": "Two corners have equally wide mouths and both open one way on the screen. Turn one over and it opens the other way; will both still be the same kind, yes or no?"
      },
      "reask": {
-      "hi": "Ek jaise do angle mein se ek ko palat dein, toh kya dono ek hi type ke rehte hain, haan ya nahi?",
-      "en": "If one of two equal angles is flipped, do both stay the same type, yes or no?"
+      "hi": "Barabar khulaav wale do angle mein se ek ko palat dein, toh kya dono ab bhi ek hi type ke rehte hain, haan ya nahi?",
+      "en": "If one of two angles with equal openings is flipped, do both stay the same type, yes or no?"
      },
      "did": {
       "hi": "dekha ki palatne se angle ka type nahi badalta",
@@ -2734,8 +2834,8 @@
       }
      },
      "simpler": {
-      "hi": "Bhujaon ki lambai ko chhod do. Sirf yeh dekho ki paper corner har angle par kaise baitha.",
-      "en": "Leave the arm lengths aside. Look only at how the paper corner sat on each angle."
+      "hi": "Bhujaon ki lambai ko chhod do. Sirf yeh yaad karo ki paper corner har angle par kaise baitha.",
+      "en": "Leave the arm lengths aside. Just recall how the paper corner sat on each angle."
      },
      "answerBoard": {
       "template": "angle@1",
@@ -2755,8 +2855,8 @@
       }
      },
      "hindi": {
-      "hi": "P ki bhujayein 15 cm, Q ki 3 cm; mude kaagaz ka kona rakha to P par doosri bhuja andar ruki aur Q par kona bilkul baitha. Zyada khula kaunsa hai, P ya Q?",
-      "en": "P's arms are 15 cm, Q's 3 cm; with the folded paper's corner on them, P's other arm stopped inside and on Q it sat exactly. Which is open wider, P or Q?"
+      "hi": "P ki lakeerein 15 cm lambi hain aur Q ki 3 cm. Mude kaagaz ka kona lagane par P ki dusri lakeer bheetar khaali jagah chhod kar thehri, aur Q par woh poora baith gaya; dono mein kiska munh zyada chauda hai, P ya Q?",
+      "en": "P's lines are 15 cm long and Q's 3 cm. With the folded paper's corner on them, P's second line halted within leaving a space, and on Q it sat fully; whose mouth is wider, P or Q?"
      },
      "reask": {
       "hi": "15 cm bhujaon wale P par doosri bhuja andar ruki, 3 cm wale Q par paper corner fit hua; zyada khula kaunsa, P ya Q?",
@@ -2822,8 +2922,8 @@
       }
      },
      "hindi": {
-      "hi": "Chaukor tile ghumakar ek kone ke bal khadi ki, aur sabse upar wale kone par mude kaagaz ka kona rakha. Doosri bhuja andar rahegi, kinaare par milegi, ya bahar jaayegi?",
-      "en": "A square tile is turned to stand on a corner, and the folded paper's corner set on its top corner. Will the other arm stay inside, meet the edge, or go outside?"
+      "hi": "Ek chaukor patthar ko pher kar nukkad ke sahare tika diya. Sabse oonche nukkad par mude kaagaz ki nok lagao; dusri lakeer bheetar thehregi, kinaare se chipkegi, ya kaagaz se aage nikal jaayegi?",
+      "en": "A square stone is turned and propped on a corner. Set the folded paper's tip on the highest corner; will the second line halt within, hug the edge, or run out past the paper?"
      },
      "reask": {
       "hi": "Kone ke bal khadi square tile ke upar wale kone par paper corner rakho: doosri bhuja andar rahegi, kinaare par milegi, ya bahar jaayegi?",
@@ -2993,8 +3093,8 @@
        }
       },
       "simpler": {
-       "hi": "Paper corner sirf kone ka khulaav naapta hai, bhuja ki lambai nahi. Dono par woh kaise baitha, yahi dekho.",
-       "en": "A paper corner measures only a corner's opening, not arm length. Look at how it sat on each."
+       "hi": "Paper corner sirf kone ka khulaav naapta hai, bhuja ki lambai nahi. Dono par woh kaise baitha, yahi socho.",
+       "en": "A paper corner measures only a corner's opening, not arm length. Think how it sat on each."
       },
       "answerBoard": {
        "template": "angle@1",
@@ -3043,12 +3143,12 @@
      "targets": "c5-maths-ch03-t02-m-prototype-right",
      "move": "a square tile turned slowly while a paper corner stays fitted in one of its corners → ask when the fit stopped → it never stops → the corner stays a right angle, L-shape or not",
      "say": {
-      "hi": "Kitaab ke kone mein paper corner rakho aur kitaab ko dheere-dheere ghumao. Paper corner kone mein fit hi rehta hai, kyunki ghumane se khulaav nahi badalta.",
-      "en": "Keep a paper corner in a book's corner and turn the book slowly. The paper corner stays fitted, because turning does not change the opening."
+      "hi": "Carrom board ko kisi bhi taraf ghumao: uske kone ki dono bhujayein saath ghoomti hain, aur beech ka khulaav wahi rehta hai.",
+      "en": "Turn a carrom board any way: both arms of its corner turn together, and the opening between them stays the same."
      },
      "simpler": {
-      "hi": "Kitaab ghumane se kone ka khulaav nahi badalta. Paper corner tab bhi wahin fit baithta hai.",
-      "en": "Turning the book does not change how wide its corner opens. The paper corner still fits right there."
+      "hi": "Carrom ghumane se uske kone ka khulaav nahi badalta, sirf kone ka muh badalta hai.",
+      "en": "Turning the carrom board does not change its corner's opening; only the way the corner faces changes."
      },
      "then": {
       "prompt": {
@@ -3126,8 +3226,8 @@
    "en": "A paper corner is put at an open laptop's corner: one edge matched the keyboard, and the screen leans back outside the paper, but no straight line formed. Is the angle between screen and keyboard acute, a right angle or obtuse?"
   },
   "hindi": {
-   "hi": "Khule laptop ke kone par mude kaagaz ka kona rakha; keyboard se mel khaya, par screen kaagaz se peeche bahar tak gayi aur seedh nahi bani. Yeh kona acute, seedha ya obtuse, kaisa hai?",
-   "en": "The folded paper's corner was set at an open laptop's corner; it lined up with the keyboard, but the screen went back past the paper without forming a straight line. Is this corner acute, a right angle or obtuse?"
+   "hi": "Laptop khol kar uske jod par mude kaagaz ki nok lagayi; ek taraf keyboard se chipki, aur parda kaagaz se bhi aage pichhe latak gaya, phir bhi ek seedh nahi bani. Yeh nukkad acute, seedha chaukor ya obtuse, kaisa hai?",
+   "en": "A laptop was opened and the folded paper's tip set at its hinge; one side hugged the keyboard, and the screen leaned back past the paper, yet no straight line formed. Is this corner acute, square or obtuse?"
   },
   "reask": {
    "hi": "Laptop ki screen paper corner ke bahar tak jhuki par seedhi line nahi bani; screen aur keyboard ka angle acute hai, right angle ya obtuse?",
@@ -3151,8 +3251,8 @@
    "en": "the screen went past the paper corner's edge, so the angle is bigger than a right angle, and no straight line formed, so it is smaller than a half turn: obtuse"
   },
   "simpler": {
-   "hi": "Bhuja paper ke bahar jaaye toh angle right angle se bada hai. Seedhi line na bane toh woh aadhe chakkar se chhota hai, aur aise angle ka naam is paath mein aa chuka hai.",
-   "en": "If an arm goes outside the paper, the angle is bigger than a right angle. If no straight line forms, it is smaller than a half turn, and this lesson has already named such an angle."
+   "hi": "Bhuja paper ke bahar jaaye toh kona paper corner se zyada khula hai. Seedhi line na bane toh woh aadhe chakkar se kam hai, aur aise kone ka naam is paath mein aa chuka hai.",
+   "en": "If an arm goes outside the paper, the corner opens wider than a paper corner. If no straight line forms, it is less than a half turn, and this lesson has named such a corner."
   },
   "leadIn": [
    {
