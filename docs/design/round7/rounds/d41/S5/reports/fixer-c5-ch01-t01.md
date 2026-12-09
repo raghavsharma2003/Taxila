@@ -238,4 +238,4 @@ Each change is the smallest that does the job.
 - `--d32`: 19, the PICTURE_NONE list.
 - `--all`: 0.
 
-**Walk** (matrix with drives): both rc 0, gated 0. Pending: 11.
+**Walk** (matrix with drives): both rc 0, gated 0. Pending: 16 (pointNoFit 7, vpcWhole 3, ownStepWorkedHelp 3, thenHelpOtherBoard 2, returnColdAfterVerdict 1), the drives included.
