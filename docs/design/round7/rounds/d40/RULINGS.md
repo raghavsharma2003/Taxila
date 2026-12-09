@@ -49,3 +49,47 @@ is not the bare reask; its fourth is the told answer) applies there as at a card
 056 "Not in this round"), `keyAfterFive` at c5-maths-ch02-t03 e3four, and `skillRemediation` at the first named miss
 where the skill has no remediation for that mix-up: these stay on `KNOWN-RED.json` with the order item or the reason,
 and go to the next order. A KNOWN-RED entry for an item this round built must be gone at the round's close.
+
+# After the cold review (2026-12-09, `reports/review.md`: not ready; A1, A2, A3 and B1 in the way)
+
+## R8 (review A1). A negated reply at the goodbye never gets a form of the kind it denies.
+`wrapReplyKind` (`server/director/state.js`) once only filtered forms and now picks one, so its reading must be right:
+"maza nahi aaya", "pasand nahi aaya", "sawaal achhe nahi the" are not liking, "mushkil nahi tha" is not hard. A reply
+with a negation of the kind's own word is read as NO kind and gets the forms true of any reply (round d39 R1); main does
+not ask for a new "disliked" or "easy" kind in this round. One reader of negation, used by `wrapReplyKind` and by
+`ackFits`. Driven: the reviewer's w-neg-maza and w-neg-mushkil, plus a plain "maza aaya" and "mushkil tha" still
+getting their kinds.
+
+## R9 (review A2). "Aap AI ho?" at the closing question hears her AI line, then the question.
+Order 056 A1 names it. The authored end of the closing question says her AI line (the same line a card's turn says, from
+its one source) and then the question, on "aap AI ho?", "aap insaan ho ya robot?" and their kin as the classifier
+already reads them. This is not safety code and changes nothing under `server/safety/**`; if the only way to build it
+touches a safety path or a check that guards one, STOP and report. Driven through the whole gated list.
+
+## R10 (review A3). R5's correction must not hide a wait that ends untold.
+A wrap turn is not a wait turn (R5 stands), but a wait at the closing question whose fourth turn never comes because the
+wrap arrived, with the answer never told, is exactly what `waitFourNotTold` exists for (054 B). The predicate flags the
+reviewer's r-yes4 with rows 61 and 62 taken out, and stays clean on r5-park-miss 60 to 64; both pinned, as
+`waitSecondNotReask` already is.
+
+## R11 (review B1). Two gated checks fire at the closing question on paths nobody drove: find the side first.
+`orderStays` (a second "samajh nahi aaya" gets the told answer with unit teachback:answer; clean at a card) and
+`secondClarify` (the second no-picture turn carries clarifyN 2; at a card none). By R5's method: read each predicate's
+rule (its order, its test), say which side is wrong with the rows, and only then change that side. If it is the walk,
+fix it so the closing question behaves as a card does. If it is the predicate, write the case that must still fire, pin
+both ways, and name it in the report under "Predicates I changed" for the re-review. Then both read 0, driven.
+
+## R12 (review B2 to B5, C).
+- B2: one turn never says "koi baat nahi" twice running (`help.js` rotation): the rotation skips a form whose opening
+  words end the sentence before it. Rows pw-own-give 40, s3-own-told 60, s1-own-told 22, s3c2-pn 54.
+- B3: the `item` text of every KNOWN-RED entry says what is observed and nothing more: "the child's line is another
+  named wrong answer of the card (`wrongAnswers`); side undecided, see reports/analysis-known-red.md". No entry is
+  removed in this pass and no predicate of the four is changed: that is order 057's, after its verifier.
+- B4: one definition of a wrap turn (the walk's own move "wrap"), imported by the checks; `drives.mjs` accepts
+  `seek: "wrap"` as `driver()` does, so goodbye drives join the gate. The reviewer's drives that show A1 to A3 and B1
+  (scratch `d40/review2/drv/`) are copied into `evals/hybrid-side-by-side/drives/<topic>/` once they read 0.
+- B5: measure the wall time of walking every repo drive with the repo's KNOWN-RED through `check-run`. Under 180 s:
+  add it as a test file. Over: add an npm script for it, run by the closing builder, and say so in the report.
+- C (`goOnNoTeach` now passes four "phir se bolo" and three parks at the closing question, as a card's same turns
+  always passed): accepted as a card's standing; the loop itself (the same turn four times at ANY question) is listed
+  for order 057, not built here.
