@@ -2907,24 +2907,32 @@ const ACK_THANKS = /(?<![\p{L}])(?:shukriya|thank)/iu;
 // (to-brain 053 C3: "Hmm" never opens the reply to a child who liked it — "aasaan laga", "maza aaya", "sawaal achhe the" — release 59's reader
 // lets the reply reach this choice, so it is tested with a stubbed model: tests/r8-d35-053b.test.mjs)
 const ACK_HMM = /^\s*hmm+\b[\s,.]*/iu;
-/** d40 RULING R8: the one reader of negation at the goodbye — whether the word of a kind at [from, to) of `t` is negated: a negator after it
- *  within its clause and three words ("maza nahi aaya", "sawaal achhe nahi the", "mushkil bilkul nahi tha"), or right before it ("not fun",
- *  "didn't like", "na-pasand", "koi maza nahi"). A clause ends at punctuation or a joining word ("mushkil tha par maza aaya": the liking is not
- *  negated by anything of the first clause). A word that holds its own "nahi" ("samajh nahi aaya") is read from its end: it is not negated by
- *  itself. A bare "na" after a word is a tag ("maza aaya na?"), never a negation. */
-const NEG_AFTER = /^(?:nahi|nahin|nahii|nhi|nai|not|never|mat)$/iu;
-const NEG_BEFORE = /^(?:nahi|nahin|nhi|not|no|never|didn'?t|don'?t|doesn'?t|wasn'?t|weren'?t|isn'?t|wasnt|na)$/iu;
-const CLAUSE_END = /[.,;!?\u0964]|\s(?:par|pr|lekin|magar|but|aur|and|phir)\s/iu;
+/** d40 RULING R8, corrected by R13 (review-2 A1): the one reader of negation at the goodbye — whether the word of a kind at [from, to) of `t`
+ *  is denied. A word is read by its clause: a negator ANYWHERE in that clause, before or after the word at any distance, denies it ("maza
+ *  toh bilkul bhi nahi aaya", "mushkil toh bilkul bhi nahi tha", "not fun", "koi maza nahi", "na-pasand"). Clauses split at a comma, a
+ *  sentence's end, "par", "lekin", "aur", "magar" (and "but", "and"); a question mark does not end one ("mushkil laga? nahi yaar" is one
+ *  clause). A bare denial clause — negators and fillers only — straight after the word's clause denies it too ("mushkil, nahi yaar"). A word
+ *  that holds its own "nahi" ("samajh nahi aaya") is not denied by itself. A "na" that ends its clause is a tag ("maza aaya na?"), never a
+ *  negation. In doubt the reply has no kind and gets the forms true of any reply (d39 R1): a neutral goodbye is never wrong. */
+const NEGATOR = /^(?:nahi|nahin|nahii|nhi|nai|nahi'n|not|no|nope|never|mat|kabhi-nahi|didn'?t|don'?t|doesn'?t|wasn'?t|weren'?t|isn'?t|aren'?t|couldn'?t|wasnt|didnt|dont|doesnt|isnt|na)$/iu;
+const DENIAL_FILLER = /^(?:yaar|yar|bilkul|bhi|toh|to|re|ji|ekdum|zara|sach|mein|bas|bhai|di|didi|mam|ma'am|sir|haan|nahi|nahin|nhi|nai|no|nope|na|not|at|all|really)$/iu;
+const CLAUSE_SPLIT = /[,;.!\u0964]|(?<![\p{L}])(?:par|pr|lekin|magar|but|aur|and)(?![\p{L}])/giu;
+const wordsOf = (x) => String(x ?? "").split(/[\s-]+/).map((w) => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, "")).filter(Boolean);
+/** Whether a clause's words hold a negator ("na" a tag where it is the clause's last word). */
+const clauseDenies = (words) => words.some((w, k) => NEGATOR.test(w) && !(/^na$/iu.test(w) && k === words.length - 1));
 export function negatedWord(t, from, to) {
   const s = String(t ?? "");
-  const tail = s.slice(to).split(CLAUSE_END)[0] ?? "";
-  if (tail.split(/[\s-]+/).filter(Boolean).slice(0, 3).some((w) => NEG_AFTER.test(w))) return true;
-  const head = s.slice(0, from);
-  if (/[.,;!?\u0964]\s*$/u.test(head)) return false;
-  const before = head.split(/[\s-]+/).filter(Boolean);
-  if (before.length && NEG_BEFORE.test(before.at(-1))) return true;
-  // ("koi maza nahi" is read by the negator after it; "not much fun", "didn't really like": two words back, not the bare "na" tag)
-  return before.length > 1 && NEG_BEFORE.test(before.at(-2)) && !/^na$/iu.test(before.at(-2));
+  const cuts = [...s.matchAll(CLAUSE_SPLIT)].map((m) => [m.index, m.index + m[0].length]);
+  const start = Math.max(0, ...cuts.filter(([, e]) => e <= from).map(([, e]) => e));
+  const endCut = cuts.find(([b]) => b >= to);
+  const end = endCut ? endCut[0] : s.length;
+  // (the clause without the word itself: before it and after it; a "na" ending the clause is a tag)
+  if (clauseDenies([...wordsOf(s.slice(start, from)), ...wordsOf(s.slice(to, end))])) return true;
+  // (a bare denial clause straight after it: "mushkil, nahi yaar")
+  if (!endCut) return false;
+  const nextCut = cuts.find(([b]) => b >= endCut[1]);
+  const next = wordsOf(s.slice(endCut[1], nextCut ? nextCut[0] : s.length));
+  return next.length > 0 && next.some((w) => NEGATOR.test(w)) && next.every((w) => NEGATOR.test(w) || DENIAL_FILLER.test(w));
 }
 /** Whether `t` says a word of the kind (its pattern) and never negates one: a kind with a negated word is no kind of hers (R8: "maza nahi
  *  aaya" is not liking, "mushkil nahi tha" is not hard — the reply then takes the forms true of any reply, round d39 R1). */

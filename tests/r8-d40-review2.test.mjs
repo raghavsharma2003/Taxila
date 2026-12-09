@@ -10,6 +10,10 @@
 //       try-first that follows — unless the key was said in the wait or the wrap, the child answered it right, or the wrap is the walk's
 //       stopping wrap (the child's stop or goodbye: column "stop", the walk's own record). d37b-predicates.mjs wrapCutsWait, read by
 //       waitFourNotTold.
+//   R13 (review-2 A1): the goodbye reads a denial by clause — a kind's word is read only in a clause with no negator anywhere in it (before or
+//       after the word, at any distance); clauses split at a comma (and a sentence's end), "par", "lekin", "aur", "magar", never at a question
+//       mark; a bare "nahi" clause straight after the word's clause denies it. The one reader, state.js negatedWord, read by wrapReplyKind and
+//       through it by ackFits (R8's path, corrected).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -18,6 +22,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lessonFlags, PENDING } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
 import { namedOfRow } from "../evals/hybrid-side-by-side/help-predicates.mjs";
+import { wrapTurnOf } from "../server/director/question-run.js";
+import { wrapReplyKind, ackFits, negatedWord } from "../server/director/state.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const C4 = "c4-maths-ch01-t02", C6 = "c6-maths-ch06-t01";
@@ -169,4 +175,43 @@ test("R16 pin (must FLAG): the wrap after the wait's first, second or third turn
 test("R16 pin (must stay CLEAN): r5-park-miss's wrap after the right answer, and a tired bye or a bye at an open wait", { timeout: 600_000 }, () => {
   const R = r16Run();
   for (const n of ["r5-park-miss", "r-tired-bye", "r-bye1"]) assert.ok(!gated(R[n], S4).some((f) => f.predicate === "waitFourNotTold"), n);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// R13 (review-2 A1): the reviewer's twelve goodbye replies (g0 to g11), each at seeds 7 and 4 of c6-maths-ch06-t01: g7 "maza toh bilkul bhi
+// nahi aaya", g8 "mushkil toh bilkul bhi nahi tha" and g9 "mushkil laga? nahi yaar" heard a form of the kind they deny; now no kind, the
+// forms true of any reply. The other nine (ten with g9 counted wrong) read as before: g2, g3 liked, g4 hard, the rest no kind.
+const GB = [["g0", "bilkul maza nahi aaya", null], ["g1", "zyada mushkil nahi tha", null], ["g2", "nahi, maza aaya", "liked"],
+  ["g3", "maza aaya, mushkil nahi tha", "liked"], ["g4", "pasand aaya par thoda mushkil tha", "hard"], ["g5", "accha nahi laga", null],
+  ["g6", "theek hi tha", null], ["g7", "maza toh bilkul bhi nahi aaya", null], ["g8", "mushkil toh bilkul bhi nahi tha", null],
+  ["g9", "mushkil laga? nahi yaar", null], ["g10", "itna bhi aasaan nahi tha", null], ["g11", "na maza aaya na mushkil laga", null]];
+const R13_WALKS = GB.flatMap(([g, said]) => [7, 4].map((seed) => ({ name: `${g}-${seed}`, topicId: C6, classLevel: 6, seek: "wrap", seed, closing: "36", then: [said] })));
+let R13_RUN = null;
+const r13Run = () => (R13_RUN ??= walk(R13_WALKS));
+
+test("R13: the one reader — a kind's word is read only in a clause with no negator in it; a bare nahi clause after it denies it", () => {
+  for (const [g, said, kind] of GB) assert.equal(wrapReplyKind(said), kind, `${g}: ${said}`);
+  for (const [said, kind] of [["maza toh bilkul bhi nahi aaya yaar", null], ["mushkil, nahi yaar", null], ["mushkil laga? bilkul nahi", null],
+    ["mujhe maza toh aaya hi nahi", null], ["maza aaya na?", "liked"], ["bahut maza aaya", "liked"], ["mushkil tha lekin maza aaya", "hard"],
+    ["mushkil nahi tha magar maza aaya", "liked"], ["maza nahi aaya aur mushkil bhi tha", "hard"], ["samajh nahi aaya", "hard"],
+    ["haan, mushkil laga", "hard"], ["na-pasand tha", null]]) assert.equal(wrapReplyKind(said), kind, said);
+  const t = "maza toh bilkul bhi nahi aaya", m = t.indexOf("maza");
+  assert.equal(negatedWord(t, m, m + 4), true);
+  assert.equal(ackFits("Yeh sunkar mujhe sach mein khushi hui.", t), true);
+  assert.equal(ackFits("Achha, batane ke liye shukriya.", "mushkil laga? nahi yaar"), true);
+});
+
+test("R13: driven, every gated predicate reads 0, and each goodbye opens on a form of the kind read — no kind for a denial", { timeout: 600_000 }, () => {
+  const R = r13Run(), w = scriptOf(C6).wrap;
+  assert.deepEqual(allGated(R, R13_WALKS), []);
+  const opens = (t, forms) => (forms ?? []).some((f) => norm(t.text).startsWith(norm(f.hi)));
+  for (const x of R13_WALKS) {
+    const L = R[x.name], i = L.findLastIndex((r) => r.who !== "teacher"), t = L[i + 1];
+    assert.equal(L[i].text, x.then[0]);
+    assert.ok(wrapTurnOf(t.move), `${x.name}: the goodbye turn`);
+    const kind = GB.find((g) => g[1] === x.then[0])[2];
+    const want = kind === "liked" ? w.ackLiked : kind === "hard" ? w.ackHard : w.ack;
+    assert.ok(opens(t, want), `${x.name} (${kind ?? "no kind"}): ${norm(t.text)}`);
+    if (!kind) assert.ok(!opens(t, w.ackLiked) && !opens(t, w.ackHard), `${x.name}: ${norm(t.text)}`);
+  }
 });
