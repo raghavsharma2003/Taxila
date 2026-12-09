@@ -26,7 +26,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
 | c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a running | | | | | | |
-| c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a running | | | | | | |
+| c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 running (+ asked steps, M2) | | | | | | |
 | c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 running | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
@@ -53,3 +53,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   picture request after a key moves the lesson on; same row family as ch03-t02 steering 16 and ch04-t01 steering 14/16).
   Joined STANDARD_STAGED 03f614548. Reader started (opus, high) a6a3798ac9a09611a. Tests pinning ch03-t01's old state:
   r8-director27-043 (stepMiss hole), r8-learning-director32 (missing noPicture joint) — named, not edited.
+- 2026-12-09: reader c4-ch03-t02 done (9eafad5e8, ec98c175f): A1 s2 rem[1] say names an undrawn list; A2 s2 rem[0] new
+  clause false for the halving step; B1 to B6 (boards: s1 e2 answerBoard, s3 calendar cards, s3 e1 grid; s2 c2 caption;
+  s3 rem[0] routing; s3 worked close's reason dropped). Steering 16 judged the walk's (agrees with author). Verdict no.
+  Fixer = the author (ae69e67a170441865), with M2 asked steps as main's addition.
