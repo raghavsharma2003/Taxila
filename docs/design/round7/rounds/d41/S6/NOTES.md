@@ -103,3 +103,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   tail as one frame; s2 e2 whyAlt = simpler; s2 c3 help runs backwards). Fixer pass 2 sent (a27e412fa337e3f69) = those B
   + the M9 d32-d35 rows; a third read follows (M9 changes are read like any other).
   Running: third ch02-t01, author ch02-t02, fixer ch07-t05 pass 2. Queued: ch07-t04 d32-d35 pass.
+- Third reader ch02-t01 done (ab2ddc7d45fdb726c): 25d36670, fef27c32. No A/B, 4 C. **Read loop: yes** (on 5ff4cf91). Under
+  M9 still owes the d32-d35 pass (41/5/11): queued, then a read and blind.
+- Sent ch07-t04 third pass (M9 d32-d35 rows) to its fixer (a732bbd51b550fe89).
+  Running: author ch02-t02, fixer ch07-t05 pass 2, fixer ch07-t04 pass 3. Queued: ch02-t01 d32-d35 pass; authors
+  ch02-t03, ch02-t04, ch05-t01, ch08-t01.
