@@ -1,6 +1,6 @@
 // d40 (to-brain 056 A1 to A3): the closing question (the teach-back) is a question like any other. Driven walks of the dry harness itself
 // (evals/hybrid-side-by-side.mjs --drive, as tests/r8-d38-055gate.test.mjs), each through check-run's WHOLE list of gated predicates:
-//   - the driven lessons of round d39 (docs/design/round7/rounds/d39/drives/c4-ch01-t02-third-2.json: tbBahar, tbKhaali, tbPic, tbFit) on the
+//   - the driven lessons of round d39 (evals/hybrid-side-by-side/drives/<topic>/ (moved by builder G from docs/design/round7/rounds/d39/drives/) c4-ch01-t02-third-2.json: tbBahar, tbKhaali, tbPic, tbFit) on the
 //     staged c4-maths-ch01-t02, and A1's requests there — a picture, Hindi (once and twice), "phir se bolo" then a picture, "pata nahi" twice,
 //     her AI question and its reply, a side-topic, "samajh nahi aaya"; a picture at c4-maths-ch05-t01's closing question, whose board has a
 //     second view (the view drawn with its viewCaption, then the question), then a second picture (nothing new: the no-picture line);
@@ -15,7 +15,8 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { lessonFlags, PENDING } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
+import { lessonFlags, PENDING, PREDICATES } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
+import { closingTurnOf } from "../server/director/question-run.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const T1 = "c4-maths-ch01-t02", T5 = "c4-maths-ch05-t01";
@@ -25,7 +26,7 @@ const PILOT5 = JSON.parse(readFileSync(join(ROOT, "data/lesson-scripts", `${T5}.
 const LONG = structuredClone(STAGED);
 LONG.teachback.simpler = { hi: "Do baatein ek-ek karke dhyaan se socho: pehli, kya tirchi bichhne se chaadar ka kona sach mein badla, ya bas chaadar ghoom gayi; aur doosri, kya badi chaadar ka kona chhote rumaal ke kone se zyada khula hai, ya dono kone ek jitne khule hain.",
   en: "Think about two things one at a time." };
-const D39 = JSON.parse(readFileSync(join(ROOT, "docs/design/round7/rounds/d39/drives/c4-ch01-t02-third-2.json"), "utf8"));
+const D39 = JSON.parse(readFileSync(join(ROOT, "evals/hybrid-side-by-side/drives/c4-maths-ch01-t02/c4-ch01-t02-third-2.json"), "utf8"));
 const at = (name, lines, topicId = T1) => ({ name, topicId, classLevel: 4, seek: "card", skip: 20, tail: 2, then: ["@key", ...lines] });
 const WALKS = [...D39,
   at("a1-again-pic", ["phir se bolo", "screen par dikhao na", "bilkul fit"]),
@@ -35,15 +36,18 @@ const WALKS = [...D39,
   at("a1-ai", ["aapko virat pasand hai?", "chauka", "bilkul fit"]),
   at("a1-park", ["mujhe cricket pasand hai", "bilkul fit"]),
   at("a1-clar", ["samajh nahi aaya", "bilkul fit"]),
-  at("a1-c5-view", ["screen par dikhao na", "drawing karke samjhao", "4/9"], T5)];
+  at("a1-c5-view", ["screen par dikhao na", "drawing karke samjhao", "4/9"], T5),
+  // (d40 RULING R6, A4: a bare yes four times, and a try-first then a bare yes four times, at the closing question — 054 B's wait as at a card)
+  at("a4-yes4", ["haan", "haan", "haan", "haan"]),
+  at("a4-try", ["mujhe khud try karne do", "haan", "haan", "haan", "haan"]),
+  // (d40 RULING R5: a park and a named miss at the closing question, then the right answer and the wrap — the wrap's turns are at no question)
+  at("r5-park-miss", ["mujhe cricket pasand hai", "bahar niklega", "bilkul fit"])];
 const LONG_WALKS = [at("a3-long-khaali", ["kona khaali bachega", "khaali bachega", "pata nahi"]), at("a3-long-7", ["7", "7", "pata nahi"])];
 const scriptOf = (w, long = false) => (w.topicId === T5 ? PILOT5 : long ? LONG : STAGED);
 
-// STOPPED (held for main's ruling): tbPic 56 — "drawing karke samjhao" at the closing question, whose board has nothing new to draw, gets
-// what a card gets (the no-picture line, the question's unsaid help, the question). pictureCaption reads it as a picture "after a key"
-// because her turn before opened on the last card's verdict; its own exception passes a picture asked while a question is live only where
-// that turn holds a card or ends on an asked step or a quick question — the closing question has no card on its row. Builder A's report.
-const STOPPED = ["tbPic 56 pictureCaption"];
+// (d40 RULING R3 took off tbPic 56 pictureCaption, stopped in the first pass: the closing question open is a live question for that check, read
+// by question-run.js closingTurnOf, the walk's own reading — pinned both ways below)
+const STOPPED = [];
 
 let RUN = null;
 function walk(walks, { long = false } = {}) {
@@ -145,4 +149,53 @@ test("056 A3: a miss turn at the closing question is never empty — over the bu
   }
   const t = R["a3-long-khaali"][closing(R["a3-long-khaali"]) + 4];
   assert.ok(norm(t.text).includes(norm(LONG.teachback.simpler.hi)), norm(t.text));
+});
+
+test("056 R3: pictureCaption reads the open closing question as live — tbPic 56 clean; a picture asked after its told answer still flagged", { timeout: 600_000 }, () => {
+  const R = run();
+  const rows = R.tbPic, i = closing(rows);
+  assert.ok(closingTurnOf(rows[i].move, seams(rows[i])), "the closing question's row is a closing turn");
+  const at = (L, k) => lessonFlags({ rows: L, script: STAGED }).filter((x) => x.row === k && x.predicate === "pictureCaption");
+  assert.deepEqual(at(rows, i + 2), [], norm(rows[i + 2].text));
+  // (the other side: the same picture turn after the closing question was answered and told — her told answer and its check-in before it)
+  const G = R["a1-give"], g = closing(G) + 4;
+  assert.ok(seams(G[g]).includes("key"), norm(G[g].text));
+  assert.ok(!closingTurnOf(G[g].move, seams(G[g])), "a told answer's turn is no closing turn");
+  // (said in the walk's other told form, state.js closingKey's "Iska jawab hai …, kyunki …", which the check reads as a key)
+  const told = { ...G[g], text: `Iska jawab hai ${STAGED.teachback.key}, kyunki ${STAGED.teachback.why.hi}. Yahan tak theek hai?` };
+  const L2 = [...G.slice(0, g), told, { ...rows[i + 1] }, { ...rows[i + 2] }];
+  assert.equal(at(L2, g + 2).length, 1, "a picture after the told answer, captioned in code's words, still flagged");
+});
+
+test("056 A4 (RULING R6): a bare yes or a try-first at the closing question gets 054 B's wait — the short ask, its reask, help ending on the question, the told answer", { timeout: 600_000 }, () => {
+  const R = run();
+  const reask = norm(STAGED.teachback.reask.hi);
+  for (const [name, off] of [["a4-yes4", 0], ["a4-try", 2]]) {
+    const rows = R[name], i = closing(rows) + off;
+    if (off) assert.deepEqual(seams(rows[i]), ["tryFirst"], `${name}: the go-ahead alone: ${norm(rows[i].text)}`);
+    assert.deepEqual(seams(rows[i + 2]), ["reaskShort"], `${name}: wait one, the short ask: ${norm(rows[i + 2].text)}`);
+    assert.equal(norm(rows[i + 4].text), reask, `${name}: wait two, the question's own reask`);
+    assert.ok(seams(rows[i + 6]).includes("help") && seams(rows[i + 6]).at(-1) === "closingQuestion", `${name}: wait three, help ending on the question: ${norm(rows[i + 6].text)}`);
+    assert.ok(seams(rows[i + 8]).includes("key"), `${name}: wait four, the told answer: ${norm(rows[i + 8].text)}`);
+    for (const k of [2, 4, 6, 8]) assert.doesNotMatch(rows[i + k].text, VERDICT, `${name}: never a verdict to a bare yes`);
+  }
+  // (the other side: the wait's second turn saying the question whole as first written, not its reask — still flagged)
+  const rows = R["a4-yes4"], i = closing(rows) + 4;
+  const L2 = rows.map((r, k) => (k === i ? { ...r, text: norm(STAGED.teachback.prompt.hi) } : r));
+  assert.match(String(PREDICATES.waitSecondNotReask({ rows: L2 }, L2[i], i, { script: STAGED })), /reask/);
+  // (goOnNoTeach reads the closing question said as a question said, as a card is; three turns of hers with none still flag)
+  const T = R["a4-try"], t = closing(T) + 6;
+  const L3 = T.map((r, k) => (k === t ? { ...r, seams: [{ left: "start", right: "aside" }] } : r));
+  assert.ok(lessonFlags({ rows: L3, script: STAGED }).some((x) => x.row === t && x.predicate === "goOnNoTeach"), "three turns with no teaching part, one not the question, still flagged");
+});
+
+test("056 R5: the wrap's turns are at no question — a park, a miss, the answer, then the wrap reads clean; a real wait at the closing question is still read", { timeout: 600_000 }, () => {
+  const R = run();
+  const rows = R["r5-park-miss"];
+  const w = rows.map((r, k) => (r.who === "teacher" && seams(r).some((x) => ["wrapAsk", "goodbye"].includes(x)) ? k : -1)).filter((k) => k > 0);
+  assert.ok(w.length >= 2, "the wrap's two turns");
+  for (const k of w) assert.equal(PREDICATES.waitSecondNotReask({ rows }, rows[k], k, { script: STAGED }), null, `${k}: ${norm(rows[k].text)}`);
+  // (the wait at the closing question itself is still a wait: a4-yes4's second turn reads as one — its reask passes, the prompt flags: A4's test)
+  const Y = R["a4-yes4"], y = closing(Y) + 4;
+  assert.equal(PREDICATES.waitSecondNotReask({ rows: Y }, Y[y], y, { script: STAGED }), null);
 });

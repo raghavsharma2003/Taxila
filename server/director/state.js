@@ -169,7 +169,7 @@ import { readMethod, keepMethod, METHOD_NOTE } from "../conversation/methods.js"
 import { freeSubjectOf, genericSubject } from "./requests.js";
 import { claimsToUnderstand } from "./read.js";
 import { parkEntry, pushLater, recentParked, dueParked, serveLater } from "../conversation/policy.js";
-import { yourTurnPass, atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, endsOnReaskOf, HEAR_Q, yourTurnForms } from "./question-run.js";
+import { yourTurnPass, atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, endsOnReaskOf, HEAR_Q, yourTurnForms, closingTurnOf } from "./question-run.js";
 import { isSadAside } from "../brain/asideReplies.js";
 // (RULING-G item 2: a check-in her turn ended on is one of brain/say.js's own forms; the cycle loads both ways, read inside functions only)
 import { BEAT_ASK, WORKED_ASK } from "../brain/say.js";
@@ -2742,7 +2742,7 @@ function teachbackHit(tb, text) {
 /** to-brain 056 A1: the closing question is open — an authored teach-back asked, not yet answered right nor told, her last turn at it. */
 export function closingOpen(prev) {
   return !!prev && prev.phase === "teachback" && !!prev.teachbackScript && !!prev.teachbackAsked && !prev.teachbackKeyed && !prev.teachbackPassed && !prev.wrapAfter && !prev.wrapTwo
-    && String(prev.lastMove?.kind ?? "") === "teachback" && String(prev.lastMove?.authoredEnd ?? "") === "teachback";
+    && String(prev.lastMove?.authoredEnd ?? "") === "teachback" && closingTurnOf(prev.lastMove?.kind, prev.lastMove?.renderedKinds);
 }
 /** to-brain 056 A1: help's decision at the closing question (helpBefore: help.js pickHelp on TEACHBACK_PART, as at a card), said as the walk's
  *  closing-question turn: the no-picture line or the help joint where the decision has one, its wording, then the question again — or, where
@@ -2754,7 +2754,8 @@ function closingHelpPlan(s, input, d) {
   const req = input.cls?.request;
   if ((d.request === "hindi" || d.hindiAsked) && req?.type === "language") s.ctx = { ...s.ctx, lang: req.lang ?? "hindi", langPinned: true };
   const lang = s.ctx.lang ?? "hinglish";
-  if (d.card === "close") return closingKey(s, kit, tb, lang, { gaveUp: true });
+  // (d40 RULING R6, A4: and the wait's fourth turn is the told answer with its reason, as at a card — step()'s waitCap)
+  if (d.card === "close" || input.waitCap) return closingKey(s, kit, tb, lang, { gaveUp: true });
   const q = d.card === "hindiForm" && d.hindiForm ? fillFriend(d.hindiForm, friendOf) : closingQuestionNow(s, tb, lang);
   if (!q || !String(q).trim()) return null;
   const lines = [], kinds = [];
@@ -2812,6 +2813,8 @@ function teachback(s, input) {
     // (026: the wrap is said over the teach-back's answer board and holds it)
     // (dc-r8-director23 T2: when the child says something after the key's check-in, the wrap opens with one short authored acknowledgement)
     if (s.teachbackKeyed) { s.teachbackKeyed = undefined; return { ...toWrap(s, { kit, afterKey: String(input.text ?? "").trim().length > 0 }), ...(tb.answerBoard ? { holdBoard: true } : {}) }; }
+    // (d40 RULING R6, A4: the wait's first and second turns at the closing question — the question again, then 054 B's forms in its place)
+    if (input.closingWait) { const p = closingAskAgain(s, kit); if (p) return { ...p, endAside: undefined, endGaveUp: true }; }
     // (2.4: a right answer — the key or a form Learning accepts — is told so; anything else gets the key and its why, once)
     s.teachbackTries += 1;
     const lang = s.ctx.lang ?? "hinglish";
@@ -3864,11 +3867,13 @@ function waitOf(prev, input) {
     && [undefined, null, "no_evidence"].includes(c.outcome) && !Object.values(c.flags ?? {}).some(Boolean);
   if (!yes && !ack) return null;
   const lm = prev.lastMove ?? {};
-  if (["teachback", "wrap", "safeguard", "break"].includes(String(lm.kind ?? ""))) return null;
+  // (d40 RULING R6, A4: the closing question open is a question like any other — a bare yes or a try-first there is its wait, counted at it)
+  const closing = closingOpen(prev);
+  if (!closing && ["teachback", "wrap", "safeguard", "break"].includes(String(lm.kind ?? ""))) return null;
   const script = scriptFor(input.kit)?.script;
-  const qT = lm.stepAsk?.prompt && !lm.splitClose ? lm.stepAsk.prompt : prev.lastUi?.ask?.text ?? null;
+  const qT = closing ? saidIn(script?.teachback?.prompt, prev.ctx?.lang ?? "hinglish") : lm.stepAsk?.prompt && !lm.splitClose ? lm.stepAsk.prompt : prev.lastUi?.ask?.text ?? null;
   const a = script && qT ? atQuestionOf(script, qT) : null;
-  const P = a && a !== "?short" && !/teachback/.test(a) ? a : null;
+  const P = a && a !== "?short" && (closing || !/teachback/.test(a)) ? a : null;
   if (!P) return null;
   const last = String((prev.recent ?? []).filter((x) => x.who === "teacher").at(-1)?.text ?? "");
   const aL = atQuestionOf(script, last);
@@ -4568,6 +4573,10 @@ export function step(prev, input) {
     childOwn = { text: input0.text, cls: input0.cls };
     const { request: _rq, ...restW } = input.cls ?? {};
     input = { ...input, text: "pata nahi", cls: { ...restW, outcome: "no_evidence", asideReply: false, flags: { ...(restW.flags ?? {}), dontKnow: true, confused: false, minimal: false } }, waitHelp: wait.P, ...(wait.n >= 4 ? { waitCap: true } : {}) };
+  } else if (wait && closingOpen(prev)) {
+    // (d40 RULING R6, A4: wait one and two at the closing question are the question again — no verdict, no help; yourTurnPass and brain/say.js
+    // put the short ask, the invitation or its reask in its place as at a card)
+    input = { ...input, closingWait: wait.n, ...(wait.ack ? { waitYes: true } : {}) };
   } else if (wait?.ack) {
     // (d37, main's ruling on pr9: a run of yes words straight after the go-ahead, waitOf's ack, is the wait's turn read as said — not
     // rewritten; the walk's yes readings read it as the bare yes it is (capCueOf: no "no answer"; a card's yesNow; yesToCheckin), as for "haan")

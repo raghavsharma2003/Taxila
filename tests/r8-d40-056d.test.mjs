@@ -1,5 +1,5 @@
 // d40 (to-brain 056 D1, and the gated predicates that fire on round d39's driven lessons of c4-maths-ch05-t01): the driven lessons
-// docs/design/round7/rounds/d39/drives/c4-ch05-t01-reread-1.json and c4-ch05-t01-reread-3.json walked by the dry harness itself (--drive, as
+// evals/hybrid-side-by-side/drives/<topic>/ (moved by builder G from docs/design/round7/rounds/d39/drives/) c4-ch05-t01-reread-1.json and c4-ch05-t01-reread-3.json walked by the dry harness itself (--drive, as
 // tests/r8-d38-055gate.test.mjs), through check-run's WHOLE gated list.
 //   - D1 (s2-rem-sayalt 44): a follow-up card's help in its remediation's wording, over the remediation's board, then the card — Studio could not
 //     draw the card's own board after it in one turn, so the card was said over the remediation's five bags (boardChange). Now the help ends on
@@ -19,14 +19,13 @@ import { lessonFlags, PENDING } from "../evals/hybrid-side-by-side/dry-predicate
 const ROOT = new URL("..", import.meta.url).pathname;
 const SCRIPT = JSON.parse(readFileSync(join(ROOT, "data/lesson-scripts", "c4-maths-ch05-t01.json"), "utf8"));
 const DRIVES = ["c4-ch05-t01-reread-1", "c4-ch05-t01-reread-3"];
-const WALKS = DRIVES.flatMap((d) => JSON.parse(readFileSync(join(ROOT, "docs/design/round7/rounds/d39/drives", `${d}.json`), "utf8")));
+const WALKS = DRIVES.flatMap((d) => JSON.parse(readFileSync(join(ROOT, "evals/hybrid-side-by-side/drives/c4-maths-ch05-t01", `${d}.json`), "utf8")));
 
-// NAMED (to main, not fixed — builder A's report): pw-own-give 40 spentBeforeWorkedWhy. The own step's `why` ("… 5-5 pencil rakhne se poori 15
-// ho jaati hain, 3 × 5 = 15") and the worked example's `why` ("… 5-5 pencil rakho toh poori 15 ho jaati hain, 3 × 5 = 15") differ by two
-// words: help reads the second as said (near-same) and says "nothing easier"; spentBeforeWorkedWhy reads it unsaid (word for word). Said as
-// help, the gated helpRepeats flags it as a sentence said at row 38. The two gated readings cannot both hold on this row: the script's.
-// (C1, the close after a told own step, is stopped for main: ownKeyNoReason. Its rows are as before this round.)
-const NAMED = ["pw-own-give 40 spentBeforeWorkedWhy"];
+// (d40 RULING R4: pw-own-give 40 spentBeforeWorkedWhy, named here in the first pass, was the script's — c4-maths-ch05-t01 skill 2's worked
+// why and the own step's why differed by two words. Fixed in the script (fixer-r4, f2e6a4a51): they are one sentence now, and the row reads
+// clean. R1 withdrew order 056's C1 (after a told own step her turn is the step's key with its why, as ownKeyNoReason holds) and R2 withdrew
+// D2: nothing here asserts either.)
+const NAMED = [];
 
 let RUN = null;
 function run() {

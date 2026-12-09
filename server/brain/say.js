@@ -1974,6 +1974,16 @@ async function textReply0({ instructions, state, kit, childText, trace, history 
     const close = endLead ? d(endLead.text) : v === "correct" ? d(`${freshOf(FRAMES.right[L], state).replace(/[.!?]+$/, "")}${why(endW)}`)
       : v === "not_yet" ? notRightLead(String(childText ?? "").trim(), L, state) : null;
     const lines = (state.lastMove.rendered ?? []).map((x) => d(spokenMarks(x, L)));
+    // (d40 RULING R6, A4: the closing question's wait and a try-first there take a card's forms in the question's place — the go-ahead alone
+    // (tryFirstLead), the short ask on the wait's first turn (missAgainAsk, as waitShort at a card), its reask on the second (waitReask);
+    // an invitation the walk put there already stands)
+    const rk = [...(state.lastMove.renderedKinds ?? [])];
+    if (end === "teachback" && lines.length && rk[lines.length - 1] === "closingQuestion") {
+      const at = lines.length - 1;
+      if (String(state.lastMove.request ?? "") === "selftry") { lines[at] = d(tryFirstLead(kit, L, state)[0].replace(/\s*[—–-]\s*$/, ".")); rk[at] = "tryFirst"; }
+      else if (state.lastMove.waitShort && !state.lastMove.yourTurn) { lines[at] = d(String(freshOf(jointsAt(kit, "missAgainAsk", lang, state) ?? MISS_AGAIN_ASK[L], state)).replace(/\s+/g, " ").trim()); rk[at] = "reaskShort"; }
+      else if (state.lastMove.waitReask && !state.lastMove.yourTurn) lines[at] = d(fillFriend(state.lastMove.waitReask, state.ctx?.firstName ?? ""));
+    }
     // (dc-r8-director22 T3: the teach-back's verdict is a turn of its own — the verdict, the key and its why on a miss, then a check-in)
     if (end === "teachbackKey") {
       // (the verdict and the key are the answer board's unit — a body part, drawn from the first word, T1)
@@ -2002,7 +2012,7 @@ async function textReply0({ instructions, state, kit, childText, trace, history 
     // her, the goodbye)
     const ackL = state.lastMove.wrapAck ? d(state.lastMove.wrapAck) : null;
     // (dc-r8-director27 P7: the closing question's lead-in is no point, its hint is help — the walk names each line, renderedKinds)
-    const kindOfLine = (x, n) => (tiredL && n === 0 && x === tiredL ? "tiredBye" : end === "teachback" ? state.lastMove.renderedKinds?.[n] ?? null : end === "wrapCovered" ? (ackL && n === 0 && x === ackL ? "wrapAck" : "covered") : end !== "wrap" ? null : ackL && n === 0 && x === ackL ? "wrapAck" : mine && x === mine ? "didSentence" : n === body.length - 1 ? "goodbye" : "covered");
+    const kindOfLine = (x, n) => (tiredL && n === 0 && x === tiredL ? "tiredBye" : end === "teachback" ? rk[n] ?? null : end === "wrapCovered" ? (ackL && n === 0 && x === ackL ? "wrapAck" : "covered") : end !== "wrap" ? null : ackL && n === 0 && x === ackL ? "wrapAck" : mine && x === mine ? "didSentence" : n === body.length - 1 ? "goodbye" : "covered");
     // (turn one ends on something she can answer: the wrap's closing question — main's R7, `wrap.ask` — never a comprehension check-in)
     const tail1 = end === "wrapCovered" ? (state.lastMove.wrapAsk ? d(state.lastMove.wrapAsk) : rotateOf(beatAsk(kit)[L], state)) : null;
     // (to-brain 056 A1: her own taste asked at the closing question — her AI line, as at a card, the honest line alone with the question after

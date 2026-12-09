@@ -73,6 +73,13 @@ function capLadderTold(L, i, script, P) {
   const told = (r.seams ?? []).some((x) => x.right === "key") || !!r.stepAnswer?.told;
   return told && (helpSaidAt(L, i, script, P, part) || !unsaidWordings(L, i, script, part).length);
 }
+/** d40 RULING R5: a text at no question of the script that stands for none (question-run.js atQuestionOf and the stand-ins below). */
+const atNoQuestion = (script, t) => atQuestionOf(script, t) == null && !standsFor(script, t);
+/** The wrap's own parts (brain/seams.js kinds): a turn holding one is the lesson's ending, at no question of the lesson. */
+const WRAP_KINDS = new Set(["wrapAck", "covered", "wrapAsk", "didSentence", "goodbye"]);
+/** A wrap turn: at no question of the script and holding a wrap part. (Not every turn at no question: a wait's own told answer ends on its
+ *  check-in, and is the wait's fourth turn.) */
+const wrapTurn = (script, row) => atNoQuestion(script, row?.text) && seamsOf(row).some((k) => WRAP_KINDS.has(k));
 /** Whether a teacher text stands for a question without saying it (a short ask, an invitation, a pointed invitation). */
 const standsFor = (script, t) => atQuestionOf(script, t) === "?short" || endsOnYourTurn(script, t) || endsOnAnswerFirst(script, t);
 
@@ -101,11 +108,15 @@ export function waitAt(L, i, script) {
   const r = L.rows[i];
   // (sixth ruling, item 1: her turn on a try-first is no wait turn; a turn that poses its question afresh is where a wait starts, not one of its
   // turns — after the go-ahead alone at a card held for the try, with no wait before it, the card said again is no wait turn: waitOf's)
-  if (!script || r?.who !== "teacher" || !waitCue(r) || tryCue(r) || posesAt(L, i, script)) return null;
+  // (d40 RULING R5: a wrap turn — at no question that stands for none, holding the wrap's parts; its own question is not the lesson's — is no
+  // wait turn, and a wait does not run through it: question-run.js's reading. Builder A's a1-park-miss, a park and a miss at the closing question, then
+  // the wrap: its turns after two bare yeses were read as the closing question's wait)
+  if (!script || r?.who !== "teacher" || !waitCue(r) || tryCue(r) || wrapTurn(script, r) || posesAt(L, i, script)) return null;
   const turns = [i];
   let j = prevTeacher(L, i);
   for (; j >= 0; j = prevTeacher(L, j)) {
     const y = L.rows[j];
+    if (wrapTurn(script, y)) break;
     if (waitCue(y) && !tryCue(y) && !seamsOf(y).some((k) => ENDS.has(k)) && !posesAt(L, j, script)) { turns.unshift(j); continue; }
     if (asideTurn(y) && !waitCue(y)) continue;
     // (sixth ruling, item 1: a try-first's turn is passed over — the count goes on from the turns before and after it)

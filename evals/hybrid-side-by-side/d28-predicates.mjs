@@ -16,6 +16,7 @@
 //                    `viewCaption` or `answerViewCaption` — never a code-written caption
 import { sentencesOf, normSentence } from "../../server/director/help.js";
 import { FRAMES } from "../../server/brain/say.js";
+import { closingTurnOf } from "../../server/director/question-run.js";
 
 const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
 const low = (t) => norm(t).toLowerCase();
@@ -131,6 +132,9 @@ export const D28_PREDICATES = {
     // after the close — is a picture request at that question, B2's path and pictureSame's, not a picture after a key: the dry stuck c6 18
     // on Learning 021's scripts, a request at s1's asked step 1 posed right after e3's verdict)
     if (parts(ctx.prevT).some((p) => ["stepAsk", "quick"].includes(p.part))) return null;
+    // (d40 RULING R3: and so where her turn before asked the closing question and left it open — the walk's own reading, question-run.js
+    // closingTurnOf, which state.js closingOpen uses to mark it open: dr tbPic 56. A picture after its told answer is read as before)
+    if (closingTurnOf(ctx.prevT.move, (ctx.prevT.seams ?? []).map((x) => x.right))) return null;
     const closed = parts(ctx.prevT).some((p) => ["close", "closed"].includes(p.part)) || /(?:sahi jawab|jawab hai|jawab:|kyunki)/i.test(String(ctx.prevT.text ?? ""));
     if (!closed) return null;
     const caps = (ctx.o.d28Caps ??= captionsOf(ctx.script));

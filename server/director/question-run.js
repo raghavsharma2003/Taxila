@@ -125,6 +125,15 @@ export function endsOnShortAsk(script, text) {
   const own = (script?.joints?.missAgainAsk ?? []).flatMap((f) => (typeof f === "string" ? [f] : [f?.hi, f?.en])).filter((x) => typeof x === "string");
   return [...SHORT_ASK_FORMS, ...own].some((f) => qKey(sentencesOf(f).at(-1) ?? f) === last);
 }
+/** to-brain 056 A1, d40 RULING R3: whether a turn of hers asked the closing question (the teach-back) and left it open — the walk's own move
+ *  (state.js closingOpen: its kind and its rendered kinds) or a record's row (its move and its seams' kinds, the same names): a teach-back turn
+ *  whose last line is the closing question or what stands for it there (the invitation, the pointed invitation, the short ask, the go-ahead
+ *  to try), never its told answer. */
+const CLOSING_ENDS = new Set(["closingQuestion", "yourTurn", "answerFirst", "reaskShort", "tryFirst"]);
+export function closingTurnOf(kind, kinds) {
+  const k = Array.isArray(kinds) ? kinds.filter(Boolean) : [];
+  return String(kind ?? "") === "teachback" && k.length > 0 && CLOSING_ENDS.has(String(k.at(-1))) && !k.includes("key");
+}
 /** C4: the question a text is at — its path, "?short" for a short ask (the pending question's), or null. An invitation is at none. */
 export function atQuestionOf(script, text) {
   if (!String(text ?? "").trim() || endsOnYourTurn(script, text)) return null;
@@ -268,12 +277,15 @@ export function yourTurnPass(prev, out, script, childText = "", { capInvite = nu
     }
     return out;
   }
+  // (d40 RULING R6, A4: at the closing question the question is the walk's last rendered line — its wait reads it there, and the forms that
+  // stand for it are put among those lines)
+  const tbQ0 = lm.kind === "teachback" && lm.authoredEnd === "teachback" && Array.isArray(lm.rendered) && lm.rendered.length ? String(lm.rendered.at(-1)) : null;
   { const col = String(lm.cell?.column ?? "");
-    const qT = lm.stepAsk?.prompt && !lm.splitClose ? lm.stepAsk.prompt : out.ui?.ask?.text ?? null;
+    const qT = tbQ0 ?? (lm.stepAsk?.prompt && !lm.splitClose ? lm.stepAsk.prompt : out.ui?.ask?.text ?? null);
     // (d37 RULING-H item 15: a try-first is answered with the go-ahead alone — no short ask, no invitation is set on its turn; the bare yes
     // after that go-ahead is the wait's first turn, state.js waitOf: the short ask)
     // (item 18a: an acknowledgement straight after the go-ahead — "hmm, achha", recorded as said, column "other" — is the wait's first turn too)
-    const a0 = (col === "yes" || (lm.waitN === 1 && String(pl0.cell?.column ?? "") === "try_first")) && qT && lm.kind !== "teachback" ? atQuestionOf(script, qT) : null;
+    const a0 = (col === "yes" || (lm.waitN === 1 && String(pl0.cell?.column ?? "") === "try_first")) && qT && (lm.kind !== "teachback" || (tbQ0 && lm.waitN)) ? atQuestionOf(script, qT) : null;
     const P = a0 && a0 !== "?short" ? a0 : null;
     const her = (prev?.recent ?? []).filter((t) => t.who === "teacher").map((t) => String(t.text ?? ""));
     const last = her.at(-1) ?? "";
@@ -286,6 +298,7 @@ export function yourTurnPass(prev, out, script, childText = "", { capInvite = nu
       if (second && forms.length && !endsOnYourTurn(script, last)) {
         const n = s.yourTurnN ?? 0;
         set({ yourTurn: forms[n % forms.length], yourTurnAfter: closingQuestion(last) ?? closingQuestion(qT) });
+        if (tbQ0) set({ rendered: [...lm.rendered.slice(0, -1), forms[n % forms.length]], renderedKinds: [...(lm.renderedKinds ?? lm.rendered.map(() => null)).slice(0, lm.rendered.length - 1), "yourTurn"] });
       } else set({ waitShort: true });
       return out;
     }

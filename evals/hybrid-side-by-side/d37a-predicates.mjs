@@ -41,7 +41,9 @@ const cardIn = (k) => k.includes("card") || k.includes("returnCard");
 const STOPS = /^(?:wrap|safeguard|break|stop|goodbye)$/;
 const goOnEnd = (r) => r?.who === "teacher" && (r.noFit === "vpc" || !!r.noFitGoOn);
 /** The seam kinds that teach: a point, a card, a bridge, the worked example's parts, help, a remediation, a verdict or a key. */
-const TEACH = new Set(["point", "card", "returnCard", "bridge", "workedProblem", "workedStep", "stepAsk", "remediation", "help", "simpler", "key", "verdict", "missVerdict", "caption", "held"]);
+// (d40 RULING R6, A4: the closing question said is a question said, as a card is — its wait (a try-first's go-ahead, the short ask, its reask)
+// runs as at a card; it was left out only because no wait reached it before)
+const TEACH = new Set(["point", "card", "returnCard", "bridge", "workedProblem", "workedStep", "stepAsk", "remediation", "help", "simpler", "key", "verdict", "missVerdict", "caption", "held", "closingQuestion"]);
 const teaches = (r) => (r?.seams ?? []).some((x) => TEACH.has(String(x.right ?? "")));
 const GO_ON_JOINTS = new Set(["afterAside", "afterPark", "afterAiLine", "afterKeyGoOn"]);
 // (a joint that leads into an aside's return — the after-key go-on line before the return question — goes to the side-topic, not back to work:
