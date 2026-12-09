@@ -58,3 +58,6 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
   group"): `classify.js` (value_names_wrong) then sends the right reply to the model and it goes unheard. Keep wrong
   forms short and distinct; check each option card's right answer and each wrong option on a drive, plain and after its
   Hindi form.
+- At a yes/no key, a reply that matches no accept form is marked WRONG by code (not by the model): every yes/no card's
+  accept list takes the short right-side forms a child says ("haan, theek hai", "haan, maan sakte hain") and the forms
+  its Hindi form invites. Drive each right answer as a child would say it.
