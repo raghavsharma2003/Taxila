@@ -315,3 +315,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - M17 sample + read of the G4 pass ch02-t02 (a8e0ec639bbb304df): 1392ebd8. Pass: no A/B, Ready yes. 202 forms, 0 misses, G4 ok
   → **ch02-t02 closed** (already in all six lists).
 - Started M17 samples for ch07-t04, ch07-t05, ch02-t01 (one agent, light; id next turn).
+- M17 samples ch07-t04/t05/ch02-t01 = aeba48313967a2a98.
+- Author ch02-t04 done (a543b7f480a11ee60): c2c1751e. All seven modes 0 but 9 M1 rows; walk 36→2 gated (steering 16,
+  M4 kind a); g4 0; no by-eye cards; its Q1 (acute/obtuse/reflex unglossed: chapter rule refuses "kon") = S3 "where the
+  checker allows", not a question. Started cold reader ch02-t04 (id next turn). Running: reread ch08-t01, third ch02-t03,
+  reader ch02-t04 (+ m17 samples).
