@@ -544,23 +544,23 @@
               "template": "shape@1",
               "params": {
                 "shape": "circle",
-                "centre": "O",
-                "diameter": "AB 22 cm",
-                "radius": "radius ?"
+                "centre": "centre",
+                "radius": "radius 4 cm",
+                "diameter": "diameter 8 cm"
               }
             },
             "pictureCaption": {
-              "hi": "Is picture mein AB ke saath ek radius bhi bana hai, centre O se kinaare tak.",
-              "en": "In this picture a radius is drawn beside AB, from the centre O to the edge."
+              "hi": "Yeh pehle wala circle hai: iska radius 4 cm aur diameter 8 cm.",
+              "en": "This is the earlier circle: its radius is 4 cm and its diameter 8 cm."
             },
             "whyAlt": {
-              "hi": "AB mein centre ke dono taraf ek-ek radius aata hai; 11 aur 11 milkar hi 22 bante hain.",
-              "en": "AB holds one radius on each side of the centre; only 11 and 11 together make 22."
+              "hi": "11 cm ka radius do baar lagao, toh 22 cm ka diameter banta hai.",
+              "en": "Lay the 11 cm radius twice and you get the 22 cm diameter."
             }
           },
           "simpler": {
-            "hi": "AB centre O se hokar jaati hai, isliye AB mein do radius aate hain, centre ke dono taraf ek-ek.",
-            "en": "AB goes through the centre O, so AB holds two radii, one on each side of the centre."
+            "hi": "AB ek kinaare se centre tak aur phir centre se doosre kinaare tak jaati hai; har hissa ek radius hai.",
+            "en": "AB runs from one edge to the centre and on from the centre to the other edge; each part is a radius."
           },
           "pointAlt": {
             "hi": "Bike ke pahiye mein ek spoke ke theek saamne doosra spoke ho, toh dono milkar hub se hote hue kinaare se kinaare tak ek seedhi line banate hain.",
@@ -1058,12 +1058,12 @@
           "targets": "c6-maths-ch08-t01-m-diameter-radius",
           "move": "radius and diameter in two colours over one centre: radius = centre → edge, diameter = edge → centre → edge; fold the circle on the diameter at the centre → two radii fill one diameter → radius = half, never double",
           "say": {
-            "hi": "Radius centre se kinaare tak jaata hai. Diameter kinaare se kinaare tak centre se hokar jaata hai, toh usmein centre ke dono taraf ek-ek radius aata hai.",
-            "en": "A radius runs from the centre to the edge. A diameter runs edge to edge through the centre, so it holds one radius on each side of the centre."
+            "hi": "Ek kinaare se chalna shuru karo: centre tak pahunchne mein ek radius lagta hai, aur centre se doosre kinaare tak ek aur. Yeh poora safar diameter hai.",
+            "en": "Start walking from one edge: reaching the centre takes one radius, and centre to the other edge one more. That whole trip is the diameter."
           },
           "simpler": {
-            "hi": "Ek radius diameter ka sirf aadha hissa hai, kyunki diameter mein centre ke har taraf ek radius hai.",
-            "en": "A radius is only half of a diameter, because a diameter has a radius on each side of the centre."
+            "hi": "Diameter ki lambai radius se dugni hoti hai, isliye radius diameter ka aadha.",
+            "en": "A diameter is twice as long as a radius, so a radius is half the diameter."
           },
           "then": {
             "prompt": {
@@ -1243,8 +1243,8 @@
         "hi": "Har circle mein diameter do radius jitna hota hai. Agle hisse mein compass se khud ek diye hue radius ka circle banayenge.",
         "en": "In every circle the diameter is two radii long. In the next part we will draw a circle of a given radius ourselves with a compass.",
         "simpler": {
-          "hi": "Diameter do radius jitna lamba hota hai, aur radius centre se kinaare tak. Ab dekhenge ki compass kitna kholna hai.",
-          "en": "A diameter is two radii long, and a radius runs from the centre to the edge. Now we see how far to open a compass."
+          "hi": "Centre se kinaare tak ki line radius hai, aur poori chaudai uski dugni. Ab dekhenge ki compass kitna kholna hai.",
+          "en": "The line from the centre to the edge is the radius, and the full width is twice it. Now we see how far to open a compass."
         }
       },
       "covered": {
@@ -1383,17 +1383,17 @@
             "params": {
               "shape": "circle",
               "centre": "O",
-              "name": "diameter 14 cm"
+              "radius": "khulaav"
             }
           },
           "point": {
-            "hi": "Is circle ka diameter 14 cm hai. Compass ki nok centre O par rehti hai aur pencil kinaare par, yaani compass sirf centre se kinaare tak khulta hai.",
-            "en": "This circle's diameter is 14 cm. The compass point stays on the centre O and the pencil on the edge, so the compass opens only from the centre to the edge."
+            "hi": "Banate waqt compass ki nok centre O par rehti hai aur pencil kinaare par. Yaani compass sirf centre se kinaare tak khulta hai, kinaare se kinaare tak ke diameter jitna nahi.",
+            "en": "While drawing, the compass point stays on the centre O and the pencil on the edge. So the compass opens only from the centre to the edge, not as wide as the edge-to-edge diameter."
           },
           "ask": {
             "prompt": {
-              "hi": "Agar compass poora 14 cm khol do, toh bana circle kitne cm chauda hoga?",
-              "en": "If you open the compass the full 14 cm, how many cm across will the circle drawn be?"
+              "hi": "Compass 14 cm khol kar circle banao, toh woh kinaare se kinaare tak kitne cm chauda hoga?",
+              "en": "Open the compass 14 cm and draw a circle: how many cm across will it be, edge to edge?"
             },
             "key": "28 cm",
             "accept": [
@@ -1424,24 +1424,12 @@
               "en": "How many cm edge to edge is the circle drawn with the compass opened 14 cm?"
             },
             "hindi": {
-              "hi": "Compass ki nok aur pencil ke beech poore 14 cm rakh kar gol banao, toh woh ek chhor se doosre chhor tak kitne cm ka hoga?",
-              "en": "Keep the full 14 cm between compass point and pencil and draw a round: how many cm will it be from one end to the other?"
+              "hi": "Compass ki nok aur pencil ke beech 14 cm rakh kar gol banao, toh woh ek chhor se doosre chhor tak kitne cm ka hoga?",
+              "en": "Keep 14 cm between compass point and pencil and draw a round: how many cm will it be from one end to the other?"
             },
             "whyShort": {
               "hi": "khulaav radius banta hai, diameter nahi",
               "en": "the opening becomes the radius, not the diameter"
-            },
-            "pictureBoard": {
-              "template": "shape@1",
-              "params": {
-                "shape": "circle",
-                "centre": "O",
-                "radius": "khulaav 14 cm"
-              }
-            },
-            "pictureCaption": {
-              "hi": "Is picture mein compass ka 14 cm khulaav centre O se kinaare tak bana hai.",
-              "en": "In this picture the compass's 14 cm opening is drawn from the centre O to the edge."
             },
             "whyAlt": {
               "hi": "Nok centre par aur pencil 14 cm door; circle ki poori chaudai mein yeh doori do baar aati hai: 28 cm.",
@@ -1457,8 +1445,8 @@
             "en": "Picture the point stuck in the middle and the pencil on the rim. Point to pencil is only middle to rim, not one end to the other."
           },
           "viewCaption": {
-            "hi": "Yahan centre O hai, aur diameter likha hai.",
-            "en": "Here is the centre O, with the diameter written."
+            "hi": "Yahan nok se pencil ki doori teen alag taraf dikhi hai, centre O se kinaare tak.",
+            "en": "Here the point-to-pencil distance shows in three directions, from the centre O to the edge."
           }
         },
         {
@@ -1492,8 +1480,8 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Ghumate waqt {friend} ka compass 4 cm se simat kar 3 cm ho gaya. Kya shape circle banegi: haan ya nahi?",
-              "en": "While turning, {friend}'s compass closed from 4 cm to 3 cm. Will the shape be a circle: yes or no?"
+              "hi": "Ghumate waqt {friend} ka compass thodi der 4 cm se simat kar 3 cm ho gaya. Kya shape circle banegi: haan ya nahi?",
+              "en": "While turning, {friend}'s compass closed from 4 cm to 3 cm for a while. Will the shape be a circle: yes or no?"
             },
             "key": "nahi",
             "accept": [
@@ -1512,8 +1500,8 @@
             "targets": "c6-maths-ch08-t01-m-radius-changes",
             "wrongIfMis": "haan",
             "why": {
-              "hi": "pehle nishaan centre se 4 cm par pade, aur compass simatne ke baad wale 3 cm par",
-              "en": "the first marks fell 4 cm from the centre, and those after the compass closed at 3 cm"
+              "hi": "jahan compass simta, wahan nishaan 3 cm par pade, baaki 4 cm par",
+              "en": "where the compass closed the marks fell at 3 cm, the rest at 4 cm"
             },
             "answerBoard": {
               "template": "shape@1",
@@ -1527,16 +1515,16 @@
                   "depth": 1
                 },
                 "guide": true,
-                "name": "baad mein 3 cm"
+                "name": "simta hissa: 3 cm"
               }
             },
             "reask": {
-              "hi": "Compass beech mein 4 cm se 3 cm ho gaya, toh kya circle banega: haan ya nahi?",
-              "en": "The compass went from 4 cm to 3 cm on the way, so will a circle form: yes or no?"
+              "hi": "Compass beech mein thodi der 4 cm se 3 cm ho gaya, toh kya circle banega: haan ya nahi?",
+              "en": "The compass went from 4 cm to 3 cm for a while, so will a circle form: yes or no?"
             },
             "hindi": {
-              "hi": "Ghumate hue {friend} ke compass ki nok aur pencil ki doori 4 cm se ghat kar 3 cm reh gayi; kya poora gol banega, haan ya nahi?",
-              "en": "While turning, the gap between {friend}'s compass point and pencil shrank from 4 cm to 3 cm; will a full round form, yes or no?"
+              "hi": "Chakkar lagate samay {friend} ke parkaar ki nok aur pencil kuch pal 4 cm ki jagah sirf 3 cm door rahin; kya poora gol nikalega, haan ya nahi?",
+              "en": "While going round, {friend}'s compass point and pencil were only 3 cm apart instead of 4 cm for a moment; will a full round come out, yes or no?"
             },
             "whyShort": {
               "hi": "kuch nishaan 4 cm par, kuch 3 cm par",
@@ -1548,12 +1536,12 @@
             }
           },
           "simpler": {
-            "hi": "Circle mein har point centre se ek hi doori par hota hai; yahan compass simatne ke baad pencil centre ke paas aa gayi.",
-            "en": "In a circle every point is at one distance from the centre; here, after the compass closed, the pencil came nearer the centre."
+            "hi": "Circle mein har point centre se ek hi doori par hota hai; jahan compass simta, wahan pencil centre ke paas aa gayi.",
+            "en": "In a circle every point is at one distance from the centre; where the compass closed, the pencil came nearer the centre."
           },
           "pointAlt": {
-            "hi": "Ghumate hue compass dheela hokar khul jaaye, toh line kahin paas aur kahin door banti hai, gol nahi rehti. Adhoora ghumao toh gol ka sirf ek hissa banta hai, jise arc kehte hain.",
-            "en": "If the compass loosens and opens while turning, the line comes near in places and far in others, and is not round. Turn it part way and only a piece of the round forms, called an arc."
+            "hi": "Ghumate hue compass thodi der simat jaaye, toh line wahan centre ke paas aa jaati hai, gol nahi rehti. Adhoora ghumao toh gol ka sirf ek hissa banta hai, jise arc kehte hain.",
+            "en": "If the compass closes for a while as it turns, the line comes nearer the centre there and is not round. Turn it part way and only a piece of the round forms, called an arc."
           },
           "viewCaption": {
             "hi": "Is picture mein centre se kinaare tak teen taraf 4 cm hai.",
@@ -1878,7 +1866,9 @@
             "haan, har point 5 cm par hoga",
             "har point 5 cm par hoga",
             "haan, har bindu 5 cm door hoga",
-            "haan, 5 cm par hoga"
+            "haan, 5 cm par hoga",
+            "5 cm par hoga",
+            "har point 5 cm par"
           ],
           "targets": "c6-maths-ch08-t01-m-radius-changes",
           "wrongIfMis": "nahi",
@@ -2131,8 +2121,8 @@
           "targets": "c6-maths-ch08-t01-m-radius-changes",
           "move": "the pencil always lands as far from the point as the compass is open at that moment → an opening that changes moves the marks nearer or farther → not round; only an unchanged opening keeps every mark at one distance",
           "say": {
-            "hi": "Pencil ka nishaan nok se utni door padta hai jitna us waqt compass khula ho. Khulaav badla toh doori badli, aur line gol nahi rahi.",
-            "en": "The pencil's mark lands as far from the point as the compass is open at that moment. If the opening changes, the distance changes, and the line is not round."
+            "hi": "Pencil ka nishaan nok se utni door padta hai jitna us waqt compass khula ho: khulaav same toh doori same, khulaav badla toh doori badli.",
+            "en": "The pencil's mark lands as far from the point as the compass is open at that moment: same opening, same distance; a changed opening, a changed distance."
           },
           "simpler": {
             "hi": "Gol tabhi banta hai jab compass poore chakkar mein ek jitna khula rahe.",
@@ -2140,8 +2130,8 @@
           },
           "then": {
             "prompt": {
-              "hi": "Compass 6 cm se chala aur ghumate hue 4 cm ho gaya. Pehle aur baad ke nishaanon ki centre se doori mein kitna antar?",
-              "en": "The compass started at 6 cm and became 4 cm while turning. How much do the first and later marks' distances differ?"
+              "hi": "Compass 6 cm par chala, beech mein thodi der 4 cm ho gaya. Dono tarah ke nishaanon ki centre se doori mein kitna antar?",
+              "en": "The compass ran at 6 cm, for a while 4 cm. How much do the two kinds of marks' distances from the centre differ?"
             },
             "key": "2 cm",
             "accept": [
@@ -2154,20 +2144,26 @@
               "2 cm ka fark"
             ],
             "board": {
-              "template": "measured@1",
+              "template": "shape@1",
               "params": {
                 "shape": "circle",
-                "r": 6,
-                "unit": "cm"
+                "centre": "centre",
+                "radius": "6 cm",
+                "slack": {
+                  "from": 200,
+                  "to": 340,
+                  "depth": 2
+                },
+                "guide": true
               }
             },
             "why": {
-              "hi": "shuru ke nishaan 6 cm door the aur baad ke 4 cm, toh 6 − 4 = 2",
-              "en": "the first marks were 6 cm away and the later ones 4 cm, so 6 − 4 = 2"
+              "hi": "6 cm wale nishaan aur simte hisse ke 4 cm wale nishaan: 6 − 4 = 2",
+              "en": "the 6 cm marks and the 4 cm marks of the closed stretch: 6 − 4 = 2"
             },
             "simpler": {
-              "hi": "Har nishaan nok se utna hi door padta hai jitna us waqt khulaav tha.",
-              "en": "Every mark lands as far from the point as the opening was at that moment."
+              "hi": "Socho, compass ek scale jaisa hai: jitna khula, nok se pencil tak utni hi lambai.",
+              "en": "Think of the compass as a ruler: as wide as it is open, that long from point to pencil."
             },
             "answerBoard": {
               "template": "shape@1",
@@ -2185,12 +2181,12 @@
               }
             },
             "reask": {
-              "hi": "6 cm se 4 cm hue compass ke pehle aur baad ke nishaanon ki doori mein kitna antar hai?",
-              "en": "For a compass that went from 6 cm to 4 cm, how much do the first and later marks' distances differ?"
+              "hi": "6 cm aur thodi der 4 cm khule compass ke nishaanon ki doori mein kitna antar hai?",
+              "en": "For a compass open 6 cm and for a while 4 cm, how much do the marks' distances differ?"
             },
             "hindi": {
-              "hi": "Compass 6 cm khol kar chalaya, beech mein woh 4 cm reh gaya; pehle wale aur baad wale nishaan ki beech ke bindu se doori mein kitna fark hai?",
-              "en": "The compass ran at 6 cm and shrank to 4 cm on the way; how much do the first and later marks' distances from the middle dot differ?"
+              "hi": "Parkaar 6 cm khula tha, par kuch pal woh sikud kar 4 cm reh gaya; usse bane dono kism ke nishaan bichon-bich wale bindu se kitne alag door hain?",
+              "en": "The compass was open 6 cm but for a moment shrank to 4 cm; how differently far from the very middle dot are the two kinds of marks it made?"
             },
             "whyShort": {
               "hi": "khulaav ke saath doori bhi badli",
@@ -2201,8 +2197,8 @@
               "en": "The pencil always runs as far as the opening; the opening shrank 2 cm, so the distance shrank 2 cm too."
             },
             "viewCaption": {
-              "hi": "Is picture mein 6 cm ka khulaav teen alag jagah se centre se kinaare tak hai.",
-              "en": "This picture shows the 6 cm opening from the centre to the edge at three different places."
+              "hi": "Yahan ghera ek jagah andar daba hai, jahan compass simta tha.",
+              "en": "Here the rim dips in at one place, where the compass closed."
             },
             "wrongIfMis": [
               "0",
@@ -2212,8 +2208,27 @@
               "koi fark nahi"
             ],
             "answerViewCaption": {
-              "hi": "Is picture mein ek radius poora 6 cm hai, aur doosra dabe hue hisse mein chhota hai.",
-              "en": "In this picture one radius is the full 6 cm, and the other, in the dipped part, is shorter."
+              "hi": "Yahan bhi simta hissa andar dikhta hai, baaki ghera 6 cm par.",
+              "en": "Here too the closed stretch shows inside, the rest of the rim at 6 cm."
+            },
+            "pictureBoard": {
+              "template": "shape@1",
+              "params": {
+                "shape": "circle",
+                "centre": "centre",
+                "radius": "6 cm",
+                "slack": {
+                  "from": 200,
+                  "to": 340,
+                  "depth": 2
+                },
+                "guide": true,
+                "slackRadii": true
+              }
+            },
+            "pictureCaption": {
+              "hi": "Is picture mein ek radius poora 6 cm ka hai, aur doosra simte hisse mein chhota.",
+              "en": "In this picture one radius is the full 6 cm, and the other, in the closed stretch, is shorter."
             }
           },
           "sayAlt": {
@@ -2393,7 +2408,7 @@
               "andar hoga"
             ],
             "why": {
-              "hi": "4 m ki doori radius ke 6 m se kam hai, isliye point andar hai",
+              "hi": "4 m ki doori radius ke 6 m se kam hai, toh point andar hai",
               "en": "the 4 m distance is less than the 6 m radius, so the point is inside"
             },
             "answerBoard": {

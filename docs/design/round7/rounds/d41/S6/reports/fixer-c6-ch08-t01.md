@@ -58,3 +58,49 @@ I re-solved every changed card by hand.
 4. offtopic 26-29: s2 rem[1].
 5. stuck 14: e3's second miss.
 6. steady 28 and 38: the closes.
+
+# Second pass (reread 8f110785: 2 A, 7 B; blind flag s2 e2)
+
+Walk: `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch08-t01/fix6/`; drives (the reader's `d1.json`): `…/drive3/`.
+
+| finding | what I did |
+|---|---|
+| A1 s2 e2 (also the blind flag) | e2's board is now the compass opening only: shape@1 circle, radius "khulaav", no 14 cm-across circle. The point says nothing about 14: "…compass sirf centre se kinaare tak khulta hai, kinaare se kinaare tak ke diameter jitna nahi." The card drops "poora": "Compass 14 cm khol kar circle banao, toh woh kinaare se kinaare tak kitne cm chauda hoga?" The hindi form drops "poore". Its picture is removed, because the radius board has its own view. |
+| A2 rem[1] then picture | The card is posed on the slack board with no number (radius 6 cm, a dip at one place), so its view no longer draws a perfect 6 cm circle. Its viewCaption is "Yahan ghera ek jagah andar daba hai, jahan compass simta tha." Its `pictureBoard` is that board's radii view (one 6 cm radius and one shorter, unlabelled), so it shows neither 0 nor 2 (drive s2c2-nahi 34, s2e3-haan-pic). |
+| B1 s1 rem[0] | The say is new, a walk across the circle: "Ek kinaare se chalna shuru karo: centre tak pahunchne mein ek radius lagta hai, aur centre se doosre kinaare tak ek aur. Yeh poora safar diameter hai." The simpler is "Diameter ki lambai radius se dugni hoti hai…". e2's simpler is "…har hissa ek radius hai" and its whyAlt "11 cm ka radius do baar lagao…". |
+| B2 s1 e2 picture | e1's circle with its radius 4 cm and diameter 8 cm, captioned as the earlier circle. That key (8 cm) was said before e2 (drive s1e2-pic). |
+| B3 s2 e3 pointAlt | "Ghumate hue compass thodi der simat jaaye, toh line wahan centre ke paas aa jaati hai…" |
+| B4 slack boards | The cards now say the compass closed "thodi der" (for a while), which is what the board draws. e3's why is "jahan compass simta, wahan nishaan 3 cm par pade, baaki 4 cm par", and its answer-board name is "simta hissa: 3 cm". rem[1] then: "Compass 6 cm par chala, beech mein thodi der 4 cm ho gaya…", why "6 cm wale nishaan aur simte hisse ke 4 cm wale nishaan: 6 − 4 = 2". |
+| B5 c2 "nahi" route | The rem[1] say fits both routes: "…khulaav same toh doori same, khulaav badla toh doori badli." I drove it with s2c2-nahi. |
+| B6 rem[1] then simpler | "Socho, compass ek scale jaisa hai: jitna khula, nok se pencil tak utni hi lambai." |
+| B7 s1 bridge simpler | "Centre se kinaare tak ki line radius hai, aur poori chaudai uski dugni. Ab dekhenge ki compass kitna kholna hai." |
+
+**C findings.** Fixed: "kyunki … isliye" (s3 e2's why now says "toh"), and "5 cm par hoga" / "har point 5 cm par" are now accepted at s2 c2 (G4: 0 breaches). Listed under M8 (no PICTURE_NONE entry): s2 e3's card stays posed over its point's circle, because every honest drawing of the closed compass draws the key "nahi". Left: s1 e1's bare 4 + 4, and s1 e2 and c1 both halving.
+
+## Changed fields by card id (second pass)
+| card | fields | key |
+|---|---|---|
+| s1 e2 | simpler, whyAlt, pictureBoard, pictureCaption | 11 cm |
+| s1 rem[0] | say, simpler | — |
+| s1 bridge | simpler | — |
+| s2 e2 | board, mustSay, point, viewCaption, prompt, hindi; pictureBoard removed | 28 cm |
+| s2 e3 | pointAlt, prompt, reask, hindi, why, answerBoard name, simpler | nahi |
+| s2 c2 | accept | haan |
+| s2 rem[1] | say; then: prompt, reask, hindi, why, simpler, board, answerBoard, viewCaption, answerViewCaption, pictureBoard, pictureCaption | 2 cm |
+| s3 e2 | why | andar |
+
+I re-solved every changed card by hand (28, nahi, 2 cm, 11 cm) and drove every changed form.
+
+## Checks (second pass)
+- All five `--standard` modes are 0. Plain and `--d36` show the 8 M1 rows only. `--all` is 0.
+- The four tests: 57/58. The failure is `d32-lists` (M14).
+- G4 wall: 0 breaches.
+- Walk: matrix rc 0, check rc 1 on steering 16/18 only (M4). Pending rows: 11.
+- All three closes still say their reasons.
+
+## Rows a third reader should hear first (fix6)
+1. steady 42-46 and offtopic 48-52: the new s2 e2 and the s2 e3 close.
+2. steady 58, offtopic 54-60, and drive3 s2c2-nahi: s2 rem[1].
+3. stuck 36: s1 rem[0].
+4. drive3 s1e2-pic: s1 e2's picture.
+5. stuck 70-78: s2 e2 to e3.
