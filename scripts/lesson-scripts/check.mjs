@@ -3253,10 +3253,11 @@ export function remediationWordNumberHits(s) {
  *  said, as digits or words (numbersSaid), in the turn that asks: a card with its beat's point; a follow-up card with its remediation's say;
  *  a check or the closing question alone; an own step with its worked problem and the steps told before it; the worked problem itself.
  *  Not read: a scale's tick labels (number-line-scale@1, fraction-line@1, number-line-hop@1 — reading the ruler is what such a card asks,
- *  c4-ch06-t01 s1) and a place-value chart's digits (place-value@1: the numeral stays on the board only, spokenKeyErrors, main on batch 3); an
- *  asked step (R10 names none); a card that asks how a numeral on the board is read, written or named (R10_READ, the same reason); a number the reason does not say, unless the key is the sum (see REPORT.md). Hindi only.
+ *  c4-ch06-t01 s1); an asked step (R10 names none). A card that asks how a numeral on its board is read, written, named or placed
+ *  (place-value@1, R10_READ; MAIN-RULINGS M7 and spokenKeyErrors: the number read stays on the board) is measured the same way, but
+ *  its misses are R41 info lines (askingReadLines): which written number is the one read is not readable mechanically; a number the reason does not say, unless the key is the sum (see REPORT.md). Hindi only.
  *  → [{ at, kind, board, missing }] */
-const R10_SCALES = /^(?:number-line-scale|fraction-line|number-line-hop|place-value)@/;
+const R10_SCALES = /^(?:number-line-scale|fraction-line|number-line-hop)@/;
 // (a card that asks how a numeral on the board is read, written or named — "words mein kaise padhoge", "numbers mein likha … sahi hai?",
 // "kaunsa naam leta hai" — keeps it on the board only: spoken, it is the answer, spokenKeyErrors)
 const R10_READ = /(?<![\p{L}])(?:words|shabdon|padh\p{L}*|likh\p{L}*|read|write|written|naam\s+leta|naam\s+kya)(?![\p{L}])/iu;
@@ -3287,7 +3288,11 @@ export function askingNumberHits(s) {
     TAUGHT.set(k.skillId, new Set(acc));   // (the worked example, checks and follow-ups come after every beat of their skill)
   }
   const ask = (at, kind, board, turn, reason, key, skillId, derived = "") => {
-    if (!board?.template || R10_SCALES.test(board.template) || (kind !== "worked problem" && R10_READ.test(turn.slice(-400)))) return;
+    if (!board?.template || R10_SCALES.test(board.template)) return;
+    // (MAIN-RULINGS M7: a card whose answer is how a number is read or what a digit's place gives keeps that number on its held board;
+    // every other given is still spoken. Which written number is the one read is not readable here: such a card's misses are info lines
+    // (askingReadLines), never errors)
+    const read = kind !== "worked problem" && (board.template === "place-value@1" || R10_READ.test(turn.slice(-400)));
     const w = boardWrites(board);
     if (!w.length) return;
     // (numbers compared by value: a group "080" written and said is 80; a digit a said number writes — the 7 of "0.7" rewritten
@@ -3300,7 +3305,7 @@ export function askingNumberHits(s) {
     const need = w.filter((n) => (sum || why.has(n)) && n !== kv && !taught.has(n) && !R10_UNIT_FACTS.has(n) && !got.has(n));
     const have = norm(numbersSaid(turn)), digits = [...have].map((n) => n.replace(/\D/g, ""));
     const missing = need.filter((n) => !have.has(n) && !(n.includes("/") && n.split("/").every((y) => have.has(y))) && !(/^\d$/.test(n) && digits.some((d) => d.length > 1 && d.includes(n))));
-    if (missing.length) out.push({ at, kind, board: board.template, missing });
+    if (missing.length) out.push({ at, kind, board: board.template, missing, ...(read ? { read: true } : {}) });
   };
   for (const k of s?.skills ?? []) {
     const id = k.skillId, we = k.workedExample;
@@ -3359,7 +3364,7 @@ export function d41Hits(s) {
     ...wrongIsNextKeyHits(s).map((h) => ({ rule: 2, at: h.at, vals: [h.wrong], msg: `${h.at}: its named wrong answer "${h.form}" is ${h.next}'s key (${h.key}, as "${h.as}"), the next card posed: a named wrong option is never the next card's key (RULINGS R7)${r(2)}` })),
     ...answerLabelHits(s).map((h) => ({ rule: 3, at: h.at, vals: [h.fraction], msg: `${h.at}: "${h.label}" names ${h.fraction} over ${h.parts} parts, and no whole or bar of the board has ${h.fraction.split("/")[1]}: an answer board's title or label names only what it draws${r(3)}` })),
     ...remediationBarsUnsaidHits(s).map((h) => ({ rule: 4, at: h.at, vals: h.missing, msg: `${h.at}: says nothing of ${h.missing.join(", ")}, drawn on its ${h.board} board: over bars or wholes the say names each drawing — its coloured parts of its parts, as the fraction or as the two counts${r(4)}` })),
-    ...askingNumberHits(s).map((h) => ({ rule: 7, at: h.at, vals: h.missing, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
+    ...askingNumberHits(s).filter((h) => !h.read).map((h) => ({ rule: 7, at: h.at, vals: h.missing, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
     ...remediationWordNumberHits(s).map((h) => ({ rule: 6, at: h.at, vals: h.numbers, msg: `${h.at}${h.lang === "en" ? " (en)" : ""}: says ${h.numbers.join(", ")} in words, outside its givens (its say): a number word is a number${r(6)}` })),
   ];
 }
@@ -3371,7 +3376,10 @@ export function d41Errors(s) {
   return e;
 }
 /** The listed rows, for --d41: N41 lines. */
-export const d41ReportLines = (s) => [...deadCaptionLines(s)].concat(d41Hits(s).filter((h) => d41Listed(s, h)).map((h) => `N41 ${h.msg.replace(/ \(round d41 rule \d\)$/, "")} [D41_SEEN: ${d41Listed(s, h).seen}] (round d41 rule ${h.rule})`));
+/** Rule 7's read-aloud and place-value cards (M7): numbers their board writes that the turn does not say — the number read stays on the
+ *  board; any other given among them should be said. Info lines. */
+export const askingReadLines = (s) => askingNumberHits(s).filter((h) => h.read).map((h) => `R41 ${h.at}: a card that asks how a number on its ${h.board} board is read or placed; the turn does not say ${h.missing.join(", ")} (M7: the number read stays on the board, any other given is said; read by hand)`);
+export const d41ReportLines = (s) => [...deadCaptionLines(s), ...askingReadLines(s)].concat(d41Hits(s).filter((h) => d41Listed(s, h)).map((h) => `N41 ${h.msg.replace(/ \(round d41 rule \d\)$/, "")} [D41_SEEN: ${d41Listed(s, h).seen}] (round d41 rule ${h.rule})`));
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2);
