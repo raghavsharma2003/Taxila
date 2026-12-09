@@ -130,3 +130,18 @@ Rows: walk `…/a-c5-ch13-t01/f3/m`; the reader's three drive files re-run into 
 - Walk gate: only the five walk rows.
 
 **Blind solve (S5):** no key changed.
+
+## Fourth pass (fourth read 83b8e270)
+| # | Fixed | Heard |
+|---|---|---|
+| B3' | s2 rem0.simpler no longer uses the halving shortcut. It now carries one list and checks each number against the other, a method true in general that does no operation on the product: "Badi wali list se shuru karo: 6, phir 12. Har number par dekho ki woh 4 ki list mein hai ya nahi; 12 pehla aisa number hai." | drive s2rem0b row 35 (`…/a-c5-ch13-t01/p4d`), after `sayAlt` at 33 |
+| C | s3 e1 now also accepts "chaubeeswe minute par" and "twenty fourth". Both probe correct, and "twelfth" probes incorrect. | probe |
+
+s2 rem0.then grades as before: 42 is correct and 84 is the misconception. I changed no key and no other field.
+
+**Checks:**
+- --standard, --d33, --d34 and --d35 show 0 errors.
+- --d32 shows only the four PICTURE_NONE cards.
+- Plain and --d36 show only the 7 quick-question lines.
+- `--all` exits 0.
+- Walk gate (`f4`): only the five walk rows.
