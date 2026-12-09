@@ -320,3 +320,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   M4 kind a); g4 0; no by-eye cards; its Q1 (acute/obtuse/reflex unglossed: chapter rule refuses "kon") = S3 "where the
   checker allows", not a question. Started cold reader ch02-t04 (id next turn). Running: reread ch08-t01, third ch02-t03,
   reader ch02-t04 (+ m17 samples).
+- Cold reader ch02-t04 = a0c578f16aafb6bf2. Reread ch08-t01 done (a843171b4e659449b): 8f110785. 2 A (s2 e2 board shows the
+  wrong answer 14 cm — same card as the blind flag; rem[1] then picture of the old card shows 0), 7 B. Fixer pass 2 sent;
+  third read follows. Running: third ch02-t03, reader ch02-t04, fixer ch08-t01 p2 (+ m17 samples).
