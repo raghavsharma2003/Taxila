@@ -645,8 +645,8 @@
       }
      },
      "simpler": {
-      "hi": "Is rectangle mein 2 rows hain, aur 5 rows bhi ban sakti hain. 13 kursiyon ki aisi koi doosri row-ginti nahi banti.",
-      "en": "This rectangle has 2 rows, and 5 rows can be made too. 13 chairs make no such second row count."
+      "hi": "Bada number hone se zyada factors nahi milte. Dono numbers ki kursiyon ke jitne rectangle bante hain, unhe gino; jiske zyada rectangle, uske zyada factors.",
+      "en": "A bigger number does not give more factors. Count the rectangles each number of chairs can make; more rectangles means more factors."
      }
     }
    ],
@@ -1120,8 +1120,8 @@
       },
       "key": "1, 5, 7, 35",
       "why": {
-       "hi": "35 kursiyan 1 × 35 aur 5 × 7, dono tarah poori lagti hain",
-       "en": "35 chairs fit fully both as 1 × 35 and as 5 × 7"
+       "hi": "35 kursiyan 1 × 35 aur 5 × 7, dono tarah poori lagti hain: factors 1, 5, 7 aur 35",
+       "en": "35 chairs fit fully both as 1 × 35 and as 5 × 7: the factors are 1, 5, 7 and 35"
       },
       "whyAlt": {
        "hi": "35 = 5 × 7 = 1 × 35, toh in chaaron number se 35 poora bantta hai",
@@ -1311,62 +1311,69 @@
      },
      "then": {
       "prompt": {
-       "hi": "36 kursiyan 4 barabar rows mein lagani hain. In rows se 4 ke alawa 36 ka kaunsa factor milta hai?",
-       "en": "36 chairs go in 4 equal rows. Besides 4, which factor of 36 do these rows give?"
+       "hi": "40 kursiyan 5 barabar rows mein lagani hain. In rows se 5 ke alawa 40 ka kaunsa factor milta hai?",
+       "en": "40 chairs go in 5 equal rows. Besides 5, which factor of 40 do these rows give?"
       },
       "hindi": {
-       "hi": "36 kursi 4 line mein barabar baithi hain. 4 ke saath doosra kaunsa factor nikalta hai?",
-       "en": "36 chairs sit evenly in 4 lines. Which other factor comes out with 4?"
+       "hi": "40 kursi 5 line mein barabar baithi hain. 5 ke saath doosra kaunsa factor nikalta hai?",
+       "en": "40 chairs sit evenly in 5 lines. Which other factor comes out with 5?"
       },
       "reask": {
-       "hi": "36 kursiyon ki 4 barabar rows se 4 ke alawa 36 ka kaunsa factor milta hai?",
-       "en": "From 4 equal rows of 36 chairs, which factor of 36 besides 4 do we get?"
+       "hi": "40 kursiyon ki 5 barabar rows se 5 ke alawa 40 ka kaunsa factor milta hai?",
+       "en": "From 5 equal rows of 40 chairs, which factor of 40 besides 5 do we get?"
       },
-      "key": "9",
+      "key": "8",
       "why": {
-       "hi": "4 rows mein har row 9 kursiyon ki hai: 4 × 9 = 36",
-       "en": "4 rows hold 9 chairs each: 4 × 9 = 36"
+       "hi": "5 rows mein har row 8 kursiyon ki hai: 5 × 8 = 40",
+       "en": "5 rows hold 8 chairs each: 5 × 8 = 40"
       },
       "whyAlt": {
-       "hi": "36 ÷ 4 = 9, toh 9 bhi 36 ka factor hai",
-       "en": "36 ÷ 4 = 9, so 9 is a factor of 36 too"
+       "hi": "40 ÷ 5 = 8, toh 8 bhi 40 ka factor hai",
+       "en": "40 ÷ 5 = 8, so 8 is a factor of 40 too"
       },
       "accept": [
-       "9 kursiyan",
-       "nine",
-       "nau",
-       "9 hai"
+       "8 kursiyan",
+       "eight",
+       "aath",
+       "8 hai"
       ],
       "targets": "c5-maths-ch13-t02-m-miss-pairs",
       "wrongIfMis": "koi nahi",
       "board": {
        "template": "equal-groups@1",
        "params": {
-        "sizes": [
-         10,
-         10,
-         10,
-         6
-        ],
-        "title": "36 kursiyan"
+        "heap": 40,
+        "title": "40"
        }
       },
       "viewCaption": {
-       "hi": "Yahan kursiyan dus-dus ki rows mein hain, aur aakhri row chhoti hai.",
-       "en": "Here the chairs are in rows of ten, and the last row is short."
+       "hi": "Board par saari kursiyan ek dher mein hain, abhi rows mein nahi.",
+       "en": "The board has all the chairs in one heap, not yet in rows."
       },
       "simpler": {
-       "hi": "36 kursiyan 4 barabar rows mein hain. Ek row mein jitni kursiyan hain, woh number bhi 36 ka factor hai.",
-       "en": "36 chairs are in 4 equal rows. The number of chairs in one row is also a factor of 36."
+       "hi": "40 kursiyan 5 barabar rows mein hain. Ek row mein jitni kursiyan hain, woh number bhi 40 ka factor hai.",
+       "en": "40 chairs are in 5 equal rows. The number of chairs in one row is also a factor of 40."
       },
       "answerBoard": {
        "template": "shade-grid@1",
        "params": {
-        "rows": 4,
-        "cols": 9,
+        "rows": 5,
+        "cols": 8,
         "shade": 0,
         "labels": false
        }
+      },
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "groups": 3,
+        "each": 4,
+        "title": "12 kursiyan, 3 rows"
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan ek doosra number hai: 12 kursiyan, 3 rows mein 4-4.",
+       "en": "Here is another number: 12 chairs, 3 rows of 4."
       }
      }
     }
@@ -1563,7 +1570,6 @@
        "one time",
        "sirf ek baar"
       ],
-      "targets": "c5-maths-ch13-t02-m-miss-pairs",
       "wrongIfMis": "do baar",
       "answerBoard": {
        "template": "shade-grid@1",
@@ -1854,7 +1860,7 @@
       "5 chhoot gaya"
      ],
      "targets": "c5-maths-ch13-t02-m-miss-pairs",
-     "wrongIfMis": "none, the list is complete",
+     "wrongIfMis": "koi nahi chhoota",
      "board": {
       "template": "equal-groups@1",
       "params": {
@@ -2085,8 +2091,8 @@
       "en": "The board has chairs in equal rows."
      },
      "say": {
-      "hi": "Har factor ka ek saathi hota hai, jiske saath guna karke number banta hai. Factor mile toh number ko usse baanto: jo aaye, woh saathi bhi factor hai.",
-      "en": "Every factor has a partner that multiplies with it to make the number. When you find a factor, divide the number by it: what comes out is a factor too."
+      "hi": "Har factor ka ek saathi hota hai: number ko us factor se baanto, jo aaye woh saathi hai.",
+      "en": "Every factor has a partner: divide the number by that factor, and what comes out is the partner."
      },
      "sayAlt": {
       "hi": "27 kursiyan 3 rows mein hon toh har row mein 9 hain. Isliye 3 ke saath uska saathi 9 bhi 27 ka factor hai.",
@@ -2278,8 +2284,8 @@
     }
    ],
    "bridgeToNext": {
-    "hi": "Kisi bhi number ke saare factors jodiyon se milte hain. Ab 7 ki table ki chhalaangon se factor aur multiple ka rishta dekhenge.",
-    "en": "All the factors of any number come from its pairs. Next, jumps along the table of 7 will show how a factor and a multiple are linked.",
+    "hi": "Ab 7 ki table ki chhalaangon se factor aur multiple ka rishta dekhenge.",
+    "en": "Next, jumps along the table of 7 will show how a factor and a multiple are linked.",
     "simpler": {
      "hi": "Ab 7-7 ki chhalaangon se factor aur multiple ka rishta samjhenge.",
      "en": "Next, jumps of 7 will show how a factor and a multiple are linked."
@@ -2823,12 +2829,12 @@
      }
     },
     "answer": {
-     "hi": "pehle sawaal ka jawab nahi, aur doosre ka haan: 9 ki 7 chhalaang theek 63 par girti hain",
-     "en": "the first answer is no, and the second is yes: 7 jumps of 9 land exactly on 63"
+     "hi": "pehle sawaal ka jawab nahi, aur doosre ka haan: 9 × 7 = 63",
+     "en": "the first answer is no, and the second is yes: 9 × 7 = 63"
     },
     "why": {
-     "hi": "6 ki table 63 ko chhod deti hai aur 3 bachte hain, par 9 ki chhalaangein theek 63 par girti hain",
-     "en": "the table of 6 skips 63 and leaves 3 over, but jumps of 9 land exactly on 63"
+     "hi": "6 ki table 63 ko chhod deti hai aur 3 bachte hain, par 9 ki table theek 63 par pahunchti hai",
+     "en": "the table of 6 skips 63 and leaves 3, but the table of 9 reaches exactly 63"
     },
     "board": {
      "template": "number-line-scale@1",
@@ -3250,8 +3256,8 @@
    "en": "44 sweets are packed into boxes so each box gets the same and nothing is left. How many can go in each box: every count?"
   },
   "reask": {
-   "hi": "44 laddoo barabar dabbon mein bina bache bharne hon, toh ek dabbe mein kitne laddoo ho sakte hain, saare jawab?",
-   "en": "If 44 laddoos must fill boxes equally with none left, how many laddoos can one box hold: every answer?"
+   "hi": "44 laddoo bina bache barabar baantne hon, toh har dabbe ki ginti kya-kya ho sakti hai?",
+   "en": "If 44 laddoos are shared out evenly with none left, what can the count in each box be?"
   },
   "key": "1, 2, 4, 11, 22, 44",
   "accept": [
@@ -3269,8 +3275,8 @@
    "en": "found every way to box 44 laddoos by making pairs"
   },
   "why": {
-   "hi": "44 ki jodiyan 1 × 44, 2 × 22 aur 4 × 11 hain, aur har jodi ke dono number ek dabbe ki ginti ho sakte hain",
-   "en": "44's pairs are 1 × 44, 2 × 22 and 4 × 11, and both numbers of each pair can be one box's count"
+   "hi": "44 ki jodiyan 1 × 44, 2 × 22 aur 4 × 11 hain, toh ek dabbe mein 1, 2, 4, 11, 22 ya 44 laddoo ho sakte hain",
+   "en": "44's pairs are 1 × 44, 2 × 22 and 4 × 11, so one box can hold 1, 2, 4, 11, 22 or 44 laddoos"
   },
   "simpler": {
    "hi": "1 se kram se socho: 44 ko 1, 2, 3, 4 se baanto, jahan kuch na bache. Har aisi jodi ke dono number likho.",
