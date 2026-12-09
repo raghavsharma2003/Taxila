@@ -136,3 +136,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   no honest board draws 4 1/6 under d35); all modes 0 but plain/d36 M1 rows; tests 58/58; walk 0. Started r4 read
   (ac2ff6fabc86e5444) and blind solve of the packet at 2a465e55 (ae96bca34899adbbd, scratch S6/blind-c6-ch07-t05).
   Running: fixer ch07-t04 pass 5, reader ch02-t02, r4 ch07-t05 (+ blind).
+- Blind ch07-t05 at 2a465e55 (ae96bca34899adbbd): 24/24, 3/3 ok; 1 flag (own step's last move, by design). 58c82685.
+- Fixer ch07-t04 pass 5 done: c75346e1 (hindi forms, s1 c2 wrongIfMis list). Checks unchanged. Started r5 read (id next
+  line). Keys/accept unchanged → blind 2 (51d43ed3) stands for every card.
