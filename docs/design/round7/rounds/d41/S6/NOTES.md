@@ -111,3 +111,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch07-t04 pass 3 (M9) done: ac02f7e4. Seven modes 0 except --d32 4 (the four PICTURE-list steps, M8); tests 58/58;
   s2 worked example restructured (new told step, result boards, own-step prompt). Started a reader on that pass
   (report m9read-c6-ch07-t04.md; id next line).
+  M9 reader ch07-t04 = a228dc19c14bc9dad. Running: author ch02-t02, fixer ch07-t05 pass 2, m9read ch07-t04.
