@@ -68,6 +68,12 @@ export const RANGE = {
     : Array.isArray(p.sizes) ? p.sizes.length >= 2 && p.sizes.length <= 6 && p.sizes.every((n) => Number.isInteger(n) && n >= 1 && n <= 10)
     : p.groups >= 2 && p.groups <= 6 && p.each >= 1 && p.each <= 8),
   "compare@1": (p) => p.left?.items?.length >= 1 && p.right?.items?.length >= 1,
+  // (round d41: as the template takes them — 1-3 wholes of 2-12 pieces, `shade` the first pieces or `shadeAt` the pieces by place
+  // (0 = the first; distinct; 1 to all of them), never both)
+  "wholes@1": (p) => Array.isArray(p.wholes) && p.wholes.length >= 1 && p.wholes.length <= 3 && p.wholes.every((w) => Number.isInteger(w?.parts) && w.parts >= 2 && w.parts <= 12
+    && (w.shade === undefined || (Number.isInteger(w.shade) && w.shade >= 0 && w.shade <= w.parts))
+    && (w.shadeAt === undefined || (w.shade === undefined && Array.isArray(w.shadeAt) && w.shadeAt.length >= 1 && w.shadeAt.length <= w.parts && new Set(w.shadeAt).size === w.shadeAt.length
+      && w.shadeAt.every((i) => Number.isInteger(i) && i >= 0 && i < w.parts)))),
   // Studio 3dc6208a: measured@1 also draws polygons (sides 3-8, all labelled; names one per corner, ≤ 3 chars)
   "measured@1": (p) => ["m", "cm"].includes(p.unit) && (["rect", "square", "triangle", "circle"].includes(p.shape)
     || (["pentagon", "hexagon", "octagon", "quadrilateral", "polygon"].includes(p.shape) && Array.isArray(p.sides)
@@ -524,7 +530,7 @@ export function answerOnBoardErrors(s) {
     const p = board?.params ?? {};
     const xs = board?.template === "fraction-bars@1" ? (p.bars ?? []) : board?.template === "wholes@1" ? (p.wholes ?? []) : [];
     // (a "?" bar is the one asked: its shading is the given and its name the question)
-    return xs.filter((x) => x.label !== "?").filter((x) => (x.shade ?? 0) > 0 || (x.label != null && x.label !== "?" && x.label !== "" && /\d+\s*\/\s*\d+/.test(String(x.label))) || /\d+\s*\/\s*\d+/.test(String(x.title ?? ""))).length;
+    return xs.filter((x) => x.label !== "?").filter((x) => (x.shade ?? 0) > 0 || (Array.isArray(x.shadeAt) && x.shadeAt.length > 0) || (x.label != null && x.label !== "?" && x.label !== "" && /\d+\s*\/\s*\d+/.test(String(x.label))) || /\d+\s*\/\s*\d+/.test(String(x.title ?? ""))).length;
   };
   for (const k of s.skills) {
     const we = k.workedExample;
@@ -2589,7 +2595,7 @@ export function drawnValues(b) {
   switch (b.template) {
     case "fraction-parts@1": shaded(p.parts, p.shade); break;
     case "fraction-bars@1": for (const y of p.bars ?? []) shaded(y?.parts, y?.shade); break;
-    case "wholes@1": for (const y of p.wholes ?? []) shaded(Array.isArray(y?.parts) ? y.parts.length : y?.parts, y?.shade); break;
+    case "wholes@1": for (const y of p.wholes ?? []) shaded(Array.isArray(y?.parts) ? y.parts.length : y?.parts, y?.shadeAt ?? y?.shade); break;
     case "shade-grid@1": {
       // (a row or a column is a part: 15 pencils in 5 rows of 3 draw "1/3"; 5 laddoos as rows of thirds with a block of 5 shaded draw "5/3")
       const R = int(p.rows), K = int(p.cols), sh = Array.isArray(p.block) ? int(p.block[0]) * int(p.block[1]) : int(p.shade);

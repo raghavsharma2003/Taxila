@@ -2,6 +2,7 @@
 // parameter of an existing template, drawn only with ops the client already draws through the same geometry
 // (shared/whiteboard.js), its second view decided in altCall, its parameters ranged in the checker.
 //   1. equal-groups@1 `heap`: N things in one heap, no groups (the c4 pencil worked example).
+//   2. wholes@1 `shadeAt`: which pieces of a whole are coloured, by place (the middle piece of three, c6-ch07-t01).
 // Every drawing is true of its parameters; out-of-range parameters are refused; the checker's figure rules run on a script
 // that uses it.
 import { test } from "node:test";
@@ -87,4 +88,73 @@ test("heap: the checker's rules — range, figure (the heap dealt out is the sam
   assert.ok(heap.length >= 1 && heap.every((e) => /Learning 023 rule 1/.test(e) && !/"15"/.test(e)), heap.join("\n"));
   const far = await errorsGained("c4-maths-ch05-t01", (s) => { s.skills[1].workedExample.board = { template: "equal-groups@1", params: { heap: 41 } }; });
   assert.ok(far.some((e) => /params out of range \{"heap":41\}/.test(e)) && far.some((e) => /heap_range/.test(e)), far.join("\n"));
+});
+
+// ───────────────────────────── 2. pieces coloured by place ─────────────────────────────
+
+const strip = (x) => { const outline = x.script.ops.find((o) => o.id === "w0"); return { x0: outline.at[0], W: outline.w, fills: x.script.ops.filter((o) => o.op === "rect" && o.fill === "accent") }; };
+
+test("shadeAt: on a strip the coloured pieces are exactly the named places — the middle of three lies between 1/3 and 2/3", () => {
+  const mid = ok({ template: "wholes@1", as: "bar", wholes: [{ parts: 3, shadeAt: [1], title: "15 cm" }] });
+  const { x0, W, fills } = strip(mid);
+  assert.equal(fills.length, 1);
+  assert.ok(fills[0].at[0] > x0 + W / 3 && fills[0].at[0] + fills[0].w < x0 + (2 * W) / 3, `the coloured piece spans ${fills[0].at[0]}..${fills[0].at[0] + fills[0].w} of ${x0}..${x0 + W}`);
+  // several places, in any order, on equal and unequal wholes
+  const five = ok({ template: "wholes@1", as: "bar", wholes: [{ parts: 5, shadeAt: [4, 0, 2] }] });
+  const f5 = strip(five);
+  assert.deepEqual(f5.fills.map((r) => Math.floor(((r.at[0] + r.w / 2 - f5.x0) / f5.W) * 5)).sort(), [0, 2, 4]);
+  const uneq = ok({ template: "wholes@1", as: "bar", wholes: [{ parts: 3, equal: false, shadeAt: [0] }] });
+  const fu = strip(uneq);
+  assert.ok(Math.abs(fu.fills[0].w + 6 - fu.W / 2) < 1, "an unequal whole's first piece is its half, coloured whole");
+  assert.equal(mid.facts.counts.wholes[0].shaded, 1);
+  assert.match(mid.facts.onScreen.whole1, /1 shaded, piece 2/);
+  // shade: n still colours the first n pieces, exactly as before
+  const first = strip(ok({ template: "wholes@1", as: "bar", wholes: [{ parts: 3, shade: 1 }] }));
+  assert.ok(first.fills[0].at[0] < first.x0 + first.W / 3);
+});
+
+test("shadeAt: on a circle the coloured sectors are the named pieces, clockwise from 12 o'clock", () => {
+  const x = ok({ template: "wholes@1", wholes: [{ parts: 3, shadeAt: [1] }, { parts: 4, shadeAt: [0, 3] }] });
+  const secs = x.script.ops.filter((o) => o.op === "sector");
+  assert.deepEqual(secs.map((o) => [Math.round(o.fromDeg), Math.round(o.toDeg)]), [[120, 240], [0, 90], [270, 360]]);
+  assert.deepEqual(x.facts.counts.wholes.map((w) => w.shaded), [1, 2]);
+  // the same piece on a circle and on its strip: the piece's place is the same (piece 2 of 3)
+  assert.match(x.facts.onScreen.whole1, /piece 2/);
+});
+
+test("shadeAt: refused out of range, repeated, empty, or with shade", () => {
+  for (const w of [{ parts: 3, shadeAt: [3] }, { parts: 3, shadeAt: [-1] }, { parts: 3, shadeAt: [1, 1] }, { parts: 3, shadeAt: [] }, { parts: 3, shadeAt: [0.5] },
+    { parts: 3, shadeAt: 1 }, { parts: 3, shade: 1, shadeAt: [1] }, { parts: 2, shadeAt: [0, 1, 0] }]) {
+    refused({ template: "wholes@1", wholes: [w] }, "wholes_shade_at");
+    refused({ template: "wholes@1", as: "bar", wholes: [w] }, "wholes_shade_at");
+    assert.equal(C.rangeOk({ template: "wholes@1", params: { wholes: [w] } }), false, JSON.stringify(w));
+  }
+  assert.equal(C.rangeOk({ template: "wholes@1", params: { as: "bar", wholes: [{ parts: 3, shadeAt: [1] }] } }), true);
+  // the checker's range is the template's: every live and staged wholes board is in it (tests/r8-live-scripts and --all hold the rest)
+  assert.equal(C.rangeOk({ template: "wholes@1", params: { wholes: [{ parts: 3, shade: 1 }, { parts: 3, equal: false }] } }), true);
+});
+
+test("shadeAt: the second view is the same wholes the other way round, the same places coloured; its caption names the place", () => {
+  const ref = { template: "wholes@1", params: { as: "bar", wholes: [{ parts: 3, shadeAt: [1], title: "15 cm" }] } };
+  const alt = altCall(ref, {});
+  assert.deepEqual(alt, { template: "wholes@1", wholes: [{ parts: 3, shadeAt: [1], title: "15 cm" }], view: "wholes" });
+  const secs = ok(alt).script.ops.filter((o) => o.op === "sector");
+  assert.deepEqual(secs.map((o) => [Math.round(o.fromDeg), Math.round(o.toDeg)]), [[120, 240]]);
+  assert.deepEqual(C.viewOf(ref)?.kind, "circle");
+  const back = altCall({ template: "wholes@1", params: alt }, {});
+  assert.equal(back.as, "bar");
+  assert.deepEqual(back.wholes, alt.wholes);
+});
+
+test("shadeAt: the checker on a script that uses it — c6-ch07-t01's answer strip with its middle piece coloured gains no error, and its numbers are drawn", async () => {
+  const at = (s) => s.skills[0].explain[1].ask.answerBoard.params.wholes[2];
+  assert.deepEqual(at(C.scriptOf("c6-maths-ch07-t01")), { parts: 3, shade: 1, title: "15 cm: teen 5 cm hisse" }, "the board the reread named (C1)");
+  const gained = await errorsGained("c6-maths-ch07-t01", (s) => { const w = at(s); delete w.shade; w.shadeAt = [1]; });
+  assert.deepEqual(gained, []);
+  const bad = await errorsGained("c6-maths-ch07-t01", (s) => { const w = at(s); w.shadeAt = [1]; });
+  assert.ok(bad.some((e) => /params out of range/.test(e)), bad.join("\n"));
+  // a coloured piece by place is a coloured piece: the card posed on it shows a shaded whole (answerOnBoard counts it)
+  const posed = C.scriptOf("c6-maths-ch07-t01");
+  posed.skills[0].explain[1].ask.board = { template: "wholes@1", params: { as: "bar", wholes: [{ parts: 3, shadeAt: [1] }, { parts: 3, shadeAt: [2] }] } };
+  assert.ok(C.answerOnBoardErrors(posed).length > C.answerOnBoardErrors(C.scriptOf("c6-maths-ch07-t01")).length);
 });

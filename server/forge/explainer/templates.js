@@ -321,29 +321,47 @@ function fractionBars(c, tl) {
  * the other half: "1 bada, 2 chhote") — `shade` pieces coloured, a short title under each. counts.wholes [{ parts, shaded,
  * label: title }]; facts say equal / not equal per whole.
  */
+/**
+ * round d41 (ST, c6-ch07-t01 reread C1: "the middle piece of three" was drawn as the first): a whole's `shadeAt` [i, …] —
+ * which pieces are coloured, by place (0 = the first: from 12 o'clock clockwise on a circle, from the left on a strip),
+ * 1 to all of them, distinct, each a piece of the whole; never with `shade`. → the shaded places in order, or null (none
+ * given), or { error }.
+ */
+function shadeAtOf(w) {
+  if (w?.shadeAt === undefined) return null;
+  const at = w.shadeAt;
+  if (w.shade !== undefined || !Array.isArray(at) || at.length < 1 || at.length > w.parts || at.some((i) => !isInt(i, 0, w.parts - 1)) || new Set(at).size !== at.length) return { error: "wholes_shade_at" };
+  return [...at].sort((a, b) => a - b);
+}
+/** The places a whole colours: its `shadeAt`, else its first `shade` pieces. */
+const shadedPlaces = (w) => (Array.isArray(w.shadeAt) ? [...w.shadeAt].sort((a, b) => a - b) : Array.from({ length: w.shade ?? 0 }, (_, i) => i));
+/** A facts row's shading: "2 shaded" for the first pieces; by place "1 shaded, piece 2" / "2 shaded, pieces 1, 3" (counted
+ *  from 1; the count first, as Brain's propose.js reads it). */
+const shadedFact = (w) => (Array.isArray(w.shadeAt) ? `, ${w.shadeAt.length} shaded, piece${w.shadeAt.length > 1 ? "s" : ""} ${shadedPlaces(w).map((i) => i + 1).join(", ")}` : w.shade ? `, ${w.shade} shaded` : "");
 function wholes(c, tl) {
   const list = Array.isArray(c.wholes) ? c.wholes : [];
   // (Studio 014 item 5: three wholes — the second view of a three-bar ordering card, each bar round)
   if (list.length < 1 || list.length > 3) return { error: "wholes_count" };
   for (const w of list) {
     if (!isInt(w?.parts, 2, 12) || !isInt(w.shade ?? 0, 0, w.parts) || (w.title !== undefined && (!fitsLabel(String(w.title)) || textProblem(String(w.title))))) return { error: "wholes_range" };
+    if (shadeAtOf(w)?.error) return { error: "wholes_shade_at" };
   }
   if (c.as === "bar") return wholesAsBars(list, tl);
   const n = list.length, colW = 400 / n, r = n === 1 ? 95 : n === 2 ? 72 : 56, cy = 128, counts = [], facts = {};
   list.forEach((w, k) => {
-    const cx = round1(colW * k + colW / 2), shade = w.shade ?? 0;
+    const cx = round1(colW * k + colW / 2), places = shadedPlaces(w), shade = places.length;
     // the cuts, in degrees from 12 o'clock: equal pieces, or one half and the other half shared by the rest
     // (Learning's D1: two unequal pieces — the roti's "ek bada, ek chhota" — two thirds and one third)
     const cuts = w.equal === false ? (w.parts === 2 ? [0, 240] : [0, 180, ...Array.from({ length: w.parts - 2 }, (_, i) => 180 + (180 * (i + 1)) / (w.parts - 1))]) : Array.from({ length: w.parts }, (_, i) => (360 * i) / w.parts);
     tl.add({ id: `w${k}`, op: "circle", c: [cx, cy], r, weight: 2 }, 800, { gap: k ? 300 : 0 });
     for (const a of cuts) tl.add({ op: "line", from: [cx, cy], to: [round1(cx + r * Math.sin(rad(a))), round1(cy - r * Math.cos(rad(a)))], weight: 1 }, 220, { gap: 60 });
     const edges = [...cuts, 360];
-    for (let i = 0; i < shade; i++) tl.add({ op: "sector", c: [cx, cy], r: r - 2, fromDeg: edges[i], toDeg: edges[i + 1], fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 380, { gap: 120 });
+    for (const i of places) tl.add({ op: "sector", c: [cx, cy], r: r - 2, fromDeg: edges[i], toDeg: edges[i + 1], fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 380, { gap: 120 });
     const title = w.title !== undefined ? String(w.title) : "";
     if (title) writeFit(tl, title, cx, cy + r + 34, colW - 12, {}, { id: `t${k}`, ink: "accent", gap: 160, size: "s" });
     counts.push({ parts: w.parts, shaded: shade, label: title });
     // (director11 S2: the whole is named by the title DRAWN under it — her line said "1 wala … 2 wala" over Cake A | Cake B)
-    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shade ? `, ${shade} shaded` : ""}`.slice(0, 40);
+    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shadedFact(w)}`.slice(0, 40);
   });
   return { counts: { wholes: counts }, facts };
 }
@@ -356,18 +374,18 @@ function wholesAsBars(list, tl) {
   const x0 = 30, W = 250, H = 46, gapY = 40, top = Math.round((BOARD.h - (list.length * H + (list.length - 1) * gapY)) / 2);
   const counts = [], facts = {};
   list.forEach((w, k) => {
-    const y0 = top + k * (H + gapY), shade = w.shade ?? 0;
+    const y0 = top + k * (H + gapY), places = shadedPlaces(w), shade = places.length;
     // the cuts, as fractions of the strip: equal pieces, or one half and the other half shared by the rest
     const cuts = w.equal === false ? (w.parts === 2 ? [2 / 3] : [0.5, ...Array.from({ length: w.parts - 2 }, (_, i) => 0.5 + (0.5 * (i + 1)) / (w.parts - 1))]) : Array.from({ length: w.parts - 1 }, (_, i) => (i + 1) / w.parts);
     tl.add({ id: `w${k}`, op: "rect", at: [x0, y0], w: W, h: H, weight: 2 }, 900, { gap: k ? 900 : 0 });
     for (const f of cuts) tl.add({ op: "line", from: [round1(x0 + f * W), y0], to: [round1(x0 + f * W), y0 + H], weight: 1 }, 260, { gap: 140 });
     const edges = [0, ...cuts, 1];
-    for (let i = 0; i < shade; i++) tl.add({ op: "rect", at: [round1(x0 + edges[i] * W + 3), y0 + 3], w: round1((edges[i + 1] - edges[i]) * W - 6), h: H - 6, fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 420, { gap: 260 });
+    for (const i of places) tl.add({ op: "rect", at: [round1(x0 + edges[i] * W + 3), y0 + 3], w: round1((edges[i + 1] - edges[i]) * W - 6), h: H - 6, fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 420, { gap: 260 });
     const title = w.title !== undefined ? String(w.title) : "";
     if (title) writeFit(tl, title, x0 + W + 60, y0 + H / 2 + 6, 110, {}, { id: `t${k}`, ink: "accent", gap: 300, size: "s" });
     counts.push({ parts: w.parts, shaded: shade, label: title });
     // (director11 S2: the whole is named by the title DRAWN under it — her line said "1 wala … 2 wala" over Cake A | Cake B)
-    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shade ? `, ${shade} shaded` : ""}`.slice(0, 40);
+    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shadedFact(w)}`.slice(0, 40);
   });
   return { counts: { wholes: counts }, facts: { ...facts, view: "strips" } };
 }

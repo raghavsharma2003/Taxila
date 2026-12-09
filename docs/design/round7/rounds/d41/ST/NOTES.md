@@ -27,3 +27,8 @@ identical.
   drawn numbers, boardWords). Baseline identical. Tests: tests/r8-d41-templates.test.mjs heap part (4 pass); tsc -b 0;
   12 nearest test files pass (studio015, studio014, board-ref, w2b-explainer, why-figure, live-scripts, content-explainers,
   motion-templates, board-grammar, learning-d13, dev-cards, picture-turn). The full gate (test:all) runs once at the end.
+- 2. Chosen pieces built (`wholes@1` per whole `shadeAt`; templates.js shadeAtOf / shadedPlaces / shadedFact on circles
+  and strips; facts "1 shaded, piece 2" (count first, as Brain's propose.js parses "N shaded"); board-first view caption
+  names the place ("doosra tukda rangin"); BOARD_REFS text; checker RANGE "wholes@1" new (the template's own range: all
+  110 live and staged wholes boards pass it), answerOnBoard counts shadeAt, drawn numbers take shadeAt). Second view:
+  the existing circles <-> strips, carrying shadeAt. Baseline identical. Tests 9 pass; tsc 0; nearest 12 files pass.
