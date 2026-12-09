@@ -92,3 +92,23 @@
 - The rewrite of c5-maths-ch02-t02 (main/rw2): second fixer pass done (36aedb35a to bb7656c1b), third read 9993d905c:
   no A; three fields in the way (a told answer that does not say who ate less; a help that is the next turn's reason; a
   help that asks for a number just told). A third, small fixer pass is running (a49cadeca6970016f); a fourth read follows.
+- 2026-12-09 13:25 to 15:10 UTC.
+  - The second cold review (`reports/review-2.md`): NOT ready. A1 the goodbye misses "maza toh bilkul bhi nahi aaya";
+    A2 builder K excused a turn on a missing record (the very thing order 057 forbade); A3 `orderStays` widened too far;
+    A4 `waitFourNotTold` restored for one wrap position of four; A5 "aap AI ho?" unanswered after the closing question's
+    key and at the goodbye; B1 to B3. Rulings R13 to R18; builder R2 is on them in taxila-d39 (a6659a8654bbbd0ea,
+    `reports/builder-r2.md`). A third review of R2's diff follows before the close.
+  - The grader. Session S4's reads (M16) led to a diagnosis (`reports/diagnosis-grader.md`) and a refutation attempt
+    (`reports/verify-grader.md`) that agree: on the LIVE path, and in production (release 63), code credits wrong
+    answers that carry their working (16 found: "28 ko 2 se guna karke 56" at key 28 cm hears "Bilkul sahi") and tells
+    right method-answers wrong ("chaar guna 44" at key 44 cm hears "Nahi, yeh theek nahi hai"). Order to-brain 058
+    (Parts A to F); builder GR is on it in taxila-d40g on main/d42-grader (a424d2978058a82ad, `reports/builder-gr.md`).
+    It is reviewed by an attacker before it merges, and it merges after d40 closes.
+  - The rewrite of c5-maths-ch02-t02 (main/rw2, pushed claude/r8-rw2 at 3abd00317): READY after six reads and five
+    fixer passes (`d39b/reports/sixth-c5-ch02-t02.md`: no A, no B). The last field, skill 1 c3's `simpler`, was cured
+    by something worse four times because it is heard at three places; the fifth fixer was given room (the card's
+    prompt shortened) and told to hand-walk candidates at all three first. Main's ruling: the sentence stands; the
+    sixth reader's C1 ("mark ka jawab" is an odd phrase; two inferences by ear) is carried to the judged run, not fixed
+    now. It merges in the live-script fix pass after d40 closes; its file replaces main/d40's (fixer-tb's `simpler`
+    change is superseded). Tests to re-pin there: `r7-learning-d9.test.mjs:17` (the old prompt's words) and
+    `r8-picture-turn` P6 (wholes@1 27/27), each checked as a true re-pin.
