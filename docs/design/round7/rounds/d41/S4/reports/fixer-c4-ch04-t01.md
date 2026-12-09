@@ -191,3 +191,16 @@ None new.
 ### Gated rows that are the walk's
 - **steering 16**: M4.
 - **steering 18**: knock-on of steering 16 (M8b).
+
+## Fifth pass (after fifth-c4-ch04-t01)
+
+| # | Status | What changed (drives `f-c4-ch04-t01/drv5`, `drv5b`) |
+|---|---|---|
+| B1 | fixed | s2 e2 names `wrongAnswers` "daayein wale ka" (accept: daayein, daayein ka, right wale ka, daayein wale number ka, right, the right one, 8125 ka/wala). Its reason: "daayein wale 8125 mein 2 dahai ki jagah par hai, toh sirf 20; baayein wale 5281 mein sau par, toh 200". Each form, plain and after the Hindi form, hears a miss verdict and that reason (d1 to d4, dh, dh2). There is no bare re-ask and no false return; a second miss gets the second wording. Rule 2 holds: the next card's key is 5198. |
+| C1 | fixed | The s3 captions now differ: c1 "…forty se dahai mein 4, aur ikai khaali, toh wahan 0"; rem[0].then "…jiski ikai ki jagah par 0 baitha hai"; the own step's picture is now 1405, its 0 in the tens, where the step puts 4, not 0. |
+| C2 | fixed | The teach-back's Hindi form: "Ek badi library ki almaari mein kul chaar hazaar chhe sau aath kitaabein hain. Yeh sankhya ankon mein likhkar batao?" (tbA). |
+| C3 | fixed | s2 c3 accepts "nahi maan sakte" (w13: "Bilkul sahi…"). |
+
+**Checks:** six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0. dry.sh is red only at steering 16 and 18. The four tests: 58 pass.
+
+**Question for main:** on the drives, B1's named wrong answer trips `skillRemediation` (d1 to d4, dh, dh2). The predicate takes the card's `targets` (face-value) and asks for its remediation. But classify.js records a `wrongAnswers` pick with no misconception id ("its own mistake… its reason is the help"). The walk is right and the predicate does not read `wrongNamed`. What I would do: leave the script as it is; the predicate should skip a row whose `cell.wrongNamed` ≥ 1. No child of the matrix reaches it.
