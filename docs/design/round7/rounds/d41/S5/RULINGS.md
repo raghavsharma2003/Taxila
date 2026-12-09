@@ -75,3 +75,13 @@ D32_READY, D33_READY, D34_READY and D35_READY in its one commit (S5's). It joins
 needs no PICTURE_NONE entry; otherwise its report lists the cards (one line each: what every honest drawing would show)
 and main enters them and the topic at the merge (M8). The first runs (11:35 UTC) are in `S5/m9/<topic>--d3N.txt`.
 Models (main, 11:34): authoring, fixing and reading stay on the larger model; mechanical steps may run on the smaller.
+
+## M10 (main, 11:44 UTC, answer to S5 Q5) and M8's addition (S4-R6)
+(a) The western split of "1,07,040" by `statedValues` is a checker fault; SK is asked to fix it. (b) The clash at
+c5-maths-ch01-t01 s1's own step (director10 names the value, --d35 wants it drawn, W9 and markGroundErrors refuse the
+boards): no rule changes here; SK is asked which field the live scripts use. Meanwhile the 2 --d35 lines go in REPORT as
+"blocked outside the script, joins when SK answers" (M6); the topic stays out of D35_READY until then and can still pass
+its reads. (c) PICTURE_NONE candidates: first apply M8's addition: a check card or a remediation's then-card may take a
+pictureBoard of ANOTHER number by the same method, if that number does not show the card's key by analogy (a reader
+solving the card from the picture alone must fail) and the caption says it is another number and names it. Only cards
+that cannot meet both go on the list for main, one line each on what every honest drawing would show.

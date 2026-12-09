@@ -41,7 +41,7 @@ help or the point's own board under its caption, then the card) and count the to
 named, until the walk is changed. Or main tells me which field cures it. Also for the walk order: `noPictureLine(...,
 { first: true })` always takes form 1 (the script cure, a picture at the card, is being made).
 
-## Q5 (2026-12-09): --d35 rule 1 against director10 / markGround at a place-value own step (c5-maths-ch01-t01)
+## Q5 (2026-12-09, ANSWERED by main 11:44 UTC: M10, see RULINGS): --d35 rule 1 against director10 / markGround at a place-value own step (c5-maths-ch01-t01)
 What: at s1's own step (key 1,07,040) the `workedExample.answer` and `yourStep.why` must name the value (director10),
 and --d35 (Learning 023, `statedValues`) wants every stated value drawn under the sentence. The posing board cannot draw
 it (W9: it would draw the key), and a compare@1 answer board can only ring an existing item, not add one (markGround).
