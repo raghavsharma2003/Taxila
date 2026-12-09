@@ -7,7 +7,7 @@
 
 ## A
 
-**A1. The teach-back board gives the key away (the fixer's question: yes).** Steady 84 asks "Bada kaunsa hai, ya dono barabar?" over W and Z drawn as two 270° angles. They have the same opening and the same arc; only the arms differ. So "barabar" is read off the board, and 4 − 1 = 3 is never needed. The old 180°/180° board had the same fault. It is also the lesson's first reflex angle: each looks like a right-angle corner while she hears "3 quarter turn". The posing board must not draw the two openings. Something to count quarters on, such as s2's four-part circle, would do. The 270° pair can stay as the answerBoard.
+**A1. The teach-back board gives the key away (the fixer's question: yes).** Steady 84 asks "Bada kaunsa hai, ya dono barabar?" over W and Z drawn as two 270° angles. They have the same opening and the same arc; only the arms differ. So "barabar" is read off the board, and 4 − 1 = 3 is never needed. The old 180°/180° board did the same. It is also the lesson's first reflex angle, which looks like a right-angle corner while she hears "3 quarter turn". The posing board must not draw the two openings. Something to count quarters on, such as s2's four-part circle, would do. The 270° pair can stay as the answerBoard.
 
 **A2. Two added wrong-answer reasons say arcs differ where the board draws them identical.** `s3.c2` "angle K" says "K par arc chhota hai…", and `e3` "M" says "M par arc bada hai…". Each is said as her help (`namedReasonOf`). This is the reader's A1 back. No child walks it: steady answers "equal" at 81 and "N" at 73. These reasons must make the arcs a supposition, as the prompts now do. The K reason also ends "arc se angle chhota nahi hota", to a child who called K bigger. It must answer her own mistake.
 
@@ -36,12 +36,11 @@
 | A1 | cured in its fields; it comes back in the added reasons (A2) | steady 80 |
 | B1 | cured | steady 2, 10; stuck 20 |
 | B2 | cured: captions true of the tester | steering 14, stuck 18 |
-| B3 | cured | — |
-| B4 | cured: P 2 against Q 4 | steady 50-54, stuck 72-78 |
+| B3, B8, B9 | cured | |
+| B4 | cured: P 2 against Q 4 | steady 50-54 |
 | B5 | cured in words; reached only by "angle L/M" (B1) | not walked |
 | B6 | cured by something worse (B2) | steady 82 |
-| B7 | the repeat is cured; board (A1), `hindi` (B3) | steady 84-86 |
-| B8, B9 | cured | — |
+| B7 | the repeat is cured; board (A1), `hindi` (B3) | steady 84 |
 | Steering 16 | the walk's (M4); its caption is true of e2's tester view | steering 16 |
 
 Ready for a judged run: no. A1, A2 and B1-B4 stand in the way.
