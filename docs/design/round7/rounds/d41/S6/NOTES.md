@@ -235,3 +235,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r7 read ch02-t01 done (a13e17e7ff0147d45): 1e123380, 8c403dc5. 0 A, 2 B (rem0 follow-up still two fair answers; whyAlt
   repeats). Decision: the rem0 follow-up asks what the arrowed AB now is (line segment or line; key "line"), not its
   length. Seventh pass sent. Running: author ch05-t01, fixer ch02-t02 p5, fixer ch02-t01 p7.
+- Fixer ch02-t02 pass 5 done: 90e9baea (teach-back clock help; clock card says the direction). Started r6 read
+  (a2379561d00db9e03) and blind 3 with M15 facts (ae726f0fb1a1c11f6). Running: author ch05-t01, fixer ch02-t01 p7, r6 ch02-t02.
