@@ -152,3 +152,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch07-t04 pass 6 done: e31504dd (25/30 taken via "25/30 wali" etc.; bare "25/30" in accept would trip 019 B → d35 →
   W9; classifier marks bare 25/30 correct anyway). Checks unchanged. Started r6 read (id next line).
   r6 reader ch07-t04 = a3014be0fffcd6ac4. Running: fixer ch02-t02, fixer t05 p4, r6 t04.
+- Fixer ch02-t02 pass 1 done (a752e4747e546bef3): 505dbcb6. A1, B1-B9 fixed; teach-back new numbers (W 3 quarter turns vs
+  Z full turn less one; its board draws two equal 270° angles — second reader to judge whether it gives the key).
+  Seven modes only M1 rows; walk only steering 16 (M4); tests 58/58. Second read queued.
+- Sent ch02-t01 third pass (M9 d32-d35) to a1c77432274d6cbb2. Running: fixer t05 p4, r6 t04, fixer ch02-t01 p3.
+  Queued: reread ch02-t02; authors ch02-t03, ch02-t04, ch05-t01, ch08-t01.
