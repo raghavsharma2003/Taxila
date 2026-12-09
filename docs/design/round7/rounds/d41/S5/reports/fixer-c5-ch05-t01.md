@@ -49,3 +49,29 @@ No key changed. Re-solved: s1 e2 and c2 (wrong answers), s2 e3 (routing), and bo
 - steering 14
 - stuck 30–36
 - steady 18
+
+## Second pass (reread c1d1dec2)
+Walk `…/fx2/`: matrix rc=0, check rc=0, gated 0, 18 pending. Drives: the reader's `drive.json`, re-run into `…/d2/`.
+
+| finding | fix | heard at |
+|---|---|---|
+| A1 | yourStep simpler counts rounds, not marks: "Board par pehla chakkar 250 m par poora hota hai; 1000 m tak aise jitne chakkar samaate hain, wahi jawab hai." | ownfive 12 |
+| B1 | e1 simpler, a new way in: "1000 m mein 100 m jitni baar aata hai, utni hi daud lagti hain." | stuck 8 |
+| B2 | s2 e3 picture "1000 m: 1 km \| 2000 m: 2 km"; 6200 is no longer split. | e3pic 28 |
+| B3 | s3 e2 picture removed: any honest drawing puts both in one unit and shows "kam". **For main's PICTURE_NONE** list. It now hears the no-picture line; jointRotation 0 in walk and drives. | s3e2pic 46 |
+| B4 (R6) | s2 e3: "6 km 2 m" is now a named wrong answer (with "6002 m"): "6 km 2 m toh 6002 m hota. 6200 mein 6000 ke baad jo number bachta hai, use dobara dekho: 2 sau ke khaane mein baitha hai." | e3six2 28, then 32 (simpler), 33 right |
+| B5 | Reasons that are not the simpler's: "2000 cm toh 20 m ho jaate, 2 m nahi; har metre ke saath sirf sau cm judte hain." and "3000 cm toh 30 m ho jaate, jabki parda sirf 3 m ka hai." | e2cm2000 6 (simpler at 10 differs), c2cm3000 16 |
+| B6 | s1 step hindi asks for the unit: "…1 km ko kis unit mein likhoge?" | not reached |
+| B7 | `reask` for s1 c2 and c3. | c2cm3000 16, s1c3pic 18 |
+| C | s1 c3 picture is now "1 km: 1000 m \| 6 km: ? m" (s1c3pic 18). The s2 e2 line has one mark, "2 km 50 m" at 2050. Pitch is "kai lambe kadam". Left: the other C. | |
+
+**S5-5 grader probe** (classifyFast, every card):
+- Every key and accept form grades correct, and every named wrong answer grades misconception. No named wrong answer equals a right one by value.
+- "6200 m" and "62 km" at s2 e3 go to the model.
+
+**For main: drive rows that may be the predicate's.** skillRemediation is gated, and it fires on the named wrong answers: e2cm2000 6/8/10, c2cm3000 16/18/20, e3six2 28/30, e3pic 30/32.
+- The predicate reads the card's `targets` with column "misconception".
+- The row carries no `wrongNamed`. A named answer has no mix-up id by design (classify.js, to-brain 053 F), so no remediation is owed.
+- The four children's walk is 0.
+
+**Checker:** --standard 0. Plain and --d36 give 8 each, all quick questions (S5-4). `--all` 0.

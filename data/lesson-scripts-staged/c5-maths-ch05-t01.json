@@ -460,8 +460,8 @@
       }
      },
      "simpler": {
-      "hi": "Har daud 100 m jodti hai; ek-ek daud jodte jao jab tak kul 1000 m na ho jaaye, aur dekho kitni daud lagi.",
-      "en": "Each race adds 100 m; keep adding races one by one until the total is 1000 m, and see how many races it took."
+      "hi": "1000 m mein 100 m jitni baar aata hai, utni hi daud lagti hain.",
+      "en": "As many times as 100 m goes into 1000 m, that many races are needed."
      },
      "pointAlt": {
       "hi": "Ek lambi sadak socho jo theek 1 km, yaani 1000 m, ki hai. Us par 100 m wali daud ek ke peeche ek lagti jaayein, jab tak sadak khatam na ho.",
@@ -582,8 +582,8 @@
          "2000 centimetre"
         ],
         "why": {
-         "hi": "2000 cm toh 20 m ho jaate. Metre se cm mein 100 ka guna hota hai; 1000 wali jodi km aur metre ki hai.",
-         "en": "2000 cm would be 20 m. From metres to cm we multiply by 100; the 1000 pair is km and metres."
+         "hi": "2000 cm toh 20 m ho jaate, 2 m nahi; har metre ke saath sirf sau cm judte hain.",
+         "en": "2000 cm would be 20 m, not 2 m; each metre adds only a hundred cm."
         }
        }
       ],
@@ -799,8 +799,8 @@
         "en": "Into which unit do we first change 1 km?"
        },
        "hindi": {
-        "hi": "Chakkar aur Rahul ki doori ek jaise unit mein ho, iske liye 1 km ko kya banaoge?",
-        "en": "For the round and Rahul's distance to be in the same unit, what will you turn 1 km into?"
+        "hi": "Chakkar aur Rahul ki doori ek hi unit mein chahiye: 1 km ko kis unit mein likhoge?",
+        "en": "The round and Rahul's distance must be in one unit: which unit will you write 1 km in?"
        },
        "reask": {
         "hi": "1 km ko kis unit mein badlenge, taaki chakkar se mile?",
@@ -841,8 +841,8 @@
       "chaar chakkar"
      ],
      "simpler": {
-      "hi": "Board par 250 m ke barabar nishaan bane hain; 1000 m tak jitne nishaan aate hain, utne chakkar lagenge.",
-      "en": "The board has marks every 250 m; as many marks as there are up to 1000 m, that many rounds are needed."
+      "hi": "Board par pehla chakkar 250 m par poora hota hai; 1000 m tak aise jitne chakkar samaate hain, wahi jawab hai.",
+      "en": "On the board the first round ends at 250 m; as many such rounds as fit up to 1000 m, that is the answer."
      },
      "board": {
       "template": "number-line-scale@1",
@@ -1129,8 +1129,8 @@
         "3000 centimetre"
        ],
        "why": {
-        "hi": "3000 cm toh 30 m ho jaate. Ek metre mein sirf 100 cm hote hain; 1000 wali jodi km aur metre ki hai.",
-        "en": "3000 cm would be 30 m. One metre holds only 100 cm; the 1000 pair is km and metres."
+        "hi": "3000 cm toh 30 m ho jaate, jabki parda sirf 3 m ka hai.",
+        "en": "3000 cm would be 30 m, while the curtain is only 3 m."
        }
       }
      ],
@@ -1154,6 +1154,10 @@
      "pictureCaption": {
       "hi": "Yahan 1 m ke 100 cm likhe hain, aur parde ke 3 m ke aage sawaal hai.",
       "en": "Here 1 m is shown as 100 cm, and there is a question beside the curtain's 3 m."
+     },
+     "reask": {
+      "hi": "3 m lamba parda kitne cm ka hai?",
+      "en": "How many cm is a 3 m curtain?"
      }
     },
     {
@@ -1238,16 +1242,20 @@
         ]
        },
        "right": {
-        "title": "600 m",
+        "title": "6 km",
         "items": [
-         "600 m"
+         "? m"
         ]
        }
       }
      },
      "pictureCaption": {
-      "hi": "Yahan ek taraf 1 km ke 1000 m hain, doosri taraf 600 m.",
-      "en": "Here one side shows the 1000 m of 1 km, the other side 600 m."
+      "hi": "Yahan 1 km ke 1000 m likhe hain, aur 6 km ke aage sawaal hai.",
+      "en": "Here 1 km is shown as 1000 m, and there is a question beside 6 km."
+     },
+     "reask": {
+      "hi": "6 km aur 600 m mein lambi doori kaunsi hai?",
+      "en": "Of 6 km and 600 m, which distance is longer?"
      }
     }
    ],
@@ -1680,12 +1688,8 @@
        "step": 1000,
        "marks": [
         {
-         "value": 2000,
-         "label": "2 km"
-        },
-        {
          "value": 2050,
-         "label": "2050 m"
+         "label": "2 km 50 m"
         }
        ]
       }
@@ -1787,8 +1791,8 @@
       "en": "Never leave the hundreds place empty: in 5 km 7 m only 7 comes after 5000, so two zeros stay in between: 5007 m."
      },
      "viewCaption": {
-      "hi": "Board par 2 km 2000 m par hai, aur uske thoda aage 2050 m.",
-      "en": "On the board 2 km is at 2000 m, and 2050 m just beyond it."
+      "hi": "Board par 2 km 50 m wala nishaan 2000 m ke thoda aage hai.",
+      "en": "On the board the 2 km 50 m mark sits just beyond 2000 m."
      }
     },
     {
@@ -1886,28 +1890,42 @@
        "hi": "Board par sadak 6200 m par khatam hoti hai.",
        "en": "On the board the road ends at 6200 m."
       },
-      "wrongIfMis": "6 km 2 m",
       "pictureBoard": {
        "template": "compare@1",
        "params": {
         "left": {
-         "title": "6200 m",
-         "items": [
-          "6000 m + 200 m"
-         ]
-        },
-        "right": {
          "title": "1000 m",
          "items": [
           "1 km"
+         ]
+        },
+        "right": {
+         "title": "2000 m",
+         "items": [
+          "2 km"
          ]
         }
        }
       },
       "pictureCaption": {
-       "hi": "Yahan 6200 m ko 6000 m aur 200 m mein likha hai, aur 1000 m ke saath 1 km.",
-       "en": "Here 6200 m is written as 6000 m and 200 m, and 1000 m beside 1 km."
-      }
+       "hi": "Yahan 1000 m ka 1 km, aur 2000 m ke 2 km dikhaye hain.",
+       "en": "Here 1000 m is shown as 1 km, and 2000 m as 2 km."
+      },
+      "wrongAnswers": [
+       {
+        "answer": "6 km 2 m",
+        "accept": [
+         "6 km 2 metre",
+         "6 kilometre 2 metre",
+         "chhe km do m",
+         "6002 m"
+        ],
+        "why": {
+         "hi": "6 km 2 m toh 6002 m hota. 6200 mein 6000 ke baad jo number bachta hai, use dobara dekho: 2 sau ke khaane mein baitha hai.",
+         "en": "6 km 2 m would be 6002 m. Look again at the number left after 6000 in 6200: the 2 sits in the hundreds place."
+        }
+       }
+      ]
      },
      "simpler": {
       "hi": "Metre mein se poore hazaar alag karo, har hazaar ek km hai. Jo bache, woh metre mein likho.",
@@ -3030,27 +3048,6 @@
       "viewCaption": {
        "hi": "Board par ek kadam aur 12 minute ki chaal aamne-saamne hain.",
        "en": "The board puts one stride and a 12-minute walk face to face."
-      },
-      "pictureBoard": {
-       "template": "compare@1",
-       "params": {
-        "left": {
-         "title": "tower",
-         "items": [
-          "lagbhag 40 kadam"
-         ]
-        },
-        "right": {
-         "title": "1 km",
-         "items": [
-          "lagbhag 1000 kadam"
-         ]
-        }
-       }
-      },
-      "pictureCaption": {
-       "hi": "Yahan tower lagbhag 40 kadam jitna hai, aur 1 km lagbhag 1000 kadam.",
-       "en": "Here the tower is about 40 strides, and 1 km about 1000 strides."
       }
      },
      "simpler": {
@@ -3094,16 +3091,16 @@
       },
       "result": "metre",
       "why": {
-       "hi": "woh kuch kadam lamba hai",
-       "en": "it is a few strides long"
+       "hi": "woh kai kadam lamba hai",
+       "en": "it is many strides long"
       },
       "simpler": {
        "hi": "Cricket pitch ek km se bahut chhota hai, par ek kadam se kaafi lamba. Isliye uske liye metre theek hai.",
        "en": "A cricket pitch is far shorter than a km, but much longer than one stride. So metres are right for it."
       },
       "told": {
-       "hi": "Cricket pitch kuch lambe kadam jitna hai, toh uske liye metre theek hai.",
-       "en": "A cricket pitch is a few big strides long, so metres suit it."
+       "hi": "Cricket pitch kai lambe kadam jitna hai, toh uske liye metre theek hai.",
+       "en": "A cricket pitch is many big strides long, so metres suit it."
       }
      }
     ],
