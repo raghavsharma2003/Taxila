@@ -51,7 +51,7 @@ Rows: `check.mjs --standard --d35 c5-maths-ch01-t01` → 2 lines, `workedExample
 What I would do: have `statedValues` read Indian grouping (so 1,07,040 is one value), and allow a place-value answer
 board at an own step; until then list the 2 lines in REPORT. Or tell me which field cures it.
 
-## Q6 (2026-12-09): a check's wrongIfMis may not start with the key's first number, but on list keys every honest wrong list does
+## Q6 (2026-12-09; main 12:38: not ruled yet, SK asked; cards listed in REPORT as "waiting on S5 Q6"): a check's wrongIfMis may not start with the key's first number, but on list keys every honest wrong list does
 What: c5-maths-ch13-t02 (factors by rows of chairs). A checker rule refuses a check's `wrongIfMis` that starts with the
 key's first number. On a card whose key is a list of factors ("1, 3, 9, 27"), every honest wrong list a child gives
 starts with 1 ("1, 3, 27", the list without 9). So the named mix-up is kept as the author could write it, and a child's
