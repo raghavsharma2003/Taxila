@@ -86,3 +86,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   answered by M9 (six lists is the bar; it had read AGENTS.md before the M9 update). ch05-t02 fixer started (author id,
   + M9 40 rows), ahead of ch02 reread (critical path). Running: ch05-t01 fixer2, ch03 fixer2, ch05-t02 fixer. Queue:
   ch02 second read.
+- ch05-t01 fixer2 done (13d3832f2, 51999bb44): reread B1–B8 + 1st B3 field + M9 rows fixed; one picture row listed for
+  main (M8: s1 c3, two equal angles on a straight line always draw the right angle = the key); gate clean. Third read
+  queued. ch02 second reader started `a0f72267f68958545`. Running: ch03 fixer2, ch05-t02 fixer, ch02 reread.
