@@ -309,3 +309,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   packet at 14029c0a started (add12aa9af68d54f8); then ch05-t01 joins the lists.
 - **c6-maths-ch05-t01 DONE**: blind re-solve 2 25/25 at 14029c0a; joined all six lists.
 - Started M17 sample + read of the G4 pass for ch02-t02 (opus medium). Queued: M17 samples for ch07-t04, ch07-t05, ch02-t01.
+- Fixer ch02-t03 pass 2 done: 19d7582a (B1-B5; g4 0; walk 0 gated). Started third reader (a954135a2fe155369) and blind
+  solve at 19d7582a with M15 drawn facts (a663abffc273ec7df). M17 sample ch02-t02 = a8e0ec639bbb304df.
+  Running: author ch02-t04, reread ch08-t01, third ch02-t03 (+ m17 ch02-t02, blind ch02-t03).
