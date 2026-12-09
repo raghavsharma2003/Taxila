@@ -79,3 +79,6 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
   ("haan, rahega" / "nahi rahega", "nahi bacha", "koi nahi bachega", "sahi nahi ho sakta", "poori banengi"), and every
   word its reask and Hindi form invite ("haan, maan lein"). Read 8 of c4-ch03-t01 found these missed after a 458-lesson
   inventory that used only "sahi/theek/galat".
+- M17 (closing the reply-form tail): every accept form you add must pass `tests/r8-script-cards-hear.test.mjs` (the G4
+  wall) and the question "could a child with the WRONG answer say exactly this?"; a form that fails is removed. Count
+  the accept forms you add and say the count in your report.

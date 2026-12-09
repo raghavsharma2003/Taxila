@@ -166,3 +166,14 @@ Method-phrased answers, long reasons and multi-number replies are the grader's: 
 cautions: an accept form is never one a WRONG answer could also be said with (no bare "haan" where the question has two
 halves; no number that is also a given); a two-question card is the script's fault, fixed. Main is having `classify.js`
 diagnosed for the next walk order; S4's drives are its evidence.
+
+## Main's M17 on Q8 (main session, 2026-12-09): when the reply-form tail closes a topic
+A topic closes when its last read finds no A or B outside reply forms AND a fresh reader sample of at least 100
+in-scope forms finds at most 2 misses; those are fixed and listed, with no further read. Conditions: (1) every accept
+form added in the tail is checked against the wrong side before it stays: `tests/r8-script-cards-hear.test.mjs` (the G4
+wall: rights never wrong, near-wrongs never correct) run with the script, and a reader asks of each new form "could a
+child with the WRONG answer say exactly this?" (the question's own verb is the risk: "nahi bacha" where the wrong answer
+is also a "nahi"); a form that fails is removed, not kept for coverage. (2) The REPORT gives per topic the count of accept
+forms added in the tail and the last sample's numbers. (3) The grader is being changed on main's side (to-brain 058), so
+method-phrased and multi-number replies are not chased at all. S4 starts the three unstarted authors now, with one slot
+taken from the loop; ch04-t01's tenth read is its last under this rule unless it finds an A or B outside reply forms.
