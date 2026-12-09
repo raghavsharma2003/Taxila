@@ -30,14 +30,12 @@ Second pass 19d7582a (diff from 5658a989).
 
 ## Second reader's rows
 
-| row | verdict | walk |
-|---|---|---|
-| B1 | cured; the new card brings my B1 and B2 | steady 24, stuck 40 |
-| B2 | cured | steady 24, offtopic 18 |
-| B3 | cured: the board decides the step; the own step leaves side → scale → 70 | steady 48-52 |
-| B4 | cured | steering 44, 48; offtopic 24, 28 |
-| B5 | cured | classifyFast |
-| C | cured | steady 26, stuck 32 |
+- B1: cured; the new card brings my B1 and B2 (steady 24, stuck 40).
+- B2: cured (offtopic 18).
+- B3: cured; the board decides the step (steady 48-52).
+- B4: cured (steering 44, 48).
+- B5: cured.
+- C: cured (steady 26, stuck 32).
 
 **For the walk order (R4):**
 - ownStepWorkedHelp at stuck 38, s1own-wrong 16 and jkl-stuck 34: placement help said at a question about reading.
