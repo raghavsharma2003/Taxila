@@ -60,3 +60,24 @@ The second reader's report is reread-c6-ch02-t03.md (a95339da: 0 A, 5 B). The wa
 - steady 22-24, stuck 30-40, offtopic 14-18: s1's example and its new own step.
 - steady 48-54: JKL with the board-decided step.
 - steady 16: rem1 say.
+
+## Third pass
+
+The third reader's report is third-c6-ch02-t03.md (f3b7355f: 0 A, 2 B). The walk is `…/author-c6-ch02-t03/fix4/`; the drives are in `…/author-c6-ch02-t03/drv3/`.
+
+| row | fixed (s1 workedExample) | heard |
+|---|---|---|
+| B1 | `yourStep.why`: "Angle BCD ka naap doosri arm ke paas padhte hain, kyunki ghumaav baseline wali arm se shuru hokar wahin poora hota hai" | drive s1own-hedge: after three "shayad wahi", the told answer names the measure and the reason |
+| B2 | `yourStep.simpler` is a new way in: "Darwaza kitna khula hai, yeh chaukhat ke paas nahi, darwaze ke khule palle ke paas dekhte hain." `whyAlt` is a new frame: "Baseline wali arm par toh ginti abhi shuru hui hai; wahan kuch gina hi nahi gaya." The named wrong's why is unchanged | drive s1own-wrong: why, then door, then the worked simpler (the walk's), then "doosri arm", correct |
+| C | `steps[1].ask.right` → "Theek: CD ho ya CB, dono chalti hain." ("ek arm" now once in the turn); `yourStep.accept` + "doosri arm tak"; s2 `steps[1].ask.accept` + "daayein haath"; `yourStep.answerViewCaption` says "halke seedhe kone". The JKL R10 C is left as it is (the numbers are in the problem, said the turn before) | drives s1own-right and s1own-tak: correct |
+
+**Drives** (`--drive`, dry):
+- s1own-hedge ("shayad wahi" ×3): the reask, then a return to the card, then the told why (B1).
+- s1own-wrong ("usi arm ke paas", then "usi par" ×2): each is read as the named wrong answer; the helps are the named why, the door simpler and the worked simpler.
+- s1own-right ("doosri arm") and s1own-tak ("doosri arm tak"): correct, then the close.
+
+**Checks:**
+- Checker: `--standard` and `--standard` with each of `--d32` to `--d35` exit 0; plain and `--d36` show only the 8 M1 rows. `--all` exits 0.
+- G4: 0 breaches. Neither added form could be said by a child with the wrong answer: "usi"/"baseline wali" is the wrong side, and "baayein" is JKL's wrong side.
+- Walk fix4: 0/0, 0 gated rows; 16 pending (the walk's).
+- Four tests: 57/58. The failure is d32-lists (M14).
