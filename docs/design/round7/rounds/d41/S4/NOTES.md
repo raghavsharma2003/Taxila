@@ -71,3 +71,6 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   limit). The two fixers' unfinished script edits fail the checker as members (ch03-t01: 43/43/53 lines; ch04-t01:
   50/50/63), so they are NOT committed to the scripts: saved as `wip/fixer-<short>-unfinished.patch` and left in the
   working tree for the resumed fixers. Main's M4 applied (Q2) and M7 (S4-R3) recorded in RULINGS.
+- 2026-12-09 11:12 UTC: the three stopped agents resumed with their context (same ids): fixer c4-ch03-t01, fixer
+  c4-ch04-t01, second reader c4-ch03-t02. Still to start: authors of c4-ch04-t02, c4-ch07-t01, c4-ch09-t01, c4-ch14-t01
+  (as slots free).
