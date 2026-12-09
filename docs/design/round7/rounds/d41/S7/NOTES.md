@@ -76,3 +76,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   lists) and `s7-member-nopic-check.mjs` (without D32_PICTURES_READY); recreate by inserting the four topics after
   `export const <LIST> = [` for each list. Measured (RULINGS S8). Rows go to: ch02 fixer (now), ch05-t01 fixer2, ch03
   fixer2, ch05-t02 fixer.
+- ch03-t01 second read (`a1bbef985ff0969b7`, 2037f8dd0): 2 A, 5 B → fixer2 (+ M9 rows) then a third read. ch05-t01
+  fixer2 started (author id, reread B1–B8 + M9 rows). Running: ch02 fixer, ch05-t02 reader, ch05-t01 fixer2. Queue:
+  ch03 fixer2.
