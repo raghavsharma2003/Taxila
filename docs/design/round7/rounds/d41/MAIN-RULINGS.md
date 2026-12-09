@@ -59,3 +59,8 @@
   it needs no `PICTURE_NONE` entry; otherwise main enters the entries and the topic at the merge (M8). A topic already
   called ready under the old reading (c6-maths-ch07-t04) is NOT ready: one more fixer pass on the d32 to d35 rows, read
   like any other, the changed cards solved blind again. New authors get all seven modes in their checks from the start.
+  **M8 addition (S4-R6 accepted, 2026-12-09).** A check card or a then-card may take a `pictureBoard` of ANOTHER number
+  by the same method, where a picture of its own numbers would draw the key. Conditions: the other number does not show
+  the card's key by analogy (not the asked digit in the asked place, not the asked place's value; a reader solving the
+  card from the picture alone must fail), and the caption says it is another number, names it, and is true of the
+  picture as drawn. Only cards that cannot meet both stay on the M8a list.
