@@ -33,3 +33,7 @@ All six topics, base commit: `/tmp/claude-0/s/045955851473/scratchpad/d41/before
 | c5-ch03-t01 | cold reader | a586a3d862b119880 | | started |
 | c5-ch01-t01 | author done | a5ce2e32fd319f286 | 499d4193, bb507a88, cfdc6515 | --standard 0; plain/d36 8 each, all quick (S5-4); gate 0; comma cards reworked (answer reader drops commas) |
 | c5-ch01-t01 | cold reader | ad7862b9bb22e39b8 | | started |
+| c5-ch05-t01 | author stage 2 | aeec24bdc3ab7b28c | 845118db, d7e58b61 | v2.4 set added; plain/d36 8 quick (S5-4), standard 0; gate rc=1 on 3 rows author calls the walk's (offtopic 24 replyPointCardNext, 26 boardOfSaidPart, steering 16 jointRotation): reader to judge |
+| c5-ch05-t01 | cold reader | a634c3739d7cdf4b3 | | started |
+
+Waiting to start: authors of c5-ch03-t02, c5-ch13-t01, c5-ch13-t02 (none has a teachback: S5-3 applies to all three).
