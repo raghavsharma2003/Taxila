@@ -69,3 +69,10 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   hundredth): every honest drawing of a tenth beside its hundredth shows the key, 10: list it under M8 and remove its
   picture (no PICTURE_NONE entry). (c) B2: the gullak `simpler` is removed if the checker allows it ("or no field");
   else one new handle that ends in paise (counting up from 4 paise to 40 paise). Nothing else changes.
+- **S10. Main's M14 (12:24 UTC), amending M9 and S8.** A ready topic joins `STANDARD_STAGED`, `D33_READY`,
+  `D34_READY`, `D35_READY` in S7's commit; `D32_READY` and `D32_PICTURES_READY` TOGETHER, in S7 only if no card needs a
+  `PICTURE_NONE` entry, else at the merge by main with its entries. Tests pinning the lists (r8-learning-director32 #27,
+  r8-learning-director33 #47 and #50, r8-learning-d32-lists #10, and the 020 gate test) fail by the lists' growth alone:
+  named in REPORT, never edited; any other failing test is a finding. Applied to c7-ch05-t01 (1f0a93c50). Also new:
+  M8's addition (a pictureBoard of ANOTHER number or case by the same method, if it does not show the key by analogy and
+  its caption says so), M11/M12 (two same-figure exceptions in the checker; tools branch merged again, 3fd01da62).

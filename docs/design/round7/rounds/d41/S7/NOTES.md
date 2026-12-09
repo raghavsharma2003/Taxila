@@ -143,3 +143,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   wording each) → fixer3 (author id) then a fourth read. Note from the reader: with listed picture cards, `--d32` fails
   even without the pictures list, so D32_READY membership makes the real `--d32` show the listed rows until main
   enters them (true of ch05-t01 since 5f5eaba4e: real `--d32` 1 line) → say so in REPORT.
+- 12:24 UTC main's M14 → S10: ch05-t01 out of D32_READY (1f0a93c50); tools branch merged again (3fd01da62); member
+  copies rebuilt (ch05-t01 now in the real lists; copies add the other three to all six lists, and ch05-t01 to the two
+  D32 lists). Measured after: ch02 0 in all seven; ch03 1 (s2 c1, M8); ch05-t01 1 (s1 c3, M8); ch05-t02 4 (M8 four).
+- ch05-t02 fixer3 done (ddcc6c9d2): third read B1–B3 + C. Fourth read queued.
