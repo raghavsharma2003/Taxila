@@ -108,3 +108,12 @@
   with its entries (M8). A session edits none of those tests: they fail on its branch by the list's growth alone, it
   names them in the REPORT, and main re-pins them at the merge (a true re-pin: the list grew by topics that passed).
   Any OTHER failing test on a batch branch is a finding.
+- **M15 (S6 Q4; S6's own ruling S5 confirmed).** A card whose answer is read off a figure by eye (c6-maths-ch02-t02:
+  two drawn angles compared before degrees) is not answerable by ear and need not be (R10's reason, as in M7): the
+  figure is the card's held board, the prompt points at it and names what is compared, and says nothing of the key.
+  Conditions: the blind solve of such a card is given the board's own drawn parameters (the template's facts, never the
+  key or the reason) and must reach the key from them, "cannot tell" is not a pass; and a reader confirms the
+  difference is plain to a child's eye on the board as drawn at 360 px. A card that fails either is rewritten.
+- **Open (S5 Q6, not ruled):** the checker refuses a `wrongIfMis` that starts with the key's first number, which
+  shuts out every honest wrong factor list on c5-maths-ch13-t02 (key "1, 3, 9, 27"). SK is asked for the rule's order
+  and reason and for how the offline grader grades right and wrong lists there, before anything changes.
