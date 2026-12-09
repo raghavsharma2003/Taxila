@@ -164,3 +164,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | third reader | abc322bcb2547414e | | started |
 | c5-ch13-t02 | second reader done | a319a0a82e245fc06 | f73cc484 | 1 A (s2 e2 pointAlt tells the key), 5 B; pictures pass M10; ready: no → third read due |
 | c5-ch13-t02 | fixer pass 2 | ac0d4ba39047f7e7e | | started |
+| c5-ch13-t02 | fixer pass 2 done | ac0d4ba39047f7e7e | e92cacb2 | A1, B1-B5 fixed; modes ok; gate 6 walk rows |
+| c5-ch13-t02 | third reader | (agent) | | started |
