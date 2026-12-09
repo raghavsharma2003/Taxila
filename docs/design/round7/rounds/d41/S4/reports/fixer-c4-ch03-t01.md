@@ -149,3 +149,32 @@ C fixed: the own-step picture caption names the lone bangle ("…aur ek chudi al
 - pc04, pc05, pc14, pc17.
 - hc04, hc12.
 - s3-solah.
+
+## Fifth pass (after `fifth-c4-ch03-t01.md`)
+
+Walk: scratch `f-c4-ch03-t01/walk10/`. The reader's drives `c2`, `hindi`, `pics` and `other` were re-run into `f-c4-ch03-t01/drv5-*`.
+
+| # | fixed (heard at) |
+|---|---|
+| A1 | Both option cards now name their other option as a wrong answer (`wrongAnswers`, R6), in the prompt's and the Hindi form's words. The reason hears her pick and names no option word to the other (d35 rule 2). s1 c2: "doosre ki" (with "doosra", "15 wala", "15 waala group", …) → "15 bachchon ki 7 jodiyan banti hain aur 1 bachcha akela reh jaata hai, isliye doosre group ki sankhya odd hai". s2 c2: "baayein wala" (with "ulte haath wala", "563", …) → "563 ka aakhri ank 3 hai, aur 3 ki jodi banane par 1 akela bachta hai, isliye 563 odd hai". Each wrong pick now hears "Nahi, yeh jawab nahi hai." and that reason, with no bare reask and no false return: drives c1s1-doosre, c1s1-15, c2-baayein, c2-563, hc12-ulte, hc12c. Neither named answer is the next card's key (c3: 0; s2 c3: Even). |
+| B1 | s1 c2 gets a heap of another number under S4-R6: `equal-groups@1 {heap: 10}`, caption "Ek aur misaal dekho: 10 bachche ek dher mein; inki jodiyan khud banao." It draws neither group, so copying it answers nothing (pc05). s1/c2 is off the M8a list. |
+| C | s3 e1 picture caption: "Yahan dono dher mein dots hain, ek chhota aur ek bada; abhi koi jodi nahi bani." (pc14) |
+
+C left: the s3 own-number pictures redraw the addends in another layout (true, keyless).
+
+## M8a list, now three
+- s1/e3.
+- s1/remediation[0].then.
+- s2/workedExample.steps[0].ask.
+
+The reasons are as in the fourth pass.
+
+## Checks
+- Modes: plain, `--standard`, `--d36`, `--d33`, `--d34` and `--d35` 0. `--d32 --standard` 3 (the M8a rows; it was 4).
+- `--all` exits 0.
+- Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4); pending 15.
+- Drives: all rc 0.
+- Four tests: 58 pass, 0 fail.
+- Keys unchanged.
+
+For the walk order: after a Hindi form, a wrong pick's reason ends on "Ab tum batao, main sun rahi hoon." with the question unsaid (hc12-ulte, c1s1-15).
