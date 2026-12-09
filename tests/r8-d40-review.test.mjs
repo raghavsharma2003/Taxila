@@ -13,6 +13,8 @@
 //       teachback:answer — the predicate's side: orderStays now reads the closing question and its answer board as one unit (as a card's key is
 //       on the card's unit). The second no-picture turn carried clarifyN 2 because the walk counted a picture request as a clarify — the
 //       walk's side: state.js stepCells counts no visual request in the clarify run.
+//   R12 B2 (review B2): one turn never says "koi baat nahi" twice running — help.js helpJoint's rotation skips a form whose opening words end
+//       the sentence before it (endsOnWords), as it already skipped one opening on that sentence's opener.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -25,6 +27,7 @@ import { drivenName, drivesFor, DRIVE_SEEKS, KNOWN_RED } from "../evals/hybrid-s
 import { wrapTurnOf, WRAP_MOVE } from "../server/director/question-run.js";
 import { wrapReplyKind, ackFits, negatedWord } from "../server/director/state.js";
 import { fallbackLead } from "../server/conversation/fallback-lead.js";
+import { helpJoint, endsOnWords, openerOf } from "../server/director/help.js";
 import { atQuestionOf } from "../server/director/question-run.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -243,4 +246,42 @@ test("R11: secondClarify — a picture request is no clarify in the walk's run; 
   // (and the predicate unchanged: a second clarify on its part that does not end on its check-in still flags)
   const L = C.map((r, j) => (j === closing(C) + 2 ? { ...r, clarifyN: 2 } : r));
   assert.ok(lessonFlags({ rows: L, script }).some((x) => x.predicate === "secondClarify" && x.row === closing(C) + 2));
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// B2: the repo's own drives that said "…, koi baat nahi. Koi baat nahi, …" (c4-ch05-t01 reread-1 pw-own-give 40 and s3-own-told 60, reread-2
+// s1-own-told 22; c6-ch06-t01 reread-1 s3c2-pn 54), walked from their drive files as the gate walks them
+const DRIVES = join(ROOT, "evals/hybrid-side-by-side/drives");
+const fromRepo = (topic, file, name, as) => ({ ...JSON.parse(readFileSync(join(DRIVES, topic, `${file}.json`), "utf8")).find((d) => d.name === name), name: as });
+const B2_ROWS = { "b2-pw-own-give": 40, "b2-s3-own-told": 60, "b2-s1-own-told": 22, "b2-s3c2-pn": 54 };
+const B2_WALKS = [fromRepo("c4-maths-ch05-t01", "c4-ch05-t01-reread-1", "pw-own-give", "b2-pw-own-give"), fromRepo("c4-maths-ch05-t01", "c4-ch05-t01-reread-1", "s3-own-told", "b2-s3-own-told"),
+  fromRepo("c4-maths-ch05-t01", "c4-ch05-t01-reread-2", "s1-own-told", "b2-s1-own-told"), fromRepo("c6-maths-ch06-t01", "c6-ch06-t01-reread-1", "s3c2-pn", "b2-s3c2-pn")];
+let B2_RUN = null;
+const b2Run = () => (B2_RUN ??= walk(B2_WALKS));
+const sentenceRuns = (t) => { const ss = String(t ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/); return ss.slice(1).map((x, k) => [ss[k], x]); };
+
+test("B2: no sentence of a turn opens on the words the sentence before it ended on; every gated predicate reads 0", { timeout: 600_000 }, () => {
+  const R = b2Run();
+  assert.deepEqual(allGated(R, B2_WALKS), []);
+  for (const w of B2_WALKS) {
+    const t = R[w.name][B2_ROWS[w.name]];
+    assert.deepEqual(seams(t).slice(0, 2), ["helpSpent", "afterKeyGoOn"], `${w.name}: ${norm(t.text)}`);
+    for (const r of R[w.name].filter((x) => x.who === "teacher")) for (const [a, b] of sentenceRuns(r.text)) assert.ok(!/koi baat nahi[.!]?$/i.test(a) || !/^koi baat nahi/i.test(b), `${w.name}: "${a} ${b}"`);
+  }
+});
+
+test("B2: helpJoint's rotation passes over a form opening on the words the sentence before ends on, and on that sentence's opener, as before", () => {
+  const script = scriptOf("c4-maths-ch05-t01");
+  const before = "Main ise aur aasaan nahi bol paa rahi, koi baat nahi.";
+  assert.ok(endsOnWords(before, "koi baat nahi") && !endsOnWords("Koi baat nahi, isse aasaan shabd abhi mere paas nahi hain.", "koi baat nahi"));
+  for (let n = 0; n < 6; n++) for (const lessonKey of ["a", "b", "c"]) {
+    const j = helpJoint(script, "afterKeyGoOn", { lessonKey, n, notOpening: before });
+    assert.notEqual(openerOf(j.text), "koi baat nahi", `${lessonKey} ${n}: ${j.text}`);
+    // (the opener rule, d37 RULING-G item 8, unchanged: where the cycle leaves another form — its documented fallback, the rotated form when it
+    // leaves none, is kept)
+    const k = helpJoint(script, "afterKeyGoOn", { lessonKey, n, notOpening: "Koi baat nahi, isse aasaan shabd abhi mere paas nahi hain." });
+    if (n % 3 < 2) assert.notEqual(openerOf(k.text), "koi baat nahi", `${lessonKey} ${n}: ${k.text}`);
+  }
+  // (with no sentence before, the plain rotation: every form in turn)
+  assert.equal(new Set([0, 1, 2].map((n) => helpJoint(script, "afterKeyGoOn", { lessonKey: "a", n }).text)).size, 3);
 });

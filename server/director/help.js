@@ -287,6 +287,12 @@ export function openerOf(text) {
   if (m && m[1].trim().split(" ").length <= 3) return m[1].trim();
   return s.split(" ")[0].replace(/[.!?,:;]+$/, "");
 }
+/** d40 RULING R12 B2: whether a sentence ends on the given words (an opener, openerOf's lower case): its last words, punctuation aside. */
+export function endsOnWords(text, words) {
+  const norm = (t) => String(t ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const t = norm(text), w = norm(words);
+  return !!w && (t === w || t.endsWith(` ${w}`));
+}
 /** One form of a help joint: rotated from the lesson's start by how many of that joint she has said. → { kind, text, by } | null.
  *  `notOpening` (d37 RULING-G item 8): a sentence said just before it — the form never opens on the words that sentence opened on; the next
  *  form in the rotation that does not, else the rotated form as before. */
@@ -295,7 +301,14 @@ export function helpJoint(script, kind, { lang = "hinglish", lessonKey = null, n
   const texts = forms.map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim());
   if (!texts.length) return null;
   const avoid = notOpening ? openerOf(notOpening) : "";
-  const k = rotationPick(texts.length, startOf(lessonKey, kind), n, done, (i) => !!avoid && openerOf(texts[i]) === avoid);
+  // (d40 RULING R12 B2, review B2: nor on the words that sentence ENDS on — "Main ise aur aasaan nahi bol paa rahi, koi baat nahi. Koi baat
+  // nahi, chalo aage badhte hain." — c4-ch05-t01 pw-own-give 40, s3-own-told 60, s1-own-told 22, c6 s3c2-pn 54)
+  const endsBad = (i) => !!avoid && endsOnWords(notOpening, openerOf(texts[i]));
+  const st = startOf(lessonKey, kind);
+  let k = rotationPick(texts.length, st, n, done, (i) => !!avoid && (openerOf(texts[i]) === avoid || endsBad(i)));
+  // (never twice running: where the only form left in the cycle opens on those words, the next form in the rotation's order that does not —
+  // out of turn, as goOnPlain takes a plain form; none, the rotated form)
+  if (endsBad(k)) k = [...Array(texts.length).keys()].map((d) => (st + n + d) % texts.length).find((i) => !endsBad(i) && openerOf(texts[i]) !== avoid) ?? [...Array(texts.length).keys()].find((i) => !endsBad(i)) ?? k;
   const t = String(texts[k]).trim();
   return { kind, text: t.charAt(0).toUpperCase() + t.slice(1), by, ix: k, len: texts.length };
 }
