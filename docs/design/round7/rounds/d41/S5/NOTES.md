@@ -237,3 +237,7 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | fixer pass 7 (M20) | ac0d4ba39047f7e7e | | started |
 | c5-ch03-t02 | fixer pass 8 (M20) done | a454f819f58a5e1b2 | d58c0bcf0 | all letters → laal/hara/neela; reasons name colours (W5); G4 clean; modes ok |
 | c5-ch03-t02 | M20 read + sample | (agent) | | started |
+- 15:10 UTC gates: tsc 0, vite build 0, prompt budget PASS. test:all timed out at 30 min under three agents' load (rc 124);
+  failures seen: r8-d40-056a, r8-d40-056d (they read docs/design/round7/rounds/d39/drives/*.json, absent at base 186ddcdd:
+  only README.md there) and the guard "no gate test or fixture reads from docs/" (the same two files): pre-existing, not
+  S5's. Pinned-list tests as named in REPORT. test:all to run again when no agent runs.
