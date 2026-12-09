@@ -43,6 +43,8 @@ export function boardNouns(board) {
     ...(Array.isArray(p.wholes) ? p.wholes.map((w) => w?.title) : [])].filter((x) => typeof x === "string").join(" ").toLowerCase();
   const kind = { "fraction-line": "line rekha number", "fraction-parts": "parts hisse tukde", "equal-groups": "group samooh plate", measured: "shape bhuja side", shape: "shape", compare: "",
     "fraction-bars": "bar patti strip parts hisse tukde", wholes: "parts hisse tukde" }[t] ?? "";
+  // (round d41: a heap — equal-groups@1 heap — is no groups: its nouns are the heap's)
+  if (t === "equal-groups" && p.heap !== undefined) return `${words} dher heap`;
   return `${words} ${kind}`;
 }
 const OBJECTS = ["pizza", "roti", "cake", "laddoo", "chocolate", "patti", "strip", "bottle", "circle", "line", "rekha", "rectangle", "triangle", "square", "hexagon", "pentagon",

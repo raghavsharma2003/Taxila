@@ -528,7 +528,8 @@ function cleanFacts(f) {
  * (label "?" = the asked mark, "" = unlabelled), parts / shaded, rows / cols, groups / each, sides / corners / sideValues
  * ["6 cm", …], radius. Unknown keys and bad values are dropped. → the counts, or null.
  */
-const COUNT_INTS = ["parts", "shaded", "rows", "cols", "groups", "each", "sides", "corners", "steps", "events", "bars", "labels", "places", "hops", "digits", "halves"];
+// (round d41: heap — equal-groups@1 `heap`, N things in one heap before they are grouped)
+const COUNT_INTS = ["parts", "shaded", "rows", "cols", "groups", "each", "sides", "corners", "steps", "events", "bars", "labels", "places", "hops", "digits", "halves", "heap"];
 const smallStr = (v) => typeof v === "string" && v.length <= 24 && !/[<>{}\n]/.test(v);
 function cleanCounts(c) {
   if (!c || typeof c !== "object") return null;
