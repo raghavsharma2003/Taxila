@@ -138,3 +138,5 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: fixer 5 c4-ch04-t01 done 75186a5b3 (s2 e2 names daayein; C1-C3). Q6 (skillRemediation on named wrong answer, driven rows) to main. Sixth read c4-ch03-t01 started aaa1aeccb53b17f15; c4-ch04-t01 sixth read queued. Q5, Q6 sent to main.
 - 2026-12-09 12:25 UTC: merged origin/claude/r8-d41-tools again (SK's filledSlotFigure, M12) at 7a0944e20. After it:
   `--all` 0; c4-ch03-t01 and c4-ch04-t01 seven modes 0 except --d32 (their M8a rows); c4-ch03-t02 all seven 0.
+- 2026-12-09: main's M13 (Q5: ST adds the count word; Q6: order 057 A3 clears skillRemediation on named wrong answers).
+  ch04-t01's two drives kept in `S4/drives/`.

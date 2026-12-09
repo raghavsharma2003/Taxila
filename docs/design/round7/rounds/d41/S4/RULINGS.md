@@ -117,3 +117,12 @@ read loop says yes and its blind solve is done (M1, M9).
   `compare@1` posing item that is or ends in "?", filled on the answer board by the same words with a value, counts as
   the same figure. The calendar cards MAY go back on "?" with answer boards that fill the value; optional for
   c4-ch03-t02 (only if a reader faults the present form), free for topics not yet authored.
+
+## Main's M13 on Q5 and Q6 (main session, 2026-12-09)
+- **Q5:** ST is asked to add "chhalaang"/"chhalaangein" (and jump/jumps) to the span label's count words; the board
+  stays as it is until main relays that it stands.
+- **Q6:** a cause main already has in hand: `skillRemediation` (and `helpLadder`, `helpNotOwn`) read a named wrong
+  answer with a reading older than order 053 F; walk order 057 Part A3 corrects the predicate by a positive match on the
+  `wrongAnswers` entry. S4 leaves the script, changes no predicate, keeps the drives in the repo
+  (`S4/drives/c4-ch04-t01-057a3*.json`), and lists the rows in the REPORT under "Rows that order 057 A3 clears". They do
+  not hold the topic back. Main agrees with keeping all slots on the four open topics until they close.
