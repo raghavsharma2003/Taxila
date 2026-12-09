@@ -35,3 +35,11 @@ identical.
 - 3. Oval with no written radii built (`shape@1` `oval`, `radii` absent or []: 3 : 2, nothing written but name and centre;
   one radius alone still refused). Second view: the existing radii view, its places for an unlabelled oval the longest
   (0°), the shortest (90°) and one between (225°), unlabelled. Baseline identical. Tests 12 pass; nearest files pass.
+- 4. Span label built (`number-line-scale@1` `spans` [{ from, to, label? }] 1-2: a brace under the line from tick to tick,
+  label at its middle; default the count of spaces "6 khaane" / "6 spaces" (by the board's language), "?" a slot, an
+  authored label's numbers must be the count or the length). Its words khaana/khaane/space/spaces join BOARD_WORDS (the
+  gate's template words). board-ref refNumbersOf and board-sync withoutLabels take span labels as marks' labels.
+  Checker RANGE "number-line-scale@1" new (the template's own; all 147 live and staged scale boards pass it). boardWords
+  describes a scale only when it has spans (a scale without one: null, as before). Second view: none (explicit in
+  altCall). BOARD_REFS shape@1 text now says an oval may have no radii. Baseline identical. Tests 16 pass; tsc 0;
+  12 nearest files pass.

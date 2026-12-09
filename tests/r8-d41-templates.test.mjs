@@ -4,6 +4,7 @@
 //   1. equal-groups@1 `heap`: N things in one heap, no groups (the c4 pencil worked example).
 //   2. wholes@1 `shadeAt`: which pieces of a whole are coloured, by place (the middle piece of three, c6-ch07-t01).
 //   3. shape@1 `oval` with no written radii (c4-ch01-t02's egg: the labels answered the card).
+//   4. number-line-scale@1 `spans`: the count of spaces written on the span between two ticks, not on the end mark (c4-ch06-t01).
 // Every drawing is true of its parameters; out-of-range parameters are refused; the checker's figure rules run on a script
 // that uses it.
 import { test } from "node:test";
@@ -14,7 +15,8 @@ import { resolveBoardRef, certifyBoardRef } from "../server/forge/explainer/boar
 import { altCall } from "../server/stagecraft/board-first.js";
 import { drawnCounts } from "../server/studio/qa/semantics.js";
 import { boardWords } from "../server/brain/board-words.js";
-import { LIMITS } from "../shared/whiteboard.js";
+import { LIMITS, braceGeometry } from "../shared/whiteboard.js";
+import { BOARD_WORDS } from "../server/forge/explainer/templates.js";
 import * as C from "../scripts/lesson-scripts/check.mjs";
 
 const ok = (call) => { const x = expand(call); assert.ok(x.ok, `${JSON.stringify(call)}: ${x.errors.join()}`); assert.ok(x.script.ops.length <= LIMITS.maxOps, `${x.script.ops.length} ops`); return x; };
@@ -208,4 +210,80 @@ test("oval with no radii: the checker on a script that uses it — c4-ch01-t02's
   const one = await errorsGained("c4-maths-ch01-t02", (s) => { egg(s).params.radii = ["3 cm"]; });
   assert.ok(one.some((e) => /oval_radii/.test(e)), one.join("\n"));
   assert.equal(boardWords({ template: "shape@1", params: { shape: "oval", name: "anda" } }), "Screen par ek anda hai.");
+});
+
+// ───────────────────────────── 4. a span label on a scale ─────────────────────────────
+
+const scale = (p) => ({ template: "number-line-scale@1", from: 0, to: 10, step: 1, ...p });
+/** The x of a value on the scale, read from its own tick labels (the numwork line's geometry). */
+const xOfScale = (sc, v) => { const nl = sc.ops.find((o) => o.op === "numwork"); const [a, b] = nl.range; return nl.at[0] + 12 + ((v - a) / (b - a)) * (nl.w - 24); };
+
+test("span: a brace under the line from tick to tick, its label at the span's middle — on no mark — the count of spaces by default", () => {
+  const x = ok(scale({ marks: [{ value: 3, label: "3" }, { value: 9, label: "9" }], spans: [{ from: 3, to: 9 }], lang: "hi" }));
+  const sc = x.script, br = sc.ops.find((o) => o.op === "brace"), lab = sc.ops.find((o) => o.id === `${br.id}.l`), nl = sc.ops.find((o) => o.op === "numwork");
+  assert.equal(br.side, "down");
+  assert.ok(Math.abs(br.from[0] - xOfScale(sc, 3)) < 0.2 && Math.abs(br.to[0] - xOfScale(sc, 9)) < 0.2, "from the 3 tick to the 9 tick");
+  assert.ok(br.from[1] > nl.at[1] + 20, "under the line and its numbers");
+  assert.equal(lab.text, "6 khaane");
+  assert.ok(Math.abs(lab.at[0] - (xOfScale(sc, 3) + xOfScale(sc, 9)) / 2) < 0.5, "the label sits at the span's middle");
+  assert.ok(Math.abs(lab.at[0] - xOfScale(sc, 9)) > 40, "not on the end mark");
+  // the brace's apex under the label, and the label under the brace
+  assert.ok(lab.at[1] > braceGeometry(br).apex[1]);
+  assert.match(x.facts.onScreen.span1, /^3 to 9: 6 khaane$/);
+  assert.ok(texts(ok(scale({ spans: [{ from: 3, to: 4 }] })).script).includes("1 space"));
+  // a scale of 20s: 20 to 60 is 2 spaces, and "40 m" (its length) may be written instead
+  assert.ok(texts(ok({ template: "number-line-scale@1", from: 0, to: 100, step: 20, spans: [{ from: 20, to: 60 }] }).script).includes("2 spaces"));
+  assert.ok(texts(ok({ template: "number-line-scale@1", from: 0, to: 100, step: 20, spans: [{ from: 20, to: 60, label: "40 m" }] }).script).includes("40 m"));
+  // "?" is the asked span: a slot, nothing counted
+  const q = ok(scale({ spans: [{ from: 3, to: 9, label: "?" }] })).script;
+  const ql = q.ops.find((o) => o.id === "span0.l");
+  assert.equal(ql.text, "?");
+  assert.equal(ql.ink, "mark");
+  assert.ok(!texts(q).some((t) => /\d+ (?:spaces|khaane)/.test(t)));
+  // two spans: the second under the first, both readable; the board grows rather than cut one
+  const two = ok(scale({ spans: [{ from: 3, to: 9 }, { from: 3, to: 7, label: "4 cm" }] })).script;
+  const b1 = two.ops.filter((o) => o.op === "brace")[1];
+  assert.ok(b1.from[1] > two.ops.find((o) => o.id === "span0.l").at[1], "the second span under the first's label");
+  assert.ok(two.board.h >= Math.max(...two.ops.filter((o) => o.op === "text").map((o) => o.at[1])));
+});
+
+test("span: refused out of range, off the ticks, empty, three of them, the same twice, or a number that is not the span's", () => {
+  for (const spans of [[], [{ from: 3, to: 3 }], [{ from: 9, to: 3 }], [{ from: 3, to: 11 }], [{ from: -1, to: 3 }], [{ from: 3.5, to: 9 }], {}, [{ from: 1, to: 2 }, { from: 2, to: 3 }, { from: 3, to: 4 }], [{ from: 3, to: 9 }, { from: 3, to: 9 }]]) {
+    assert.equal(expand(scale({ spans })).ok, false, JSON.stringify(spans));
+    assert.equal(C.rangeOk({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans } }), false, JSON.stringify(spans));
+  }
+  refused({ template: "number-line-scale@1", from: 0, to: 100, step: 20, spans: [{ from: 20, to: 50 }] }, "scale_span_range");
+  refused(scale({ spans: [{ from: 3, to: 9, label: "9" }] }), "scale_span_label_value");
+  refused(scale({ spans: [{ from: 3, to: 9, label: "7 khaane" }] }), "scale_span_label_value");
+  refused(scale({ spans: [{ from: 3, to: 9, label: "x".repeat(40) }] }), "scale_span_label");
+  for (const label of ["9", "7 khaane"]) assert.equal(C.rangeOk({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, spans: [{ from: 3, to: 9, label }] } }), false, label);
+  assert.equal(C.rangeOk({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, marks: [{ value: 3 }], spans: [{ from: 3, to: 9, label: "6 cm" }] } }), true);
+  // a scale without spans draws as before (every live and staged scale board is pinned by the scripts' own tests)
+  assert.equal(ok(scale({ marks: [{ value: 3 }] })).script.ops.filter((o) => o.op === "brace").length, 0);
+});
+
+test("span: its words are template words, the ref's numbers are drawn and freed, and there is no second view", async () => {
+  for (const w of ["khaana", "khaane", "space", "spaces"]) assert.ok(BOARD_WORDS.includes(w), w);
+  const ref = { template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, marks: [{ value: 3, label: "3" }, { value: 9, label: "9" }], spans: [{ from: 3, to: 9, label: "6 khaane" }] } };
+  const cert = await certifyBoardRef(ref, { line: "Sahi! 3 se 9 tak 6 khaane hain, toh crayon 6 cm lamba hai." });
+  assert.ok(cert.ok, JSON.stringify(cert));
+  // the span label the ref authors must be drawn: a span the template refuses fails the ref, never the screen
+  assert.equal((await certifyBoardRef({ ...ref, params: { ...ref.params, spans: [{ from: 3, to: 9, label: "7 khaane" }] } }, { line: "3 se 9 tak" })).ok, false);
+  assert.equal(altCall(ref, {}), null);
+  assert.equal(C.viewOf(ref), null);
+  assert.equal(C.figureOf(ref), C.figureOf({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1, marks: [{ value: 3, label: "yahan se" }] } }), "the span is no part of the posed figure: a card posed on the bare scale may close on it");
+  assert.equal(boardWords(ref), "Screen par 0 se 10 tak ki line hai; 3 se 9 tak 6 khaane.");
+  assert.equal(boardWords(ref, "english", "6"), "On the screen is a number line from 0 to 10.", "never the card's key");
+  assert.equal(boardWords({ template: "number-line-scale@1", params: { from: 0, to: 10, step: 1 } }), null, "a scale without a span is not described, as before");
+});
+
+test("span: the checker on a script that uses it — c4-ch06-t01's crayon answer board with 6 khaane on the span, not on the 9", async () => {
+  const ab = (s) => s.skills[0].explain[0].ask.answerBoard;
+  assert.deepEqual(ab(scriptAt("c4-maths-ch06-t01")).params.marks, [{ value: 3, label: "3" }, { value: 9, label: "6 khaane" }], "the board the reader named (Pass 6 C)");
+  const gained = await errorsGained("c4-maths-ch06-t01", (s) => { ab(s).params.marks = [{ value: 3, label: "3" }, { value: 9, label: "9" }]; ab(s).params.spans = [{ from: 3, to: 9, label: "6 khaane" }]; });
+  assert.deepEqual(gained, []);
+  const byDefault = await errorsGained("c4-maths-ch06-t01", (s) => { ab(s).params.marks = [{ value: 3, label: "3" }, { value: 9, label: "9" }]; ab(s).params.spans = [{ from: 3, to: 9 }]; });
+  assert.deepEqual(byDefault, []);
+  const wrong = await errorsGained("c4-maths-ch06-t01", (s) => { ab(s).params.spans = [{ from: 3, to: 9, label: "9 khaane" }]; });
+  assert.ok(wrong.some((e) => /params out of range/.test(e)), wrong.join("\n"));
 });

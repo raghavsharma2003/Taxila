@@ -68,6 +68,17 @@ export const RANGE = {
     : Array.isArray(p.sizes) ? p.sizes.length >= 2 && p.sizes.length <= 6 && p.sizes.every((n) => Number.isInteger(n) && n >= 1 && n <= 10)
     : p.groups >= 2 && p.groups <= 6 && p.each >= 1 && p.each <= 8),
   "compare@1": (p) => p.left?.items?.length >= 1 && p.right?.items?.length >= 1,
+  // (round d41: as the template takes it — 2-10 steps from `from` to `to`, ≤ 3 marks on the scale, and `spans` 1-2 from tick to tick
+  // whose label's numbers are the span's count of spaces or its length)
+  "number-line-scale@1": (p) => {
+    const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    if (!int(p.from, 0, 99999) || !int(p.to, 1, 100000) || p.to <= p.from || !int(p.step, 1, 100000) || (p.to - p.from) % p.step || !int((p.to - p.from) / p.step, 2, 10)) return false;
+    if (p.marks !== undefined && (!Array.isArray(p.marks) || p.marks.length > 3 || !p.marks.every((m) => int(m?.value, p.from, p.to)))) return false;
+    if (p.spans === undefined) return true;
+    return Array.isArray(p.spans) && p.spans.length >= 1 && p.spans.length <= 2 && new Set(p.spans.map((sp) => `${sp?.from}-${sp?.to}`)).size === p.spans.length && p.spans.every((sp) => int(sp?.from, p.from, p.to) && int(sp?.to, p.from, p.to) && sp.to > sp.from
+      && (sp.from - p.from) % p.step === 0 && (sp.to - p.from) % p.step === 0
+      && (sp.label === undefined || (typeof sp.label === "string" && (String(sp.label).match(/\d+(?:\.\d+)?/g) ?? []).every((v) => Number(v) === (sp.to - sp.from) / p.step || Number(v) === sp.to - sp.from))));
+  },
   // (round d41: as the template takes them — 1-3 wholes of 2-12 pieces, `shade` the first pieces or `shadeAt` the pieces by place
   // (0 = the first; distinct; 1 to all of them), never both)
   "wholes@1": (p) => Array.isArray(p.wholes) && p.wholes.length >= 1 && p.wholes.length <= 3 && p.wholes.every((w) => Number.isInteger(w?.parts) && w.parts >= 2 && w.parts <= 12

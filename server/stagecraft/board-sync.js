@@ -184,6 +184,8 @@ function withoutLabels(w, ref, { authored = false } = {}) {
     const nums = (t) => (String(t ?? "").match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/g) ?? []);
     const shown = [];
     for (const m of Array.isArray(params.marks) ? params.marks : []) if (m && typeof m === "object" && !Array.isArray(m)) shown.push(...nums(m.label));
+    // (round d41: a scale's span label — authored, or by default its count of spaces — is drawn as a mark's label is)
+    if (Number(params.step) > 0) for (const sp of Array.isArray(params.spans) ? params.spans : []) if (sp && typeof sp === "object") shown.push(...(sp.label !== undefined ? nums(sp.label) : [String((Number(sp.to) - Number(sp.from)) / Number(params.step))]));
     if (authored) for (const k of ["sides", "w", "h", "r", "value"]) for (const v of [params[k]].flat()) if (v != null) shown.push(...nums(v));
     // (lines@1: an angle the card's board writes as a value — the asked one is authored "?", never a value)
     if (authored && Array.isArray(params.angles) && params.angles.some((a) => a && "at" in a)) for (const a of Array.isArray(params.angles) ? params.angles : []) if (typeof a?.value === "number") shown.push(String(a.value));

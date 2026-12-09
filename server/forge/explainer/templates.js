@@ -132,7 +132,9 @@ const LEGEND = {
 };
 /** A template's own focus row (a shaded part). */
 const FOCUS_ROW = { en: "shaded part", hi: "rangin hissa" };
-export const BOARD_WORDS = Object.freeze([...new Set([...Object.values(LEGEND).flatMap((l) => Object.values(l)), ...Object.values(FOCUS_ROW)].flatMap((t) => t.split(/\s+/)))]);
+/** round d41: number-line-scale@1's span label by default — its count of spaces, "6 khaane" / "6 spaces" (one, many). */
+const SPAN_WORD = { hi: ["khaana", "khaane"], en: ["space", "spaces"] };
+export const BOARD_WORDS = Object.freeze([...new Set([...Object.values(LEGEND).flatMap((l) => Object.values(l)), ...Object.values(FOCUS_ROW), ...Object.values(SPAN_WORD).flat()].flatMap((t) => t.split(/\s+/)))]);
 /** The board's language: "hi" and "hinglish" write Hinglish (as every template's own words do), anything else English. */
 const langOf = (c) => (c.lang === "hi" || c.lang === "hinglish" ? "hi" : "en");
 
@@ -2413,7 +2415,37 @@ function placesBoard(c, tl) {
  * scale. `from` 0-99999 to `to` (≤ 100000), ticks every `step` (2-10 intervals; fewer when the labels are long, so they
  * never touch), `marks` [{ value, label? }] (1-3): a tall tick at the value with its label — the value itself by default,
  * "?" for the asked one, or a short word ("Ram ka ghar"). counts: lines [{ gaps, ticks, innerTicks }], marks [{ at, label }].
+ * round d41 (ST, c4-ch06-t01's reader, Pass 6 C: "6 khaane" written on the 9 tick invites reading the end mark as the length):
+ * `spans` [{ from, to, label? }] (1-2) — a brace UNDER the line from one tick to another, its label at the brace's middle, on
+ * the span itself and on no mark. The label is the count of spaces it covers by default ("6 khaane" / "6 spaces"), "?" for
+ * the asked one (a slot), or a short label whose every number is that count or the span's length (to − from): "6 cm",
+ * "40 m". Both ends lie on ticks of the scale. A second span is drawn under the first.
  */
+function scaleSpans(c, tl, X, y) {
+  const spans = c.spans;
+  if (spans === undefined) return { facts: [] };
+  if (!Array.isArray(spans) || spans.length < 1 || spans.length > 2) return { error: "scale_spans" };
+  const out = [];
+  for (const [k, sp] of spans.entries()) {
+    const a = sp?.from, b = sp?.to;
+    if (!isInt(a, c.from, c.to) || !isInt(b, c.from, c.to) || b <= a || (a - c.from) % c.step || (b - c.from) % c.step) return { error: "scale_span_range" };
+    const n = (b - a) / c.step, words = SPAN_WORD[langOf(c)];
+    let label;
+    if (sp.label === undefined) label = `${n} ${words[n === 1 ? 0 : 1]}`;
+    else {
+      label = String(sp.label).trim();
+      if (label !== "?" && (!fitsLabel(label) || textProblem(label))) return { error: "scale_span_label" };
+      // (a number on the span is what the span is: its count of spaces or its length, never another — a mark's value is a mark's)
+      if (label !== "?" && (label.match(/\d+(?:\.\d+)?/g) ?? []).some((v) => Number(v) !== n && Number(v) !== b - a)) return { error: "scale_span_label_value" };
+    }
+    if (out.some((q) => q.a === a && q.b === b)) return { error: "scale_spans_same" };
+    // (under the tick labels, or under the span before it: the brace's top a little below what is drawn over that stretch)
+    const top = round1(bottomOf(tl.ops, X(a) - 2, X(b) + 2) + 8);
+    tl.add({ id: `span${k}`, op: "brace", from: [X(a), top], to: [X(b), top], side: "down", label, size: "m", ink: label === "?" ? "mark" : "accent", weight: 2, ...(label === "?" ? { role: ROLE.slot } : {}) }, 700, { gap: 400 });
+    out.push({ a, b, n, label });
+  }
+  return { facts: out };
+}
 function numberLineScale(c, tl) {
   const { from, to, step } = c;
   if (!isInt(from, 0, 99999) || !isInt(to, 1, 100000) || to <= from || !isInt(step, 1, 100000) || (to - from) % step) return { error: "scale_range" };
@@ -2446,8 +2478,11 @@ function numberLineScale(c, tl) {
     tl.add({ op: "text", at: [round1(lx), rows[r]], text: label, size: "s", ink: label === "?" ? "mark" : "accent" }, 500, { gap: 120 });
     pts.push({ at: String(m.value), label });
   }
+  const sp = scaleSpans(c, tl, X, y);
+  if (sp.error) return sp;
   return { counts: { lines: [{ gaps: N, ticks: N + 1, innerTicks: N - 1 }], ...(pts.length ? { marks: pts } : {}), labels: shown.filter(Boolean).length },
-    facts: { line: `${from} to ${to}`, step: `every ${step}`, ...(pts.length ? { marks: pts.map((q) => (q.label === "?" ? "?" : q.label)).join(", ").slice(0, 40) } : {}) } };
+    facts: { line: `${from} to ${to}`, step: `every ${step}`, ...(pts.length ? { marks: pts.map((q) => (q.label === "?" ? "?" : q.label)).join(", ").slice(0, 40) } : {}),
+      ...Object.fromEntries(sp.facts.map((q, k) => [`span${k + 1}`, `${q.a} to ${q.b}: ${q.label}`.slice(0, 40)])) } };
 }
 
 function numberLineZoom(c, tl) {
