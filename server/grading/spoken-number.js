@@ -29,7 +29,15 @@ const fold = (w) => w.replace(/aa/g, "a").replace(/ee|ii/g, "i").replace(/oo|uu/
 const HI = new Map();
 HI99.forEach((w, i) => HI.set(fold(w), i + 1));
 for (const [w, n] of Object.entries({ chhe: 6, che: 6, chah: 6, chheh: 6, chhah: 6, cheh: 6, panch: 5, paach: 5, unnis: 19, unis: 19, ikkis: 21, pachchis: 25, pachis: 25, chabbis: 26, chalis: 40, pachas: 50,
-  nabbe: 90, navve: 90, sath: 60, sau: 100 })) if (!HI.has(fold(w))) HI.set(fold(w), n);
+  nabbe: 90, navve: 90, sath: 60, sau: 100,
+  // 058 F (session S5's reads: a right answer typed "athara" or "chobis" was read as no number): common Roman spellings of 11-99 the table
+  // lacked. Left out, each one edit from a DIFFERENT number of the table (heard both ways): tetis 33 (teis 23), chautis 34 (chaubis 24),
+  // ikis 21 (iktis 31), batis 32 (bais 22), tentis / pentis / sentis 33 / 35 / 37 (one another, and the taintis family), pentalis /
+  // sentalis 45 / 47; and words that are not numbers in Hinglish: bara (big), tera (yours), chauda (wide)
+  gyara: 11, gyarha: 11, chodah: 14, chaudha: 14, pandra: 15, pandara: 15, sola: 16, satra: 17, athara: 18, athrah: 18, atharha: 18, beesh: 20, ekkis: 21,
+  bayees: 22, chobees: 24, pacchis: 25, chhabis: 26, satais: 27, athaees: 28, chattis: 36, artees: 38, beyalis: 42, byaalis: 42, chauwalis: 44, chavvalis: 44,
+  chiyalis: 46, chhyalis: 46, artalees: 48, ekyavan: 51, ikkyavan: 51, chovan: 54, chappan: 56, satavan: 57, athavan: 58, chosath: 64, pensath: 65,
+  chhiyasat: 66, chiyasath: 66, chiyasat: 66, arsath: 68, pachattar: 75, chihattar: 76, chorasi: 84, chiyasi: 86, chiyanve: 96, ninnyanve: 99 })) if (!HI.has(fold(w))) HI.set(fold(w), n);
 const DEV = { "शून्य": 0, "एक": 1, "दो": 2, "तीन": 3, "चार": 4, "पाँच": 5, "पांच": 5, "छह": 6, "छः": 6, "सात": 7, "आठ": 8, "नौ": 9, "दस": 10, "ग्यारह": 11, "बारह": 12, "तेरह": 13,
   "चौदह": 14, "पंद्रह": 15, "सोलह": 16, "सत्रह": 17, "अठारह": 18, "उन्नीस": 19, "बीस": 20, "पच्चीस": 25, "तीस": 30, "चालीस": 40, "पचास": 50, "साठ": 60, "सत्तर": 70,
   "अस्सी": 80, "नब्बे": 90 };
