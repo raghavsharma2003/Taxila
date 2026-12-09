@@ -17,3 +17,10 @@ only: 22/23 agree; all four by-eye cards reach their keys from the drawn facts (
   "goes on to 9" can be read as a quarter turn back. **To be rewritten**: say the direction ("ghadi ki disha mein aage") so
   7 is the one fair answer; solved again after.
 - Flag: s1/we "givesAway" ("swap R and S, keeping T in the middle"): the asked step's own method; kept.
+
+## Re-solve 3 at 90e9baea (fifth pass), drawn facts for the by-eye cards (M15 (1))
+Fresh solver (ae726f0fb1a1c11f6): 23/23 agree with key or accept (the clock card s2/c1 now 7: the direction clause cured the
+trap); 3/3 worked ok. Flags: s1/e2 and s1/c3 "the name" (both orders already in accept: not a fault); s3/e2 "picture"
+(that by-eye card was missing its drawn facts in the packet): solved again alone with them (a9b6672676a923be5: A 60° short
+arms, B 60° long arms, arcs equal → "equal", not ambiguous) = key "barabar". All five by-eye cards reach their keys from
+the board's drawn facts (M15 (1)); the r5 reader confirmed M15 (2) for all five. Keys kept: all.
