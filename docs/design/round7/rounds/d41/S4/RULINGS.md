@@ -177,3 +177,9 @@ is also a "nahi"); a form that fails is removed, not kept for coverage. (2) The 
 forms added in the tail and the last sample's numbers. (3) The grader is being changed on main's side (to-brain 058), so
 method-phrased and multi-number replies are not chased at all. S4 starts the three unstarted authors now, with one slot
 taken from the loop; ch04-t01's tenth read is its last under this rule unless it finds an A or B outside reply forms.
+
+## S4-R10. What counts as a miss in M17's sample (2026-12-09, from ninth-c4-ch03-t02's question; told to main)
+A miss is (i) a right-side reply inside the script's part (M16) that is not taken, or (ii) any reply read CORRECT that
+a child with the wrong answer could say (a G4-wall breach: always an A, always removed). A wrong-side reply that hears a
+bare reask (no verdict, but no false credit) is not counted: it is fixed in the closing pass where naming it is safe
+(G4-checked) and listed otherwise. What would reverse it: main counting unverdicted wrong picks as misses.
