@@ -220,3 +220,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r4 read ch02-t02 done (ab4d926bae668ca80): 0 A, 1 B (teach-back's second help repeats the reason). Fourth pass sent incl.
   M15 work on the by-eye cards (prompt points at the board; openings clearly unequal; a table of drawn facts for the blind
   solve). Running: author ch05-t01, r6 ch02-t01, fixer ch02-t02 p4.
+- r6 read ch02-t01 done (a2bf30b890c876016): 1af32072. 0 A, 2 B (line why restates; rem0 follow-up still two fair answers).
+  Sixth pass sent (+ PQRST ring clause). Running: author ch05-t01, fixer ch02-t02 p4, fixer ch02-t01 p6.
