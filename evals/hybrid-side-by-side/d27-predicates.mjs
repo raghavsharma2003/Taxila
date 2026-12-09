@@ -17,7 +17,7 @@
 //   returnLed        a card said again after other parts were said since its last telling (a return) is led by the back-to joint or the
 //                    after-key return form
 import { wrapTurnOf } from "../../server/director/question-run.js";
-import { bareBridgeGoOn, ownReasonDue } from "./help-predicates.mjs";
+import { bareBridgeGoOn, ownReasonDue, otherNamedReasonAt, keyWhySeam } from "./help-predicates.mjs";
 import { stepToldAfterSimpler, hindiFormSaid, hindiFormAt } from "./d30-predicates.mjs";
 import { FALLBACK_JOINTS, helpPart, ladderOf, sentencesOf, normSentence, sameSentence, at } from "../../server/director/help.js";
 import { CODE_SEAM_FORMS } from "../../server/brain/seams.js";
@@ -316,6 +316,10 @@ export const D27_PREDICATES = {
     // (to-brain 054, dry offtopic c5-t03 34 once A moved the lesson: a card's marked whyAlt, due because the child's last answer there was its
     // named wrong answer — main's ruling on 049 B3 — is an unsaid wording of that card's, help as a simpler is)
     if (parts.some((p) => p.part === "whyAlt" && p.beat === a.beat) && ownReasonDue(L, i, ctx, partIdOf(a, ctx.script))) return null;
+    // (to-brain 057 A2: or the reason of the child's last answer there where that answer was another named answer — wrongAnswers[k], the one
+    // reader's positive match — said in this turn: 053 F's first rung, which the record labels whyAlt)
+    { const own = parts.some((p) => p.part === "whyAlt" && p.beat === a.beat) ? otherNamedReasonAt(L, i, ctx, partIdOf(a, ctx.script)) : null;
+      if (own && sentencesOf(own).map(normSentence).filter((k) => k.split(" ").length >= 4).some((k) => normSentence(r.text).includes(k))) return null; }
     // (Brain 046 Q2: a Hindi request answered with the card's `hindi` form)
     if (req === "hindi" && hindiFormSaid(ctx.script, r)) return null;
     // (dc-r8-director29 Brain 045 P3: a request on the worked problem whose step is asked is helped on that step — its simpler)
@@ -329,7 +333,7 @@ export const D27_PREDICATES = {
     if (/^worked$/.test(String(a.beat)) && parts.some((p) => p.part === "simpler" && /^worked:step\d+$/.test(String(p.beat)))) return null;
     if (KEY_SAID.test(String(r.text ?? "")) || r.check?.gave || r.keyFact) return null;
     // (RULING-E2 item 3: the key seam of a why-alone key is a key given, as goOnAfterKey reads it — dry steady c4-ch01-t02 104)
-    if (r.keyWhy && (r.seams ?? []).some((x) => x.right === "key")) return null;
+    if (keyWhySeam(r)) return null;
     const id = partIdOf(a, ctx.script);
     const isSpent = id ? spent(ctx.script, id, a.keyed || a.kind === "close", st.sents, { ownDue: ownReasonDue(L, i, ctx, id) }) : true;
     // (Brain 044 T5: the three things and nothing else — an unsaid wording, the key, the "nothing easier" line; the after-key return, the go-on

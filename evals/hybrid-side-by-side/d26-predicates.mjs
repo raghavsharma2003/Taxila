@@ -1,7 +1,7 @@
 // dc-r8-director26 (docs/patches/to-brain/040): the predicates written for director26's faults. Each was run over the director26 rows
 // the judges named for it and reads non-zero there (tests/r8-director26-predicates.test.mjs) before it is gated at 0 on the dry matrix.
 // Merged into dry-predicates.mjs's PREDICATES. Pure.
-import { bareBridgeGoOn } from "./help-predicates.mjs";
+import { bareBridgeGoOn, keyWhySeam, lastAnswerAt } from "./help-predicates.mjs";
 import { FALLBACK } from "../../server/brain/say.js";
 import { stepToldAfterSimpler } from "./d30-predicates.mjs";
 import { toAap } from "../../server/director/register.js";
@@ -63,7 +63,7 @@ D26_PREDICATES.requestAnswered = function requestAnswered(L, r, i, ctx) {
   if (helpSentenceOf(ctx, first) || jointKeys(ctx).has(normSentence(first)) || KEY_SAID_RE.test(first) || r.check?.gave || r.keyFact) return null;
   // (RULING-E2 item 3: a turn whose record carries the key seam of a why-alone key IS a key given, as goOnAfterKey reads it — dry steady
   // c4-ch01-t02 104, the teach-back's told answer after a give-up, its why alone)
-  if (r.keyWhy && (r.seams ?? []).some((x) => x.right === "key")) return null;
+  if (keyWhySeam(r)) return null;
   // (the seam record names a joint said at the turn's start: a word to the child)
   if ((r.seams ?? []).some((x) => x.left === "start" && x.joint && x.form && normSentence(first).startsWith(normSentence(x.form).slice(0, 16)))) return null;
   // (a joint form with a slot, or a help rung said in part: the first sentence's first words are a joint's)
@@ -96,7 +96,7 @@ D26_PREDICATES.goOnAfterKey = function goOnAfterKey(L, r, i, ctx) {
   // (main's second ruling on cause C, item 2 — goOnAfterKey's key reader re-pinned by name: a turn whose record carries the key seam of a
   // why-alone key (to-brain 054 C2: the key said as its why, no "Iska jawab"; the harness's keyWhy) IS a key given on the part she was on;
   // keyFact is not read for it, so ynNahi stays as it was)
-  if (ctx?.o && r.who === "teacher" && r.keyWhy && sm.some((x) => x.right === "key")) { const k = addressAt(L, r, i, ctx); if (k?.beat) (ctx.o.keyWhyBeats ??= new Set()).add(k.beat); }
+  if (ctx?.o && r.who === "teacher" && keyWhySeam(r)) { const k = addressAt(L, r, i, ctx); if (k?.beat) (ctx.o.keyWhyBeats ??= new Set()).add(k.beat); }
   if (!sm.some((x) => x.joint === "afterKeyGoOn")) return null;
   const a = ctx ? addressAt(L, r, i, ctx) : null;
   const keyed = (a ? a.keyed : r.cell?.keyed) || !!(a?.beat && ctx?.o?.keyWhyBeats?.has(a.beat));
@@ -133,6 +133,10 @@ D26_PREDICATES.skillRemediation = function skillRemediation(L, r, i, ctx) {
   const t = c?.targets ?? c?.ask?.targets ?? null;
   const sk = (ctx.script.skills ?? []).find((x) => x.skillId === S);
   if (!t || !(sk?.remediation ?? []).some((x) => x.targets === t) || before.has(`${S}|${t}`)) return null;
+  // (to-brain 057 A3: a remediation is owed only for an answer that carries the card's mix-up; the child's last answer there positively one of
+  // the card's other named wrong answers — wrongAnswers[k], the one reader's n ≥ 1 — is its own mistake with its own reason (053 F: "the card's
+  // remediation stays its wrongIfMis's"). Every other reading as before)
+  if (lastAnswerAt(L, i, ctx, part)?.n >= 1) return null;
   return `the mix-up ${t} on ${part} without ${S}'s own remediation for it (never said in this lesson)`;
 };
 

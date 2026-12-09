@@ -34,6 +34,7 @@ import { goAheadAloneAt } from "./d37h-predicates.mjs";
 import { partStartOf, helpOtherFigure, reaskNoFormAt } from "./d30-predicates.mjs";
 import { newPointBeforeCheckin, REPLY_SEAMS } from "./d37a-predicates.mjs";
 import { c1InviteAt, heardOfLast } from "./d38a-predicates.mjs";
+import { keyToldAsWhy } from "./help-predicates.mjs";
 
 const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
 const canon = (v) => (Array.isArray(v) ? `[${v.map(canon).join(",")}]` : v && typeof v === "object" ? `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canon(v[k])}`).join(",")}}` : JSON.stringify(v ?? null));
@@ -250,6 +251,10 @@ export const D29_PREDICATES = {
     if (r.who !== "teacher" || !WRONG_READS.has(readOf(rows[i - 1]))) return null;
     const n = missesOnQuestion(rows, i);
     if (!(n >= 5 && !KEY_WORDS.test(String(r.text ?? "")) && !r.keyFact)) return null;
+    // (to-brain 057 A4: the told answer in whichever form the walk tells it — a key said as its why alone (054 C2) is a key, ONLY where the
+    // walk's keyLine for the card takes its reason-alone branch and the turn carries the value: help-predicates.mjs keyToldAsWhy, the reader
+    // d26 and d27 share for the record's keyWhy and key seam)
+    if (keyToldAsWhy(r, ctx?.script)) return null;
     // (main's ruling A3 item 3 of d38, to-brain 055 C1: a fifth miss where a wording is unsaid is C1's one turn — help in an unsaid wording
     // ending on an invitation, the first at that question (d38a's own reading) — and the key comes at the miss after it)
     // (d38 RULING-A7 P4: an earlier invitation-help at that card is C1's only where it came at the cap — the question heard four times, or
