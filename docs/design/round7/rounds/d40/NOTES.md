@@ -18,3 +18,15 @@
   fails when stale; `tests/r8-d40-056g.test.mjs`). Each leaves `reports/builder-<x>.md`. The round's before-walk:
   scratch `d40/before/m` (the d39 closing matrix). Merge order when they report: G first (harness only), then A, then
   B; KNOWN-RED emptied against A's fixes; then a reviewer who built none of it.
+- 2026-12-04 to 2026-12-08: the three builders reported (reports/builder-a.md, builder-b.md, builder-g.md); the owner
+  stopped work for the usage limit on 2026-12-04; branches pushed for safekeeping as claude/r8-d40a, -d40b, -d40g and
+  claude/r8-rw2 on 2026-12-08. The leak check on the script round (20f35272d) failed 2 of 4 processes, both on timing
+  (an adversarial-matrix walk over its 140 s spawn limit; a speed ratio in round2-content), with four builders loading
+  the machine.
+- 2026-12-09 04:37 UTC: the owner said to continue. Keys still missing (2 of 89 names set). The leak check rerun with
+  the same seed on the quiet machine. Rulings on builder A's five stops written (`RULINGS.md`): C1 and D2 withdrawn,
+  because each asked for what a judged gated check forbids (main's own order-writing mistake, the kind
+  `rj-r8-ruling-from-one-walk` records); R3 the closing question is a live question for `pictureCaption`; R4 a
+  script finding (c4-maths-ch05-t01 s2's two whys); R5 find which side is wrong at park-miss-wrap; R6 adds A4, the
+  wait at the closing question. G, A and B merged into main/d40 (one conflict in the harness's `driver()`, both
+  additions kept; 21e13836e).
