@@ -199,3 +199,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 - 13:55 UTC, M17. S5 ran r8-script-cards-hear (scratch copy, STAGED = our six): G4 right side: ch03-t02 s1 rem0.then "B wali" → misconception (an A); G4 wrong side: clean; 050 W3: ch03-t01 s1 e3 ("A hai/hoga/hogi") and ch05-t01 s3 yourStep ("km hai/hoga/hogi") not right → fixer pass 5 on both. M17 samples (≥100 forms per topic) to follow for all six.
 | c5-ch05-t01 | fixer pass 5 (W3) | aeec24bdc3ab7b28c | 736cc3cf | s3 own step options reordered (km first); W3 rows gone; modes, gate as before |
 | c5-ch01-t01, c5-ch13-t01, c5-ch13-t02 | M17 sample | (agent) | | started (≥100 forms each) |
+| c5-ch03-t01 | fixer pass 5 (W3) | a72f99bbb50a9acd5 | 739f2761, 9e608bf3 | s1 e3 angles A/B → P/Q (grader reads "A" as an article); W3 rows gone; modes 0; gate 0 |
+| c5-ch03-t01, c5-ch05-t01 | M17 sample + hear the last change | (agent) | | started |
