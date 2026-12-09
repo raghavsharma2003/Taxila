@@ -38,10 +38,8 @@ captions. C3. s3 follow-up: "shuru ke paas" twice in accept, "madhya" beside "be
 2980 is last. C5. s1 own-step `simpler` (the whole tens of 6482) is harder than the step; s1 e1 Hindi "dibba",
 "motiyaan".
 
-Heard and true: the s3 worked line and its spans (steady 74-82); step 1's 0-50 picture (st3p 42); the s3 remediation's
-0-4000 board (k1w 46); s2 e2 and c2 boards (steady 52, 64); the s2 remediation and its money handle (offtopic 66-70); the
-1800 path (x2w 40, x2t 40-46); `whyAltAsHelp` with verdict, true reason and card again (c1w 16, c2w 18, k1w 48, tbw 50).
-Every named wrong pick and "haan, sahi hai" hears a verdict and a reason. No wrong form holds a right reply's words.
+Heard and true: the 1800 path (x2w 40, x2t 40-46); `whyAltAsHelp` with verdict, true reason, card again (c1w 16, c2w 18,
+k1w 48, tbw 50). Every named wrong pick hears a verdict and a reason; no wrong form holds a right reply's words.
 
 ## First reader's rows
 | Row | Verdict | Row |
