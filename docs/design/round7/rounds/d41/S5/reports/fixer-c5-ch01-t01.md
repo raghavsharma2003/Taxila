@@ -206,3 +206,36 @@ Every A and B is fixed. Only the fields the read names were changed; rows are fr
 **Walk** (qw1): both rc 0, gated 0. Pending: 11 (pointNoFit 7, thenHelpOtherBoard 2, ownStepWorkedHelp 1, returnColdAfterVerdict 1).
 
 **Left**: "doosri", "baad wali", "pehle shehar ki", "pehle mele mein" and "Y gaadi" go to the model. None of them is offered any more.
+
+## Sixth pass (sixth-c5-ch01-t01.md: ready yes; M11)
+
+Each change is the smallest that does the job.
+
+**M11, s1's own step**
+- `answerBoard` is now `place-value@1 { value: 107040 }`, with no mark.
+- `why` now reads by digits: "lakh mein 1, das-hazaar mein 0, hazaar mein 7, sau mein 0, dahai mein 4, ikai mein 0: 1,07,040".
+- `whyAlt` ("teen khaali… 0") is true of the chart.
+- SK's three m11 drives, run as `--drives-dir`, hear the close, the reason, `whyAlt` and the worked `why` over the chart (drive own-told and own-wrong-told, rows 12–20). check-run on them: 0.
+
+**--d35 third line**
+- s3 steps[1].told now says "A aur B dono do lakh se upar hain, lakh barabar, toh agla khaana dekhna hai."
+
+**C rows (a word or two each)**
+- s2.c3's hint now ends "…doosre comma ke left shuru hota hai."
+- The s3.c1 and c2 Hindi forms offer "pehle ki ya doosre ki". "pehle ki" now grades misconception or incorrect, not the model.
+- s3.c3's Hindi form names truck X and kilometres. `accept` adds "Y ki doori", "Y ki" and "truck Y ki".
+- The own step's Hindi form is now "…ankon mein badlo toh kya milega?" It no longer echoes the reask.
+
+**Probes** (`classifyFast`)
+- s1 own step: "1,07,040" and "107040" → correct; "1740" → misconception; "1,70,040" → incorrect.
+- s3.c1: "doosre ki" → correct; "pehle ki" → misconception.
+- s3.c2: "doosre ki" → correct; "pehle ki" → incorrect.
+- s3.c3: "Y ki doori", "Y ki", "Y" → correct; "X ki" → misconception.
+- s2.c3: "lakh" → correct; "hazaar" → misconception.
+
+**Modes** (S5-4's 8 quick-question lines aside)
+- Plain, `--standard`, `--d36`, `--d33`, `--d34` and `--d35`: 0.
+- `--d32`: 19, the PICTURE_NONE list.
+- `--all`: 0.
+
+**Walk** (matrix with drives): both rc 0, gated 0. Pending: 11.
