@@ -1,13 +1,13 @@
 # Cold read: c6-maths-ch05-t01 (staged, to go live), round d41 S6
 
-Script at 489dd5fd. Walk (`…/S6/reader-c6-ch05-t01/walk/`): rc 0 and 0, every gated predicate 0. Unreached replies through
+Script at 489dd5fd. Walk (`…/S6/reader-c6-ch05-t01/walk/`): rc 0 and 0, every gated predicate 0. Line numbers are of `m/<child>-c6-ch05-t01.md`. Unreached replies through
 `classifyFast` (`…/tools/grade.mjs`); second views through `altCall`.
 
 Checker: plain and `--d36` 8 each, all `e*.quick` (M1); the five `--standard` modes 0. Hunt 4: `r7-board-ref` passes 17/17 but
 reads `data/lesson-scripts/` only: run it again after the move.
 
 ## Pass 6 (sentence against the held screen)
-- **A1. s1 c3 answer board draws the wrong division.** Line numbers are of `m/<child>-c6-ch05-t01.md`. Steady 122, steering 146, stuck 161: "8 ÷ 8 = 1 aur 8 × 1 = 8: 8 khud ko
+- **A1. s1 c3 answer board draws the wrong division.** Steady 122, steering 146, stuck 161: "8 ÷ 8 = 1 aur 8 × 1 = 8: 8 khud ko
   baant-ta hai…" is said over `equal-groups` {groups 2, each 4}. That board draws two ovals of 4 and writes "2 × 4 = 8" under them.
   The title says 8 ÷ 8, but the drawing and its equation show 8 ÷ 2. Put up a board that draws the reason, e.g. compare "8 ke
   factors: 1, 2, 4, 8 / 8 ke multiples: 8, 16, 24", where 8 sits in both lists.
@@ -81,13 +81,11 @@ neither card nor picture gives the key. But the picture adds nothing (another 8-
 another number (6 is in both its lists) shows the key by analogy: list c3 for M8. The real fault on c3 is A1.
 
 **Author's question 2 (asked steps' wrong options get no verdict).** Yes, a script field covers it. A step's `told` is what the walk
-says after any miss (stuck 95). Let the `told` carry the contrast, e.g. s2 steps[0] "…jodiyon se milte hain; pahada toh multiples deta hai: 1, 2, 4, 5, 10, 20", and s3 steps[0] "…kuch baanta nahi ja raha,
-isliye
-factor nahi". The verdict wording stays the walk's. "pahade se" and "common factor" go to the model (`word_key`), not to code.
+says after any miss (stuck 95). Let the `told` carry the contrast, e.g. s2 steps[0] "…jodiyon se milte hain; pahada toh multiples deta hai: 1, 2, 4, 5, 10, 20", and s3 steps[0] "…kuch baanta nahi ja raha, isliye factor nahi". The verdict wording stays the walk's. "pahade se" and "common factor" go to the model (`word_key`), not to code.
 
 ## For the walk order (R4)
 Check rows: thenHelpOtherBoard steady 8, steering 16 and 18 (rem[0]'s board comes back over the then-card's help; the sentences are true).
-ownStepWorkedHelp stuck 107. returnColdAfterVerdict offtopic 34, steering 26, stuck 70. "Ab tum batao" with the question unsaid (md lines):
+ownStepWorkedHelp stuck 36 (md 107). returnColdAfterVerdict offtopic 34, steering 26, stuck 70. "Ab tum batao" with the question unsaid (md lines):
 steady 27 and 57, stuck 195, offtopic 80. Asked steps do not read `wrongIfMis` (`scriptStepAskItem`).
 
 ## Three things to fix first
