@@ -106,3 +106,22 @@ Rows a reader should hear first:
 - steady 30 / stuck 56 (the shorter short reason)
 - stuck 62–72
 - offtopic 60–64
+
+## Fourth pass (read `reports/m9read-c6-ch07-t04.md`: 0 A, 2 B)
+| # | Result |
+|---|---|
+| B1 | Fixed. s2 workedExample.yourStep.hindi → "30 ke hisson mein 5/6 ke kitne aur 4/5 ke kitne bante hain; inmein badi bhinn kaun si hai?" It now says "parts of 30" and asks which is bigger. No child reaches it. |
+| B2 | Fixed. s3 c1.hindi → "Socho, 8 khaanon mein se 4 khaanon tak tel pahuncha hai: yeh maatra aadhe se kam, zyada, ya bilkul aadha?" The options are now kam, zyada and bilkul aadha, all said in the card and accepted. No child reaches it. |
+| C1 | Fixed: s1 remediation[0].then.hindi ("kaunsa khaali hone ke zyada paas hai?", no "thoda"); s2 remediation[1].then.hindi ("khaali", not "safed"); s3 c2.hindi (no "doodh": "kaun aadhe ke paar hai?"); s3 c3.hindi ("1 litre ko beech ki lakeer maano…"); teachback.hindi ("3/8 aur 5/12 mein se kaun si bhinn badi hai?"). s1 c2.hindi now asks about the fractions, and "5/6" is added to s1 c2.accept. |
+| C2 | Fixed. s2 workedExample.steps[0].ask.hindi → "Aisi kaun si sabse chhoti sankhya hai jo 6 se bhi poori bat jaaye aur 5 se bhi?" This is another way in than the simpler; heard at steady 36. |
+| C5 | Fixed. The s3 e4.ask pictureBoard is now a 0–2 line in eighths with only 6/8 = 3/4 marked, so 9/8 has a place. Its caption says 6/8. It does not draw the key. |
+| C4 | Left as instructed (listed for main). The stray "27" on the s2 step-0 hop picture is also left. |
+
+Changed cards: s1 c2 (hindi, accept), s1 remediation[0].then (hindi), s2 workedExample.steps[0].ask (hindi), s2 workedExample.yourStep (hindi), s2 remediation[1].then (hindi), s3 e4.ask (pictureBoard, pictureCaption), s3 c1, c2, c3 (hindi), teachback (hindi). Keys unchanged; each form leads to its card's key.
+
+Checks:
+- plain, `--standard`, `--d36`, `--d33`, `--d34`, `--d35`: 0.
+- `--d32`: 4 (the PICTURE list).
+- `--all`: 0.
+- The four tests: 58 pass, 0 fail.
+- Walk `S6/fixer-c6-ch07-t04/w7`: matrix rc 0. The only gated rows are steering 16 (M2).
