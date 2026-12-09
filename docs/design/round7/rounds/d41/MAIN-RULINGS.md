@@ -30,3 +30,17 @@
   `STANDARD_STAGED` without asked steps only as an interim where membership is blocked outside the script (a template
   with no second view, e.g. `lines@1`), with every blocked error listed and the reason "joins when …" in the REPORT;
   main brings it in after the blocker merges. A finished-but-unjoined topic is better than a half-joined one.
+- **M4 applied (S4 Q2).** S4's rows are under M4: c4-ch03-t01 steering 16; c4-ch03-t02 steering 16; c4-ch04-t01
+  steering 16 and offtopic 24. Kind (a), a picture asked again at a keyed card's check-in after its picture is used or
+  where it has none (noPictureThenBoard, pictureDrawn, orderStays/orderParts, partOnce, boardOfSaidPart, captionPart),
+  and kind (b), a picture asked at a point's check-in (replyPointCardNext). Two readers tested a script cure and found
+  none, which meets M4's "no script field cures it at no cost". A topic with only these rows left is done when its
+  read loop says ready and nothing else is red. Kind (b) is marked "may be the predicate's": 057 decides which side is
+  wrong (d40 R5's method), so the REPORT names it as owed by one side or the other, not as the walk's alone.
+- **M7 (S4-R3 confirmed).** On a card whose answer is how a number is read or what a digit's place gives (read-aloud,
+  place value, expanded form), saying the number says the key: the number stays on the card's own board and the prompt
+  points at it and names what is asked (spec rule 9). This is R10's own reason, not an exception to it: R10 protects a
+  child answering by ear, and here the spoken number IS the answer. Two conditions: (1) the board holding the number is
+  the one the walk holds at that asking (M3's held view), not a later beat's or a picture's; (2) every other number the
+  answer needs (a given that is not the key) is still spoken. What would reverse it: a voice form that names a number
+  without reading it out, or a run where children asked at such a card cannot find the number on the board.
