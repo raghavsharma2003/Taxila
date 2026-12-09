@@ -237,3 +237,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   length. Seventh pass sent. Running: author ch05-t01, fixer ch02-t02 p5, fixer ch02-t01 p7.
 - Fixer ch02-t02 pass 5 done: 90e9baea (teach-back clock help; clock card says the direction). Started r6 read
   (a2379561d00db9e03) and blind 3 with M15 facts (ae726f0fb1a1c11f6). Running: author ch05-t01, fixer ch02-t01 p7, r6 ch02-t02.
+- ch02-t02 blind 3 at 90e9baea: 23/23 (18085e5f). Fixer ch02-t01 pass 7 done: 356031ec (rem0 follow-up asks line segment or
+  line, key "line"). Started r8 read (a363f23072e1c1a66) and blind 5 (a0a979ada7dda50ab). Running: author ch05-t01, r6
+  ch02-t02, r8 ch02-t01 (+ blind).
