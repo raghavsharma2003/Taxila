@@ -180,3 +180,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   Started m9 read ch02-t01 (id next turn). Running: reread ch02-t02, fixer t04 p8, m9read ch02-t01 (+ blind t05).
 - Fixer ch07-t04 pass 8 done: f9280191 (own-step simpler ends on a statement; B2 listed as R4). r8 read queued.
   Started r6 read ch07-t05. Running: reread ch02-t02, m9read ch02-t01, r6 t05.
+- Reread ch02-t02 done (ae58aab95d0646b52): 7029cc25, 076c31ed, eb3c455f. 2 A (teach-back board draws the key; added reasons
+  say arcs differ), 4 B. Fixer pass 2 sent (a752e4747e546bef3); a third read follows. Running: m9read ch02-t01, r6 t05,
+  fixer ch02-t02 p2. Queued: r8 read ch07-t04; authors ch02-t03, ch02-t04, ch05-t01, ch08-t01.
