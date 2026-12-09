@@ -47,3 +47,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Reader c6-ch07-t04 done (aa1e861bb60dacce4): 598fbc81. 4 A (A1-A3 captions/marks untrue of the drawn view; A4 s3 rem[0]
   say does not speak its own board → r7-board-ref fails when live), 10 B, not ready. All stand. Ruling S2 (tulna).
   Sent to the author as fixer (a732bbd51b550fe89).
+- ~06:20 UTC the weekly usage limit stopped all three running agents (fixer ch02-t01, fixer ch07-t04, reader ch07-t05).
+  11:09 UTC main: limit reset; resume. Committed the two fixers' in-flight work as UNFINISHED (ch02-t01: checker std 0,
+  plain/d36 8 M1 rows; ch07-t04: std 6, boards 1). Recorded main's M6 (asked steps: supersedes S1), M7, M4-applied, M3.
+  Resuming the three agents by SendMessage (same ids).

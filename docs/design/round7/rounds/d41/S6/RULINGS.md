@@ -31,3 +31,18 @@ The live c6-maths-ch07-t01 says "milao" for compare; the worked c6-maths-ch07-t0
 for merging. In c6-ch07-t04 and c6-ch07-t05 a compare is "tulna" ("tulna karo", "tulna karni hai"); "milao/milana" is kept
 only where parts are put together. Lines that already say "tulna" are not restyled. (Reader c6-ch07-t04 B2.) The live
 t01 is not this session's to change: listed for main in REPORT.md.
+
+## M6 and M7 (main, 2026-12-09, recorded from d41/MAIN-RULINGS.md on claude/r8-d40 at ff445810b)
+- **M6.** The target is membership of STANDARD_STAGED WITH asked steps (the live standard, Learning 017 A.4). A topic
+  stays out without asked steps only as an interim where membership is blocked outside the script, with every blocked
+  error listed and "joins when …" in REPORT.md. **This supersedes S1**: worked examples get asked steps as the live six
+  have; the c6-ch07-t04 fixer restores them.
+- **M7.** On a read-aloud or place-value card (saying the number says the key) the number stays on the card's held
+  board and the prompt points at it and names what is asked; every other given is still spoken.
+- **M4 applied (S4).** Kind (a), a picture asked again at a keyed card's check-in after its picture is used or where it
+  has none, is the walk's under M4/M2; kind (b), a picture asked at a point's check-in (replyPointCardNext), is marked
+  "may be the predicate's": the REPORT names it as owed by one side or the other.
+- **M3.** A caption where no view is laid out at any band is dead text (info line) and is still refused if untrue of the
+  held board.
+
+## S1 superseded by M6 (2026-12-09).
