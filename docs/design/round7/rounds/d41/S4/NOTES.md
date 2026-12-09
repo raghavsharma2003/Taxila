@@ -26,7 +26,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
 | c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 running (+ M2) | | | | | | |
-| c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a running | | | | | | |
+| c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a 3d66adc50: no (A1, A2, B1-B3) | ae69e67a170441865 running | needed (A found) | | | | | | |
 | c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 running (+ M2, pictures) | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
@@ -74,3 +74,6 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09 11:12 UTC: the three stopped agents resumed with their context (same ids): fixer c4-ch03-t01, fixer
   c4-ch04-t01, second reader c4-ch03-t02. Still to start: authors of c4-ch04-t02, c4-ch07-t01, c4-ch09-t01, c4-ch14-t01
   (as slots free).
+- 2026-12-09: reread c4-ch03-t02 done 3d66adc50: A1 s1 asked step's key (5) said and drawn in its own turn; A2 s3
+  asked step's help and reask lead to 6 (refused); B1 s3 step repeats its turn; B2 s3 close's reason not from her
+  answer; B3 rem[1].simpler untrue of its board. Fixer 2 started (same agent ae69e67a170441865). Third read due (A found).
