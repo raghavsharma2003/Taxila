@@ -69,3 +69,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t01 second read (`ad8e159a930d835be`, 07e06111a): 0 A, 8 B + first B3 not cured in one field → fixer second
   pass, then a third read. ch02 fixer started (author id resumed). Running: ch03 reread, ch05-t02 author, ch02 fixer.
   Queue: ch05-t01 fixer2.
+- ch05-t02 author done (`ae42cb6a3dd90c0ac`; 5bb1e79d5, 95ffaf86f, ea535a7ae): member 0/0/0, real --standard 0; gate
+  steering 16/18 only (M4 kind a). Cold reader started `ad4a6776420054e66`. Running: ch03 reread, ch02 fixer, ch05-t02
+  reader. Queue: ch05-t01 fixer2.
