@@ -95,3 +95,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t02 fixer done (5e73e5df7, 2f20a6092): reader A1, A2, B1–B8 + all 40 M9 rows fixed, nothing listed; 7 modes 0;
   gate steering 16/18 only (M4). Second reader started `a2f61526467502428`. Running: ch02 reread, ch05-t01 third read, ch05-t02
   reread. Queue: ch03 third read.
+- ch02 second read (`a0f72267f68958545`, 58a6ab2f3/51fd17004): 1 A, 5 B → fixer2 then third read; also a driven-lesson
+  throw (propose.js:746) at a second picture request on the teach-back — fixer2 checks if the script causes it.
+  ch03 third reader started `a46d460d1e772407d`. Running: ch05-t01 third, ch05-t02 reread, ch03 third. Queue: ch02 fixer2.
