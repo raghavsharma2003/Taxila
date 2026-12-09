@@ -25,9 +25,9 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 ## Stage per topic
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
-| c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 984150b21, 037b162f6, 163ba96cc | a8268bb926bd9cfb7 955f00d12: no (A1, B1-B3) | a1cad44da3889eb71 10442614b, 3e9ca250f | ac5679fa8923d6d7c 0f6777095/8c2b48fef: no (B1 s3 simpler) | fixer 3 6e8e14762, d9a7e6cc0, 583b80f04; 4th read dfbe8d5e2: no (A1, A2, B1-B5); fixer 4 queued | | | | | | |
+| c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 984150b21, 037b162f6, 163ba96cc | a8268bb926bd9cfb7 955f00d12: no (A1, B1-B3) | a1cad44da3889eb71 10442614b, 3e9ca250f | ac5679fa8923d6d7c 0f6777095/8c2b48fef: no (B1 s3 simpler) | fixer 3 6e8e14762, d9a7e6cc0, 583b80f04; 4th read dfbe8d5e2: no; fixer 4 a7ca95059, 187cfa83c; 5th read a3ecd086d4b7e465e running | | | | | | |
 | c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a 3d66adc50: no (A1, A2, B1-B3) | ae69e67a170441865 925269a35, fcda0df32 | a2ce6a88995ca3cae ac18b727d/c96291e11: no (A1, B1, B2); fixer 3 b40fb662b/5eaeb4696; 4th read 5e4d3342a: YES (pre-M9) | 27/27, 3 worked ok (pre-M9) | no: M9 fixer pass fc8014761, 4928324fb; fifth read running | | | | | | |
-| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 fc4e99069, 3842f7910 | a98310c9b425d5640 6a2418f9d/75f375cc1: no (A1-A3, B1-B5) | ac5bca274518119b3 8cf316d81, c4252480d | a844e4b8d026877b5 41a6a6d83/34cc2988e: no (B1 s3 e3 why) | fixer 3 39d906573, e1000a6b2; 4th read running | | | | | | |
+| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 fc4e99069, 3842f7910 | a98310c9b425d5640 6a2418f9d/75f375cc1: no (A1-A3, B1-B5) | ac5bca274518119b3 8cf316d81, c4252480d | a844e4b8d026877b5 41a6a6d83/34cc2988e: no (B1 s3 e3 why) | fixer 3 39d906573, e1000a6b2; 4th read 2bdc9bd8d/6d9376bf5: no (A1, B1-B6); fixer 4 running | | | | | | |
 | c4-ch04-t02 | a5d76c4af88c26ca7 312097e39, 36202bfb0, 51eead0ca, 50986a96b (seven modes 0 as member; gate 0) | cold read next slot | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
 | c4-ch09-t01 | | | | | | | | |
@@ -123,3 +123,8 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: fourth read c4-ch03-t01 dfbe8d5e2: A1 s1 c1 picture draws the key (0 on the hop line); A2 s2 c2 hindi form makes her right answer unheard; B1 s3 simpler 'naam'; B2 s1 c2 S4-R6 picture copyable; B3 three s3 pictures pair for her; B4 s1 c1 hindi drops words; B5 hindi forms rename board nouns. Fixer 4 queued (next slot). Fourth read c4-ch04-t01 started a933e36b1120cf42f.
 - 2026-12-09: author c4-ch04-t02 done (4 commits to 50986a96b): v2.4, asked steps, seven modes 0 as a member, gate 0, every card a picture. Joined STANDARD_STAGED. S4-R7 (own-number pictures). Fixer 4 c4-ch03-t01 started; ch04-t02 cold read at next slot.
 - 2026-12-09: fixer 4 c4-ch03-t02 done fc8014761, 4928324fb: six modes 0, --d32 1 (s2 asked step picture, M8a); calendar cards off "?"; 18 S4-R6 pictures. Q4 to main (compare "?" filled answer board refused). Fifth reader started aab934958be1f306c.
+- 2026-12-09: fourth read c4-ch04-t01 (a933e36b1120cf42f) 2bdc9bd8d, 6d9376bf5: B1 cured; new A1 (s1 rem[0].then picture hides
+  the asked number), B1-B6 (captions, worked-step picture, hindi nouns, teach-back hindi, s2 e2 hindi, s3 rem hindi); M8a
+  reasons to be rewritten. Fixer 4 (ac5bca274518119b3) started.
+- 2026-12-09: fixer 4 c4-ch03-t01 done a7ca95059, 187cfa83c (A1, A2, B1, B3-B5 fixed; B2 s1 c2 to M8a: four M8a rows).
+  Fifth reader started a3ecd086d4b7e465e. Queue: ch04-t02 cold read; authors ch07-t01, ch09-t01, ch14-t01.
