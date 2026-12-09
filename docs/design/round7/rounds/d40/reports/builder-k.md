@@ -3,10 +3,9 @@
 No walk code, lesson script or safety file changed. Every exemption is a positive match.
 
 ## As built
-- **A1.** One reader, `lastAnswerAt` (help-predicates.mjs), returns `n`: the grader's `wrongNamed` from the child row, else the child's words against the card's named answers (`namedAnswersOf`/`namedOfText`, moved from d35b, which re-exports them; d37c's `namedReason` copy now calls them). The harness's child row records `misconceptionId` and `wrongNamed` (from `p.cls`, the reading the turn acted on).
+- **A1.** One reader, `lastAnswerAt` (help-predicates.mjs), returns `n`: the grader's `wrongNamed` from the child row, else the child's words against the card's named answers (`namedAnswersOf`/`namedOfText`, moved from d35b, which re-exports them; d37c's `namedReason` copy now calls them). The harness's child row records `misconceptionId` and `wrongNamed`.
 - **A2.** The marked `whyAlt` is owed only after the card's own named answer. In `lastAnswerAt`:
-  - old: `named = !right && !!wrongs.length && (listed || (!!node.targets && read === "misconception"))`
-  - new: the same, plus `&& !(n >= 1)`.
+  - old: `named = !right && wrongs && (listed || targets-misconception)`; new adds `&& !(n >= 1)`.
   - helpLadder (H4, d34c) and helpNotOwn read it through `ownReasonDue`.
   - requestHelped also accepts the turn when it says the reason of the child's last answer and that answer was another named answer (`otherNamedReasonAt`).
 - **A3.** A remediation is owed only for an answer carrying the card's mix-up. `skillRemediation` (d26) gains `if (lastAnswerAt(L, i, ctx, part)?.n >= 1) return null;`.
@@ -26,7 +25,7 @@ No walk code, lesson script or safety file changed. Every exemption is a positiv
   - the value at a card whose keyLine is not reason-alone;
   - keyWhy with no seam.
 - Pins 1 to 5 passed before any change.
-- `pin 6` (×2): a why-alone key carrying the value passes, and the e3four and s3c2-750 drives have zero gated flags. Both were red before.
+- `pin 6` (×2): a why-alone key carrying the value passes, and the e3four and s3c2-750 drives have zero gated flags.
 - `A1`: "4" records `wrongNamed` 1.
 - Made rows: after "4", a give-up answered with 4's reason passes requestHelped; with the whyAlt it is flagged. With the new branch turned off, this test fails.
 
@@ -47,7 +46,7 @@ All read 0, bodies unchanged: whyAltNoMiss, capBeforeOwnReason, questionFiveTime
 ## Tests
 - 28 files, four at a time, all pass: every file naming a touched function, and the harness drive tests.
 - `npx tsc -b` rc=0.
-- No existing test changed. The counts baseline is untouched, and the children's counts did not move.
+- No existing test changed; counts baseline untouched.
 
 ## Stopped on
 Nothing.
