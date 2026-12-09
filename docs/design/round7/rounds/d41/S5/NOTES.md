@@ -136,3 +136,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t01 | fixer pass 4 done | a72f99bbb50a9acd5 | fd2fe88f, da80c23b | B1-B3 fixed (B1's new simpler unheard on any path); wrongIfMis lists; drives clean; seven modes 0 |
 | c5-ch03-t01 | fifth reader | (agent below) | | started on fd2fe88f |
 | c5-ch13-t02 | author done | ac0d4ba39047f7e7e | 39c64465, 3b77a382 | v2.4 set; seven modes pass (quick lines only); no PICTURE_NONE; gate 23→7 rows called the walk's (steering 16/18 order*, offtopic 12 returnLed, steady 54/56 skillRemediation/orderRemediation) → reader to judge; Q6 to main (wrongIfMis on list keys) |
+| c5-ch03-t01 | fifth reader | a004392fcf0429a70 | | running |
+| c5-ch13-t01 | cold reader | ae6fdd348a247da8f | | started |
