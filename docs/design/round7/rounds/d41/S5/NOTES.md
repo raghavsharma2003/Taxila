@@ -159,4 +159,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | second reader done | a8e409ad207755d2d | 79cde41c | 1 A (s3 e1 ask graded wrong), 6 B (help repeats; 4 pictures give by analogy → PICTURE_NONE); ready: no → third read due |
 | c5-ch13-t01 | fixer pass 2 | add0e5aa92990247f | | started |
 | c5-ch03-t02 | fixer pass 2 done | a454f819f58a5e1b2 | ed658cef, 9ae65ed8 | A1-A3, B1-B7 fixed; modes: quick + 4 PICTURE_NONE; gate: 2 walk rows |
-| c5-ch03-t02 | third reader | (agent) | | started |
+| c5-ch03-t02 | third reader | afc9babc9511998f0 | | started |
