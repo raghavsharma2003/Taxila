@@ -1,6 +1,6 @@
 # d40 builder K: order 057 Part A (three check readings, by positive match)
 
-No walk code, lesson script or safety file changed. Every exemption is a positive match.
+No walk code, script or safety file changed.
 
 ## As built
 - **A1.** One reader, `lastAnswerAt` (help-predicates.mjs), returns `n`: the grader's `wrongNamed` from the child row, else the child's words against the card's named answers (`namedAnswersOf`/`namedOfText`, moved from d35b, which re-exports them; d37c's `namedReason` copy now calls them). The harness's child row records `misconceptionId` and `wrongNamed`.
@@ -27,10 +27,10 @@ No walk code, lesson script or safety file changed. Every exemption is a positiv
 - Pins 1 to 5 passed before any change.
 - `pin 6` (×2): a why-alone key carrying the value passes, and the e3four and s3c2-750 drives have zero gated flags.
 - `A1`: "4" records `wrongNamed` 1.
-- Made rows: after "4", a give-up answered with 4's reason passes requestHelped; with the whyAlt it is flagged. With the new branch turned off, this test fails.
+- Made rows: after "4", a give-up answered with 4's reason passes requestHelped; with the whyAlt it is flagged. It fails with the branch off.
 
 ## requestHelped as driven
-I drove "4" then "pata nahi" ×3, and "4", "samajh nahi aaya", "4", "pata nahi". Both walks have zero gated flags. The reason for 4 is said on the miss turn itself and the requests get the simpler, so only the made rows reach the new branch.
+Driven: "4" then "pata nahi" ×3 (and a clarify variant): zero gated flags. The reason for 4 is said on the miss turn itself and the requests get the simpler, so only the made rows reach the new branch.
 
 ## Matrix (nine topics, 46 drives)
 - Before (at 3872fc79d) and after: rc=0/rc=0.
