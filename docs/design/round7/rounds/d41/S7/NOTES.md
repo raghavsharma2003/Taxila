@@ -42,3 +42,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t02 author started `ae42cb6a3dd90c0ac` (target: membership). ch02 cold read waits for a slot.
 - ch03-t01 cold read (`ac0f1c67b5cc90694`, 769d6e935): 1 A, 13 B, not ready; all stand; its grid question ruled S5.
   Fixer = author `a303909a3afbf563c` resumed, with asked steps. ch02 cold read waits (three agents running).
+- 06:16–06:30 UTC: the usage limit stopped all three agents (ch05-t01 fixer, ch03 fixer, ch05-t02 author); worker
+  restarted; main reset the limit 11:00 UTC. The ch05-t01 fixer's uncommitted edit committed as UNFINISHED; the other
+  two had no script edits. Main's new rulings: M6 (= S7's Q5 answer), M7 (read-aloud / place-value cards point at the
+  held board). Agents resumed by SendMessage with their ids.
