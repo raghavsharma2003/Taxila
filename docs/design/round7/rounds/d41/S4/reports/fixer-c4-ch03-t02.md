@@ -243,3 +243,39 @@ No wrong form holds every content word of a right one. Each card still has three
 **For the walk order:**
 - After Hindi, a wrong pick ends "Ab tum batao" with the question unsaid (R4).
 - The "lautte hain" after a then-card (the walk's).
+
+## Eighth pass (after `reports/eighth-c4-ch03-t02.md`; S4-R9 confirmed as M16)
+
+**Checks:**
+- **Seven modes:** six exit 0. `--d32` gives 2, the two M8a rows. `--all` exits 0.
+- **Walk** (`.../f-c4-ch03-t02/w9/`): rc 0. The only gated rows are steering 16 (M4). 13 pending.
+- **The four tests:** 58 pass, 0 fail.
+- **Drives:** the reader's 960 drives were re-run in `.../f-c4-ch03-t02/d8all/` and `d8steps/`. 912 behave. Every form inside S4-R9 (a) and (b) is taken. The 24 forms that still fail, each plain and after Hindi, are below.
+
+| # | Fixed | What |
+|---|---|---|
+| B1 | yes | Invited forms are taken:<br>- s1 c2: "teesra mel nahi khata", "teesra kadam doosron se mel nahi khata".<br>- The two yes/no cards: "nahi, hamesha nahi", "nahi, hamesha 6 nahi juda / judta / judta raha", "nahi, har baar 6 nahi judta", "(nahi,) aisa nahi hai", "nahi, 6 nahi", "(yeh) galat niyam hai", "sach nahi hai", and each card's own reason after "nahi".<br>- s1 step: "har baar 8 badhti/badhta hai", "6 se 14 tak 8".<br>- s2 step: "har number (pichhle ka) aadha hai". |
+| B2 | yes | Bare corrections are taken:<br>- s1 e2: "18 ki jagah 17", "18 nahi, 17", "nahi, 17 (aayega)", "17 hai/hoga".<br>- s1 e1: "doosra 19 hoga", "pehle 16 phir 19".<br>- s1 c1: "A mein hi", "B nahi, A", "A, B nahi".<br>- "N ka dugna/aadha M" and "M hai" at s2 e2, s2 c2, s2 own step and s3's then-card. |
+| B3 | yes | The c2 picture "Wednesday 25 → 11" repeated the own step's dates. It is now "Wednesday 26 → teen hafte pehle 5", dates no other picture or card gives another weekday. Copying it gives a wrong answer (14 − 21). |
+| A1 | not chased (M16) | Listed below. |
+
+**M16 cautions:** no form added is one a wrong answer could also be said with. No bare given is accepted; a given only appears beside the key ("18 nahi, 17"). Bare "haan" stays a wrong form on the yes/no cards. No card asks two questions.
+
+### Replies the grader marks wrong
+| Card | Reply | Read |
+|---|---|---|
+| s2 e2 | dugna karke 32 | incorrect |
+| s2 e3 | 5 jodke 15 | incorrect |
+| s2 c3 | 7 jodke 29 | incorrect |
+| s2 own step | aadha karke 6 | incorrect |
+| s2 step | do se bhaag | incorrect |
+| s2 then-card 2 | 5 jodke 22 | incorrect |
+| s3 then-card 2 | dugna karke 80 | incorrect |
+| teach-back | 54 mein se 9 ghatao toh 45 | incorrect |
+| s1 c1 / c2 | "A, kyunki har baar 4 judta hai"; "teesra, kyunki usme 7 juda" | no_evidence (model) |
+| s1 e2, s1 own, s2 e1, s2 e3, s2 c1, s2 then-card 1, teach-back | "12 mein 5 jodo toh 17", "30 mein 8 jodke 38", "24 mein se 7 ghatao toh 17", "24 se 7 kam, 17", "7 kam karke 17", "10 mein 5 jodo toh 15", "32 se 6 kam 26", "6 kam karke 26", "49 se 7 kam 42", "7 kam karke 42", "9 kam karke 45", "45 aayega, har baar 9 ghatta hai" | no_evidence (model) |
+
+**For the walk order:**
+- "pehla" at s1 c2 is not offered, and is read as no evidence.
+- At the s2 asked step, "aadha nahi, dugna" holds the key word, so it cannot be named under M16. An asked step's miss is told; the walk does not read the form.
+- The M13 predicates (skillRemediation, whyAltNoMiss) and the "lautte hain" after Hindi, as the reader lists them.
