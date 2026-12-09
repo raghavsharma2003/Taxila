@@ -258,3 +258,29 @@ M17: 56 accept forms were added in this pass (3 removed: the old 14 forms). I ch
 - `--all` 0.
 - Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4); pending 15.
 - Four tests: 58 pass, 0 fail.
+
+# Ninth pass (stopped early on main's STOP order)
+
+## Done
+- B1: s1 e3's card now says the plate sentence once ("Toh 0 odd hai, even hai, ya dono mein se koi nahi?").
+- Generated inventories (opener × subject × predicate in every tense), with "12 nahi, 13" and "6 nahi, 7" added. Double-negative wrong forms ("nahi nahi …") were removed.
+- **Prompt budget found.** The full cross product broke the compile. Each card's accept list goes into the prompt's "also accept" line. s1 e1 (109 forms) and s2 c1 (112 forms) went over the lesson-section cap. The compile threw a BudgetError, and `instructionsAfter` skipped the card. The lesson then opened at s1 e2 with no hook and no e1, and the checker did not catch it. The fix:
+  - Generated forms the fast classifier already reads correct are not listed.
+  - The reader's forms are listed first, then the shortest forms.
+  - Each card's accept text is capped at 1200 characters, about half the measured threshold of ~2600.
+  - 87 ungrammatical crosses were dropped (for example "uski baat 50 even hai" and "saare laddoo sach hai").
+  - About 170 forms that are right but did not fit are left to the grader (M16).
+- s1 e1's Hindi form now reads "…Kya ab koi akela rahega?". This lets "reh jaayega" and "koi bachcha akela reh jaayega" be accepted. Before, they read incorrect or unverdicted.
+- Accept forms in the ninth pass: 436 added, 0 removed (compared with 652e6f359).
+
+## Checks
+- Modes: six exit 0; `--d32 --standard` fails only on the 3 M8a rows. `--all` exits 0.
+- Classifier check on each card: no wrong form reads correct, and every listed form reads correct.
+- Reader's 219 drives, plain and after the Hindi form: 0 misses and no budget skips. The 6 `tb-*` entries in s.json never reach the wrap; this was already so before this pass. tb.json: all 8 drives read as intended.
+- My 387 generated drives, before the junk trim: no budget skips. The only misses are the s3 asked step's wrong forms (no_evidence), the known scriptStepAskItem row.
+
+## Left
+- Re-run the generated drives after the junk trim. This run was stopped by the STOP order.
+- Run dry.sh, the four tests and G4 on this script version. G4 passed 24/0 on bee4e032c; it has not been re-run on this version.
+- Count forms added and removed over passes 6–9.
+- Raise with main: the checker should catch an accept list that overflows the compile budget.
