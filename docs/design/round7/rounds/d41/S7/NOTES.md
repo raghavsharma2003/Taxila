@@ -118,3 +118,10 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch05-t02 fixer2 done (f8cbb3c88): reread A1, B1–B4, B7–B10 fixed; M8-listed (pictures removed, no PICTURE_NONE):
   s2 remediation[0].then, s3 c1, s2 c2, s3 e3. Third read queued. ch03 fourth reader started `adaf6bf032b20a751`. Running:
   ch05-t01 fourth, ch02 third, ch03 fourth. Queue: ch05-t02 third read.
+- ch05-t01 fourth read (`a60743f4900fb964a`, 528a31aac): **Ready for a judged run: yes**, no A/B. S7 applied its two
+  one-word C rows (674c64ae0; walk clean). Blind packet at scratch/s7/blind-c7-ch05-t01/{q,k}.json (26 q, 3 worked);
+  blind solver waits for a slot; then the membership commit (five lists; not D32_PICTURES_READY: s1 c3 listed, M8).
+- ch02 third read (`abee6ee1827d5821d`, d586fdf78): 0 A, 1 B → fixer3 (author id) then a fourth read; tb-pic throw
+  confirmed the walk's (same on c6-maths-ch07-t03).
+- ch05-t02 third reader started `a47d3817dd298f747`. Running: ch03 fourth, ch02 fixer3, ch05-t02 third. Queue: ch05-t01
+  blind solver.
