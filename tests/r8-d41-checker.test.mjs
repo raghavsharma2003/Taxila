@@ -231,3 +231,34 @@ test("d41 rule 7 (M7): a card that asks how a number on its board is read keeps 
   assert.deepEqual(d41Errors(s).filter((e) => /s1\/e1: its .* board writes/.test(e)), []);
   assert.ok(askingReadLines(s).some((l) => /^R41 c6-maths-ch06-t01-s1\/e1: a card that asks how a number on its measured@1 board is read or placed/.test(l)));
 });
+
+// ---- after the stop: S5 Q5 (c5-maths-ch01-t01 s1's own step, key 1,07,040)
+test("d41 S5 Q5: one number reader — a lakh-grouped number is one value, a western one too, a list stays three", async () => {
+  const { statedValues, drawnValues, ungroupDigits } = await import("../scripts/lesson-scripts/check.mjs");
+  assert.deepEqual(statedValues("ek lakh saat hazaar chaalees numerals mein 1,07,040 hai").map((x) => x.v), ["107040"]);
+  assert.deepEqual(statedValues("12,34,567 aur 4,815").map((x) => x.v), ["1234567", "4815"]);
+  assert.deepEqual(statedValues("3, 4 aur 5").map((x) => x.v), ["3", "4", "5"]);
+  assert.equal(ungroupDigits("1,07,040 aur 3, 4"), "107040 aur 3, 4");
+  assert.ok(drawnValues({ template: "place-value@1", params: { value: 107040 } }).nums.has("107040"));
+  assert.ok(numbersSaid("1,07,040").has("107040"));
+});
+
+// ---- MAIN-RULINGS M11 (S5 Q5): an own step's place-value@1 answer board over a compare@1 word list, value = its key
+test("d41 M11: director10 cause #2 accepts a place-value@1 answerBoard of exactly the own step's key over a compare@1 posing board, nothing wider", async () => {
+  const { structureErrors, kitTopic } = await import("../scripts/lesson-scripts/check.mjs");
+  const base = () => { const s = load("lesson-scripts-staged", "c5-maths-ch01-t01"), y = s.skills[0].workedExample.yourStep;
+    y.board = { template: "compare@1", params: { left: { title: "lakh, hazaar", items: ["ek lakh", "saat hazaar"] }, right: { title: "baaki", items: ["chaalees"] } } }; return s; };
+  const cause2 = (s) => structureErrors(s, kitTopic("c5-maths-ch01-t01")).filter((e) => /workedExample\.yourStep: its answerBoard poses/.test(e));
+  const ok = base(); ok.skills[0].workedExample.yourStep.answerBoard = { template: "place-value@1", params: { value: 107040 } };
+  assert.deepEqual(cause2(ok), [], "the numeral laid in its places, value = key 1,07,040");
+  const other = base(); other.skills[0].workedExample.yourStep.answerBoard = { template: "place-value@1", params: { value: 170040 } };
+  assert.equal(cause2(other).length, 1, "another value is refused");
+  const marked = base(); marked.skills[0].workedExample.yourStep.answerBoard = { template: "place-value@1", params: { value: 107040, mark: { place: "thousands" } } };
+  assert.equal(cause2(marked).length, 1, "a marked chart is wider than the ruling");
+  const pair = base(); pair.skills[0].workedExample.yourStep.answerBoard = { template: "number-line-hop@1", params: { start: 0, hops: [107040] } };
+  assert.equal(cause2(pair).length, 1, "any other cross-figure pair is refused");
+  const card = base(), e1 = card.skills[0].explain[0];
+  e1.ask.board = { template: "compare@1", params: { left: { title: "a", items: ["x"] }, right: { title: "b", items: ["y"] } } };
+  e1.ask.answerBoard = { template: "place-value@1", params: { value: Number(String(e1.ask.key).replace(/,/g, "")) || 10000 } };
+  assert.ok(structureErrors(card, kitTopic("c5-maths-ch01-t01")).some((e) => /\/e1\.ask: its answerBoard poses place-value@1/.test(e)), "a card is not an own step");
+});
