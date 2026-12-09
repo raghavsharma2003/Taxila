@@ -159,3 +159,17 @@ s2 rem0.then grades as before: 42 is correct and 84 is the misconception. I chan
   - --d32 shows the 4 PICTURE_NONE cards only;
   - `--all` exits 0;
   - the walk gate shows only the five walk rows.
+
+## Sixth pass (sample d, fa17e9a07)
+- **New accept forms (the 9 the script invites):**
+  - s1 e3: "pahunchega", "haan pahunchega", "aayega", "haan, 100 par aayega" and "haan, theek 100 par girega";
+  - s1 c2: "chalti rahegi" and "haan, chalti rahegi";
+  - s1 own step: "do nishaanon ke beech" and "beech mein hai".
+- **Hindi forms (A.1):** 019 A.1 then refused the s1 e3 and s1 c2 `hindi`, because each used an accepted verb. Each now uses the prompt's verb instead, "girega" and "aate rehte hain", with c2 rewritten so that at most half its content words are the card's.
+- **Number spellings:** "chhiyasat", "athara", "attharah", "athara par", "chobis", "beyalis" and "chattis", each on its card.
+- **Probes:** every new form grades correct. "nahi …" replies grade as the misconception or go to the model; "ruk jaayegi", "nishaan par hai" and "saath" grade incorrect. Every key stands.
+- **Checks:**
+  - G4 copy (assert on): 24 pass, no row from this script;
+  - six modes 0, and --d32 shows the 4 PICTURE_NONE cards only;
+  - `--all` exits 0;
+  - the walk gate shows only the five walk rows.
