@@ -247,3 +247,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   finding: r8-learning-director20 "W1: a term is glossed once per script" uses this script as fixture; fails since
   e17e5219 (no "line yaani rekha" gloss). Eighth pass sent (B1 + try the base's gloss form). Running: author ch05-t01,
   author ch02-t03, fixer ch02-t01 p8.
+- Fixer ch02-t01 pass 8 done: 359aab46 (sayAlt ends on the card's ask; whyAlt). The base gloss "line yaani rekha" is refused
+  by the chapter rule in all seven modes → r8-learning-director20 "W1: a term is glossed once per script" (fixture: this
+  script) fails: for REPORT as a test pinning old words, and for main. Blind packet at 359aab46 identical to blind 5.
+  Started r9 read. Running: author ch05-t01, author ch02-t03, r9 ch02-t01.
