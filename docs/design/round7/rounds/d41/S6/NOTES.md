@@ -143,3 +143,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Cold reader ch02-t02 done (a5d8923b28d7eab17): f56232fe, 87cfc29c. 1 A (arcs said to differ; angle@1 draws one radius),
   9 B; agrees steering 16 is the walk's (M4 kind a). Fixer sent (a752e4747e546bef3).
   Running: r4 ch07-t05, r5 ch07-t04, fixer ch02-t02.
+- r5 read ch07-t04 done (adb20a1d20d484260): 8cc57d2a, fca5add9. 1 A (s2 own-step hindi invites "25/30", refused). Decision:
+  25/30 is an equal form of the key → back into accept, form ends on "5/6 ya 4/5". Sixth pass sent; a short read follows;
+  blind: the s2 own step's accept changed only by an equal form (no re-solve needed for an added equivalent).
