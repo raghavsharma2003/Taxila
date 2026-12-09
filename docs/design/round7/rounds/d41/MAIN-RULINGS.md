@@ -82,3 +82,11 @@
   told answer) read 0 on every gated predicate and every sentence is true of the screen as held across the change of
   figure. If not, the exception is reverted and the rows reported. What would reverse it: a judged run in which a child
   is lost at the change of board on this step.
+- **M12 (S4 Q4; conditional, as M11).** Learning 022 and 023 rule 1 ask a card posed over a "?" board for an answer
+  board that fills the slot; on compare@1 the same-figure rule compares every item and refuses it. Ruled: a compare@1
+  item that is or ends in "?" on the posing board and is the same item with the "?" replaced by a value on the answer
+  board counts as the same item; nothing wider (same titles, same item counts, every other item equal). SK builds it
+  where the figure is read, tested both ways, and proves on a scratch copy of c4-maths-ch03-t02 (s3 c1 back on "?")
+  that the walk's gated predicates read 0 at that card, right and missed. If not, reverted. S4 keeps its present cure.
+  Also: joining `STANDARD_STAGED` before the read loop (c4-maths-ch04-t02) is tolerated where the topic passes as a
+  member, but "ready" is said only after the read loop and the blind solve.
