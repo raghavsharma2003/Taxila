@@ -99,3 +99,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Main answered Q3 → M9 (and M8) in RULINGS.md. ch07-t04 back to a fixer pass on --d32..--d35 rows (queued: starts when a
   slot frees), then a read, then blind re-solve of changed cards. ch02-t01 and ch07-t05: a d32-d35 fixer pass after their
   current read.
+- Reread ch07-t05 done (a63e2602962cbecdd): e6ec16ef, 7a21836c. 0 A, 3 B (fixes cured by something worse: improper-form
+  tail as one frame; s2 e2 whyAlt = simpler; s2 c3 help runs backwards). Fixer pass 2 sent (a27e412fa337e3f69) = those B
+  + the M9 d32-d35 rows; a third read follows (M9 changes are read like any other).
+  Running: third ch02-t01, author ch02-t02, fixer ch07-t05 pass 2. Queued: ch07-t04 d32-d35 pass.
