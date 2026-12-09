@@ -2,10 +2,9 @@
 
 Script at baecee0d. Walk: `/tmp/claude-0/s/046805458998/scratchpad/S6/reader-c6-ch02-t03/walk/` (matrix rc 0, check rc 0, gated
 0; pending 16: pointNoFit 7, thenHelpOtherBoard 5, returnColdAfterVerdict 3, ownStepWorkedHelp 1). Checker: plain 8 and
-`--d36` 8 (the M1 quick-question rows only); `--standard`, `--d32`, `--d33`, `--d34`, `--d35`: 0. `tests/r7-board-ref.test.mjs`:
-17/17, but it reads live scripts only. I ran its director5 loop on this file: all 8 explain boards are preselected and taken
-on their point line. No remediation has a board of its own, so each `say` is heard over the routing card's board, and none
-points at anything on it. Replies were graded with `classifyFast`.
+`--d36` 8 (M1 rows only); `--standard`, `--d32` to `--d35`: 0. `tests/r7-board-ref.test.mjs` 17/17 reads live scripts only;
+its director5 loop run on this file takes all 8 explain boards on their point line. No remediation has its own board; each
+`say` is heard over the routing card's board and points at nothing on it. Replies graded with `classifyFast`.
 
 ## Pass 6: the screen
 
@@ -18,10 +17,9 @@ points at anything on it. Replies were graded with `classifyFast`.
 The child is pointed at the board for numbers that are not drawn. This is the fault t02's A1 found with its arcs. Fix: say
 each reading as a supposition ("Is angle par protractor rakho, toh arm OA ke paas…").
 
-The other boards hold. Every tester caption the walk says is true of its view (stuck 18, steering 14, offtopic 26), and so is
-the 60° picture caption at steady 18. C: e3's "copy" and "blackboard" angles are drawn the same size. `len` short/long would
-show a small drawing and a big drawing of one angle. s2's own-step angle "12 se 2" is drawn with its first arm level, not as
-clock hands.
+Every tester caption the walk says is true of its view (stuck 18, steering 14, offtopic 26), as is the 60° caption at steady
+18. C: e3's "copy" and "blackboard" angles are drawn the same size (`len` short/long would show it); s2's "12 se 2" is not
+drawn as clock hands.
 
 ## Pass 1: method and order
 
@@ -42,9 +40,8 @@ word comes out of the prompts, and the board decides.
 se hui". The answer ("ek chauda angle bana hai") also does not answer "Kaise banaoge?". Fix: a told step says "centre H par,
 baseline HK par, daayein 0 se 125".
 
-C: s1 says the degree measures "ghumaav" (e3), and the c2 `simpler` says "khulapan". rem1's then-card `why` uses both.
-"Pankhe ki pankhudiyan" (petals) sits beside "pankhe ke blade" (c2 `whyAlt`). s3 says "protractor ka centre" where s1 says
-"centre mark".
+C: "ghumaav" (e3) and "khulapan" (c2 `simpler`) for what a degree measures; "pankhudiyan" (petals) beside "blade";
+"protractor ka centre" (s3) for "centre mark".
 
 ## Pass 2: cards and accept lists
 
@@ -101,27 +98,18 @@ Then at steering 12 and 18 the child hears "middle letter = vertex" twice: first
 
 ## The hunts by name
 
-- **Hindi forms:** I graded the replies 30 forms invite. Only s3's own step reaches nothing (B3).
-- **Help that ends on a refused sub-step:** B6.
-- **A second help that is the first again:** steering 12/18 (B7).
-- **Two fair answers:** only the clock's 60 against 300, said the other way round (C).
-- **Pictures:** B8.
-- **M16:** B3.
-- **M15:** s2 c2 is the only card answered by eye. It shows one 35° angle with full-length arms, plainly under a right angle at
-  360 px. The blind solve with the drawn parameter is the orchestrator's.
-- **Board-ref (hunt 4):** see the opening.
+Hindi forms: of the replies 30 forms invite, only s3's own step reaches nothing (B3). Refused sub-steps: B6. Second help the
+first again: B7. Two fair answers: only the clock's 60 against 300 (C). Pictures: B8. M16: B3. M15: s2 c2 alone, one 35°
+angle at full arm length, plainly under a right angle at 360 px (the drawn-parameter blind solve is the orchestrator's).
 
 ## The author's rows
 
-- **Steady 2.** The first turn is 59 words. The hook is said over a blank board, and the chaanda gloss is said once. It is
-  sound.
-- **Steady 22-26.** I heard it: B1.
-- **Steady 48-54.** See Q2.
-- **Steady 68-72.** I heard it: B2.
-- **Steady 76-84.** The teach-back fits; 66 and 72 get the help and then the key once. The wrap is sound. C: `wrap.covered` is
-  the lesson's history ("rakha… padhi… banaya"), not the ideas.
-- **Stuck 66-72.** The ruler `sayAlt` is a true new handle and leads to 25. It ends on "Ab tum batao" (R4).
-- **The pictures of another case.** Every caption is true of its drawing. None draws its own card's key, but B8 stands.
+- Steady 2: 59 words, the hook over a blank board, the chaanda gloss once. Sound.
+- Steady 22-26: B1. Steady 48-54: Q2. Steady 68-72: B2.
+- Steady 76-84: the teach-back fits (help, then the key once). C: `wrap.covered` is the lesson's history
+  ("rakha… padhi… banaya"), not the ideas.
+- Stuck 66-72: the ruler `sayAlt` is a true new handle that leads to 25; it ends "Ab tum batao" (R4).
+- Pictures of another case: every caption is true of its drawing and none draws its own card's key, but B8 stands.
 
 **Q1. Yes, it is the R6 family** (B5). The cure costs little. rem2's `simpler` stops at "…sirf ek point ke chaaron taraf hain",
 without the name. Its then-card describes the mistake the way c3 does, "Neel ke protractor ka neeche wala kinaara G ko chhoo
@@ -137,11 +125,8 @@ turn ("Ghadi ka poora chakkar 360° hai… Poora chakkar 360° ka…").
 
 ## For the walk order (R4)
 
-- Steady 8 and stuck 50: a `sayAlt` given as help at the then-card, with the question unsaid.
-- Stuck 38: `ownStepWorkedHelp`.
-- Steering 16: the no-picture line followed by the `sayAlt`.
-- pointNoFit: steady 36 and 42, offtopic 44 and 50, steering 4 and 28, stuck 4.
-- returnColdAfterVerdict: steady 40, offtopic 48, steering 26.
+`sayAlt` as then-card help, question unsaid: steady 8, stuck 50, steering 16. `ownStepWorkedHelp`: stuck 38. pointNoFit:
+steady 36, 42; offtopic 44, 50; steering 4, 28; stuck 4. returnColdAfterVerdict: steady 40, offtopic 48, steering 26.
 
 ## Fix first
 
