@@ -166,3 +166,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch07-t04 pass 7 done: de25942a (s2 own-step simpler ends on the card's ask in words; worked simpler true at both
   places). Started r7 read (adb8e9254c5b29ecf) and blind re-solve 3 at de25942a (a306f88866e2e4309, scratch
   S6/blind3-c6-ch07-t04). Running: fixer ch02-t01 p3, r5 t05, r7 t04 (+ blind).
+- r5 read ch07-t05 done (a4ab508db7659ea06): 0 A, 1 B (s3 rem0 then why lists four forms). Fifth pass sent; then a short
+  read and a blind re-solve (s3 step 0 prompt changed after the last blind).
