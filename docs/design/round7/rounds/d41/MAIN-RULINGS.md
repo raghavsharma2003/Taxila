@@ -44,3 +44,10 @@
   the one the walk holds at that asking (M3's held view), not a later beat's or a picture's; (2) every other number the
   answer needs (a given that is not the key) is still spoken. What would reverse it: a voice form that names a number
   without reading it out, or a run where children asked at such a card cannot find the number on the board.
+- **M8 (S4 Q3).** (a) A session adds no `PICTURE_NONE` entry (they hold main's judged decisions). Cards where every
+  honest drawing on an existing template shows the key or its digits (12 place-value cards of c4-maths-ch04-t01) are
+  listed in the REPORT, one line each on what the drawing would show; main reads each and enters them at the merge, or
+  sends one back to a fixer. They do not hold the topic back. (b) A gated row that is a knock-on of an M4 row
+  (c4-maths-ch04-t01 steering 18 `orderDisplaced` after steering 16) goes under M4 with it, marked as a knock-on, if
+  the second reader finds no script cure. S4-R5 stands: `markGroundErrors` holds the judged rule that a compare answer
+  board does not mark.add its key; reader findings asking for one are listed, not cured.
