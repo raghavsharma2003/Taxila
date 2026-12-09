@@ -94,3 +94,44 @@ No key or accept list changed. I re-solved every one of these cards and all agre
 - steady 34, 38, 44, 52, 56 and 90 (sums now said in words);
 - stuck 66 and offtopic 58 (B2);
 - steady 58 and 60 (B3).
+
+## Third pass (third reader 68f6c29f; S4)
+
+Walk `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch07-t05/fix3-walk3/`: both rc 0, every gated predicate 0. Pending rows unchanged: pointNoFit 7, ownStepWorkedHelp 2, thenHelpOtherBoard 2.
+
+| # | fix | heard at |
+|---|---|---|
+| B1 (S4) | Every s3 close whose card accepts an improper form ties it, each in its own construction:<br>e1 "35/6 mein bhi chhah-chhah ke 5 poore, 5/6 bache";<br>e2 "kul 3 2/4 ya 3 1/2, jise 7/2 ya 14/4 bhi likhte hain";<br>e3 "32/7 bhi yahi hai, kyunki 28/7 = 4";<br>own step "2 1/6 km, line par 13/6";<br>c1 "…jo 8/3 kg hai";<br>c2 "…yaani 53/12 km";<br>c3 "2 m ke 16/8 milakar 21/8";<br>rem0 then "…2 1/3 m ya 7/3 m bachi";<br>rem1 then "…chauthai mein 15/4 litre" | steady 68–88 |
+| B2 | See the note below the table | steady 78 |
+| B3 | The own step's answer board is the same 0–3 line marked 7/6 and 13/6. Each mark names its own point; no title sits on the wrong strip | steady 80 |
+| C | s1 c2 `hindi` "Zameen …" → "Is kyari ke 1/8 par …"; s3 c3 `hindi` "nali" → "5 metre ke pipe ka 2 3/8 metre kaat diya …"; the "dono milkar" closes at steady 56 and 60 → "dasve hisse jode toh 7/10" and "baarahve hisse gino toh 7/12 bante hain …" | steady 56, 60 |
+
+**B2, why the s3 worked example has new numbers.** No honest board could draw 4 1/6 in the answer, which `--d35` needs:
+- A compare answer board must equal its posed board, and `mark.add` is refused (`markGroundErrors`).
+- `wholes@1` must be posed with at most one whole shaded or named, and holds three wholes at most.
+- A fraction line reaches 3 at most.
+
+So the problem is now **2/3 km + 1 1/2 km = 2 1/6 km**. The carry is kept, and the asked step ("2/3 aur 1/2 ko kis size ke hisson mein badloge?", key chhathe) is unchanged. The told "wholes" step was dropped; the own step adds the one whole.
+
+The own step is posed on a 0–3 line in sixths marked 7/6. This holds the givens (7/6 = a whole and a sixth) and not the answer. Its view, three sixths strips end to end coloured to 7/6, is captioned as drawn. Its answer board adds 13/6. No PICTURE_NONE entry is needed (M8).
+
+**Changed fields by card id (for the blind re-solve):**
+- **s3 worked example:** problem, problemAlt, givens, find, board, viewCaption, answer, why. Step "Poore ko jodo" removed. Step 2 (now steps[1]) resultBoard.
+- **s3 own step:** **key 2 1/6 km** (was 4 1/6 km), prompt, reask, accept, wrongAnswers (1 1/6 km), board, viewCaption, answerBoard, hindi, why, whyAlt. pictureBoard removed.
+- **s3 e1, e2, e3; s3 c1, c2, c3; s3 rem0 then, rem1 then:** why.
+- **s2 rem0 then, s2 c3:** why.
+- **s1 c2, s3 c3:** hindi.
+
+Re-solved: 2/3 + 1 1/2 = 4/6 + 9/6 = 13/6 = 2 1/6 ✓. The asked step's key (sixths) is unchanged. All other keys are unchanged and agree.
+
+**Checks:**
+- Plain 8 and `--d36` 8: only the M1 `quick` rows.
+- `--standard`, and `--standard` with `--d32`, `--d33`, `--d34`, `--d35` or `--d36`: 0 each.
+- `--all` exits 0. The four tests: 58 pass.
+
+**Left (C):** the s3 own step's named-wrong why and its `simpler` say one idea (as before this pass).
+
+**Rows to hear first:**
+- steady 76, 78 and 80 (the new s3 worked problem, the own step on its line, the close's reason);
+- steady 68–88 (the improper ties);
+- steady 56 and 60.
