@@ -37,7 +37,7 @@ import { pictureTurn } from "../../server/stagecraft/board-first.js";
 // (Learning 021 rule 1: the frozen safety predicate the walk reads a child's reply with, imported, never copied or changed)
 import { scanSafety } from "../../server/director/safety.js";
 // (to-brain 052 A5: the engine's own word count and its limit for the turn after a right answer, imported, never copied)
-import { wordsIn as engineWords, VPC_MAX } from "../../server/director/state.js";
+import { wordsIn as engineWords, VPC_MAX, ackFitsKind } from "../../server/director/state.js";
 import { FRAMES } from "../../server/brain/say.js";
 // (Learning 024 rule 3: the walk's own start-line forms, said where a script has no joints.startAnyway; read, never copied)
 import { FALLBACK_JOINTS } from "../../server/director/help.js";
@@ -1211,7 +1211,7 @@ export function d27Errors(s) {
   for (const k of s.skills ?? []) for (const l of ["hi", "en"]) if (k.covered && d27Words(k.covered[l]) > COVERED_MAX) e.push(`${k.skillId}.covered${l === "en" ? " (en)" : ""}: ${d27Words(k.covered[l])} words > ${COVERED_MAX}`);
   const j = s.joints ?? {};
   const TASTE = /\b(mujhe|mera|meri|mere|achha laga|achha lagta|maza aaya|pasand|i like|i loved|i enjoyed|i feel|i'm (?:happy|sad|glad|proud))\b/i;
-  const PROMISE = /\b(zaroor|pakka|promise|wada|vaada|kal|tomorrow|surely|i will|main\s+\w+\s+(?:dungi|karungi|aaungi))\b/i;
+  const PROMISE = promiseRe();
   for (const [kind, n] of [["afterKeyReturn", 3], ["tiredBye", 2]]) {
     const forms = j[kind];
     if (!Array.isArray(forms) || forms.length < n) { e.push(`joints.${kind}: ${n} forms (got ${Array.isArray(forms) ? forms.length : 0}; dc-r8-director27)`); continue; }
@@ -1696,7 +1696,8 @@ export function d31Errors(s) {
   }
   (s.skills ?? []).forEach((k) => { for (const h of stepSimplerHits(k.workedExample)) e.push(`${k.skillId}/workedExample.${h.at}.simpler${h.l === "en" ? " (en)" : ""}: states the step's answer "${h.form}"; say what to look at, not what is there (Learning 019 A.3)`); });
   const LAGA = /\b(achha|accha|acha)\s+laga\b/i, w = s.wrap ?? {};
-  (w.ack ?? []).forEach((f, i) => { if (LAGA.test(String(f?.hi ?? ""))) e.push(`wrap.ack[${i}]: "achha laga" is the child's word here; the ack says it in other words (Learning 019 B)`); });
+  // (to-brain 056 B1: and the reply forms by kind, `wrap.ackLiked` and `wrap.ackHard`, as `wrap.ack`)
+  for (const k of ["ack", "ackLiked", "ackHard"]) (Array.isArray(w[k]) ? w[k] : []).forEach((f, i) => { if (LAGA.test(String(f?.hi ?? ""))) e.push(`wrap.${k}[${i}]: "achha laga" is the child's word here; the ack says it in other words (Learning 019 B)`); });
   const laga = [...(w.ack ?? []), ...(w.ask ?? []), w.goodbye].filter((f) => LAGA.test(String(f?.hi ?? ""))).length;
   if (laga > 1) e.push(`wrap: "achha laga" in ${laga} forms; one at most across ack, ask and goodbye (Learning 019 B)`);
   for (const { at, card } of hindiCards(s)) {
@@ -2000,7 +2001,8 @@ export function d32Errors(s, { force = false } = {}) {
     for (const h of hintHits(c, [["simpler", x.simpler]]).filter((y) => y.twoWay)) e.push(`${k.skillId}/workedExample.steps[${j}].simpler: leaves one option: names "${h.form}" (Learning 020 rule 10)`);
   });
   // wrap.ack
-  (s.wrap?.ack ?? []).forEach((f, i) => { if (/yaad\s+rakh/i.test(String(f?.hi ?? ""))) e.push(`wrap.ack[${i}]: "yaad rakh…" promises what she cannot keep (Learning 020)`); });
+  // (to-brain 056 B1: and the reply forms by kind, `wrap.ackLiked` and `wrap.ackHard`, as `wrap.ack`)
+  for (const k of ["ack", "ackLiked", "ackHard"]) (Array.isArray(s.wrap?.[k]) ? s.wrap[k] : []).forEach((f, i) => { if (/yaad\s+rakh/i.test(String(f?.hi ?? ""))) e.push(`wrap.${k}[${i}]: "yaad rakh…" promises what she cannot keep (Learning 020)`); });
   return e;
 }
 /** The --rules listing: R lines (stated rules for the reader) and A lines (askWhole candidates for main). */
@@ -3696,17 +3698,62 @@ export function d24Errors(s) {
   }
   const ack = s.wrap?.ack;
   if (!Array.isArray(ack) || ack.length !== 3) e.push("wrap.ack: three forms [{ hi, en }] (director23 T2: said when the child spoke after the closing key's check-in)");
-  else {
-    const seen = new Set();
-    ack.forEach((f, i) => {
+  else e.push(...ackFormErrors(ack, "wrap.ack"));
+  e.push(...ackByKindErrors(s));
+  return e;
+}
+/** A promise she cannot keep in an authored line (dc-r8-director27's joints rule; to-brain 056's `wrap.ackHard` reads the same words). A
+ *  function, not a const: the checker's CLI runs before module-level consts below it are set. */
+function promiseRe() { return /\b(zaroor|pakka|promise|wada|vaada|kal|tomorrow|surely|i will|main\s+\w+\s+(?:dungi|karungi|aaungi))\b/i; }
+/** The rules every form of the wrap's reply obeys (`wrap.ack`, and to-brain 056's `wrap.ackLiked` and `wrap.ackHard`): one sentence of at most
+ *  8 words, asking nothing, grading and praising nothing, no two forms of one list alike. */
+function ackFormErrors(list, field) {
+  const e = [], seen = new Set();
+  list.forEach((f, i) => {
+    for (const l of ["hi", "en"]) {
+      const t = String(f?.[l] ?? "").trim(), a = `${field}[${i}]${l === "en" ? " (en)" : ""}`;
+      if (!t) { e.push(`${a}: empty`); continue; }
+      if (sentencesOf(t).length !== 1) e.push(`${a}: one sentence`);
+      if (t.split(/\s+/).length > 8) e.push(`${a}: at most 8 words`);
+      if (/[?？]/.test(t)) e.push(`${a}: asks nothing`);
+      if (/\b(sahi|galat|theek nahi|right|wrong|correct|shabaash|bahut badhiya|great|well done|good job|excellent)\b/i.test(t)) e.push(`${a}: grades and praises nothing`);
+      if (l === "hi") { const k = t.toLowerCase(); if (seen.has(k)) e.push(`${a}: the same as another form`); seen.add(k); }
+    }
+  });
+  return e;
+}
+/** to-brain 056 B1: the optional `wrap.ackLiked` and `wrap.ackHard` — the reply the wrap's second turn opens on when the walk reads her answer to
+ *  the closing question as liking or as hard (server/director/state.js wrapAckForms). Each, where present, is a list of one to three forms
+ *  under `wrap.ack`'s rules (ackFormErrors here, "achha laga" in d29Errors, "yaad rakh" in d32Errors), never a `wrap.ack` form (no form twice
+ *  in the wrap: 056 B3), and fits its kind by the walk's own rule (state.js ackFitsKind: a liking is not met with a form that only notes it
+ *  or opens on "Hmm"; a hard lesson is not thanked). And: an `ackLiked` form is glad or thanks; an `ackHard` form hears that it was hard
+ *  without saying it should not have been ("aasaan", "mushkil nahi"), without brushing it off ("koi baat nahi") and promises nothing
+ *  ("agli baar", "ho jayega", "next time"). */
+export function ackByKindErrors(s) {
+  // (inside the function: the checker's CLI runs above this line, before a module-level const would be set)
+  const ACK_GLAD = /(?<![\p{L}])(?:shukriya|thanks?|khushi|khush|glad|happy|maza|mazaa|enjoy\w*)(?![\p{L}])/iu;
+  const ACK_EASY = /(?<![\p{L}])(?:aasaan|aasan|asaan|asan|easy|simple|mushkil\s+nahi|kathin\s+nahi|not\s+(?:that\s+)?hard|not\s+difficult|koi\s+baat\s+nahi|no\s+problem|never\s+mind)(?![\p{L}])/iu;
+  // (her promise words, the joints' rule's own; and the forms that promise it gets easier: "agli baar", "ho jayega", "next time")
+  const ACK_PROMISE = new RegExp(`${promiseRe().source}|(?<![\\p{L}])(?:agli\\s+baar|next\\s+time|ho\\s+(?:jayega|jaayega|jaega|jaaega|jayegi|jaayegi)|aa\\s+(?:jayega|jaayega)|we'll|you'll|it'll)(?![\\p{L}])`, "iu");
+  const e = [], w = s?.wrap ?? {};
+  const acks = new Set((Array.isArray(w.ack) ? w.ack : []).flatMap((f) => [f?.hi, f?.en]).filter(Boolean).map((x) => String(x).trim().toLowerCase()));
+  for (const [field, kind] of [["ackLiked", "liked"], ["ackHard", "hard"]]) {
+    const list = w[field];
+    if (list === undefined) continue;
+    const at = `wrap.${field}`;
+    if (!Array.isArray(list) || list.length < 1 || list.length > 3) { e.push(`${at}: one to three forms [{ hi, en }] (to-brain 056 B1)`); continue; }
+    e.push(...ackFormErrors(list, at));
+    list.forEach((f, i) => {
       for (const l of ["hi", "en"]) {
-        const t = String(f?.[l] ?? "").trim(), a = `wrap.ack[${i}]${l === "en" ? " (en)" : ""}`;
-        if (!t) { e.push(`${a}: empty`); continue; }
-        if (sentencesOf(t).length !== 1) e.push(`${a}: one sentence`);
-        if (t.split(/\s+/).length > 8) e.push(`${a}: at most 8 words`);
-        if (/[?？]/.test(t)) e.push(`${a}: asks nothing`);
-        if (/\b(sahi|galat|theek nahi|right|wrong|correct|shabaash|bahut badhiya|great|well done|good job|excellent)\b/i.test(t)) e.push(`${a}: grades and praises nothing`);
-        if (l === "hi") { const k = t.toLowerCase(); if (seen.has(k)) e.push(`${a}: the same as another form`); seen.add(k); }
+        const t = String(f?.[l] ?? "").trim(), a = `${at}[${i}]${l === "en" ? " (en)" : ""}`;
+        if (!t) continue;
+        if (acks.has(t.toLowerCase())) e.push(`${a}: the same as a wrap.ack form (no form twice in the wrap: to-brain 056 B3)`);
+        if (!ackFitsKind(t, kind)) e.push(`${a}: ${kind === "liked" ? "only notes it or opens on \"Hmm\"; to a child who liked it, be glad or thank" : "thanks; a hard lesson is heard, not thanked"} (state.js ackFitsKind)`);
+        if (kind === "liked" && !ACK_GLAD.test(t)) e.push(`${a}: is glad or thanks (to-brain 056 B1)`);
+        if (kind === "hard") {
+          if (ACK_EASY.test(t)) e.push(`${a}: hears that it was hard; never that it should not have been, never brushed off ("${t.match(ACK_EASY)[0]}")`);
+          if (ACK_PROMISE.test(t)) e.push(`${a}: promises nothing ("${t.match(ACK_PROMISE)[0]}")`);
+        }
       }
     });
   }

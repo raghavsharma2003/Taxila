@@ -2904,12 +2904,46 @@ const ACK_THANKS = /(?<![\p{L}])(?:shukriya|thank)/iu;
 // (to-brain 053 C3: "Hmm" never opens the reply to a child who liked it — "aasaan laga", "maza aaya", "sawaal achhe the" — release 59's reader
 // lets the reply reach this choice, so it is tested with a stubbed model: tests/r8-d35-053b.test.mjs)
 const ACK_HMM = /^\s*hmm+\b[\s,.]*/iu;
-export function ackFits(form, said) {
+/** to-brain 056 B1: the kind of her answer to the wrap's closing question as the walk reads it: "hard", "liked", or null (any other reply). */
+export function wrapReplyKind(said) {
   const t = String(said ?? "");
-  const hard = WRAP_HARD.test(t), liked = !hard && WRAP_LIKED.test(t);
-  if (liked) return !ACK_NOTES.test(form) && !ACK_HMM.test(form);
-  if (hard) return !ACK_THANKS.test(form);
+  return WRAP_HARD.test(t) ? "hard" : WRAP_LIKED.test(t) ? "liked" : null;
+}
+/** Whether a form meets a reply of that kind (`wrapReplyKind`): the one rule `ackFits` and the script checker both read. */
+export function ackFitsKind(form, kind) {
+  if (kind === "liked") return !ACK_NOTES.test(form) && !ACK_HMM.test(form);
+  if (kind === "hard") return !ACK_THANKS.test(form);
   return true;
+}
+export function ackFits(form, said) {
+  return ackFitsKind(form, wrapReplyKind(said));
+}
+/** to-brain 056 B1, B2: the script's forms a wrap turn may open on (each { hi, en }, as authored). Turn one (`first`) answers what she said
+ *  after the closing key's check-in, which is no answer to "how was it": `wrap.ack` only (B2). Turn two answers the closing question: a reply
+ *  read as liking takes `wrap.ackLiked`, one read as hard `wrap.ackHard`, where the script has the field; any other reply, and a script
+ *  without the field, `wrap.ack` as before (B1). The walk and the dry predicates both read the wrap's forms through this. */
+export function wrapAckForms(w, { said = "", first = false } = {}) {
+  const ack = Array.isArray(w?.ack) ? w.ack : [];
+  if (first) return ack;
+  const kind = wrapReplyKind(said);
+  const own = kind === "liked" ? w?.ackLiked : kind === "hard" ? w?.ackHard : null;
+  return Array.isArray(own) && own.length ? own : ack;
+}
+/** One form said with or without its opening "Hmm" (ackFitting's bare form) is the same form. */
+export function sameAck(a, b) {
+  const k = (x) => String(x ?? "").replace(ACK_HMM, "").trim().toLowerCase();
+  return a != null && b != null && k(a) === k(b);
+}
+/** The forms turn two chooses among (said strings): those of the reply's forms that fit what she said; none fits, all of them, as before. */
+export function wrapAckPool(forms, said) {
+  const fit = ackFitting(forms, said);
+  return fit.length ? fit : (forms ?? []);
+}
+/** to-brain 056 B3: no form twice in the wrap. Turn two's pick from its pool; where it is the form turn one said, the next form of the pool
+ *  that is not; none, no reply form (053 C3 said it again: a sentence said twice in two turns is heard as a script). */
+export function wrapAckAfter(pool, pick, ackSaid) {
+  if (!pick || !ackSaid || !sameAck(pick, ackSaid)) return pick ?? null;
+  return (pool ?? []).find((x) => !sameAck(x, ackSaid)) ?? null;
 }
 /** The wrap's acknowledgements that fit what the child said; where none does for a child who liked it, a form that opens on "Hmm" is said
  *  without it ("Hmm, batane ke liye shukriya." → "Batane ke liye shukriya.") when the rest fits. [] when nothing fits. */
@@ -2958,7 +2992,8 @@ function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afte
   const bye = w?.goodbye ? saidIn(w.goodbye, lang) : null;
   if (bye && String(bye).trim()) {
     // (Learning's `wrap.ack` forms: one, rotated by the lesson's seed, when the child spoke after the closing key's check-in)
-    const acks = afterKey && !stopping ? (Array.isArray(w?.ack) ? w.ack : []).map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim()) : [];
+    // (to-brain 056 B2: turn one's form is a `wrap.ack` form only)
+    const acks = afterKey && !stopping ? wrapAckForms(w, { first: true }).map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim()) : [];
     const ack = acks.length ? acks[(Math.imul(((s.seed ?? 0) >>> 0) ^ [...String(s.ctx?.lessonKey ?? s.ctx?.sessionId ?? "")].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261), 2654435761) >>> 0) % acks.length] : null;
     // (dc-r8-director25 L2 item 2: the wrap is two turns while the child is still there. Turn one: what was covered, ending on a check-in
     // (brain/say.js), the lesson not yet over. Turn two, after her reply: the acknowledgement — only when she spoke after the closing key's
@@ -2969,14 +3004,15 @@ function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afte
     if (second) {
       // (d31 046 follow-up 3b, the staged c6-ch07-t01's dry steady 88, 90: both wrap turns opened on "Achha, tumne dil se bataya." — turn
       // two's form is never the one turn one said; the next form in the list where the pick is that one)
-      const acks2 = (Array.isArray(w?.ack) ? w.ack : []).map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim());
+      // (to-brain 056 B1: the forms of her reply's kind — `wrap.ackLiked`, `wrap.ackHard` — where the script has them; else `wrap.ack`)
+      const acks2 = wrapAckForms(w, { said: second.said }).map((f) => saidIn(f, lang)).filter((x) => x && String(x).trim());
       // (to-brain 052 B5: the reply reads what the child said — "maza aaya", "sawaal achhe the" is not met with a form that takes a complaint
       // or a goodbye ("Hmm, theek hai, samajh gayi."), and "thoda mushkil tha" is not thanked: the forms that fit what she said, the lesson's
       // pick among them; none fits, the lesson's pick as before)
-      const fitting = ackFitting(acks2, second.said);
-      const pick2 = second.replied && !second.ack ? lessonPick(s, fitting.length ? fitting : acks2, "wrapAck") : null;
-      // (to-brain 053 C3: where only the form turn one said fits, it is said again rather than a form that does not fit)
-      const ack2 = pick2 && second.ackSaid && pick2 === second.ackSaid ? (fitting.length ? fitting : acks2).find((x) => x !== second.ackSaid) ?? (fitting.length ? pick2 : acks2.find((x) => x !== second.ackSaid)) ?? null : pick2;
+      const pool2 = wrapAckPool(acks2, second.said);
+      const pick2 = second.replied && !second.ack ? lessonPick(s, pool2, "wrapAck") : null;
+      // (to-brain 056 B3, replacing 053 C3's "said again": where the only form left is the one turn one said, turn two opens on no reply form)
+      const ack2 = wrapAckAfter(pool2, pick2, second.ackSaid);
       const ackS = second.ack ?? ack2;
       const lines2 = [ackS, bye].filter((x) => x && String(x).trim()).map(endLine);
       return plan("wrap", SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: lines2, authoredEnd: "wrap", wrapPart: 2, ...(ackS ? { wrapAck: endLine(ackS) } : {}),

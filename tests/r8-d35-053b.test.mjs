@@ -161,6 +161,8 @@ describe("C3: the goodbye's reply hears the child (stubbed model: every graded r
       assert.equal(w.p.cls.outcome, "no_evidence", `${said}: not graded`);
       const ack = String(w.st.lastMove?.wrapAck ?? "");
       seen[said] = (w.st.lastMove?.rendered ?? []).join(" ");
+      // (to-brain 056 B3 took out 053 C3's "said again": turn two opens on no reply form where the only one left is the form turn one said.
+      // Here turn one follows a right answer and says no form, so an acknowledgement is always said; tests/r8-d40-056b.test.mjs walks B3)
       assert.ok(ack, `${said}: an acknowledgement`);
       assert.ok(ackFits(ack, said), `${said}: "${ack}" fits`);
       if (said !== "thoda mushkil tha") assert.doesNotMatch(ack, /^hmm/i, `${said}: "${ack}"`);

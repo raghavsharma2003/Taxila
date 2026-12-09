@@ -216,9 +216,12 @@ async function classOf(state, kit, text, classLevel) {
 /** d38 RULING-A7 P7 (tests/r8-d38-055gate): --drive <file.json> walks driven lessons, [{ name, topicId, classLevel, seek: "card"|"step",
  *  skip, then: [line, …] }]: the child answers what is live with its key ("haan" when nothing is) until the seek'th-plus-one card or asked
  *  step is on the table, then says the `then` lines in order ("@key": what is live, answered right), then answers what is live for `tail`
- *  turns, and the lesson ends. Read, planned and recorded as every matrix lesson is. */
+ *  turns, and the lesson ends. Read, planned and recorded as every matrix lesson is.
+ *  (to-brain 056 B, tests/r8-d40-056b: `seek: "wrap"` is the wrap's closing question — its first turn asked, her answer not yet given; and an
+ *  optional `seed`, the lesson's seed in place of 7, so the walk's rotations by seed are walked; and an optional `closing`, her line at the
+ *  closing question while the walk seeks) */
 const DRIVE_MAX = 300;
-function driver({ seek, skip = 0, then = [], tail = 0 }) {
+function driver({ seek, skip = 0, then = [], tail = 0, seed = null, closing = null }) {
   let sk = Number(skip), at = -1;
   // (d40 G1: where the `then` lines began — the child's row, the live item and asked step — and how many of them were said, for the report
   // that says whether a drive still reaches what its name says)
@@ -226,12 +229,14 @@ function driver({ seek, skip = 0, then = [], tail = 0 }) {
   // (what is live: the item on the table, else the asked step's own key — an asked step whose quick item is off the table is still asked)
   const stepKey = (s, kit) => { const sa = s.lastMove?.stepAsk; const k = sa?.prompt && !s.lastMove.splitClose ? scriptFor(kit)?.script?.skills?.find((x) => x.skillId === sa.skillId)?.workedExample?.steps?.[sa.step]?.ask?.key : null; return k == null ? null : String(k); };
   const key = (s, kit) => { const it = s.activeItemId ? findItem(s, kit, s.activeItemId) : null; return it ? String(it.answer) : stepKey(s, kit) ?? "haan"; };
-  return { then, info, next(s, kit, row = null) {
+  return { then, info, ...(Number.isInteger(seed) ? { seed } : {}), next(s, kit, row = null) {
     if (at < 0) {
       const isStep = !!(s.lastMove?.stepAsk?.prompt && !s.lastMove.splitClose);
       const isCard = String(s.lastUi?.ask?.itemId ?? "").startsWith("script:") && !isStep;
-      if ((seek === "card" && isCard) || (seek === "step" && isStep)) { if (sk-- <= 0) at = 0; }
-      if (at < 0) return key(s, kit);
+      const isWrap = !!s.wrapTwo;
+      if ((seek === "card" && isCard) || (seek === "step" && isStep) || (seek === "wrap" && isWrap)) { if (sk-- <= 0) at = 0; }
+      // (`closing`: what she says at the closing question while the walk seeks — a wrong answer, so the key is told with its check-in)
+      if (at < 0) return closing != null && s.lastMove?.kind === "teachback" && s.lastMove?.authoredEnd === "teachback" ? String(closing) : key(s, kit);
       const sa = isStep ? s.lastMove.stepAsk : null;
       Object.assign(info, { reachedRow: row, reachedItem: isCard ? String(s.lastUi.ask.itemId) : s.activeItemId ?? null, reachedStep: sa ? `${sa.skillId}:step${sa.step + 1}` : null });
     }
@@ -252,7 +257,7 @@ async function lesson(lane, kit, classLevel, lines, persona = null, learner = nu
     interests: seeded ? seeded.interests : ["cricket"], firstMeeting: !seeded, hasCallback: false, topicTitle: kit.title ?? kit.topicId, classLevel, sessionId: LESSON.id, teacher: lane,
     // (dc-r8-director23 S: every eval lesson shares one session id; a live lesson's id is its own — the seam pass's rotation keys on this)
     lessonKey: `${kit.topicId}:${persona ?? "lines"}:${learner ?? ""}` };
-  const s0 = initLessonState({ topicId: kit.topicId, kit, ctx, seed: 7, now: 0, ...(seeded ? { knows: seeded.plan, warmupItems: seeded.warmup } : {}) });
+  const s0 = initLessonState({ topicId: kit.topicId, kit, ctx, seed: drive?.seed ?? 7, now: 0, ...(seeded ? { knows: seeded.plan, warmupItems: seeded.warmup } : {}) });
   if (seeded && s0.knows) s0.knowsApplied = seeded.applied;
   let r = step(s0, { event: "start", kit, now: 0 });
   const brief = { firstName: "Riya", classLevel, ageBand: ctx.ageBand, languagePref: "hinglish", interests: ["cricket"], recentWins: [], activeMisconceptions: [],
