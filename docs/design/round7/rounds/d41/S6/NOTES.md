@@ -327,3 +327,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   ch07-t04: 244 forms, 1 miss (an A: "Ravi, Neha, Imran" accepts any order) → removal sent (a732bbd51b550fe89), then closes
   (M17: ≤2 misses fixed and listed). ch02-t01: 216 forms, 3 misses (invited forms) → does not close: forms sent
   (a1c77432274d6cbb2), then a fresh sample.
+- Third reader ch02-t03 done (a954135a2fe155369): 87e1ab9c, bd1b67b0, f3b7355f. 0 A, 2 B (s1 own step's told why; simpler
+  repeats). Third pass sent (a5760dca5eb7a63b2); then a short read + M17 sample.
