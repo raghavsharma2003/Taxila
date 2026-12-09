@@ -34,3 +34,6 @@
   R1 to R3, R5, R6/A4, KNOWN-RED emptied for this round's items); fixer R4 launched (a30dc3c68127dda5b,
   c4-maths-ch05-t01 s2's two whys); the cold reader of the second rewrite launched (a98a3e41ce45df5e6, in
   /home/user/taxila-rw2 on main/rw2). All three were told to read only until the leak check's log has its "rc=" line.
+- 2026-12-09 04:59 UTC: the leak check rerun on the quiet machine (same seed 20261204) is CLEAN: four processes ok,
+  wall 1364 s (the first run, under four builders' load, took 3726 s and failed two timing tests: load, not leaks).
+  origin int/r6 moved ac2d83007 → 20f35272d (the script round d39, fast-forward). Not released, not judged.
