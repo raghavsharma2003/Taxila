@@ -146,3 +146,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | cold reader | abdffcacfbd65c36a | | started |
 | c5-ch03-t02 | fixer pass 1 done | a454f819f58a5e1b2 | fd6ebee3, 0bc8f9cc | all A/B fixed; modes clean but quick lines + 4 PICTURE_NONE; gate: steering 16 (agreed walk's) + stuck 52 returnInsideWorked (called walk's) |
 | c5-ch03-t02 | second reader | a0a113965838f3778 | | started |
+| c5-ch13-t01 | cold reader done | ae6fdd348a247da8f | 7a906551, a9a586d2 | 5 A (₹56 unsaid; own step no numbers; grader; undrawn chart; 5 pictures give the key), 11 B; agrees 5 gate rows walk's; ready: no |
+| c5-ch13-t01 | fixer pass 1 | add0e5aa92990247f | | started |
