@@ -908,6 +908,16 @@ export function classifyFast({ target, childText, asrConfidence, typed, chipId, 
       if (R0.seq.length && F.some((cs) => cs.some((c) => !c.neg && sameAnswer(c, R0)))) return toModel("denial");
     }
     if (F.some((cs) => cs.some((c) => sameAnswer(c, R)))) return done("correct", "script_key");
+    // 058 D1 (staged c4-ch03-t01 s3 c1: "haan sahi hai" at a card that accepts "haan" and "sahi hai" was marked wrong): at a card keyed
+    // yes / no, a reply made only of accept forms of ONE side said one after another is that side. Nothing else about "sahi" / "galat" is
+    // read in code (D2: the script's accept list is the cure). (Not where a denial word is said: G4's wall — "fit nahi hoga nahi" is a right
+    // form denied, never two forms of one side)
+    if (!R.neg && yesNoOnly(canon(String(target.key ?? "")))) {
+      const covers = (L) => { const sq = R.seq, ok = [true]; for (let i = 1; i <= sq.length; i++) ok[i] = L.some((c) => { const n = c.seq.length; return n > 0 && n <= i && ok[i - n] && c.seq.every((x, j) => x.k === sq[i - n + j].k && x.t === sq[i - n + j].t); }); return sq.length > 0 && ok[sq.length]; };
+      const f = covers(F.map((cs) => cs[0])), w = covers(W.map((cs) => cs[0]));
+      if (f && !w) return done("correct", "script_key_sides");
+      if (w && !f) return misOf(0);
+    }
     // (to-brain 052 B5: at a "kitne hisse" card keyed by a number N, "N/D" where D is a count of parts the card's board draws counts the parts
     // as a fraction of that strip — not wrong in code; the model reads it, as an unlisted form: c5-t03 s1 e1 "5/10", s1 e2 "6/12", s2 e1 "4/10")
     if (partsAsFraction(target, sg, R)) return toModel("parts_fraction");

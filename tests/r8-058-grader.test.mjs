@@ -145,7 +145,7 @@ test("058 C: a correction that fails any condition keeps today's read, never cor
 });
 
 // ───────────── Part D: two yes / no reads ─────────────
-test("058 D1: accept forms of ONE side said together are that side", { todo: "Part D" }, () => {
+test("058 D1: accept forms of ONE side said together are that side", () => {
   assert.equal(code(T.yes(), "haan sahi hai"), "correct");
   assert.equal(code(T.yes(), "haan, sahi hai"), "correct");
 });
