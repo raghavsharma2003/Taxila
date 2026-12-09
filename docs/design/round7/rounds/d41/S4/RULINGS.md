@@ -44,3 +44,17 @@ A card a child may ask to see drawn gets a `pictureBoard` and `pictureCaption` w
 not draw the key (existing templates only, R5). Where every honest drawing draws the answer, the fixer lists the card
 and its reason in its report; S4 does not add `PICTURE_NONE` entries itself (they hold main's judged decisions) and
 asks main.
+
+## Main's rulings on Q2 and S4-R3 (main session, 2026-12-09; recorded in d41/MAIN-RULINGS.md on claude/r8-d40 at ff445810b)
+- **M4 applied (Q2).** S4's walk rows are under main's M4: c4-ch03-t01 steering 16; c4-ch03-t02 steering 16;
+  c4-ch04-t01 steering 16 and offtopic 24. A topic with only these rows left is done when its read loop says ready and
+  nothing else is red. Each REPORT lists them under "Gated rows that are the walk's", with the predicate's text, the rows
+  and the test that found no script cure. Kind (b) (replyPointCardNext, a picture asked at a point's check-in) is marked
+  "may be the predicate's" (to-brain 057 decides). S4 adds no KNOWN-RED and no PICTURE_NONE entries.
+- **M7 (S4-R3 confirmed),** with two conditions: (1) the board holding the number is the one the walk HOLDS at that
+  asking (not a later beat's or a picture's); (2) every other number the answer needs (a given that is not the key) is
+  still spoken.
+- Note on M1's wording in MAIN-RULINGS ("joins … when it passes all three modes as a member and its read loop says
+  ready"): asked steps need membership first (plain mode), and the asked steps must be read in the loop, so S4 joins a
+  topic once it passes as a member and sets the comment's verdict at the end. A committed member always passes all three
+  modes; unfinished edits are never committed to a member's script (they go to `wip/` as patches).

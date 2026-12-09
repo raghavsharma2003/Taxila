@@ -66,3 +66,8 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: reader c4-ch03-t01 done 7af376bd1: A1 s3 e2 point speaks undrawn dots and unsaid sums; B1 to B13 (s1 e1
   board draws its answer; s3 e1 board writes 3 + 5 = 8; "akela" for "only"; "sam-visham" in asidePark; reask missing on 13
   cards; …); steering 16 the walk's. Fixer = author a1cad44da3889eb71 with M2.
+- 2026-12-09 06:16 UTC: the usage limit stopped every agent (fixer c4-ch03-t01 a1cad44da3889eb71, fixer c4-ch04-t01
+  ac5bca274518119b3, second reader c4-ch03-t02 a710285fc36f8004a), all mid-work. 11:09 UTC: resumed (owner reset the
+  limit). The two fixers' unfinished script edits fail the checker as members (ch03-t01: 43/43/53 lines; ch04-t01:
+  50/50/63), so they are NOT committed to the scripts: saved as `wip/fixer-<short>-unfinished.patch` and left in the
+  working tree for the resumed fixers. Main's M4 applied (Q2) and M7 (S4-R3) recorded in RULINGS.

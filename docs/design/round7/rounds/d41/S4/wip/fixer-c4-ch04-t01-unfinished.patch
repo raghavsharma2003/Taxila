@@ -1,0 +1,1224 @@
+diff --git a/data/lesson-scripts-staged/c4-maths-ch04-t01.json b/data/lesson-scripts-staged/c4-maths-ch04-t01.json
+index 92818b753..e6e10ec6b 100644
+--- a/data/lesson-scripts-staged/c4-maths-ch04-t01.json
++++ b/data/lesson-scripts-staged/c4-maths-ch04-t01.json
+@@ -311,6 +311,30 @@
+     "hi": "Aaram se socho, phir apna jawab batao.",
+     "en": "Think calmly, then tell me your answer."
+    }
++  ],
++  "afterKeyReturn": [
++   {
++    "hi": "Koi baat nahi; chalo, pichhle sawaal ko phir se dekhte hain.",
++    "en": "That's okay; let's look at the earlier question again."
++   },
++   {
++    "hi": "Theek hai; ab pehle wala sawaal phir se saath mein dekhte hain.",
++    "en": "Alright; now let's look at the earlier question again together."
++   },
++   {
++    "hi": "Chalo, ab pichhla sawaal ek baar phir dekhte hain.",
++    "en": "Come, let's look at the earlier question again."
++   }
++  ],
++  "tiredBye": [
++   {
++    "hi": "Thakaan ho toh aaram karna bilkul theek hai.",
++    "en": "If you're tired, resting is completely fine."
++   },
++   {
++    "hi": "Thak jaana theek hai; thoda aaram karo aur paani pi lo.",
++    "en": "Being tired is fine; rest a little and drink some water."
++   }
+   ]
+  },
+  "skills": [
+@@ -421,6 +445,16 @@
+       "whyAlt": {
+        "hi": "har jagah ka ank baayen se daayen padho, toh paanch hazaar ek sau chhiyaalees banta hai",
+        "en": "read the digit in each place from left to right, and it is five thousand one hundred forty-six"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 7465
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan wahi 7465 chaar khaanon mein hai, har khaane mein ek ank: sabse baayen hazaar, sabse daayen ikai.",
++       "en": "Here is the same 7465 in four boxes, one digit in each: thousands at the far left, ones at the far right."
+       }
+      },
+      "simpler": {
+@@ -519,6 +553,16 @@
+       "whyAlt": {
+        "hi": "six thousand ka 6, one hundred ka 1, aur twenty-eight ke 2 aur 8, chaar khaanon mein ek-ek",
+        "en": "six thousand gives 6, one hundred 1, and twenty-eight gives 2 and 8, one in each of four boxes"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 2345
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan two thousand three hundred forty-five chaar khaanon mein hai: har bola gaya hissa apne khaane mein.",
++       "en": "Here is two thousand three hundred forty-five in four boxes: each spoken part in its own box."
+       }
+      },
+      "simpler": {
+@@ -613,8 +657,18 @@
+        "en": "How will you write two thousand five hundred thirteen in digits?"
+       },
+       "whyAlt": {
+-       "hi": "thirteen teen wala shabd hai, toh dahai mein sirf 1 aata hai, 3 nahi",
+-       "en": "thirteen is a teen word, so the tens place gets just 1, not 3"
++       "hi": "thirteen bhi sixteen jaisa shabd hai, toh dahai mein sirf 1 aata hai, 3 nahi",
++       "en": "thirteen is a word like sixteen, so the tens place gets just 1, not 3"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 16
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan sixteen ke do ank hain: dahai ke khaane mein 1, ikai ke khaane mein 6.",
++       "en": "Here are the two digits of sixteen: 1 in the tens box, 6 in the ones box."
+       }
+      },
+      "simpler": {
+@@ -652,6 +706,68 @@
+     },
+     "steps": [
+      {
++      "ask": {
++       "prompt": {
++        "hi": "Is number ke liye kitne khaane banaoge?",
++        "en": "How many boxes will you make for this number?"
++       },
++       "hindi": {
++        "hi": "Yeh number likhne ke liye kitne khaane chahiye?",
++        "en": "How many boxes are needed to write this number?"
++       },
++       "reask": {
++        "hi": "Three thousand eight hundred twenty-seven likhne ke liye kitne khaane banaoge?",
++        "en": "How many boxes will you make to write three thousand eight hundred twenty-seven?"
++       },
++       "key": "4",
++       "accept": [
++        "chaar",
++        "four",
++        "4 khaane",
++        "chaar khaane",
++        "4 ank",
++        "chaar ank",
++        "4 khaane banaunga",
++        "4 khaane banaungi",
++        "chaar khaane banaunga",
++        "chaar khaane banaungi",
++        "4 khaane banayenge",
++        "4 boxes",
++        "four boxes"
++       ],
++       "right": {
++        "hi": "Haan, 4 khaane: hazaar, sau, dahai, ikai.",
++        "en": "Yes, 4 boxes: thousands, hundreds, tens, ones."
++       },
++       "did": {
++        "hi": "number ke liye khaanon ki ginti chuni",
++        "en": "chose how many boxes the number needs"
++       },
++       "noView": true
++      },
++      "told": {
++       "hi": "Chaar khaane banenge, hazaar, sau, dahai, ikai, kyunki chaar ank wale number mein 4 ank hote hain.",
++       "en": "We make four boxes, thousands, hundreds, tens, ones, because a four-digit number has 4 digits."
++      },
++      "do": {
++       "hi": "Chaar khaane banao",
++       "en": "Make four boxes"
++      },
++      "result": "4 khaane",
++      "why": {
++       "hi": "chaar ank ke number mein har ank ka ek khaana",
++       "en": "in a four-digit number each digit gets a box"
++      },
++      "simpler": {
++       "hi": "Number mein sabse bada hissa three thousand hai, yaani hazaar. Hazaar se ikai tak kitni jagah hoti hain, gino.",
++       "en": "The biggest part of the number is three thousand, the thousands. Count the places from thousands down to ones."
++      }
++     },
++     {
++      "told": {
++       "hi": "Three thousand se hazaar mein 3, aur eight hundred se sau mein 8.",
++       "en": "Three thousand puts 3 in the thousands, and eight hundred puts 8 in the hundreds."
++      },
+       "do": {
+        "hi": "Hazaar aur sau bharo",
+        "en": "Fill thousands and hundreds"
+@@ -661,10 +777,6 @@
+        "hi": "apni jagah",
+        "en": "own place"
+       },
+-      "told": {
+-       "hi": "Chaar khaane banao: three thousand se hazaar mein 3, aur eight hundred se sau mein 8.",
+-       "en": "Make four boxes: three thousand puts 3 in the thousands, and eight hundred puts 8 in the hundreds."
+-      },
+       "simpler": {
+        "hi": "Har bola gaya hissa apne khaane mein ek ank deta hai: thousand wala hazaar mein, hundred wala sau mein.",
+        "en": "Each spoken part gives one digit in its own box: the thousand part in thousands, the hundred part in hundreds."
+@@ -841,8 +953,8 @@
+       "en": "On the left are the spoken parts of the price, on the right the places their digits go to."
+      },
+      "whyAlt": {
+-      "hi": "fifteen teen wala shabd hai, isliye dahai mein 1 aur ikai mein 5; fifty hota toh dahai mein 5",
+-      "en": "fifteen is a teen word, so 1 in the tens and 5 in the ones; fifty would put 5 in the tens"
++      "hi": "fifteen, sixteen jaisa shabd hai, isliye dahai mein 1 aur ikai mein 5; fifty hota toh dahai mein 5",
++      "en": "fifteen is a word like sixteen, so 1 in the tens and 5 in the ones; fifty would put 5 in the tens"
+      }
+     },
+     {
+@@ -923,8 +1035,8 @@
+     {
+      "id": "c3",
+      "prompt": {
+-      "hi": "Scoreboard par 2614 likha hai. {friend} ne ise two thousand six hundred forty padha. Kya yeh sahi hai?",
+-      "en": "The scoreboard shows 2614. {friend} read it as two thousand six hundred forty. Is that right?"
++      "hi": "Board ke scoreboard par jo number hai, {friend} ne use two thousand six hundred forty padha. Kya yeh sahi hai?",
++      "en": "{friend} read the number on the board's scoreboard as two thousand six hundred forty. Is that right?"
+      },
+      "key": "No",
+      "accept": [
+@@ -960,8 +1072,8 @@
+       "en": "2614 has 1 ten and 4 ones, so it reads two thousand six hundred fourteen, not forty"
+      },
+      "simpler": {
+-      "hi": "2614 mein dahai aur ikai ki jagah ke ank dekho. Forty bolne ka matlab hota hai ikai mein shunya.",
+-      "en": "Look at the tens and ones digits of 2614. Saying forty means the ones place has zero."
++      "hi": "Scoreboard wale number mein dahai aur ikai ki jagah ke ank dekho. Forty bolne ka matlab hota hai ikai mein shunya.",
++      "en": "Look at the tens and ones digits of the scoreboard's number. Saying forty means a zero in the ones."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+@@ -983,12 +1095,12 @@
+       }
+      },
+      "reask": {
+-      "hi": "Kya scoreboard ke 2614 ko two thousand six hundred forty padhna sahi hai?",
+-      "en": "Is it right to read the scoreboard's 2614 as two thousand six hundred forty?"
++      "hi": "Kya scoreboard wale number ko two thousand six hundred forty padhna sahi hai?",
++      "en": "Is it right to read the scoreboard's number as two thousand six hundred forty?"
+      },
+      "hindi": {
+-      "hi": "Scoreboard par 2614 hai, aur {friend} ne ise do hazaar chhe sau chaalees padha. Kya yeh theek hai?",
+-      "en": "The scoreboard shows 2614, and {friend} read it as two thousand six hundred forty. Is that right?"
++      "hi": "Scoreboard par jo number likha hai, {friend} ne use do hazaar chhe sau chaalees padha. Kya yeh theek hai?",
++      "en": "{friend} read the number on the scoreboard as two thousand six hundred forty. Is that right?"
+      },
+      "did": {
+       "hi": "scoreboard ke number ki galat padhaai pakdi",
+@@ -1023,12 +1135,12 @@
+      "targets": "c4-maths-ch04-t01-m-concat",
+      "move": "place-value chart with exactly 4 boxes, one digit per box; build five thousand three hundred sixty-one box by box → 5361; the spoken parts never sit side by side",
+      "say": {
+-      "hi": "Hazaar wala number 4 khaanon mein likhte hain, har khaane mein ek ank. Thousand wala hissa hazaar mein, hundred wala sau mein, aakhri hissa dahai aur ikai mein.",
+-      "en": "A number in the thousands is written in 4 boxes, one digit in each box. The thousand part goes in thousands, the hundred part in hundreds, the last part in tens and ones."
++      "hi": "Chaar ank wala number 4 jagahon mein likhte hain, har jagah ek ank. Thousand wala hissa hazaar mein, hundred wala sau mein, aakhri hissa dahai aur ikai mein.",
++      "en": "A four-digit number is written in 4 places, one digit in each. The thousand part goes in thousands, the hundred part in hundreds, the last part in tens and ones."
+      },
+      "simpler": {
+-      "hi": "Har khaane mein sirf ek ank jaata hai. Aakhri hissa dahai aur ikai, dono khaane bharta hai.",
+-      "en": "Each box takes just one digit. The last part fills both the tens and the ones."
++      "hi": "Har jagah mein sirf ek ank jaata hai. Aakhri hissa dahai aur ikai, dono jagah bharta hai.",
++      "en": "Only one digit goes in each place. The last part fills both the tens and the ones."
+      },
+      "then": {
+       "prompt": {
+@@ -1110,20 +1222,20 @@
+       }
+      },
+      "sayAlt": {
+-      "hi": "Ise ulta karke dekho: khaane 4 hain, toh number mein 4 hi ank honge. Jis likhe number mein 4 se zyada ank hon, woh hazaar wala number nahi hai.",
+-      "en": "Look at it the other way round: there are 4 boxes, so the number has just 4 digits. A written number with more than 4 digits is not a number in the thousands."
++      "hi": "Ise ulta karke dekho: jagah 4 hain, toh number mein 4 hi ank honge. Bole gaye hisse saath-saath chipkaao toh 4 se zyada ank ban jaate hain.",
++      "en": "Look at it the other way round: there are 4 places, so the number has just 4 digits. Stick the spoken parts side by side and you get more than 4 digits."
+      }
+     },
+     {
+      "targets": "c4-maths-ch04-t01-m-teen-ty",
+      "move": "tens | ones mat: seventeen built as 1 ten-rod + 7 cubes beside seventy as 7 ten-rods + 0 cubes → a teen word gives 1 ten, a ty word gives many tens",
+      "say": {
+-      "hi": "Seventeen mein 1 dahai aur 7 ikai hain. Seventy mein 7 dahai aur 0 ikai hain. Teen wala shabd sirf 1 dahai deta hai, ty wala shabd kai dahai.",
+-      "en": "Seventeen has 1 ten and 7 ones. Seventy has 7 tens and 0 ones. A teen word gives just 1 ten; a ty word gives many tens."
++      "hi": "Seventeen mein 1 dahai aur 7 ikai hain. Seventy mein 7 dahai aur 0 ikai hain. Seventeen jaise shabd sirf 1 dahai dete hain, seventy jaise shabd kai dahai.",
++      "en": "Seventeen has 1 ten and 7 ones. Seventy has 7 tens and 0 ones. Words like seventeen give just 1 ten, words like seventy many tens."
+      },
+      "simpler": {
+-      "hi": "Seventeen matlab 1 dahai aur 7 ikai. Seventy matlab 7 dahai. Teen wala shabd sirf 1 dahai deta hai.",
+-      "en": "Seventeen is 1 ten and 7 ones. Seventy is 7 tens. A teen word gives just 1 ten."
++      "hi": "Seventeen matlab 1 dahai aur 7 ikai. Seventy matlab 7 dahai. Seventeen jaise shabd mein sirf 1 dahai hoti hai.",
++      "en": "Seventeen means 1 ten and 7 ones. Seventy means 7 tens. A word like seventeen has just 1 ten."
+      },
+      "then": {
+       "prompt": {
+@@ -1200,17 +1312,17 @@
+       }
+      },
+      "sayAlt": {
+-      "hi": "Teen wale shabd das aur kuch hote hain, jaise seventeen yaani das aur saat. Ty wale shabd poori dahaiyan hain, jaise seventy yaani saat das.",
+-      "en": "Teen words are ten and a bit, like seventeen, ten and seven. Ty words are whole tens, like seventy, seven tens."
++      "hi": "Sixteen, seventeen jaise shabd das aur kuch hote hain: seventeen yaani das aur saat. Sixty, seventy jaise shabd poori dahaiyan hain: seventy yaani saat das.",
++      "en": "Words like sixteen and seventeen are ten and a bit: seventeen is ten and seven. Words like sixty and seventy are whole tens: seventy is seven tens."
+      }
+     }
+    ],
+    "bridgeToNext": {
+-    "hi": "Ab hum 4 ank wala number padh aur likh sakte hain. Agle hisse mein dekhenge ki har ank ki value kitni hai, kyunki ek hi ank alag jagah par alag value rakhta hai.",
+-    "en": "Now we can read and write a 4-digit number. Next we see what each digit is worth, because the same digit in a different place has a different value.",
++    "hi": "Har ank apni jagah se pehchana jaata hai: hazaar, sau, dahai ya ikai. Agle hisse mein dekhenge ki ek hi ank alag jagah par alag value kyun rakhta hai.",
++    "en": "Each digit is known by its place: thousands, hundreds, tens or ones. Next we see why the same digit has a different value in a different place.",
+     "simpler": {
+-     "hi": "Ab 4 ank ka number padhna aur likhna aa gaya. Agle hisse mein dekhenge ki har ank ki value kitni hoti hai.",
+-     "en": "Now you can read and write a 4-digit number. Next we see what each digit is worth."
++     "hi": "Number ka har ank kisi ek jagah par baitha hota hai. Ab baari hai yeh jaanne ki woh ank kitne ka hai.",
++     "en": "Every digit of a number sits in one place. Now it is time to find out how much that digit is worth."
+     }
+    },
+    "covered": {
+@@ -1297,11 +1409,25 @@
+       "whyAlt": {
+        "hi": "7 sabse baayen khaane mein hai, jahan har ank hazaar ginta hai: 7 hazaar, yaani 7000",
+        "en": "7 is in the leftmost box, where a digit counts thousands: 7 thousand, that is 7000"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 7382,
++        "mark": {
++         "place": "hundreds",
++         "value": true
++        }
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan wahi 7382 hai, aur sau ke khaane ke 3 ki value 300 likhi hai.",
++       "en": "Here is the same 7382, with the value of the 3 in the hundreds box, 300, written in."
+       }
+      },
+      "simpler": {
+-      "hi": "7 board par sabse baayen khaane mein hai. Us khaane ki jagah ka naam padho, aur socho ki wahan ek ank kitne ginta hai.",
+-      "en": "The 7 is in the leftmost box on the board. Read that box's place name, and think what a digit there counts."
++      "hi": "Daayen se gino: ikai, dahai, sau, phir agli jagah. 7 us chauthi jagah par hai; us jagah ka naam hi batata hai ki 7 kitne ka hai.",
++      "en": "Count from the right: ones, tens, hundreds, then the next place. The 7 is in that fourth place; that place's name tells what the 7 is worth."
+      },
+      "pointAlt": {
+       "hi": "Socho, ek rupaye ke sikke, das ke note aur sau ke note. Board ke number mein 2 ek ke sikke hain, 8 das ke note, aur 3 sau ke note.",
+@@ -1366,8 +1492,8 @@
+       "targets": "c4-maths-ch04-t01-m-face-value",
+       "wrongIfMis": "dono barabar",
+       "why": {
+-       "hi": "5281 mein 2 sau ki jagah, value 200; 8125 mein dahai ki jagah, value 20. 5 hazaar par 5000, ikai par 5",
+-       "en": "In 5281 the 2 is in hundreds, worth 200; in 8125 it is in tens, worth 20, like 5000 and 5"
++       "hi": "5281 mein 2 sau par, 200; 8125 mein dahai par, 20; waise hi 5 hazaar par 5000, ikai par 5",
++       "en": "in 5281 the 2 is on hundreds, 200; in 8125 on tens, 20; just as the 5 is 5000 on thousands, 5 on ones"
+       },
+       "answerBoard": {
+        "template": "compare@1",
+@@ -1395,6 +1521,20 @@
+       "whyAlt": {
+        "hi": "baayein number mein 2 sau ki jagah par hai, daayein mein dahai par; sau ki jagah dahai se badi hai",
+        "en": "in the left number the 2 is in the hundreds place, in the right one in the tens; hundreds is a bigger place than tens"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 5281,
++        "mark": {
++         "place": "thousands",
++         "value": true
++        }
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan 5281 hai, aur hazaar ke khaane ke 5 ki value 5000 likhi hai.",
++       "en": "Here is 5281, with the value of the 5 in the thousands box, 5000, written in."
+       }
+      },
+      "simpler": {
+@@ -1412,7 +1552,7 @@
+     },
+     {
+      "id": "e3",
+-     "convey": "blocks → number: 3 thousand-cubes, 4 hundred-flats, 2 ten-rods, 6 single cubes → 3000 + 400 + 20 + 6 = 3426; the values added give the number back",
++     "convey": "blocks → number: 3 thousand-cubes, 4 hundred-flats, 2 ten-rods, 6 single cubes → 3000 + 400 + 20 + 6 = 3426; asked: 5000, 100, 70 and 8 added → 5178",
+      "mustSay": [
+       {
+        "hi": "3000 + 400 + 20 + 6",
+@@ -1450,16 +1590,16 @@
+      },
+      "ask": {
+       "prompt": {
+-       "hi": "Ab 5 hazaar wale block, 1 sau wala, 7 dahai wale aur 8 ikai wale cube hain. Number kya banega?",
+-       "en": "Now there are 5 thousand-blocks, 1 hundred-block, 7 ten-blocks and 8 single cubes. What number is it?"
++       "hi": "Ab blocks ki value 5000, 100, 70 aur 8 hai. Inko jodkar kaunsa number banega?",
++       "en": "Now the blocks are worth 5000, 100, 70 and 8. Which number do they make added together?"
+       },
+       "key": "5178",
+       "accept": [
+        "5,178"
+       ],
+       "why": {
+-       "hi": "3426 ki tarah, 5 hazaar, 1 sau, 7 dahai aur 8 ikai ke blocks milkar number 5178 banate hain",
+-       "en": "as 3000 + 400 + 20 + 6 made 3426, 5000 + 100 + 70 + 8 make 5178"
++       "hi": "3426 mein 20 se 2 dahai aaye; 5000, 100, 70, 8 se 5 hazaar, 1 sau, 7 dahai, 8 ikai: 5178",
++       "en": "in 3426, 20 gave 2 tens; 5000, 100, 70, 8 give 5 thousands, 1 hundred, 7 tens, 8 ones: 5178"
+       },
+       "answerBoard": {
+        "template": "compare@1",
+@@ -1483,21 +1623,31 @@
+        }
+       },
+       "reask": {
+-       "hi": "5 hazaar, 1 sau, 7 dahai aur 8 ikai ke blocks se kaunsa number banega?",
+-       "en": "Which number do blocks of 5 thousands, 1 hundred, 7 tens and 8 ones make?"
++       "hi": "5000, 100, 70 aur 8 jodkar kaunsa number banta hai?",
++       "en": "Which number do 5000, 100, 70 and 8 make added together?"
+       },
+       "hindi": {
+-       "hi": "Mez par 5 bade hazaar wale block, 1 sau wala, 7 dahai wale aur 8 akele cube hain. Sab milakar kaunsa number banta hai?",
+-       "en": "On the table are 5 big thousand-blocks, 1 hundred, 7 tens and 8 single cubes. Which number do they make together?"
++       "hi": "5000, 100, 70 aur 8 ko milaakar kaunsa number banta hai?",
++       "en": "Which number do 5000, 100, 70 and 8 make together?"
+       },
+       "whyAlt": {
+        "hi": "har jagah ki ginti baayen se daayen likho: 5, 1, 7, 8, yaani 5178",
+        "en": "write each place's count from left to right: 5, 1, 7, 8, that is 5178"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 3426
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan wahi 3426 chaar khaanon mein hai: har block ki ginti apne khaane mein.",
++       "en": "Here is the same 3426 in four boxes: each block count in its own box."
+       }
+      },
+      "simpler": {
+-      "hi": "Har block ko uski jagah mein likho: 5 hazaar, 1 sau, 7 dahai aur 8 ikai. Ab baayen se padho.",
+-      "en": "Write each block in its place: 5 thousands, 1 hundred, 7 tens and 8 ones. Now read from the left."
++      "hi": "Har value ko uski jagah mein rakho: 5000 hazaar ki jagah, 100 sau ki, 70 dahai ki, 8 ikai ki. Ab chaaron jagah ka ank baayen se padho.",
++      "en": "Put each value in its place: 5000 in thousands, 100 in hundreds, 70 in tens, 8 in ones. Now read the four places' digits from the left."
+      },
+      "pointAlt": {
+       "hi": "Har block ki ginti uski jagah mein likh do: hazaar ke 3, sau ke 4, dahai ke 2, ikai ke 6. Chaaron ginti saath padho toh wahi number milta hai.",
+@@ -1511,8 +1661,8 @@
+    ],
+    "workedExample": {
+     "problem": {
+-     "hi": "Train ke ticket par number 5739 chhapa hai. Iske har ank ki value kya hai?",
+-     "en": "The number 5739 is printed on a train ticket. What is the value of each of its digits?"
++     "hi": "Train ke ticket par ek number chhapa hai, jo board par likha hai. Iske har ank ki value kya hai?",
++     "en": "A number is printed on a train ticket; it is written on the board. What is the value of each of its digits?"
+     },
+     "simpler": {
+      "hi": "5739 ke har ank ko alag dekho: 5, 7, 3 aur 9. Har ank ki jagah batati hai ki woh kitne ka hai.",
+@@ -1520,32 +1670,84 @@
+     },
+     "givens": [
+      {
+-      "hi": "Ticket par number 5739 chhapa hai.",
+-      "en": "The ticket has the number 5739 printed on it."
++      "hi": "Ticket ka number board par likha hai.",
++      "en": "The ticket's number is written on the board."
+      }
+     ],
+     "find": {
+-     "hi": "5739 mein hazaar, sau, dahai, ikai, aur har ank ki value",
+-     "en": "the thousands, hundreds, tens and ones in 5739, and each digit's value"
++     "hi": "ticket ke number ke har ank ki value",
++     "en": "the value of each digit of the ticket's number"
+     },
+     "steps": [
+      {
++      "ask": {
++       "prompt": {
++        "hi": "Ticket ke number mein sabse baayen wala ank kitne ka hai?",
++        "en": "In the ticket's number, how much is the leftmost digit worth?"
++       },
++       "hindi": {
++        "hi": "Board wale number ka pehla ank, baayen se, kitne ka hai?",
++        "en": "How much is the first digit of the board's number, from the left, worth?"
++       },
++       "reask": {
++        "hi": "Board par ticket ke number ka sabse baayen wala ank kitne ka hai?",
++        "en": "On the board, how much is the leftmost digit of the ticket's number worth?"
++       },
++       "key": "5000",
++       "accept": [
++        "paanch hazaar",
++        "5 hazaar",
++        "five thousand",
++        "5000 hai",
++        "5 hazaar hai",
++        "paanch hazaar hai",
++        "5000 ka"
++       ],
++       "right": {
++        "hi": "Haan, 5 hazaar ki jagah par hai, toh uski value 5000.",
++        "en": "Yes, the 5 is in the thousands place, so its value is 5000."
++       },
++       "did": {
++        "hi": "ticket ke number ka sabse bada ank pehchana",
++        "en": "found the value of the ticket number's leftmost digit"
++       },
++       "noView": true
++      },
++      "told": {
++       "hi": "5 hazaar ki jagah par hai, toh uski value 5000 hai.",
++       "en": "The 5 is in the thousands place, so its value is 5000."
++      },
+       "do": {
+-       "hi": "5, 7 ki value",
+-       "en": "Values of 5 and 7"
++       "hi": "5 ki value uski jagah se nikalo",
++       "en": "Find the 5's value from its place"
+       },
+-      "result": "5000 aur 700",
++      "result": "5000",
+       "why": {
+-       "hi": "jagah se",
+-       "en": "from the place"
++       "hi": "hazaar ki jagah ka har ank utne hazaar hota hai",
++       "en": "a digit in the thousands place is that many thousands"
+       },
++      "simpler": {
++       "hi": "Ticket ke number ko daayen se gino: ikai, dahai, sau, aur aakhri jagah. Sabse baayen ank usi aakhri jagah par hai, aur us jagah ka naam uski value batata hai.",
++       "en": "Count the ticket number from the right: ones, tens, hundreds, and the last place. The leftmost digit is in that last place, and that place's name tells its value."
++      }
++     },
++     {
+       "told": {
+-       "hi": "5 hazaar ki jagah par hai, toh uski value 5000; 7 sau ki jagah par hai, toh 700.",
+-       "en": "The 5 is in the thousands place, so its value is 5000; the 7 is in the hundreds place, so 700."
++       "hi": "Waise hi 7 sau ki jagah par hai, toh uski value 700.",
++       "en": "In the same way the 7 is in the hundreds place, so its value is 700."
++      },
++      "do": {
++       "hi": "7 ki value likho",
++       "en": "Write the 7's value"
++      },
++      "result": "700",
++      "why": {
++       "hi": "7 sau ki jagah par hai",
++       "en": "the 7 is in the hundreds place"
+       },
+       "simpler": {
+-       "hi": "5739 ko baayen se padho: pehli jagah hazaar, doosri sau. Jagah ka naam hi batata hai ki ank kitne ka hai.",
+-       "en": "Read 5739 from the left: the first place is thousands, the second hundreds. The place's name tells what the digit is worth."
++       "hi": "Sau ki jagah ka 7 matlab saat sau.",
++       "en": "A 7 in the hundreds place means seven hundred."
+       }
+      }
+     ],
+@@ -1578,17 +1780,14 @@
+        "left": {
+         "title": "Ticket",
+         "items": [
+-         "5 hazaar",
+-         "7 sau",
+-         "3 dahai",
+-         "9 ikai"
++         "5739"
+         ]
+        },
+        "right": {
+-        "title": "Value",
++        "title": "Jagah",
+         "items": [
+-         "5000",
+-         "700"
++         "hazaar, sau",
++         "dahai, ikai"
+         ]
+        }
+       }
+@@ -1607,8 +1806,8 @@
+      "en": "5739 has 5 thousands, 7 hundreds, 3 tens and 9 ones; the 5 is worth 5000, the 7 700, the 3 30 and the 9 9"
+     },
+     "why": {
+-     "hi": "har ank ki value uski jagah se aati hai, aur saari value jodkar wahi number wapas milta hai",
+-     "en": "each digit's value comes from its place, and adding all the values gives the same number back"
++     "hi": "har jagah ki value jodo: 5739 = 5000 + 700 + 30 + 9, ticket ka number wapas milta hai",
++     "en": "add each place's value: 5739 = 5000 + 700 + 30 + 9, the ticket's number comes back"
+     },
+     "board": {
+      "template": "compare@1",
+@@ -1663,8 +1862,8 @@
+       "en": "in the number on the board the 5 is in the tens place, so it is worth 50"
+      },
+      "simpler": {
+-      "hi": "Board par 5 ikai se theek pehle wale khaane mein hai. Us khaane ka naam padho, phir socho ki wahan 5 kitne ka hota hai.",
+-      "en": "On the board the 5 is in the box just before the ones. Read that box's name, then think what a 5 there is worth."
++      "hi": "Daayen se gino: ikai pehli jagah, phir doosri. 5 doosri jagah par hai; us jagah ka naam hi 5 ki value batata hai.",
++      "en": "Count from the right: ones is the first place, then the second. The 5 is in the second place; that place's name tells the 5's value."
+      },
+      "answerBoard": {
+       "template": "place-value@1",
+@@ -1691,6 +1890,20 @@
+      "whyAlt": {
+       "hi": "5 ke baad sirf ek ank bacha hai, ikai ka; toh 5 dahai par hai, yaani 5 das, 50",
+       "en": "after the 5 only one digit is left, the ones; so the 5 is in the tens, 5 tens, 50"
++     },
++     "pictureBoard": {
++      "template": "place-value@1",
++      "params": {
++       "value": 3456,
++       "mark": {
++        "place": "thousands",
++        "value": true
++       }
++      }
++     },
++     "pictureCaption": {
++      "hi": "Yahan wahi notebook ki ginti hai, aur hazaar ke khaane ke 3 ki value 3000 likhi hai.",
++      "en": "Here is the same notebook count, with the value of the 3 in the thousands box, 3000, written in."
+      }
+     },
+     {
+@@ -1776,8 +1989,8 @@
+     {
+      "id": "c3",
+      "prompt": {
+-      "hi": "{friend} ka kehna hai ki 7520 mein 5 ki value 5 hai. Kya yeh sahi hai?",
+-      "en": "{friend} says the 5 in 7520 is worth 5. Is that right?"
++      "hi": "{friend} ka kehna hai ki board wale number mein 5 ki value 5 hai. Kya yeh sahi hai?",
++      "en": "{friend} says that in the board's number the 5 is worth 5. Is that right?"
+      },
+      "key": "No",
+      "accept": [
+@@ -1800,8 +2013,8 @@
+       "en": "in 7520 the 5 is in the hundreds place, so it is worth 500"
+      },
+      "simpler": {
+-      "hi": "7520 mein 5 baayen se doosre khaane mein hai, yaani sau ki jagah. Value jagah se aati hai, toh 5 sau socho.",
+-      "en": "In 7520 the 5 is second from the left, the hundreds place. Value comes from the place, so think of 5 hundreds."
++      "hi": "Board wale number mein 5 baayen se doosre khaane mein hai, yaani sau ki jagah. Value jagah se aati hai, toh 5 sau socho.",
++      "en": "In the board's number the 5 is in the second box from the left, the hundreds place. Value comes from the place, so think of 5 hundreds."
+      },
+      "answerBoard": {
+       "template": "place-value@1",
+@@ -1814,24 +2027,38 @@
+       }
+      },
+      "reask": {
+-      "hi": "Kya 7520 mein 5 ki value sirf 5 hai?",
+-      "en": "Is the value of the 5 in 7520 just 5?"
++      "hi": "Kya board wale number mein 5 ki value sirf 5 hai?",
++      "en": "Is the value of the 5 in the board's number just 5?"
+      },
+      "hindi": {
+-      "hi": "{friend} ke hisaab se 7520 ka 5 sirf 5 ke barabar hai. Kya yeh theek hai?",
+-      "en": "According to {friend}, the 5 in 7520 is worth just 5. Is that right?"
++      "hi": "{friend} ke hisaab se board ke number ka 5 sirf 5 ke barabar hai. Kya yeh theek hai?",
++      "en": "According to {friend}, the 5 in the board's number is worth just 5. Is that right?"
+      },
+      "did": {
+-      "hi": "7520 ke 5 ki value par galat baat pakdi",
+-      "en": "caught a wrong claim about the 5 in 7520"
++      "hi": "board wale number mein 5 ki value par galat baat pakdi",
++      "en": "caught a wrong claim about the 5 in the board's number"
+      },
+      "viewCaption": {
+-      "hi": "Board par 7520 ke chaaron ank apni jagah ke khaanon mein hain.",
+-      "en": "The board shows the four digits of 7520 in their places' boxes."
++      "hi": "Board par is number ke chaaron ank apni jagah ke khaanon mein hain.",
++      "en": "The board shows this number's four digits in their places' boxes."
+      },
+      "whyAlt": {
+       "hi": "5 ke baad do ank aur hain, toh woh sau ki jagah par hai; sirf 5 tab hota jab woh sabse daayen hota",
+       "en": "two more digits come after the 5, so it is in the hundreds; it would be just 5 only if it were rightmost"
++     },
++     "pictureBoard": {
++      "template": "place-value@1",
++      "params": {
++       "value": 7520,
++       "mark": {
++        "place": "tens",
++        "value": true
++       }
++      }
++     },
++     "pictureCaption": {
++      "hi": "Yahan wahi number hai, aur dahai ke khaane ke 2 ki value 20 likhi hai.",
++      "en": "Here is the same number, with the value of the 2 in the tens box, 20, written in."
+      }
+     }
+    ],
+@@ -1862,8 +2089,8 @@
+      "targets": "c4-maths-ch04-t01-m-face-value",
+      "move": "one thousand-block beside one single cube → how many single cubes fit inside the big block → 1000 → a digit in the thousands place counts thousands, the place decides what the digit is worth",
+      "say": {
+-      "hi": "Hazaar wala bada block aur ikai wala chhota cube, dono ek-ek hain. Par bade block mein 1000 chhote cube samaate hain, isliye hazaar ki jagah ka ank utne hazaar ginta hai.",
+-      "en": "The big thousand-block and the small ones-cube are one each. But 1000 small cubes fit in the big block, so a digit in the thousands place counts that many thousands."
++      "hi": "Socho, hazaar wala bada block aur ikai wala chhota cube, dono ek-ek hain. Par bade block mein 1000 chhote cube samaate hain, isliye hazaar ki jagah ka ank utne hazaar ginta hai.",
++      "en": "Picture the big thousand-block and the small ones-cube, one each. But 1000 small cubes fit in the big block, so a digit in the thousands place counts that many thousands."
+      },
+      "simpler": {
+       "hi": "Hazaar ki jagah ka ek block 1000 chhote cube ke barabar hai. Isliye hazaar ki jagah par jo bhi ank ho, woh utne hazaar hai.",
+@@ -1897,8 +2124,8 @@
+        "en": "in the number on the board the 4 is in the thousands place, so it is worth 4000"
+       },
+       "simpler": {
+-       "hi": "Board par 4 sabse baayen khaane mein hai. Us khaane ka naam padho; wahi batata hai ki wahan ka ank kitne ginta hai.",
+-       "en": "On the board the 4 is in the leftmost box. Read that box's name; it tells what a digit there counts."
++       "hi": "4 ke baad teen ank aur hain. Daayen se gino: ikai, dahai, sau, aur phir 4 ki jagah; us jagah ka naam 4 ki value batata hai.",
++       "en": "Three more digits come after the 4. Count from the right: ones, tens, hundreds, then the 4's place; that place's name tells the 4's value."
+       },
+       "answerBoard": {
+        "template": "place-value@1",
+@@ -1925,6 +2152,20 @@
+       "whyAlt": {
+        "hi": "4 sabse baayen hai, aur uske baad teen ank hain: isliye woh hazaar ginta hai, 4000",
+        "en": "the 4 is leftmost with three digits after it, so it counts thousands: 4000"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 4316,
++        "mark": {
++         "place": "ones",
++         "value": true
++        }
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan wahi number hai, aur ikai ke khaane ke 6 ki value 6 likhi hai.",
++       "en": "Here is the same number, with the value of the 6 in the ones box, 6, written in."
+       }
+      },
+      "sayAlt": {
+@@ -1936,8 +2177,8 @@
+      "targets": "c4-maths-ch04-t01-m-drop-zero",
+      "move": "abacus with 4 spikes: 5 beads, an empty spike, 2, 7 → every spike gets a digit, the empty one a 0 → 5027, never 527",
+      "say": {
+-      "hi": "Abacus ki har teeli ek jagah hai, aur har teeli ka ek ank likhte hain. Khaali teeli ka ank 0 hai; use chhodte nahi.",
+-      "en": "Each spike of the abacus is a place, and each spike gets one digit. An empty spike's digit is 0; it is never left out."
++      "hi": "Socho, abacus ki har teeli ek jagah hai, aur har teeli ka ek ank likhte hain. Khaali teeli ka ank 0 hai; use chhodte nahi.",
++      "en": "Picture an abacus: each spike is a place, and each spike gets one digit. An empty spike's digit is 0; it is never left out."
+      },
+      "simpler": {
+       "hi": "Khaali teeli ke liye 0 likho, use chhodo mat. Jitni teeliyan, utne ank.",
+@@ -2086,7 +2327,7 @@
+         ]
+        },
+        "right": {
+-        "title": "Zero hata do",
++        "title": "Sau ka 0 hata do",
+         "items": [
+          "390"
+         ]
+@@ -2094,8 +2335,8 @@
+       }
+      },
+      "point": {
+-      "hi": "Teen hazaar nabbe mein hazaar ki jagah 3, sau ki jagah khaali, dahai 9, ikai 0. Khaali sau ki jagah par 0 likhte hain, toh number 3090 hai. Zero hata do toh 390 bachta hai, jo sirf teen sau nabbe hai.",
+-      "en": "In three thousand ninety the thousands place has 3, the hundreds place is empty, tens 9, ones 0. We write 0 in the empty hundreds place, so the number is 3090. Drop that zero and 390 is left, which is just three hundred ninety."
++      "hi": "Teen hazaar nabbe mein hazaar ki jagah 3, sau ki jagah khaali, dahai 9, ikai 0. Khaali sau ki jagah par 0 likhte hain, toh number 3090 hai. Sau wala 0 hata do toh 390 bachta hai, jo sirf teen sau nabbe hai.",
++      "en": "Three thousand ninety has 3 in the thousands, the hundreds empty, 9 tens, 0 ones. The empty hundreds place gets a 0, so the number is 3090. Take out the hundreds' 0 and 390 is left, which is just three hundred ninety."
+      },
+      "ask": {
+       "prompt": {
+@@ -2109,8 +2350,8 @@
+       "targets": "c4-maths-ch04-t01-m-drop-zero",
+       "wrongIfMis": "36",
+       "why": {
+-       "hi": "3 hazaar aur 6 ikai, beech mein sau aur dahai zero: 3006; zero hata do toh 36, jaise 3090 se 390",
+-       "en": "3 thousands and 6 ones, zero hundreds and tens between: 3006; drop the zeros and it is 36, as 3090 became 390"
++       "hi": "3 hazaar, 6 ikai, beech mein 0: 3006; zero hata do toh 36, jaise sau ka 0 hatane se 3090 ka 390",
++       "en": "3 thousands, 6 ones, 0s between: 3006; without the zeros, 36, as 3090 without the hundreds' 0 is 390"
+       },
+       "answerBoard": {
+        "template": "compare@1",
+@@ -2125,7 +2366,7 @@
+          ]
+         },
+         "right": {
+-         "title": "Zero hata do",
++         "title": "Sau ka 0 hata do",
+          "items": [
+           "390"
+          ]
+@@ -2139,19 +2380,29 @@
+       "whyAlt": {
+        "hi": "sau aur dahai mein kuch nahi, isliye dono par 0; 0 na likho toh chhattees hi rehta",
+        "en": "nothing in the hundreds and tens, so both get 0; without the 0 it stays thirty-six"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 3090
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan wahi 3090 chaar khaanon mein hai: sau aur ikai ke khaanon mein 0.",
++       "en": "Here is the same 3090 in four boxes: 0 in the hundreds and ones boxes."
+       }
+      },
+      "simpler": {
+-      "hi": "Hazaar ki jagah teen hai aur ikai ki jagah chhe. Beech ki sau aur dahai ki jagah khaali hai, wahan 0 likho.",
+-      "en": "Thousands has three and ones has six. The hundreds and tens places in between are empty, so write 0 there."
++      "hi": "Teen hazaar chhe mein dekho kaunsi jagahon ke hisse bole gaye aur kaunsi chhoot gayi. Chhooti hui jagah ko bhi ek ank chahiye.",
++      "en": "In three thousand six, see which places were said and which were left out. A place left out still needs a digit."
+      },
+      "pointAlt": {
+       "hi": "Number ko chaar khaanon ki ek kataar socho. Teen hazaar nabbe mein sau wala khaana khaali hai, par gayab nahi hota; usmein 0 baithta hai, aur 9 dahai mein hi rehta hai.",
+       "en": "Think of the number as a row of four boxes. In three thousand ninety the hundreds box is empty, but it does not vanish; a 0 sits in it, and the 9 stays in the tens."
+      },
+      "viewCaption": {
+-      "hi": "Baayen 3090 ki chaaron jagah hain, daayen wahi number zero hatakar.",
+-      "en": "On the left are all four places of 3090, on the right the same number with the zeros taken out."
++      "hi": "Baayen 3090 ki chaaron jagah hain, daayen wahi number sau wala 0 hatakar.",
++      "en": "On the left are all four places of 3090, on the right the same number with the hundreds' 0 taken out."
+      }
+     },
+     {
+@@ -2173,7 +2424,7 @@
+        "left": {
+         "title": "Galat",
+         "items": [
+-         "700080",
++         "7000 ke baad 80",
+          "6 ank"
+         ]
+        },
+@@ -2187,8 +2438,8 @@
+       }
+      },
+      "point": {
+-      "hi": "Seven thousand eighty ko 7000 ke aage 80 chipkaakar 700080 likhna galat hai, isme 6 ank ho gaye. Hazaar wale number mein sirf 4 ank hote hain: 7 hazaar, 0 sau, 8 dahai, 0 ikai, yaani sahi number 7080.",
+-      "en": "Writing seven thousand eighty as 700080, with 80 stuck after 7000, is wrong: that has 6 digits. A number in the thousands has only 4 digits: 7 thousands, 0 hundreds, 8 tens, 0 ones, so the right number is 7080."
++      "hi": "Seven thousand eighty sunkar 7000 ke baad 80 likh diya, toh 6 ank ho gaye: yeh galat hai. Chaar ank wale number mein sirf 4 ank hote hain: 7 hazaar, 0 sau, 8 dahai, 0 ikai, yaani sahi number 7080.",
++      "en": "Hearing seven thousand eighty, someone wrote 80 after 7000, and it became 6 digits: that is wrong. A four-digit number has only 4 digits: 7 thousands, 0 hundreds, 8 tens, 0 ones, so the right number is 7080."
+      },
+      "ask": {
+       "prompt": {
+@@ -2202,8 +2453,8 @@
+       "targets": "c4-maths-ch04-t01-m-concat",
+       "wrongIfMis": "900040",
+       "why": {
+-       "hi": "9 hazaar, 0 sau, 4 dahai, 0 ikai: sahi 9040, 7080 jaise 4 ank; 700080 jaise 6 ank galat",
+-       "en": "9 thousands, 0 hundreds, 4 tens, 0 ones: the right 9040, 4 digits like 7080; 6 digits like 700080 is wrong"
++       "hi": "9 hazaar, 0 sau, 4 dahai, 0 ikai: sahi 9040, 7080 jaise 4 ank; 7000 ke baad 80 jaise 6 ank galat",
++       "en": "9 thousands, 0 hundreds, 4 tens, 0 ones: 9040, 4 digits like 7080; 80 after 7000 gives 6 digits, wrong"
+       },
+       "answerBoard": {
+        "template": "compare@1",
+@@ -2211,7 +2462,7 @@
+         "left": {
+          "title": "Galat",
+          "items": [
+-          "700080",
++          "7000 ke baad 80",
+           "6 ank"
+          ]
+         },
+@@ -2231,19 +2482,29 @@
+       "whyAlt": {
+        "hi": "forty se dahai mein 4 aata hai, aur sau aur ikai mein kuch nahi, toh dono par 0",
+        "en": "forty puts 4 in the tens, and nothing is in the hundreds and ones, so both get 0"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 7080
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan wahi 7080 chaar khaanon mein hai: sau aur ikai ke khaanon mein 0.",
++       "en": "Here is the same 7080 in four boxes: 0 in the hundreds and ones boxes."
+       }
+      },
+      "simpler": {
+-      "hi": "Hazaar wale number mein sirf 4 ank hote hain. Nine thousand forty mein sau ki jagah khaali hai, aur forty se chaar dahai milte hain.",
+-      "en": "A number in the thousands has only 4 digits. Nine thousand forty has an empty hundreds place, and forty gives four tens."
++      "hi": "Chaar ank wale number mein sirf 4 ank hote hain. Nine thousand forty mein sau ki jagah khaali hai, aur forty se chaar dahai milte hain.",
++      "en": "A four-digit number has only 4 digits. In nine thousand forty the hundreds place is empty, and forty gives four tens."
+      },
+      "pointAlt": {
+-      "hi": "Ulta jaancho: 700080 mein chhe ank hain, par hazaar wale number mein chaar hi. Toh seven thousand eighty ke ank 7, 0, 8, 0 chaar khaanon mein jaate hain.",
+-      "en": "Check it the other way: 700080 has six digits, but a number in the thousands has just four. So the digits of seven thousand eighty, 7, 0, 8, 0, go into four boxes."
++      "hi": "Ulta jaancho: 7000 ke baad 80 likho toh chhe ank bante hain, par chaar ank wale number mein chaar hi. Toh seven thousand eighty ke ank 7, 0, 8, 0 chaar khaanon mein jaate hain.",
++      "en": "Check it the other way: write 80 after 7000 and you get six digits, but a four-digit number has just four. So the digits of seven thousand eighty, 7, 0, 8, 0, go into four boxes."
+      },
+      "viewCaption": {
+-      "hi": "Baayen chipkaakar likha galat number hai, daayen sahi number, dono ke ank gine hue.",
+-      "en": "On the left is the wrong number written stuck together, on the right the right number, each with its digits counted."
++      "hi": "Baayen hisse chipkaakar likhne ki galti hai, daayen sahi number, dono ke ank gine hue.",
++      "en": "On the left is the mistake of writing the parts stuck together, on the right the right number, each with its digits counted."
+      }
+     },
+     {
+@@ -2322,11 +2583,21 @@
+       "whyAlt": {
+        "hi": "8070 mein do ank zero nahi hain, 8 aur 7; 8 hazaar par aur 7 dahai par, toh 8000 + 70",
+        "en": "8070 has two digits that are not zero, 8 and 7; 8 on thousands and 7 on tens, so 8000 + 70"
++      },
++      "pictureBoard": {
++       "template": "place-value@1",
++       "params": {
++        "value": 6305
++       }
++      },
++      "pictureCaption": {
++       "hi": "Yahan wahi 6305 chaar khaanon mein hai: dahai ke khaane mein 0.",
++       "en": "Here is the same 6305 in four boxes: 0 in the tens box."
+       }
+      },
+      "simpler": {
+-      "hi": "8070 mein har ank ki jagah dekho. Daayen se pehli jagah ikai hai, doosri dahai, teesri sau.",
+-      "en": "Look at the place of each digit in 8070. From the right, the first place is ones, the second tens, the third hundreds."
++      "hi": "8070 ke ank man mein chaar khaanon mein rakho aur har ek ki jagah socho: daayen se ikai, dahai, sau, hazaar.",
++      "en": "Put the digits of 8070 into four boxes in your mind and think of each one's place: from the right ones, tens, hundreds, thousands."
+      },
+      "pointAlt": {
+       "hi": "Expanded form ko aise socho: number ko uski jagahon ki value mein tod do. Jaise 6305 ke hisse hain 6 hazaar, 3 sau aur 5 ikai.",
+@@ -2359,6 +2630,47 @@
+     },
+     "steps": [
+      {
++      "ask": {
++       "prompt": {
++        "hi": "Hazaar mein 6 aa gaya. Ab sau ki jagah mein kya likhoge?",
++        "en": "The 6 is in the thousands. Now what goes in the hundreds place?"
++       },
++       "hindi": {
++        "hi": "Hazaar wale khaane mein 6 likh diya. Sau wale khaane mein kya aayega?",
++        "en": "6 is written in the thousands box. What goes in the hundreds box?"
++       },
++       "reask": {
++        "hi": "Six thousand forty-two likhte hue sau ki jagah mein kya likhoge?",
++        "en": "Writing six thousand forty-two, what will you put in the hundreds place?"
++       },
++       "key": "0",
++       "accept": [
++        "shunya",
++        "zero",
++        "0 likhenge",
++        "0 likhunga",
++        "0 likhungi",
++        "sau mein 0",
++        "0 aayega",
++        "shunya likhenge",
++        "zero likhenge",
++        "zero aayega",
++        "shunya aayega"
++       ],
++       "right": {
++        "hi": "Haan, sau ki jagah khaali hai, toh wahan 0.",
++        "en": "Yes, the hundreds place is empty, so a 0 goes there."
++       },
++       "did": {
++        "hi": "khaali sau ki jagah ka ank pehchana",
++        "en": "found the digit for the empty hundreds place"
++       },
++       "noView": true
++      },
++      "told": {
++       "hi": "Six thousand forty-two mein hundred wala koi hissa nahi, toh sau ki khaali jagah par 0 likhenge.",
++       "en": "Six thousand forty-two has no hundred part, so we write 0 in the empty hundreds place."
++      },
+       "do": {
+        "hi": "Sau ki jagah dekho",
+        "en": "Look at the hundreds place"
+@@ -2368,20 +2680,16 @@
+        "hi": "hundred nahi",
+        "en": "no hundred"
+       },
+-      "told": {
+-       "hi": "Hazaar mein 6 aata hai. Six thousand forty-two mein hundred wala koi hissa nahi, toh sau ki khaali jagah par 0.",
+-       "en": "The 6 goes in the thousands. Six thousand forty-two has no hundred part, so the empty hundreds place gets 0."
+-      },
+       "simpler": {
+-       "hi": "Pehle six thousand ko hazaar ki jagah rakho. Phir dekho, hundred wala hissa bola gaya ya nahi; khaali jagah mat bhoolna.",
+-       "en": "First put six thousand in the thousands place. Then see whether a hundred part was said; don't forget an empty place."
++       "hi": "Number ke shabdon mein hundred wala hissa dhoondo. Na mile, toh woh jagah khaali hai; khaali jagah mein kya likhte hain, socho.",
++       "en": "Look for a hundred part in the number's words. If there is none, that place is empty; think what an empty place gets."
+       }
+      }
+     ],
+     "yourStep": {
+      "prompt": {
+-      "hi": "Ab forty-two ko dahai aur ikai mein rakho. Poora number kya bana?",
+-      "en": "Now put forty-two into the tens and the ones. What is the whole number?"
++      "hi": "Ab bachi jagahon ko forty-two se bharo. Chaaron jagah milakar kaunsa number bana?",
++      "en": "Now fill the places left with forty-two. Which number do the four places make?"
+      },
+      "key": "6042",
+      "accept": [
+@@ -2411,7 +2719,9 @@
+         "title": "Jagah mein",
+         "items": [
+          "hazaar: 6",
+-         "sau: 0"
++         "sau",
++         "dahai",
++         "ikai"
+         ]
+        }
+       }
+@@ -2421,8 +2731,8 @@
+       "en": "Written in digits, which number is six thousand forty-two?"
+      },
+      "hindi": {
+-      "hi": "Ab bayaalees ko dahai aur ikai mein rakho. Poora number kya hua?",
+-      "en": "Now put forty-two into the tens and ones. What is the whole number?"
++      "hi": "Bachi jagahon mein bayaalees rakho. Chaaron jagah milakar kaunsa number hua?",
++      "en": "Put forty-two in the places left. Which number do the four places make?"
+      },
+      "whyAlt": {
+       "hi": "chaaron khaane baayen se padho: 6, 0, 4, 2, yaani chhe hazaar bayaalees",
+@@ -2434,8 +2744,8 @@
+      "en": "six thousand forty-two is written 6042"
+     },
+     "why": {
+-     "hi": "hazaar mein 6, sau mein 0, dahai mein 4 aur ikai mein 2, har jagah ek ank",
+-     "en": "6 in thousands, 0 in hundreds, 4 in tens and 2 in ones, one digit in each place"
++     "hi": "sau ka 0 chhoda toh 642 bachta, jo teen ank ka hai; 0 se hi 6 hazaar ki jagah par tikta hai",
++     "en": "leave out the hundreds' 0 and 642 is left, a three-digit number; the 0 is what keeps the 6 in the thousands"
+     },
+     "board": {
+      "template": "compare@1",
+@@ -2451,7 +2761,9 @@
+        "title": "Jagah mein",
+        "items": [
+         "hazaar: 6",
+-        "sau: 0"
++        "sau",
++        "dahai",
++        "ikai"
+        ]
+       }
+      }
+@@ -2461,8 +2773,8 @@
+      "en": "A number is given in words that has no hundred part at all: six thousand forty-two. It must be written with four digits."
+     },
+     "viewCaption": {
+-     "hi": "Baayen number ke do bole gaye hisse hain, daayen hazaar aur sau ki jagah ke ank.",
+-     "en": "On the left are the number's two spoken parts, on the right the digits for the thousands and hundreds places."
++     "hi": "Baayen number ke do bole gaye hisse hain, daayen chaar jagah; abhi sirf hazaar bhara hai.",
++     "en": "On the left are the number's two spoken parts, on the right four places; only thousands is filled so far."
+     }
+    },
+    "checks": [
+@@ -2501,8 +2813,8 @@
+       "en": "five thousand nine has 5 thousands, 0 hundreds, 0 tens and 9 ones: 5009"
+      },
+      "simpler": {
+-      "hi": "Hazaar ki jagah paanch aur ikai ki jagah nau aayega. Beech ki sau aur dahai ki jagah khaali hai, wahan shunya likho.",
+-      "en": "Thousands gets five and ones gets nine. The hundreds and tens places in between are empty, so write zero there."
++      "hi": "Paanch hazaar nau mein sirf hazaar aur ikai ke hisse bole gaye. Jo jagah bina bole reh gayi, use bhi ek ank chahiye.",
++      "en": "In five thousand nine only the thousands and ones parts were said. A place left unsaid still needs a digit."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+@@ -2546,8 +2858,8 @@
+     {
+      "id": "c2",
+      "prompt": {
+-      "hi": "{friend} ne eight thousand sixty ko 800060 likha. Sahi number kya hai?",
+-      "en": "{friend} wrote eight thousand sixty as 800060. What is the right number?"
++      "hi": "{friend} ne eight thousand sixty sunkar 8000 ke baad 60 likh diya. Sahi number kya hai?",
++      "en": "Hearing eight thousand sixty, {friend} wrote 60 after 8000. What is the right number?"
+      },
+      "key": "8060",
+      "accept": [
+@@ -2559,9 +2871,9 @@
+       "template": "compare@1",
+       "params": {
+        "left": {
+-        "title": "Likha",
++        "title": "Likh diya",
+         "items": [
+-         "800060"
++         "8000 ke baad 60"
+         ]
+        },
+        "right": {
+@@ -2573,20 +2885,20 @@
+       }
+      },
+      "why": {
+-      "hi": "8 hazaar, 0 sau, 6 dahai, 0 ikai se sahi number 8060 banta hai; 800060 likha toh 6 ank ho gaye",
+-      "en": "8 thousands, 0 hundreds, 6 tens, 0 ones make the right number 8060; writing 800060 gives 6 digits"
++      "hi": "8 hazaar, 0 sau, 6 dahai, 0 ikai: sahi number 8060; 8000 ke baad 60 likh diya toh 6 ank ho gaye",
++      "en": "8 thousands, 0 hundreds, 6 tens, 0 ones: the right number 8060; writing 60 after 8000 made 6 digits"
+      },
+      "simpler": {
+-      "hi": "Hazaar wale number mein sirf chaar ank hote hain. Sixty se chhe dahai milte hain, aur khaali jagah par shunya aata hai.",
+-      "en": "A number in the thousands has only four digits. Sixty gives six tens, and an empty place gets a zero."
++      "hi": "Chaar ank wale number mein sirf chaar ank hote hain. Sixty se chhe dahai milte hain, aur khaali jagah par shunya aata hai.",
++      "en": "A four-digit number has only four digits. Sixty gives six tens, and an empty place gets a zero."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+-        "title": "Likha",
++        "title": "Likh diya",
+         "items": [
+-         "800060"
++         "8000 ke baad 60"
+         ]
+        },
+        "right": {
+@@ -2602,27 +2914,27 @@
+       "en": "What is the right number for eight thousand sixty?"
+      },
+      "hindi": {
+-      "hi": "{friend} ne aath hazaar saath ko 800060 likh diya. Theek number kaunsa hoga?",
+-      "en": "{friend} wrote eight thousand sixty as 800060. Which number is right?"
++      "hi": "{friend} ne aath hazaar saath sunkar 8000 ke baad 60 likh diya. Theek number kaunsa hoga?",
++      "en": "Hearing eight thousand sixty, {friend} wrote 60 after 8000. Which number is right?"
+      },
+      "did": {
+-      "hi": "800060 ki galti pakadkar sahi number likha",
+-      "en": "caught the mistake in 800060 and wrote the right number"
++      "hi": "chipkaaye hisson ki galti pakadkar sahi number likha",
++      "en": "caught the stuck-together mistake and wrote the right number"
+      },
+      "viewCaption": {
+-      "hi": "Baayen likha gaya number hai, daayen woh shabd jinka sahi number chahiye.",
+-      "en": "On the left is the number that was written, on the right the words whose right number is wanted."
++      "hi": "Baayen jo likha gaya woh hai, daayen woh shabd jinka sahi number chahiye.",
++      "en": "On the left is what was written, on the right the words whose right number is wanted."
+      },
+      "whyAlt": {
+-      "hi": "800060 mein chhe ank hain, par hazaar wale number mein chaar hi hote hain; sixty se dahai 6, khaali jagah 0",
+-      "en": "800060 has six digits, but a number in the thousands has only four; sixty gives 6 tens, the empty places 0"
++      "hi": "8000 ke baad 60 likhne se chhe ank bane, par chaar ank wale number mein chaar hi hote hain; sixty se dahai 6, khaali jagah 0",
++      "en": "writing 60 after 8000 made six digits, but a four-digit number has only four; sixty gives 6 tens, the empty places 0"
+      }
+     },
+     {
+      "id": "c3",
+      "prompt": {
+-      "hi": "5608 ke expanded form mein 6 ka hissa kya hoga: 600 ya 60?",
+-      "en": "In the expanded form of 5608, what is the part for the 6: 600 or 60?"
++      "hi": "Board wale number ke expanded form mein 6 ka hissa kya hoga: 600 ya 60?",
++      "en": "In the expanded form of the board's number, what is the 6's part: 600 or 60?"
+      },
+      "key": "600",
+      "accept": [
+@@ -2654,8 +2966,8 @@
+       "en": "in 5608 the 6 is in the hundreds place, so its part is 600"
+      },
+      "simpler": {
+-      "hi": "5608 mein 6 kis jagah par hai, woh dekho. Daayen se jagah gino: ikai, phir dahai, phir sau.",
+-      "en": "See which place the 6 is in 5608. Count the places from the right: ones, then tens, then hundreds."
++      "hi": "Board wale number mein 6 kis jagah par hai, woh dekho. Daayen se jagah gino: ikai, phir dahai, phir sau.",
++      "en": "See which place the 6 is in, in the board's number. Count the places from the right: ones, then tens, then hundreds."
+      },
+      "answerBoard": {
+       "template": "compare@1",
+@@ -2675,12 +2987,12 @@
+       }
+      },
+      "hindi": {
+-      "hi": "5608 ko jagah ki value mein todo, toh 6 wala hissa 600 hoga ya 60?",
+-      "en": "Break 5608 into place values: is the 6's part 600 or 60?"
++      "hi": "Board ke number ko jagah ki value mein todo, toh 6 wala hissa 600 hoga ya 60?",
++      "en": "Break the board's number into place values: is the 6's part 600 or 60?"
+      },
+      "did": {
+-      "hi": "5608 mein 6 ki sahi value chuni",
+-      "en": "chose the right value of the 6 in 5608"
++      "hi": "expanded form mein 6 ka hissa pehchana",
++      "en": "found the 6's part in an expanded form"
+      },
+      "viewCaption": {
+       "hi": "Baayen number hai, daayen uske expanded form mein 6 ke hisse ki jagah.",
+@@ -2689,6 +3001,20 @@
+      "whyAlt": {
+       "hi": "6 ke baad do ank hain, 0 aur 8, toh 6 sau ki jagah par hai; 60 tab hota jab baad mein ek hi ank hota",
+       "en": "two digits follow the 6, 0 and 8, so the 6 is in the hundreds; 60 would need just one digit after it"
++     },
++     "pictureBoard": {
++      "template": "place-value@1",
++      "params": {
++       "value": 5608,
++       "mark": {
++        "place": "thousands",
++        "value": true
++       }
++      }
++     },
++     "pictureCaption": {
++      "hi": "Yahan wahi number chaar khaanon mein hai, aur hazaar ke khaane ke 5 ki value 5000 likhi hai.",
++      "en": "Here is the same number in four boxes, with the value of the 5 in the thousands box, 5000, written in."
+      }
+     }
+    ],
+@@ -2719,8 +3045,8 @@
+      "targets": "c4-maths-ch04-t01-m-drop-zero",
+      "move": "abacus with 4 spikes: do hazaar aath built as 2 beads, empty, empty, 8 → both empty spikes get a 0 → 2008; beside it the zeros dropped → 28",
+      "say": {
+-      "hi": "Hazaar wale number mein 4 jagah hoti hain: hazaar, sau, dahai, ikai. Jo jagah khaali hai, wahan 0 likhte hain. Zero chhoda toh baaki ank khisak jaate hain, aur number chhota ho jaata hai.",
+-      "en": "A number in the thousands has 4 places: thousands, hundreds, tens, ones. An empty place gets a 0. Leave out the zero and the other digits slide, and the number gets smaller."
++      "hi": "Chaar ank wale number mein 4 jagah hoti hain: hazaar, sau, dahai, ikai. Jo jagah khaali hai, wahan 0 likhte hain. Zero chhoda toh baaki ank khisak jaate hain, aur number chhota ho jaata hai.",
++      "en": "A four-digit number has 4 places: thousands, hundreds, tens, ones. An empty place gets a 0. Leave out the zero and the other digits slide, and the number gets smaller."
+      },
+      "simpler": {
+       "hi": "Har khaali jagah par 0 likho. 0 chhodne se ank galat jagah chale jaate hain.",
+@@ -2760,8 +3086,8 @@
+        "en": "eight thousand three has 8 thousands, 0 hundreds and 0 tens, and 3 ones: 8003"
+       },
+       "simpler": {
+-       "hi": "Hazaar ki jagah aath aur ikai ki jagah teen aayega. Sau aur dahai ki jagah khaali hai, wahan 0 likho.",
+-       "en": "Thousands gets eight and ones gets three. The hundreds and tens places are empty, so write 0 there."
++       "hi": "Aath hazaar teen mein dekho kaunsi jagahon ka hissa bola hi nahi gaya. Un jagahon ko khaali mat chhodo, unhe bhi ek ank chahiye.",
++       "en": "In eight thousand three, see which places were not said at all. Don't leave those places empty; they need a digit too."
+       },
+       "answerBoard": {
+        "template": "compare@1",
+@@ -2803,12 +3129,12 @@
+      "targets": "c4-maths-ch04-t01-m-concat",
+      "move": "4-box chart again: two thousand thirty → 2 | 0 | 3 | 0 → 2030; 2000 and 30 stuck side by side → 200030, too many digits for a number under ten thousand",
+      "say": {
+-      "hi": "Hazaar wale number ke sirf 4 khaane hote hain: hazaar, sau, dahai, ikai. Bole gaye hisse ek ke baad ek chipkaate nahi; har hissa apne khaane mein ank deta hai, aur khaali khaane mein 0 aata hai.",
+-      "en": "A number in the thousands has just 4 boxes: thousands, hundreds, tens, ones. The spoken parts are not stuck one after another; each part puts its digit in its own box, and an empty box gets 0."
++      "hi": "Chaar ank wale number ki sirf 4 jagah hoti hain: hazaar, sau, dahai, ikai. Bole gaye hisse ek ke baad ek chipkaate nahi; har hissa apni jagah mein ank deta hai, aur khaali jagah mein 0 aata hai.",
++      "en": "A four-digit number has only 4 places: thousands, hundreds, tens, ones. The spoken parts are not stuck one after another; each part gives a digit in its own place, and an empty place gets 0."
+      },
+      "simpler": {
+-      "hi": "Sirf 4 khaane bharo, har khaane mein ek ank, aur khaali khaane mein 0.",
+-      "en": "Fill just 4 boxes, one digit in each, and 0 in an empty box."
++      "hi": "Sirf 4 jagah bharo, har jagah ek ank, aur khaali jagah mein 0.",
++      "en": "Fill just 4 places, one digit in each, and 0 in an empty place."
+      },
+      "then": {
+       "prompt": {
+@@ -2877,8 +3203,8 @@
+       }
+      },
+      "sayAlt": {
+-      "hi": "Two thousand thirty ko 2000 ke aage 30 lagakar likho toh 200030 banta hai, chhe ank ka. Chaar khaanon mein bharo toh 2, 0, 3, 0: 2030.",
+-      "en": "Write two thousand thirty as 30 put after 2000 and you get 200030, six digits. Fill four boxes and it is 2, 0, 3, 0: 2030."
++      "hi": "Two thousand thirty mein 2000 ke baad 30 likh do toh chhe ank ho jaate hain. Chaar khaanon mein bharo toh 2, 0, 3, 0: 2030.",
++      "en": "Write 30 after 2000 for two thousand thirty and you get six digits. Fill four boxes and it is 2, 0, 3, 0: 2030."
+      }
+     }
+    ],
+@@ -2974,8 +3300,8 @@
+  },
+  "wrap": {
+   "covered": {
+-   "hi": "Aaj chaar ank wale numbers padhe aur likhe gaye, har ank apni jagah par: hazaar, sau, dahai, ikai. Phir ank ki value uski jagah se nikali, aur khaali jagah par 0 likha gaya.",
+-   "en": "Today four-digit numbers were read and written, each digit in its place: thousands, hundreds, tens, ones. Then a digit's value came from its place, and an empty place got a 0."
++   "hi": "Chaar ank ke number mein har ank ki apni jagah hoti hai: hazaar, sau, dahai, ikai. Ank ki value uski jagah se aati hai, aur khaali jagah par 0 likhte hain.",
++   "en": "In a four-digit number each digit has its own place: thousands, hundreds, tens, ones. A digit's value comes from its place, and an empty place gets a 0."
+   },
+   "goodbye": {
+    "hi": "Aaj ke liye itna hi, phir milte hain!",
