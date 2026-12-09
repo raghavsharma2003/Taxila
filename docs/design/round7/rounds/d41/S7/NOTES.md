@@ -46,3 +46,8 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   restarted; main reset the limit 11:00 UTC. The ch05-t01 fixer's uncommitted edit committed as UNFINISHED; the other
   two had no script edits. Main's new rulings: M6 (= S7's Q5 answer), M7 (read-aloud / place-value cards point at the
   held board). Agents resumed by SendMessage with their ids.
+- 11:12 UTC main: write status here, not by message (messages only for questions). SK's checker merged (3615bb88b);
+  member copy regenerated (STANDARD_STAGED is now near line 1628; recreate: copy check.mjs, add the four topics to the
+  line ending `"c4-maths-ch06-t01", "c6-maths-ch07-t03"];` right after `export const STANDARD_STAGED`). Under the new
+  rules as members: ch02 0/0/0, ch03 0/0/0, ch05-t01 (fixer's working copy) 0/0/0, ch05-t02 57 (author at work).
+  Agents told.
