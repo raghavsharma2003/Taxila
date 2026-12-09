@@ -38,3 +38,40 @@ None were left.
 **Commits.** 6482574e (script), plus this report.
 
 **Rows a second reader should hear first.** steady 42–46 (the clock map), steady 82–86 (teachback), offtopic 6 and stuck 44 (A2), stuck 54–56 (doors), offtopic 53–54 (routing).
+
+## Second pass (reread 6da2a6bf, M9, M10)
+
+**Seven modes** (error lines besides S5-4's 8 quick lines, before → after): plain 1 → 0; --standard 1 → 0; --d36 1 → 0;
+--standard --d32 24 → 0; --d33 1 → 0; --d34 4 → 0; --d35 8 → 0. `--all` 0. The board-ref loop on this script: 9 boards, 0 misses.
+Tests: cards-hear, d32-lists, picture-turn and board-ref pass, 58 of 58. Walk w10: matrix rc=0, check rc=0, every gated
+predicate 0. Pending 15 → 13 (pointNoFit 7, thenHelpOtherBoard 6).
+
+| finding | fix | heard at |
+|---|---|---|
+| A1 rule 7, s2 e2 | The board is `wholes@1` with 12 parts, lighting 12→3. The point is "Is gol ke 12 hisse ghadi ke 12 number hain, upar 12. Sui 12 se quarter turn clockwise le, toh 3 hisse chalkar 3 par rukti hai." | steady 40, stuck 70 |
+| A2 s3 e2 hindi | Accept now takes do quarter, 2 quarter(s), do/2 quarter turn. Probed with classifyFast: all grade correct, and "1" grades misconception. | probe |
+| B1/B2 s2 rem say | It has a board of its own (12 parts, 12→3 lit): "Ghadi par sui 12 se 1, 2, 3 ki taraf rangin hisson par chalti hai…". It no longer says "Is gol ko ghadi socho". | steady 44, stuck 62, offtopic 56 |
+| B3 misplaced quarters | Twelve-part answer boards light the quarter each reason names: s2 e2 2→5, c1 1→4, rem then 5→8, s2 own step 12→3 (its posing board 12→6, the step's result board 12→6), s3 c2 7→10, s3 c1 5→2 (9 parts), teachback 11→2. Each reason now says "12 hisson mein se teen hisse". lines@1 not used. | steady 46–60, 80–82 |
+| B4 2/4 twice | The e2 point is now "Ek hissa ghoomkar tum bagal wali deewar dekhte ho; ab ek hissa aur ghoomo. Chaaron hisse ghoomo toh poora chakkar." | steady 12, offtopic 10 |
+| B5 rem simpler | "Minute ki sui aadhe ghante mein jitna ghoomti hai, utna aadha chakkar hai: upar se seedha neeche." | stuck 42, steering 18 |
+| B6 s2 e3 whyAlt | "gol par teen hisse ek taraf ghoomo ya bacha hua khaali hissa doosri taraf, dono ek hi jagah khatam hote hain" | steady 50 |
+
+**M9 fixes**
+- 020 rule 1: ten Hindi forms rewritten in other words.
+- 020 rule 4: told lines added for s1 and s2 step 1.
+- 020 rule 6 / 052 A5:
+  - whyShort added on s1 e2, s2 e1 and s3 e1.
+  - s1 e3 and s3 e2 points cut.
+- 020 rule 7: pictureBoards for all seven compare-board cards and asked steps, each from another drawing that does not give the key (M10).
+- 020 rule 10: the s1 rem then-card's simpler no longer names one option.
+- 023 rule 1: the worked reasons and answers state only what their boards draw. s2 step 1 has a resultBoard.
+
+**C fixed:** the s2 e3 named wrong answer no longer calls a place a part.
+
+**PICTURE_NONE:** none needed.
+
+**Keys:** unchanged; S5's blind solve.
+
+**For the walk order:** classifyFast grades "3 quarter turns" at s2 e3 as the misconception (fuzzy match with wrongIfMis). So its named reason in wrongAnswers is reached only if the grader reads it as named. Its routing to the direction remediation is the grader's.
+
+**Rows a third reader should hear first:** steady 40–60 (the twelve-part clock), steady 80–82, stuck 38–42, offtopic 54–62.
