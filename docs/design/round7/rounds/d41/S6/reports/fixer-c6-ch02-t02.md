@@ -93,3 +93,31 @@ The walk is `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/walk3/
 - s3 c3: prompt, reask, hindi, why
 - s3 rem1: simpler
 - teachback: board, viewCaption, hindi, simpler, wrongAnswers (new)
+
+# Third pass (third-c6-ch02-t02, e1202dad: 1 A, 1 B)
+
+The walk is in `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/walk4/`. The drives are in `.../fixer-c6-ch02-t02/drv3/`, built from the reader's `drives.json`/`drives2.json` entries s1c1-N, s3c3-2, s3c3-3, tb-W and tb-Z. The source is in `edit.py`, in the "fixer pass 3" block.
+
+| finding | done |
+|---|---|
+| A1 W's reason told the key | **Fixed.** The reason now reads "Z ko quarter turn mein gin kar dekho: poora chakkar 4 quarter turn ka hai, aur Z usse ek quarter turn kam khula hai." It hears her undercount of Z and leaves the comparison to her. The re-ask comes next (drive tb-W). |
+| B1 "2" at c3 got the longer-arms help | **Fixed.** I added `wrongAnswers` "2" (accepts do, 2 quarter turn, do quarter turn) with the reason "2 quarter turn toh poora aadha chakkar hai; S aadhe chakkar ka bhi aadha khula hai, toh usse kam." It is graded as wrongNamed 1 and said first (drive s3c3-2). "3" still goes to rem0 (drive s3c3-3, then back to c3, then 1). |
+
+**C findings.**
+- C1 fixed: the hook reads "Wicket-keeper jahan khada hai, wahan se…", with no point named over the blank board (steady 2).
+- C2 fixed: N's reason is now "…vertex woh point hai jahan se dono arms shuru hoti hain" (drive s1c1-N, followed by the middle-letter simpler).
+- C4 fixed: Z's reason now ends "…quarter turn mein gin kar W se tulna karo".
+- C3 is the walk's: a picture request at the teach-back draws the same circle beside itself. This is listed for the walk order.
+
+**Re-solved by hand:** c3 is 1 (half of a half turn) and the teach-back is barabar. Neither key changed.
+
+**Checks.**
+- All seven modes are 0; plain and `--d36` show only the 8 M1 rows. `--all` is 0.
+- Walk gate: only steering 16, orderStays and partOnce (M4); 12 pending.
+- Tests: 57 of 58. The failure is `r8-learning-d32-lists` "hold the same nine topics", which now finds c6-maths-ch07-t05 in the lists. That comes from the check.mjs list edit and not from this script, and I did not edit the test.
+
+**Changed fields by card id:**
+- s1 hook slot1
+- s1 c1: wrongAnswers[0].why
+- s3 c3: wrongAnswers (new, "2")
+- teachback: wrongAnswers[0].why, wrongAnswers[1].why
