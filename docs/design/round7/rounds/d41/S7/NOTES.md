@@ -51,3 +51,6 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   line ending `"c4-maths-ch06-t01", "c6-maths-ch07-t03"];` right after `export const STANDARD_STAGED`). Under the new
   rules as members: ch02 0/0/0, ch03 0/0/0, ch05-t01 (fixer's working copy) 0/0/0, ch05-t02 57 (author at work).
   Agents told.
+- ch05-t01 fixer pass 1 done (`afa2cae990a9ee022`; 2edd14ef1, 2824af45f, 10495bed5): 2 A + 15 B fixed, none left;
+  asked steps in all three worked examples; member 0/0/0; walk gate clean (returnLed gone). Second reader waits for a
+  slot. ch02 cold reader started `a52ea5fd0ba48ae00`. Running: ch03 fixer, ch05-t02 author, ch02 reader.
