@@ -245,3 +245,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fixer pass 9 | a5ce2e32fd319f286 | | started: names written on boards |
 | c5-ch13-t02 | fixer pass 7 (M20) done | ac0d4ba39047f7e7e | 91e77ae4c | s3 rem0.then A/B → Gopal/Lata; G4 clean; modes 0 |
 | c5-ch03-t01, c5-ch13-t02 | M20 read + small samples | (agent) | | started |
+| c5-ch01-t01 | fixer pass 9 done | a5ce2e32fd319f286 | 39c7202ef, 324084ea3 | names written on boards (Sonu/Neha ki copy; Rajdhani/Duronto/Shatabdi; Ramu/Shyam/Gopal ka); G4 clean; modes ok → read of pass 9 queued |
+| c5-ch13-t01 | M17 fourth sample (+ pass 7 heard) | (agent) | | started |
