@@ -164,3 +164,18 @@ s1/workedExample.yourStep, s2/e1, s2/e2, s2/e3, s2/remediation[0].then, s2/remed
 s2/workedExample.yourStep.
 
 Rows to hear first: drives step0pic, e2haan, e2hp, card5, card10, card13, card16, card17, s3rem0; steering 14-18.
+
+## Fifth pass (r5 415d935a: B1, B2; blind flag s1/remediation[0].then; C)
+| # | fixed | changed fields by card id (old → new); drive (`fixer-c6-ch02-t01/p5/drv`) |
+|---|---|---|
+| B1 | yes | s2/c1 `hindi` "…kya iske do naam TS aur TR ek hi ray ke hain…" → "Kaagaz par T se nikli ek ray chalte-chalte S aur R ko chhooti hai; T se S ki taraf jaane wali aur T se R ki taraf jaane wali, kya yeh ek hi ray hai, haan ya nahi?" (TS and TR no longer called its names). Drive s2c1hi: "nahi" → the s2 ray-two-ends remediation, then back |
+| B2 | yes (R6) | s1/c2 new `wrongAnswers` [{ "line" (accept "a line", "line hai"), why "Yahan arrow sirf ek taraf hai; doosri taraf dot hai, aur dot par woh ruk jaati hai." }] (names no option: Learning 023 rule 2). Drives c2line (after the Hindi form) and c2line2 (from the prompt, twice): "line" is graded a miss and hears its reason, then the help, then "ray" |
+| blind | yes | s1/remediation[0].then `prompt` "…Ab A aur B ke aage dono taraf arrows lagaye. Kya uski lambai ab bhi 6 cm hai…" → "Line segment AB 6 cm ka hai. A aur B ke aage arrows lage. Kya ab bhi AB ki poori lambai 6 cm hai, haan ya nahi?"; `reask` and `hindi` ask the whole length ("poori lambai", "poora 6 cm"). Key "nahi" unchanged. Drive rem0then |
+| C | yes | s1/c2 `hindi` "tasveer" → "drawing"; s1/e2 `hindi` drops "Socho," (drive e2hi); s3/c2 `pictureCaption` "Yeh bhi alag misaal" → "Yeh ek aur alag misaal" |
+
+Keys unchanged; re-solved s2/c1 (haan), s1/c2 (ray), s1 rem0 then (nahi: with arrows past A and B the whole of AB has no length).
+
+Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18 (the PICTURE list, unchanged); `--all` 0.
+Walk: matrix 0, check 1, the three M2 rows (steering 14, steering 16, stuck 52) and nothing else. Tests: 57 pass, 1 fail, not
+from this script: `tests/r8-learning-d32-lists.test.mjs` "d32 lists: D32_READY and D32_PICTURES_READY hold the same nine
+topics, each once" fails since 5b343d0f added c6-maths-ch07-t05 to those lists (the test pins nine topics).
