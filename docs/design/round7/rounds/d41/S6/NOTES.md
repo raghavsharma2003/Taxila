@@ -200,3 +200,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch02-t01 pass 4 done: 3d0abc2f (PICTURE list 18; new gated steering 16 jointRotation judged the walk's). Blind 2 at
   3d0abc2f 23/23 (s1/rem1 flagged twice → rewrite). Started r5 read ch02-t01 (a0bb1de54d3cc4837), r7 read t05
   (a27d1b51459850e3f). Third reader ch02-t02 (af7012a0152155899) is waiting on a Bash permission prompt (user only).
+- c6-maths-ch07-t05 r7 read (a27d1b51459850e3f): **Ready: yes** (bb71a3c1). Packet at 01dff0af identical to blind 2 (24/24).
+  **Joined all six lists** (STANDARD_STAGED, D32_READY, D32_PICTURES_READY, D33-35_READY). ch07-t05 DONE.
