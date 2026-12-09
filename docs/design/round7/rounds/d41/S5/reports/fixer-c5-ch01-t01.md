@@ -84,3 +84,16 @@ These forced edits followed:
 - The comma-blind numeral case at s2's own step, above.
 
 **A second reader should hear first:** steady 48–51 (s2.e3), offtopic 51–56 (the own step's named wrong answer), steady 66–69 (bridge and s3.e1), steady 82–85 (the teach-back).
+
+### Pass 2b (S5: a right numeral graded misconception is an A)
+- **The fix.** s2's own step now asks: "Group hain 6, 09 aur 275. Hazaar ke saath kaunsa number bolte hain?"
+  - Key 9; wrongIfMis 609.
+  - The named wrong answer is "six hundred nine" and its forms.
+  - The told step before it no longer names 09; it was the answer. It now says "Phir agle 2 ank ke baad doosra comma lagta hai…".
+  - The own step has its own board, with the thousand group open: `group [6, ?, 275]`.
+  - The worked answer carries 9.
+  - s1.e1's caption no longer says 9.
+- **classifyFast:** "9", "nau", "nau hazaar", "09" and "nine thousand" grade correct. "609" grades misconception. "six hundred nine thousand" grades incorrect.
+- **Heard:** steady 54–56 and offtopic 50–59. In offtopic, "609" goes to the comma remediation, then help, then "nau" graded right.
+- **Checks:** `--standard` 0. Plain and `--d36` still have only the 8 quick-question lines. `--all` 0. Gate 0.
+- **Re-solve:** s2's own step (key 9).
