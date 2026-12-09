@@ -141,3 +141,12 @@ fd6ebee3, plus this report.
 - **C2:** left (fine at offtopic 194).
 - **Checks:** the seven modes are as before, `--all` exits 0, and the gate shows only the two walk rows.
 - **Commit:** f78cbc5f.
+
+## Fifth pass (fifth read a504ad72)
+- **A1:** s1 e3's prompt (hi, en) and its Hindi form now ask the same phrase: "Kya kone ab bhi pehle jitne hi khule hain, haan ya nahi?". The card accepts "pehle jitne hi", "haan, pehle jitne hi", "pehle jitne hi khule hain", "haan, pehle jitne hi khule hain" and "haan, ab bhi"; Learning 019 A.1 holds.
+  - Probes: "nahi" grades as the misconception; "nahi, badal gaye" goes to the model grader; "badal gaye" grades incorrect.
+  - Drives s1e3_pj, s1e3_pjk, s1e3_hpj and s1e3_hi2 get "Sahi jawab"; s1e3_nahi gets the remediation.
+  - The prompt is 25 words: R10 holds, and short reason + point + card is 62/62.
+- **C2:** "Us haalat mein bhi … ab bhi" → "Tab kya … ab bhi".
+- **Checks:** the seven modes are as before, `--all` exits 0, and the gate shows only steering 16 and stuck 52.
+- **Commit:** 5680a648.
