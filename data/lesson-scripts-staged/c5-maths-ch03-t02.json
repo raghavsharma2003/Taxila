@@ -455,6 +455,25 @@
       "answerViewCaption": {
        "hi": "Patti ke saare hisse ab bhare hain: yahi poora chakkar hai.",
        "en": "All the strip's parts are filled now: that is the full turn."
+      },
+      "pictureBoard": {
+       "template": "angle@1",
+       "params": {
+        "angles": [
+         {
+          "deg": 90,
+          "name": "quarter turn"
+         },
+         {
+          "deg": 180,
+          "name": "aadha chakkar"
+         }
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan ek quarter turn aur ek aadha chakkar saath-saath bane hain.",
+       "en": "Here a quarter turn and a half turn are drawn side by side."
       }
      },
      "simpler": {
@@ -466,8 +485,8 @@
       "en": "At a notebook's corner two edges meet squarely; that is the same kind of corner. Such a corner is called a right angle: a quarter of a full turn."
      },
      "viewCaption": {
-      "hi": "Yahan paper corner par ek halka tester rakha hai, aur uske dono kinaare bilkul milte hain.",
-      "en": "Here a light tester lies on the paper corner, and both its edges match exactly."
+      "hi": "Yahan paper corner ke upar ek halka paper corner aur rakha hai, aur dono ke kinaare bilkul milte hain.",
+      "en": "Here a second, light paper corner lies on the paper corner, and their edges match exactly."
      }
     },
     {
@@ -551,8 +570,8 @@
        "en": "for a right angle both arms must match the edges; here only one did, so the tip is narrower than the paper corner"
       },
       "answerViewCaption": {
-       "hi": "Samosa ki nok par rakha tester nok se zyada khula dikhta hai.",
-       "en": "The tester laid on the samosa tip looks wider than the tip."
+       "hi": "Samosa ki nok par rakha paper corner nok se zyada khula dikhta hai.",
+       "en": "The paper corner laid on the samosa tip looks wider than the tip."
       }
      },
      "simpler": {
@@ -564,8 +583,8 @@
       "en": "First seat the paper corner's point in the corner, then lay one arm along one edge. The arm that is left decides: if it lies flush with the edge, the corner is square."
      },
      "viewCaption": {
-      "hi": "Yahan dono par ek jaisa halka tester rakha hai; paper corner par woh bilkul baithta hai.",
-      "en": "Here the same light tester lies on both corners; on the paper corner it sits exactly."
+      "hi": "Yahan dono par ek jaisa halka paper corner rakha hai; pehle kone par woh bilkul baithta hai.",
+      "en": "Here the same light paper corner lies on both; on the first corner it sits exactly."
      }
     },
     {
@@ -802,12 +821,12 @@
       "en": "one of the three, the kite's tip, did not sit on the paper corner; the other two did"
      },
      "viewCaption": {
-      "hi": "Yahan teeno par ek jaisa halka tester rakha hai.",
-      "en": "Here the same light tester lies on all three corners."
+      "hi": "Yahan teeno par ek jaisa halka paper corner rakha hai.",
+      "en": "Here the same light paper corner lies on all three corners."
      },
      "answerViewCaption": {
-      "hi": "Note aur deewar ke kone par tester bilkul baithta hai, patang ki nok par nahi.",
-      "en": "The tester sits exactly on the note's and the wall's corners, not on the kite's tip."
+      "hi": "Note aur deewar ke kone par paper corner bilkul baithta hai, patang ki nok par nahi.",
+      "en": "The paper corner sits exactly on the note's and the wall's corners, not on the kite's tip."
      }
     },
     "answer": {
@@ -842,8 +861,8 @@
      "en": "Ritu holds the corner of a folded paper. She sets it on a note, a kite and a wall's corner to see which corners are exactly like it."
     },
     "viewCaption": {
-     "hi": "Yahan teeno par ek jaisa halka tester rakha hai.",
-     "en": "Here the same light tester lies on all three corners."
+     "hi": "Yahan teeno par ek jaisa halka paper corner rakha hai.",
+     "en": "Here the same light paper corner lies on all three corners."
     }
    },
    "checks": [
@@ -917,12 +936,12 @@
       "en": "the arm kept going past where the paper corner's edge ended, so the corner opens wider"
      },
      "viewCaption": {
-      "hi": "Yahan dono par ek hi size ka halka tester rakha hai.",
-      "en": "Here a light tester of one size lies on both corners."
+      "hi": "Yahan dono par ek hi size ka halka paper corner rakha hai.",
+      "en": "Here a light paper corner of one size lies on both corners."
      },
      "answerViewCaption": {
-      "hi": "Kone ki doosri bhuja tester ke bahar tak jaati hai: kona zyada khula hai.",
-      "en": "The corner's other arm runs outside the tester: the corner opens wider."
+      "hi": "Kone ki doosri bhuja paper corner ke bahar tak jaati hai: kona zyada khula hai.",
+      "en": "The corner's other arm runs outside the paper corner: the corner opens wider."
      }
     },
     {
@@ -986,6 +1005,22 @@
      "viewCaption": {
       "hi": "Dono square ek hi hain, bas daayein wala tirchha bana hai.",
       "en": "Both squares are the same; only the right one is drawn tilted."
+     },
+     "pictureBoard": {
+      "template": "shape@1",
+      "params": {
+       "shape": "square",
+       "copies": 2,
+       "tester": {
+        "on": 1,
+        "corner": 0,
+        "turned": true
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan tirchhe square ke sirf ek kone par paper corner rakha hai, square ke saath ghuma hua.",
+      "en": "Here a paper corner sits on just one corner of the tilted square, turned with the square."
      }
     }
    ],
@@ -1008,12 +1043,12 @@
      "targets": "c5-maths-ch03-t02-m-fits-means-right",
      "move": "vertex on point → arm 1 on edge 1 → stop and look only at arm 2 against edge 2: on it = right, gap inside = smaller, poking outside = bigger; one matching arm is only half the test",
      "say": {
-      "hi": "Ek bhuja milana sirf adhoori jaanch hai. Jab bachi hui bhuja bhi apne kinaare par bilkul mile, tabhi woh paper corner jaisa right angle hai.",
-      "en": "Matching one arm is only part of the test. Only when the remaining arm also matches its edge exactly is it a right angle like the paper corner."
+      "hi": "Jaanch tab poori hoti hai jab dono bhujayein milein. Bachi hui bhuja bhi apne kinaare par mile, tabhi right angle.",
+      "en": "The test is complete only when both arms match. Only if the remaining arm also meets its edge is it a right angle."
      },
      "simpler": {
-      "hi": "Ek bhuja milana poori jaanch nahi. Bachi hui bhuja bhi mile, tabhi right angle hai.",
-      "en": "Matching one arm is not the whole test. The remaining arm must match too for a right angle."
+      "hi": "Pehli bhuja sirf paper corner ko jagah par bithati hai. Jawab bachi hui bhuja deti hai: kinaare par mile toh right angle.",
+      "en": "The first arm only seats the paper corner. The remaining arm gives the answer: if it meets the edge, it is a right angle."
      },
      "then": {
       "prompt": {
@@ -1088,47 +1123,51 @@
        "en": "the right angle is the one where the other arm neither stopped short of the edge nor went past it"
       },
       "viewCaption": {
-       "hi": "Yahan teeno par ek jaisa halka tester rakha hai.",
-       "en": "Here the same light tester lies on all three corners."
+       "hi": "Yahan teeno par ek jaisa halka paper corner rakha hai.",
+       "en": "Here the same light paper corner lies on all three corners."
       },
       "answerViewCaption": {
-       "hi": "Sirf B par tester ke dono kinaare bhujaon par baithte hain.",
-       "en": "Only on B do both edges of the tester sit on the arms."
+       "hi": "Sirf B par paper corner ke dono kinaare bhujaon par baithte hain.",
+       "en": "Only on B do both edges of the paper corner sit on the arms."
       }
      },
      "sayAlt": {
-      "hi": "Paper corner ka ek kinaara toh kisi bhi kone ki ek bhuja par baith jaata hai. Faisla doosre kinaare par hota hai: bhuja wahan aakar ruke, tabhi right angle.",
-      "en": "One edge of a paper corner can sit on one arm of any corner. The other edge decides: only if the arm stops right there is it a right angle."
+      "hi": "Paper corner ka ek kinaara kisi bhi kone ki ek bhuja par baith jaata hai. Faisla bacha hua kinaara karta hai.",
+      "en": "One edge of a paper corner can sit on one arm of any corner. The remaining edge decides."
      }
     },
     {
      "targets": "c5-maths-ch03-t02-m-prototype-right",
      "move": "paper corner held in one corner of a square tile while the tile is turned slowly → ask when the fit stopped → it never stops → the corner is still a right angle in any position",
      "say": {
-      "hi": "Tile ke kone mein paper corner rakho aur tile ko dheere-dheere ghumao. Paper corner kone mein fit hi rehta hai, kyunki ghumane se kone ka khulaav nahi badalta.",
-      "en": "Keep a paper corner in a tile's corner and turn the tile slowly. The paper corner stays fitted, because turning does not change how wide the corner opens."
+      "hi": "Paper corner ko chaukor dabbe ke kone mein rakho aur dabba dheere ghumao. Paper corner fit hi rehta hai, kyunki ghumane se khulaav nahi badalta.",
+      "en": "Put the paper corner in a square box's corner and turn the box slowly. It keeps fitting, since turning leaves the opening as it was."
      },
      "simpler": {
-      "hi": "Tile ghumane se uske kone ka khulaav nahi badalta. Paper corner tab bhi kone mein baith jaata hai.",
-      "en": "Turning the tile does not change how wide its corner opens. The paper corner still sits in the corner."
+      "hi": "Dabba ghumane se uske kone ka khulaav nahi badalta. Paper corner tab bhi kone mein baith jaata hai.",
+      "en": "Turning the box does not change its corner's opening. The paper corner still sits in the corner."
      },
      "then": {
       "prompt": {
-       "hi": "Ek kitaab table par tirchhi padi hai. Kya uske kone right angle hain, haan ya nahi?",
-       "en": "A book is lying tilted on a table. Are its corners right angles, yes or no?"
+       "hi": "Ek kitaab table par tirchhi rakh di. Uske kone ka khulaav kam hua, wahi raha, ya badh gaya?",
+       "en": "A book is laid tilted on a table. Did its corner's opening shrink, stay the same, or grow?"
       },
-      "key": "yes",
+      "key": "wahi raha",
       "why": {
-       "hi": "kitaab ke kone right angle hain, aur tirchhi rakhne se sirf disha badalti hai, khulaav nahi",
-       "en": "a book's corners are right angles, and lying tilted changes only the direction, not the opening"
+       "hi": "tirchhi rakhne se sirf kitaab ki disha badalti hai, kone ki bhujaon ke beech ki jagah nahi",
+       "en": "laying it tilted changes only the book's direction, not the space between a corner's arms"
       },
       "accept": [
-       "haan",
-       "haan, right angle hain",
-       "yes, they are right angles"
+       "wahi",
+       "wahi hai",
+       "same",
+       "stayed the same",
+       "nahi badla",
+       "utna hi",
+       "barabar"
       ],
       "targets": "c5-maths-ch03-t02-m-prototype-right",
-      "wrongIfMis": "no",
+      "wrongIfMis": "kam hua",
       "board": {
        "template": "shape@1",
        "params": {
@@ -1136,7 +1175,7 @@
         "copies": 2,
         "names": [
          "kitaab",
-         "tirchhi padi"
+         "tirchhi"
         ]
        }
       },
@@ -1152,12 +1191,12 @@
        }
       },
       "hindi": {
-       "hi": "Mez par tedhi rakhi kitaab ke kone kya ab bhi seedhe kone hain, haan ya nahi?",
-       "en": "Are the corners of a book lying slanted on a table still right angles, yes or no?"
+       "hi": "Kitaab mez par tedhi rakh di. Uske kone ki khuli jagah kam hui, utni hi rahi, ya badh gayi?",
+       "en": "The book was put slanted on the table. Did the open space at its corner get smaller, stay as it was, or grow?"
       },
       "reask": {
-       "hi": "Tirchhi padi kitaab ke kone kya right angle hain, haan ya nahi?",
-       "en": "Are the corners of a book lying tilted right angles, yes or no?"
+       "hi": "Tirchhi rakhi kitaab ke kone ka khulaav kam hua, wahi raha, ya badh gaya?",
+       "en": "When a book is laid tilted, did its corner's opening shrink, stay the same, or grow?"
       },
       "whyAlt": {
        "hi": "kitaab ko ghumane se uske panne nahi mudte, toh har kona utna hi khula rehta hai jitna seedhi kitaab mein",
@@ -1169,8 +1208,8 @@
       }
      },
      "sayAlt": {
-      "hi": "Ek dabba uthakar kisi bhi taraf ghumao: uske kone ki deewarein saath ghoomti hain, aur beech ka khulaav wahi rehta hai.",
-      "en": "Pick up a box and turn it any way: the walls at its corner turn together, and the opening between them stays the same."
+      "hi": "Ek chaukor roti ko tawe par ghumao: uske kone wahi rehte hain, sirf unka muh badalta hai.",
+      "en": "Turn a square roti on the griddle: its corners stay the same; only the way they face changes."
      }
     }
    ],
@@ -1286,8 +1325,8 @@
        "en": "the paper corner's edge reached past the arm, so B opens less than the paper corner"
       },
       "answerViewCaption": {
-       "hi": "B par bhi tester ki doosri bhuja angle se bahar dikhti hai.",
-       "en": "On B too the tester's other arm shows outside the angle."
+       "hi": "B par bhi paper corner ki doosri bhuja angle se bahar dikhti hai.",
+       "en": "On B too the paper corner's other arm shows outside the angle."
       }
      },
      "simpler": {
@@ -1299,8 +1338,8 @@
       "en": "Think of scissors opened a little: their blades do not even reach the paper corner's edges. A corner open that little is called acute, small and sharp."
      },
      "viewCaption": {
-      "hi": "Yahan A aur B dono par ek jaisa halka tester rakha hai.",
-      "en": "Here the same light tester lies on both A and B."
+      "hi": "Yahan A aur B dono par ek jaisa halka paper corner rakha hai.",
+      "en": "Here the same light paper corner lies on both A and B."
      }
     },
     {
@@ -1378,8 +1417,8 @@
        "en": "B opens wider than the paper corner and has not reached a half turn"
       },
       "answerViewCaption": {
-       "hi": "B par tester chhota pad jaata hai: angle uske bahar tak khula hai.",
-       "en": "On B the tester falls short: the angle opens past it."
+       "hi": "B par paper corner chhota pad jaata hai: angle uske bahar tak khula hai.",
+       "en": "On B the paper corner falls short: the angle opens past it."
       }
      },
      "simpler": {
@@ -1391,8 +1430,8 @@
       "en": "Open a door wider than a paper corner, but not flat against the wall. A corner open that much is called obtuse: wide, but not yet straight."
      },
      "viewCaption": {
-      "hi": "Yahan A aur B dono par ek jaisa halka tester rakha hai.",
-      "en": "Here the same light tester lies on both A and B."
+      "hi": "Yahan A aur B dono par ek jaisa halka paper corner rakha hai.",
+      "en": "Here the same light paper corner lies on both A and B."
      }
     },
     {
@@ -1482,8 +1521,8 @@
       "en": "Think of a ruler in two parts that open on a hinge. While a bend shows in the middle it can be obtuse; when both parts lie in one line, it is a half turn."
      },
      "viewCaption": {
-      "hi": "Yahan dono angle par ek jaisa halka tester rakha hai.",
-      "en": "Here the same light tester lies on both angles."
+      "hi": "Yahan dono angle par ek jaisa halka paper corner rakha hai.",
+      "en": "Here the same light paper corner lies on both angles."
      }
     }
    ],
@@ -1629,12 +1668,12 @@
       "en": "angles past a right angle and short of a half turn are all obtuse, and 8 o'clock is one of them"
      },
      "viewCaption": {
-      "hi": "Yahan dono angle par ek jaisa halka tester rakha hai.",
-      "en": "Here the same light tester lies on both angles."
+      "hi": "Yahan dono angle par ek jaisa halka paper corner rakha hai.",
+      "en": "Here the same light paper corner lies on both angles."
      },
      "answerViewCaption": {
-      "hi": "8 baje wale angle par tester chhota pad jaata hai.",
-      "en": "On the 8 o'clock angle the tester falls short."
+      "hi": "8 baje wale angle par paper corner chhota pad jaata hai.",
+      "en": "On the 8 o'clock angle the paper corner falls short."
      }
     },
     "answer": {
@@ -1665,8 +1704,8 @@
      "en": "It is 8 o'clock: one hand straight up on 12, the other on 8. We name the corner between them by comparing it with a paper corner."
     },
     "viewCaption": {
-     "hi": "Yahan dono angle par ek jaisa halka tester rakha hai.",
-     "en": "Here the same light tester lies on both angles."
+     "hi": "Yahan dono angle par ek jaisa halka paper corner rakha hai.",
+     "en": "Here the same light paper corner lies on both angles."
     }
    },
    "checks": [
@@ -1732,12 +1771,12 @@
       "en": "an obtuse corner always keeps some bend; a flat book has none, its pages lie in line"
      },
      "viewCaption": {
-      "hi": "Yahan khuli kitaab par ek halka tester rakha hai.",
-      "en": "Here a light tester lies on the open book."
+      "hi": "Yahan khuli kitaab par ek halka paper corner rakha hai.",
+      "en": "Here a light paper corner lies on the open book."
      },
      "answerViewCaption": {
-      "hi": "Kitaab ke panno ke beech tester ke do kone poore samaate hain: yeh aadha chakkar hai.",
-      "en": "Two tester corners fit whole between the book's pages: it is a half turn."
+      "hi": "Kitaab ke panno ke beech paper corner ke do kone poore samaate hain: yeh aadha chakkar hai.",
+      "en": "Two paper corner corners fit whole between the book's pages: it is a half turn."
      }
     },
     {
@@ -1814,8 +1853,8 @@
       "en": "to be obtuse there must be a bend wider than a right angle; B has no bend left"
      },
      "viewCaption": {
-      "hi": "Yahan A aur B dono par ek jaisa halka tester rakha hai.",
-      "en": "Here the same light tester lies on both A and B."
+      "hi": "Yahan A aur B dono par ek jaisa halka paper corner rakha hai.",
+      "en": "Here the same light paper corner lies on both A and B."
      }
     },
     {
@@ -1889,12 +1928,12 @@
       "en": "a paper corner opens only as wide as a right angle; a wider angle's arm runs past its edge"
      },
      "viewCaption": {
-      "hi": "Yahan dono angle par ek hi size ka halka tester rakha hai.",
-      "en": "Here a light tester of one size lies on both angles."
+      "hi": "Yahan dono angle par ek hi size ka halka paper corner rakha hai.",
+      "en": "Here a light paper corner of one size lies on both angles."
      },
      "answerViewCaption": {
-      "hi": "Doosre angle ki bhuja tester ke kinaare ke paar jaati hai.",
-      "en": "The second angle's arm runs past the tester's edge."
+      "hi": "Doosre angle ki bhuja paper corner ke kinaare ke paar jaati hai.",
+      "en": "The second angle's arm runs past the paper corner's edge."
      }
     }
    ],
@@ -1934,22 +1973,23 @@
      },
      "then": {
       "prompt": {
-       "hi": "Folding scale poora khula, dono hisse ek seedhi line mein. Kya yeh har obtuse angle se zyada khula hai, haan ya nahi?",
-       "en": "A folding scale is opened flat, both parts in one straight line. Is it wider than every obtuse angle, yes or no?"
+       "hi": "Folding scale poora khula, dono hisse ek seedhi line mein. Yeh obtuse hai, ya aadha chakkar?",
+       "en": "A folding scale is opened flat, both parts in one straight line. Is it obtuse, or a half turn?"
       },
-      "key": "yes",
+      "key": "aadha chakkar",
       "why": {
-       "hi": "folding scale ki seedhi line aadha chakkar hai, aur har obtuse angle aadhe chakkar se chhota hota hai",
-       "en": "the folding scale's straight line is a half turn, and every obtuse angle is smaller than a half turn"
+       "hi": "folding scale ke dono hisse ek seedhi line mein hain, yaani aadha chakkar, aur obtuse usse pehle khatam hota hai",
+       "en": "the scale's two parts lie in one straight line, a half turn, and obtuse ends before that"
       },
       "accept": [
-       "haan",
-       "haan, zyada khula hai",
-       "yes, it is wider",
-       "haan, yeh aadha chakkar hai"
+       "half turn",
+       "a half turn",
+       "aadha chakkar hai",
+       "seedhi line",
+       "aadha"
       ],
       "targets": "c5-maths-ch03-t02-m-straight-is-obtuse",
-      "wrongIfMis": "no",
+      "wrongIfMis": "obtuse",
       "board": {
        "template": "angle@1",
        "params": {
@@ -1962,8 +2002,8 @@
        }
       },
       "simpler": {
-       "hi": "Dono hisse ek seedhi line mein hain, yeh aadha chakkar hai. Obtuse angle kahan tak khul sakta hai, yeh socho.",
-       "en": "Both parts lie in one straight line, which is a half turn. Think how far an obtuse angle can open."
+       "hi": "Obtuse mein hamesha thoda mod bachta hai. Is scale mein koi mod nahi bacha, dono hisse ek seedh mein hain.",
+       "en": "An obtuse angle always keeps some bend. This scale has no bend left; both parts lie in line."
       },
       "answerBoard": {
        "template": "angle@1",
@@ -1977,24 +2017,24 @@
        }
       },
       "hindi": {
-       "hi": "Mudne wala scale poora khol diya, dono hisse ek seedh mein. Kya yeh har obtuse angle se zyada khula hai, haan ya nahi?",
-       "en": "A folding scale is opened all the way, both parts in one line. Is it opened wider than every obtuse angle, yes or no?"
+       "hi": "Mudne wala scale poora khol diya, dono hisse ek seedh mein. Yeh obtuse hai, ya aadha chakkar?",
+       "en": "A folding scale is opened all the way, both parts in one line. Is it obtuse, or a half turn?"
       },
       "reask": {
-       "hi": "Poora khula folding scale, jo seedhi line hai, kya har obtuse angle se zyada khula hai, haan ya nahi?",
-       "en": "Is a fully opened folding scale, a straight line, wider than every obtuse angle, yes or no?"
+       "hi": "Poora khula folding scale, jiske dono hisse ek seedhi line mein hain, obtuse hai ya aadha chakkar?",
+       "en": "A fully opened folding scale with both parts in one straight line: is it obtuse or a half turn?"
       },
       "whyAlt": {
-       "hi": "obtuse ki gali seedhi line se pehle hi khatam hoti hai, toh seedhi line har obtuse se aage hai",
-       "en": "obtuse ends before the straight line, so the straight line is beyond every obtuse angle"
+       "hi": "obtuse ki gali seedhi line se pehle hi khatam hoti hai, aur yeh scale seedhi line tak khul gaya",
+       "en": "obtuse ends before the straight line, and this scale has opened all the way to it"
       },
       "viewCaption": {
-       "hi": "Yahan khule folding scale par ek halka tester rakha hai.",
-       "en": "Here a light tester lies on the opened folding scale."
+       "hi": "Yahan khule folding scale par ek halka paper corner rakha hai.",
+       "en": "Here a light paper corner lies on the opened folding scale."
       },
       "answerViewCaption": {
-       "hi": "Scale ke dono hisson ke beech tester ke do kone poore samaate hain: yeh aadha chakkar hai.",
-       "en": "Two tester corners fit whole between the scale's two parts: it is a half turn."
+       "hi": "Scale ke dono hisson ke beech paper corner ke do kone poore samaate hain: yeh aadha chakkar hai.",
+       "en": "Two paper corner corners fit whole between the scale's two parts: it is a half turn."
       }
      },
      "sayAlt": {
@@ -2078,17 +2118,17 @@
        "en": "an arm going outside the frame belongs to a big corner, and only Q's arm went outside"
       },
       "viewCaption": {
-       "hi": "Yahan P aur Q dono par ek jaisa halka tester rakha hai.",
-       "en": "Here the same light tester lies on both P and Q."
+       "hi": "Yahan P aur Q dono par ek jaisa halka paper corner rakha hai.",
+       "en": "Here the same light paper corner lies on both P and Q."
       },
       "answerViewCaption": {
-       "hi": "Q par tester chhota pad jaata hai, P par tester ke andar khaali jagah hai.",
-       "en": "On Q the tester falls short; on P there is empty space inside the tester."
+       "hi": "Q par paper corner chhota pad jaata hai, P par paper corner ke andar khaali jagah hai.",
+       "en": "On Q the paper corner falls short; on P there is empty space inside the paper corner."
       }
      },
      "sayAlt": {
-      "hi": "Paper corner ko ek darwaze ki chaukhat samjho. Jo bhuja chaukhat ke andar ruke, woh chhota kona; chaukhat par baithe, woh right angle; bahar nikle, woh bada.",
-      "en": "Think of the paper corner as a door frame. An arm that stops inside the frame makes a small corner; one sitting on the frame, a right angle; one going outside, a big one."
+      "hi": "Paper corner ko darwaze ki chaukhat samjho: bhuja andar ruke toh chhota kona, chaukhat par baithe toh right angle, bahar nikle toh bada.",
+      "en": "Think of the paper corner as a door frame: an arm stopping inside makes a small corner, one on the frame a right angle, one outside a big one."
      }
     }
    ],
@@ -2201,8 +2241,8 @@
        "en": "laid on the first A, the flipped A covers it exactly, so it is just as small a corner"
       },
       "answerViewCaption": {
-       "hi": "A par tester ki doosri bhuja angle se bahar dikhti hai.",
-       "en": "On A the tester's other arm shows outside the angle."
+       "hi": "A par paper corner ki doosri bhuja angle se bahar dikhti hai.",
+       "en": "On A the paper corner's other arm shows outside the angle."
       }
      },
      "simpler": {
@@ -2214,8 +2254,8 @@
       "en": "Look at your hand: make a corner between thumb and finger, then turn the hand over. The corner now faces the other way, but thumb and finger are just as far apart."
      },
      "viewCaption": {
-      "hi": "Yahan angle A par halka tester rakha hai.",
-      "en": "Here a light tester lies on angle A."
+      "hi": "Yahan angle A par halka paper corner rakha hai.",
+      "en": "Here a light paper corner lies on angle A."
      }
     },
     {
@@ -2294,8 +2334,8 @@
        "en": "the paper corner sits on the corner the same way with longer arms, so A is just as small a corner"
       },
       "answerViewCaption": {
-       "hi": "A par tester ki doosri bhuja angle se bahar dikhti hai.",
-       "en": "On A the tester's other arm shows outside the angle."
+       "hi": "A par paper corner ki doosri bhuja angle se bahar dikhti hai.",
+       "en": "On A the paper corner's other arm shows outside the angle."
       }
      },
      "simpler": {
@@ -2307,8 +2347,8 @@
       "en": "Shine a torch at a wall: move the torch back and the light's edges get longer, but the corner between them stays the same. Arm length is like that."
      },
      "viewCaption": {
-      "hi": "Yahan angle A par halka tester rakha hai.",
-      "en": "Here a light tester lies on angle A."
+      "hi": "Yahan angle A par halka paper corner rakha hai.",
+      "en": "Here a light paper corner lies on angle A."
      }
     },
     {
@@ -2382,8 +2422,8 @@
        "en": "What type is right angle B after flipping it with shorter arms: acute, right angle or obtuse?"
       },
       "answerViewCaption": {
-       "hi": "B par tester ke dono kinaare bhujaon par baithte hain.",
-       "en": "On B both edges of the tester sit on the arms."
+       "hi": "B par paper corner ke dono kinaare bhujaon par baithte hain.",
+       "en": "On B both edges of the paper corner sit on the arms."
       }
      },
      "simpler": {
@@ -2395,8 +2435,8 @@
       "en": "Think of an angle as scissors: turn them or make the blades longer, and they stay open just as much. The name comes from the opening, not from anything else."
      },
      "viewCaption": {
-      "hi": "Yahan angle B par halka tester rakha hai.",
-      "en": "Here a light tester lies on angle B."
+      "hi": "Yahan angle B par halka paper corner rakha hai.",
+      "en": "Here a light paper corner lies on angle B."
      }
     }
    ],
@@ -2543,12 +2583,12 @@
       "en": "Kavya's angle with Vikram's opening: is it acute, a right angle or obtuse?"
      },
      "viewCaption": {
-      "hi": "Yahan Vikram ke angle par halka tester rakha hai.",
-      "en": "Here a light tester lies on Vikram's angle."
+      "hi": "Yahan Vikram ke angle par halka paper corner rakha hai.",
+      "en": "Here a light paper corner lies on Vikram's angle."
      },
      "answerViewCaption": {
-      "hi": "Vikram ke angle par tester chhota pad jaata hai, aur Kavya ka khulaav wahi hai.",
-      "en": "On Vikram's angle the tester falls short, and Kavya's opening is the same."
+      "hi": "Vikram ke angle par paper corner chhota pad jaata hai, aur Kavya ka khulaav wahi hai.",
+      "en": "On Vikram's angle the paper corner falls short, and Kavya's opening is the same."
      }
     },
     "answer": {
@@ -2576,8 +2616,8 @@
      "en": "Vikram drew a corner. Kavya traced that same corner, but with shorter lines and facing the other way. We find the name of Kavya's corner."
     },
     "viewCaption": {
-     "hi": "Yahan Vikram ke angle par halka tester rakha hai.",
-     "en": "Here a light tester lies on Vikram's angle."
+     "hi": "Yahan Vikram ke angle par halka paper corner rakha hai.",
+     "en": "Here a light paper corner lies on Vikram's angle."
     }
    },
    "checks": [
@@ -2650,12 +2690,12 @@
       "en": "laid on the other, the flipped angle covers it completely, so both have the same name"
      },
      "viewCaption": {
-      "hi": "Yahan A aur B dono par ek jaisa halka tester rakha hai.",
-      "en": "Here the same light tester lies on both A and B."
+      "hi": "Yahan A aur B dono par ek jaisa halka paper corner rakha hai.",
+      "en": "Here the same light paper corner lies on both A and B."
      },
      "answerViewCaption": {
-      "hi": "A aur B par tester ek hi tarah baithta hai.",
-      "en": "The tester sits the same way on A and B."
+      "hi": "A aur B par paper corner ek hi tarah baithta hai.",
+      "en": "The paper corner sits the same way on A and B."
      }
     },
     {
@@ -2731,12 +2771,12 @@
       "en": "long arms do not widen the opening; the paper corner showed P opens less and Q is a full right angle"
      },
      "viewCaption": {
-      "hi": "Yahan P aur Q dono par ek hi size ka halka tester rakha hai.",
-      "en": "Here a light tester of one size lies on both P and Q."
+      "hi": "Yahan P aur Q dono par ek hi size ka halka paper corner rakha hai.",
+      "en": "Here a light paper corner of one size lies on both P and Q."
      },
      "answerViewCaption": {
-      "hi": "Q par tester bilkul baithta hai, P par tester ke andar khaali jagah hai.",
-      "en": "On Q the tester sits exactly; on P there is empty space inside the tester."
+      "hi": "Q par paper corner bilkul baithta hai, P par paper corner ke andar khaali jagah hai.",
+      "en": "On Q the paper corner sits exactly; on P there is empty space inside the paper corner."
      }
     },
     {
@@ -2826,28 +2866,29 @@
      "targets": "c5-maths-ch03-t02-m-orientation",
      "move": "a paper angle flipped and laid back on the first one → it covers it exactly → ask whether anything about the opening changed → only the direction did",
      "say": {
-      "hi": "Kaagaz ka angle palat kar pehle wale angle ke upar rakho. Dono bilkul ek doosre par aa jaate hain, toh khulaav wahi hai, bas disha badli.",
-      "en": "Flip the paper angle and lay it on the first angle. The two cover each other exactly, so the opening is the same; only the direction changed."
+      "hi": "Kaagaz ka angle palat kar pehle wale par rakho. Dono bilkul dhak jaate hain: khulaav wahi, bas disha badli.",
+      "en": "Flip the paper angle and lay it on the first. They cover each other exactly: the same opening, only the direction changed."
      },
      "simpler": {
-      "hi": "Angle palat kar pehle wale par rakho. Dono bilkul mil jaate hain, toh khulaav wahi hai, sirf disha badli.",
-      "en": "Flip the angle and lay it on the first one. They match exactly, so the opening is the same; only the direction changed."
+      "hi": "Palatna kaagaz ko ulta karna hai, kone ko kholna ya band karna nahi.",
+      "en": "Flipping turns the paper over; it does not open or close the corner."
      },
      "then": {
       "prompt": {
-       "hi": "Angle P par paper corner rakha, doosri bhuja andar gap ke saath ruki. P palat diya. Ab P acute, right ya obtuse hai?",
-       "en": "A paper corner on angle P: the other arm stops inside with a gap. P is flipped. Is P acute, right or obtuse now?"
+       "hi": "Angle P par paper corner bilkul fit hua. P palat diya. Ab P acute hai, right angle ya obtuse?",
+       "en": "A paper corner fits angle P exactly. P is flipped. Is P acute, a right angle or obtuse now?"
       },
-      "key": "acute",
+      "key": "right angle",
       "why": {
-       "hi": "paper corner ne dikhaya ki P right angle se chhota hai, aur palatne se sirf disha badli, khulaav nahi",
-       "en": "the paper corner showed P is smaller than a right angle, and flipping changed only the direction, not the opening"
+       "hi": "paper corner ne dikhaya ki P right angle hai, aur palatne se sirf disha badli, khulaav nahi",
+       "en": "the paper corner showed P is a right angle, and flipping changed only the direction, not the opening"
       },
       "accept": [
-       "acute angle",
-       "ab bhi acute",
-       "still acute",
-       "nyoon kon"
+       "right",
+       "ab bhi right angle",
+       "still a right angle",
+       "samkon",
+       "right angle hai"
       ],
       "targets": "c5-maths-ch03-t02-m-orientation",
       "wrongIfMis": "obtuse",
@@ -2856,7 +2897,7 @@
        "params": {
         "angles": [
          {
-          "deg": 60,
+          "deg": 90,
           "name": "P"
          }
         ]
@@ -2871,31 +2912,31 @@
        "params": {
         "angles": [
          {
-          "deg": 60,
+          "deg": 90,
           "name": "P"
          }
         ]
        }
       },
       "hindi": {
-       "hi": "Kone P par mude kaagaz ka kona rakha to doosri bhuja andar ruki; phir P ko ulta kar diya. Ab P acute hai, seedha kona hai ya obtuse?",
-       "en": "With the folded paper's corner on P the other arm stopped inside; then P was turned over. Is P acute, a square corner or obtuse now?"
+       "hi": "Kone P par mude kaagaz ka kona bilkul baitha; phir P ko ulta kar diya. Ab P acute hai, seedha kona hai ya obtuse?",
+       "en": "The folded paper's corner sat exactly on P; then P was turned over. Is P acute, a square corner or obtuse now?"
       },
       "reask": {
-       "hi": "Paper corner se chhota nikla P palat dein, toh ab P acute hai, right ya obtuse?",
-       "en": "If P, found smaller than the paper corner, is flipped, is P acute, right or obtuse now?"
+       "hi": "Paper corner par bilkul fit hone wala P palat dein, toh P acute hai, right angle ya obtuse?",
+       "en": "If P, which fits a paper corner exactly, is flipped, is P acute, a right angle or obtuse?"
       },
       "whyAlt": {
-       "hi": "palta hua P pehle wale P par poora dhak jaata hai, toh woh utna hi chhota kona hai jitna paper corner ne dikhaya",
-       "en": "the flipped P covers the first P completely, so it is as small a corner as the paper corner showed"
+       "hi": "palta hua P pehle wale P par poora dhak jaata hai, toh woh utna hi khula hai jitna paper corner",
+       "en": "the flipped P covers the first P completely, so it opens just as wide as a paper corner"
       },
       "viewCaption": {
-       "hi": "Yahan angle P par halka tester rakha hai.",
-       "en": "Here a light tester lies on angle P."
+       "hi": "Yahan angle P par halka paper corner rakha hai.",
+       "en": "Here a light paper corner lies on angle P."
       },
       "answerViewCaption": {
-       "hi": "P par tester ki doosri bhuja angle se bahar dikhti hai.",
-       "en": "On P the tester's other arm shows outside the angle."
+       "hi": "P par paper corner ke dono kinaare bhujaon par baithte hain.",
+       "en": "On P both edges of the paper corner sit on the arms."
       }
      },
      "sayAlt": {
@@ -2907,46 +2948,53 @@
      "targets": "c5-maths-ch03-t02-m-arm-length",
      "move": "paper corner placed at the vertex of a short-armed and a long-armed copy of the same angle → it sits the same way on both → the arms only run on further; the opening is what the paper corner measures",
      "say": {
-      "hi": "Chhoti bhujaon wale aur lambi bhujaon wale angle, dono ke kone par paper corner rakho. Dono par woh ek jaisa baithta hai, kyunki khulaav same hai.",
-      "en": "Put the paper corner on the corner of the short-armed angle and of the long-armed angle. It sits the same way on both, because the opening is the same."
+      "hi": "Chhoti aur lambi bhujaon wale angle par paper corner rakho. Dono par woh ek jaisa baithta hai, kyunki khulaav same hai.",
+      "en": "Put the paper corner on the short-armed and the long-armed angle. It sits the same way on both, because the opening is the same."
      },
      "simpler": {
-      "hi": "Chhoti aur lambi bhujaon wale dono angle par paper corner ek jaisa baithta hai, kyunki khulaav same hai.",
-      "en": "The paper corner sits the same way on the short-armed and the long-armed angle, because the opening is the same."
+      "hi": "Bhuja ki lambai sirf yeh batati hai ki lakeer kitni door tak jaati hai, kona kitna khula hai yeh nahi.",
+      "en": "Arm length only tells how far a line runs, not how wide the corner opens."
      },
      "then": {
       "prompt": {
-       "hi": "Ek right angle ki bhujayein 2 cm se badhakar 20 cm kar di. Ab woh acute hai, right angle hai ya obtuse?",
-       "en": "The arms of a right angle are made longer, from 2 cm to 20 cm. Is it acute, a right angle or obtuse now?"
+       "hi": "A ki bhujayein 2 cm, B ki 20 cm; dono par paper corner bilkul fit hua. Dono ka khulaav barabar hai ya alag?",
+       "en": "A has 2 cm arms, B 20 cm; a paper corner fits both exactly. Are their openings equal or different?"
       },
-      "key": "right angle",
+      "key": "barabar",
       "why": {
-       "hi": "bhujayein lambi hui par khulaav wahi raha, toh kona ab bhi paper corner jitna khula hai",
-       "en": "the arms grew longer but the opening stayed, so the corner still opens as wide as a paper corner"
+       "hi": "dono par paper corner ek jaisa baitha, toh khulaav barabar hai; lambi bhujayein khulaav nahi badhaatin",
+       "en": "the paper corner sat the same way on both, so the openings are equal; longer arms do not widen it"
       },
       "accept": [
-       "right",
-       "ab bhi right angle",
-       "still a right angle",
-       "samkon"
+       "barabar hai",
+       "same",
+       "equal",
+       "ek jaisa",
+       "dono barabar",
+       "the same"
       ],
       "targets": "c5-maths-ch03-t02-m-arm-length",
-      "wrongIfMis": "obtuse",
+      "wrongIfMis": "alag",
       "board": {
        "template": "angle@1",
        "params": {
         "angles": [
          {
           "deg": 90,
-          "name": "2 cm bhujayein",
+          "name": "A",
           "len": "short"
+         },
+         {
+          "deg": 90,
+          "name": "B",
+          "len": "long"
          }
         ]
        }
       },
       "simpler": {
-       "hi": "Bhujayein lambi hui, par khulaav nahi badla. Lambi bhuja se angle ka type nahi badalta.",
-       "en": "The arms grew longer, but the opening did not change. Longer arms do not change the angle's type."
+       "hi": "Paper corner sirf kone ka khulaav naapta hai, bhuja ki lambai nahi. Dono par woh kaise baitha, yahi dekho.",
+       "en": "A paper corner measures only a corner's opening, not arm length. Look at how it sat on each."
       },
       "answerBoard": {
        "template": "angle@1",
@@ -2954,36 +3002,41 @@
         "angles": [
          {
           "deg": 90,
-          "name": "2 cm bhujayein",
+          "name": "A",
           "len": "short"
+         },
+         {
+          "deg": 90,
+          "name": "B",
+          "len": "long"
          }
         ]
        }
       },
       "hindi": {
-       "hi": "Ek seedha kona ki bhujayein 2 cm se badhakar 20 cm kar di. Ab woh acute, seedha kona ya obtuse hai?",
-       "en": "A right angle's arms were drawn longer, from 2 cm to 20 cm. Is it acute, a right angle or obtuse now?"
+       "hi": "A ki lakeerein 2 cm, B ki 20 cm, aur dono par mude kaagaz ka kona bilkul baitha. Dono ki khuli jagah ek jaisi hai ya alag?",
+       "en": "A's lines are 2 cm, B's 20 cm, and the folded paper's corner sat exactly on both. Is the open space of both the same or different?"
       },
       "reask": {
-       "hi": "2 cm se 20 cm bhujaon wala right angle ab acute hai, right angle ya obtuse?",
-       "en": "A right angle whose arms went from 2 cm to 20 cm: is it acute, a right angle or obtuse now?"
+       "hi": "2 cm aur 20 cm bhujaon wale do angle par paper corner bilkul fit hua; unka khulaav barabar hai ya alag?",
+       "en": "A paper corner fits two angles with 2 cm and 20 cm arms exactly; are their openings equal or different?"
       },
       "whyAlt": {
-       "hi": "lambi bhujaon par bhi paper corner ke dono kinaare bilkul baithte hain",
-       "en": "even with long arms both edges of the paper corner sit exactly"
+       "hi": "lambi bhujaon par bhi paper corner ke dono kinaare bilkul baithte hain, jaise chhoti bhujaon par",
+       "en": "on the long arms too both edges of the paper corner sit exactly, as on the short ones"
       },
       "viewCaption": {
-       "hi": "Yahan is angle par halka tester rakha hai.",
-       "en": "Here a light tester lies on this angle."
+       "hi": "Yahan A aur B dono par ek jaisa halka paper corner rakha hai.",
+       "en": "Here the same light paper corner lies on both A and B."
       },
       "answerViewCaption": {
-       "hi": "Tester ke dono kinaare bhujaon par baithte hain.",
-       "en": "Both edges of the tester sit on the arms."
+       "hi": "A aur B, dono par paper corner ke kinaare bhujaon par baithte hain.",
+       "en": "On both A and B the paper corner's edges sit on the arms."
       }
      },
      "sayAlt": {
-      "hi": "Ek chhota aur ek bada pankha socho, dono utne hi khule. Chhote ko bade ke kone par rakho: dono ki teeliyan ek hi raaste par chalti hain, bas badi teeliyan aage tak jaati hain.",
-      "en": "Think of a small fan and a big fan, opened just as much. Put the small one on the big one's corner: the ribs run along the same paths, only the big ribs go further."
+      "hi": "Ek chhota aur ek bada pankha, dono utne hi khule: chhote ko bade ke kone par rakho, teeliyan ek hi raaste par chalti hain.",
+      "en": "A small fan and a big fan, opened the same: put the small one on the big one's corner, and the ribs run along the same paths."
      }
     },
     {
@@ -3127,8 +3180,8 @@
    }
   },
   "viewCaption": {
-   "hi": "Yahan laptop ke kone par halka tester rakha hai.",
-   "en": "Here a light tester lies on the laptop's corner."
+   "hi": "Yahan laptop ke kone par halka paper corner rakha hai.",
+   "en": "Here a light paper corner lies on the laptop's corner."
   },
   "answerBoard": {
    "template": "angle@1",
@@ -3138,12 +3191,12 @@
       "deg": 115,
       "name": "laptop"
      }
-    ]
+    ],
+    "mark": {
+     "index": 0,
+     "show": "bigger"
+    }
    }
-  },
-  "answerViewCaption": {
-   "hi": "Laptop ke kone par tester chhota pad jaata hai.",
-   "en": "On the laptop's corner the tester falls short."
   }
  },
  "wrap": {
