@@ -44,4 +44,4 @@ Waiting to start: authors of c5-ch03-t02, c5-ch13-t01, c5-ch13-t02 (none has a t
 | c5-ch05-t01 | cold reader done | a634c3739d7cdf4b3 | b662ae82, 7454462b | 1 A + jointRotation (script's: rem then-card needs a picture), 9 B, ready: no; offtopic 24/26 walk's → Q4 to main |
 | c5-ch05-t01 | fixer pass 1 | aeec24bdc3ab7b28c | | started |
 | c5-ch01-t01 | fixer pass 1 done | a5ce2e32fd319f286 | b69daa21, 96931f28 | all A/B fixed; gate 0; standard 0 |
-| c5-ch01-t01 | second reader | (see next row when done) | | started |
+| c5-ch01-t01 | second reader | a3c8a0b4463fb8237 | | started |
