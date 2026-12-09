@@ -121,3 +121,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Third reader ch07-t05 done (a95d221b67f25e623): 14e1fcc2, 68f6c29f. 0 A, 3 B (improper form not tied, steady 84 etc.;
   s3 own step's new boards give nothing to look at; total titled beside the 1/6 strip). Ruling S4. Fixer pass 3 sent;
   another read follows (done only when a reader says yes).
+- Fixer ch07-t04 pass 4 done: 51d43ed3 (two hindi B, C1/C2/C5). Modes: all 0 but --d32 4 (PICTURE list); tests 58/58.
+  Started in parallel: blind re-solve of the whole packet at 51d43ed3 (scratch S6/blind2-c6-ch07-t04; agent
+  afe1d70775fe7af32) and a short read of the fourth pass (r4-c6-ch07-t04.md; agent aa2af7bd2c812118e).
+  Running also: author ch02-t02, fixer ch07-t05 pass 3.
