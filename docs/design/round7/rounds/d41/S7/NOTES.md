@@ -127,3 +127,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   blind solver.
 - ch03 fourth read (`adaf6bf032b20a751`, 691bf6d83): 0 A, 3 B (0.07 picture, gullak help, disagrees with s2 e2 listing)
   → ruled S9 to converge → fixer4 then a fifth read. ch05-t01 blind solver started (id below; reads q.json only).
+- blind solver ch05-t01 = `aa451cf0547e19149`. ch02 fixer3 done (e3a3b8384): B1 + 3 C; 7 modes 0. Fourth read queued.
+  ch03 fixer4 started (author id, S9). Running: ch05-t02 third, ch05-t01 blind, ch03 fixer4. Queue: ch02 fourth read.
