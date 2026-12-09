@@ -125,3 +125,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   confirmed the walk's (same on c6-maths-ch07-t03).
 - ch05-t02 third reader started `a47d3817dd298f747`. Running: ch03 fourth, ch02 fixer3, ch05-t02 third. Queue: ch05-t01
   blind solver.
+- ch03 fourth read (`adaf6bf032b20a751`, 691bf6d83): 0 A, 3 B (0.07 picture, gullak help, disagrees with s2 e2 listing)
+  → ruled S9 to converge → fixer4 then a fifth read. ch05-t01 blind solver started (id below; reads q.json only).

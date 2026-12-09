@@ -63,3 +63,9 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   not drawn); ch03 41/27; ch05-t01 46/20 (26 picture rows on lines@1); ch05-t02 40/19. S2's "corrected" reading was
   the wrong one: the first measurement (six lists) was the real bar. The rows go to each topic's next fixer pass, read
   like any other.
+- **S9. c7-ch03-t01 after the fourth read (to converge).** (a) B3: the reader showed an honest drawing exists for s2 e2
+  (0.62): a titled `wholes@1` strip of another tenth (0.3 to 0.4, 5 coloured, no tenths label), passing all seven modes
+  on a scratch copy: use it; the card leaves the M8 list. (b) B1: the 0.07 card (how many 0.007s… / tenth against its
+  hundredth): every honest drawing of a tenth beside its hundredth shows the key, 10: list it under M8 and remove its
+  picture (no PICTURE_NONE entry). (c) B2: the gullak `simpler` is removed if the checker allows it ("or no field");
+  else one new handle that ends in paise (counting up from 4 paise to 40 paise). Nothing else changes.
