@@ -114,3 +114,38 @@ C fixed:
 - s3 step simpler (drive s3b).
 - s3 e2 turn (steady).
 - The S4-R6 pictures on a picture request (s1 worked step, offtopic).
+
+## Fourth pass (after `fourth-c4-ch03-t01.md` and S4-R7)
+
+Walk: scratch `f-c4-ch03-t01/walk9/`. The reader's drives `hindi`, `pics` and `steps` were re-run into `f-c4-ch03-t01/drv4-*` (hindi again into `drv4b-hindi`).
+
+| # | fixed (old → new; heard at) |
+|---|---|
+| A1 | s1 c1 picture: hop line from 8 (labelled 0) → another example under S4-R6, "Ek aur misaal dekho: 20 se peeche 2-2 ke kadam, 20, 18, 16, 14 tak." Copying it gives 12, not 0 (pc04) |
+| A2 | s2 c2 hindi now places the houses: "563 baayein taraf likha hai aur 536 daayein taraf. Even kaunsa hai, baayein wala ya daayein wala?" Accept adds "seedhe haath wala", "daayein taraf wala"; "seedhe haath wala" is now taken (hc12) |
+| B1 | s3 step simpler "…unse 16 ka naam batao." → "16 aam ko do-do karke rakho; jab koi akela na bache, toh us number ko kya kehte hain, yaad karo." (s3-solah) |
+| B2 | s1 c2: no other-example picture passes condition 1 (one in the card's order copies the key; any other order or parity leans to a wrong option). Picture removed; the card goes on the M8a list (pc05 hears the no-picture line and the help) |
+| B3 | s3 e1, c1 and rem0.then pictures → the card's own numbers as two unpaired heaps, `sizes [3,5]`, `[5,9]`, `[9,3]`, caption "…alag-alag…; abhi koi jodi nahi bani." Also s3 e2 `[8,1,6]` → `[9,6]` (the fourth reader's lean) (pc14, pc17) |
+| B4 | s1 c1 hindi keeps "even" and "2 kam": "8, 6, 4, 2 even hain, aur har agla pichhle se 2 chhota hai. Is silsile mein 2 ke baad kaunsa even aata hai?" (hc04) |
+| B5 | Hindi forms keep the board's nouns: group (not toli), cup (not pyaale), bus and seats (not gaadi, kursiyan), laddoo (not mithai), aam (not phal), dots (not bindiyan); the verbs carry the difference |
+
+C fixed: the own-step picture caption names the lone bangle ("…aur ek chudi alag."). C left: the four s2 other-number pictures are even like their keys, which condition 1 allows; s2 e3's picture shows only 34's ones.
+
+## M8a list (`--d32` rule 7), now four
+- `s1/e3` (0 odd, even or neither): a drawing of 0 things is empty, and pairing another number is the reason asked.
+- `s1/remediation[0].then` (the tray's 0 cups): the same reason.
+- `s1/c2` (14 or 15 even): an other-example pair in the card's order copies the key; any other order or parity leans to a wrong option; 14 and 15 do not fit `equal-groups@1` sizes.
+- `s2/workedExample.steps[0].ask` (which digit decides): any drawing of the method marks the ones place, the key.
+
+## Checks
+- Modes, error lines before → after: plain 0 → 0; `--standard` 0 → 0; `--d36` 0 → 0; `--d32 --standard` 3 → 4 (the M8a rows); `--d33`, `--d34`, `--d35` 0 → 0.
+- `--all` exits 0.
+- Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4); pending 15.
+- Drives hindi, pics and steps: rc 0.
+- Four tests: 58 pass, 0 fail.
+- Keys unchanged; s2 c2 accept widened by two true wordings.
+
+## A reader should hear first
+- pc04, pc05, pc14, pc17.
+- hc04, hc12.
+- s3-solah.
