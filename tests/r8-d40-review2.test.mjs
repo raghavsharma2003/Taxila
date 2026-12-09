@@ -18,6 +18,8 @@
 //       takes the form said LEAST recently that does not, never the one said at the last telling (help.js helpJoint, rotationByAge).
 //   R18 B3 (review-2 B3): in state.js stepCells a picture request is passed over in the clarify run, it does not end it: clarify, picture,
 //       clarify counts the second "samajh nahi aaya" as a second (clarifyN 2).
+//   R18 C (review-2 C): keyToldAsWhy reads the key's value WITH its unit ("24 square cm" is not "24 cm") and takes the key line in the
+//       lesson's own language (lessonFlags' `lang`, the predicates' ctx.lang; Hinglish where none is given, as every check reads today).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -268,4 +270,40 @@ test("R18 B3: clarify, picture, clarify — the second clarify is answered as cl
   // (R11 stands: a picture then a clarify — the clarify is never a second)
   const P = R["r-pic-clar2"], q = closingAt(P);
   assert.notEqual(P[turnAfter(P, "samajh nahi aaya", q)].clarifyN, 2);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// R18 C (review-2 C): made rows on tests/r8-d40-057a's small script — five misses, then her turn with the key seam and keyWhy.
+const T5 = (text, extra = {}) => ({ who: "teacher", text, seams: [], ...extra, cell: { part: "t-s1:e1:card", ...(extra.cell ?? {}) } });
+const W5 = (x) => ({ who: "child", text: x, read: "incorrect" });
+const smallC = (key, why) => ({ joints: { yourTurn: [{ hi: "Chalo, ab tumhari baari." }] }, skills: [{ skillId: "t-s1",
+  explain: [{ id: "e1", point: "Point one.", pointAlt: { hi: "Point ki doosri baat." }, simpler: { hi: "Point ki aasaan baat." },
+    ask: { prompt: { hi: "Rumaal ka kinaara kitna hai?" }, reask: { hi: "Toh kinaara kitna hua?" }, simpler: { hi: "Chaaron bhujaayein jodo." }, key, why } }],
+  remediation: [] }] });
+const Q5 = "Rumaal ka kinaara kitna hai?", R5 = "Toh kinaara kitna hua?";
+const KEYWHY = { seams: [{ right: "missVerdict" }, { right: "key" }, { right: "checkin" }], keyWhy: true };
+const INV = { seams: [{ right: "missVerdict" }, { right: "help" }, { right: "yourTurn" }] };
+const five = [T5(Q5), W5("20"), T5("Nahi. Chaaron bhujaayein jodo. Chalo, ab tumhari baari.", INV), W5("21"), T5(`Nahi. ${Q5}`), W5("22"), T5(`Nahi. ${R5}`), W5("23"), T5(`Nahi. ${Q5}`), W5("25")];
+const kafC = (rows, script, lang) => lessonFlags({ rows, script, ...(lang ? { lang } : {}) }).filter((f) => f.predicate === "keyAfterFive").map((f) => f.row);
+const WHY24 = { hi: "chaaron bhujaayein 6 cm ki hain, toh kinaara 24 cm", en: "all four sides are 6 cm each, so the edge is 24 cm" };
+
+test("R18 C pin (must FLAG): the key's number said with another unit — \"24 square cm\" for a key of \"24 cm\" — is no told key at the fifth miss", () => {
+  const rows = [...five, T5("Nahi. Chaaron bhujaayein 6 cm ki hain, toh yeh 24 square cm hua. Yahan tak theek hai?", KEYWHY)];
+  assert.deepEqual(kafC(rows, smallC("24 cm", WHY24)), [rows.length - 1]);
+});
+
+test("R18 C pin (must FLAG): the key line in the lesson's own language — an English lesson whose key line is \"The answer is …\" has no why-alone key", () => {
+  // (the Hinglish why names 24 cm — reason-alone; the English why does not — "The answer is 24 cm, because …")
+  const why = { hi: "chaaron bhujaayein 6 cm ki hain, toh kinaara 24 cm", en: "all four sides are equal and are added together" };
+  const rows = [...five, T5("No. All four sides are 6 cm each, so the edge is 24 cm. Is that clear so far?", KEYWHY)];
+  assert.deepEqual(kafC(rows, smallC("24 cm", why), "english"), [rows.length - 1]);
+});
+
+test("R18 C pin (must stay CLEAN): the key's value with its own unit, in the lesson's language, said as its why alone, meets the fifth miss", () => {
+  const rows = [...five, T5("Nahi. Chaaron bhujaayein 6 cm ki hain, toh kinaara 24 cm. Yahan tak theek hai?", KEYWHY)];
+  assert.deepEqual(kafC(rows, smallC("24 cm", WHY24)), []);
+  const why = { hi: "chaaron bhujaayein 6 cm ki hain, toh kinaara 24 cm", en: "all four sides are equal and are added together" };
+  assert.deepEqual(kafC(rows, smallC("24 cm", why)), [], "the same card in a Hinglish lesson: its Hinglish key line is reason-alone");
+  const en = [...five, T5("No. All four sides are 6 cm each, so the edge is 24 cm. Is that clear so far?", KEYWHY)];
+  assert.deepEqual(kafC(en, smallC("24 cm", WHY24), "english"), [], "an English lesson whose English key line is reason-alone");
 });

@@ -254,7 +254,8 @@ export const D29_PREDICATES = {
     // (to-brain 057 A4: the told answer in whichever form the walk tells it — a key said as its why alone (054 C2) is a key, ONLY where the
     // walk's keyLine for the card takes its reason-alone branch and the turn carries the value: help-predicates.mjs keyToldAsWhy, the reader
     // d26 and d27 share for the record's keyWhy and key seam)
-    if (keyToldAsWhy(r, ctx?.script)) return null;
+    // (d40 RULING R18 C: with its unit, in the lesson's own language — ctx.lang, lessonFlags' `lang`)
+    if (keyToldAsWhy(r, ctx?.script, ctx?.lang)) return null;
     // (main's ruling A3 item 3 of d38, to-brain 055 C1: a fifth miss where a wording is unsaid is C1's one turn — help in an unsaid wording
     // ending on an invitation, the first at that question (d38a's own reading) — and the key comes at the miss after it)
     // (d38 RULING-A7 P4: an earlier invitation-help at that card is C1's only where it came at the cap — the question heard four times, or

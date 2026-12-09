@@ -298,14 +298,24 @@ export const keyWhySeam = (r) => !!r?.keyWhy && (r.seams ?? []).some((x) => x.ri
 /** to-brain 057 A4 (keyAfterFive): a told answer in the form 054 C2 gives it — keyWhySeam, ONLY where the walk's keyLine(part) for the turn's card
  *  takes its reason-alone branch (no "Iska jawab hai" head), and the turn carries the value: every number of the key said (help.js whyNamesKey,
  *  the walk's own test), or for a yes-or-no key its why said. */
-export function keyToldAsWhy(r, script) {
+export function keyToldAsWhy(r, script, lang = "hinglish") {
   if (!keyWhySeam(r) || !script) return false;
   let part = null;
   try { part = helpPart(script, String(r.cell?.part ?? "")); } catch { part = null; }
-  const k = part ? keyLine(part) : null;
+  // (d40 RULING R18 C, review-2 C: the key line in the lesson's own language — an English lesson's is "The answer is …" where its English why
+  // does not name the key, whatever the Hinglish one does)
+  const k = part ? keyLine(part, lang === "english" ? "english" : "hinglish") : null;
   if (!k || /^(?:Iska jawab hai|The answer is) /.test(k.text)) return false;
   if (/^(?:haan|ha|nahi|nahin|yes|no)$/i.test(String(part.key).trim())) return !!k.why && normSentence(r.text).includes(normSentence(k.why).slice(0, 40));
-  return whyNamesKey(part.key, r.text);
+  return whyNamesKey(part.key, r.text) && keyValueWithUnit(part.key, r.text);
+}
+/** d40 RULING R18 C: whether a text says a key's value WITH its unit — a key "24 cm" is said where "24 cm" stands in it, never by "24 square cm"
+ *  (a verdict echoing the child's answer) or "24" alone. A key with no unit (a bare number, a fraction) or no number: true, read by
+ *  whyNamesKey alone. A positive match on the key's own words, number and unit together. */
+export function keyValueWithUnit(key, text) {
+  const k = normSentence(String(key ?? ""));
+  if (!/\d/.test(k) || !/\p{L}/u.test(k.replace(/\d+(?:[./]\d+)?/g, ""))) return true;
+  return ` ${normSentence(String(text ?? ""))} `.includes(` ${k} `);
 }
 /** Whether a card's marked `whyAlt` is due as help at row i (the ruling above): marked, and its last answer was its named wrong answer. */
 export function ownReasonDue(L, i, ctx, partId) {

@@ -1184,7 +1184,8 @@ const ASIDE_GOES_ON = new Set(["giveUpAnswered", "clarifyCard", "orderStays"]);
 /** The predicates not read on the turn after `p` (her teacher row before), or null. */
 export const goOnSkipOf = (p) => (String(p?.noFit ?? "") === "vpc" ? VPC_GOES_ON : p?.noFit === "aside" && p?.noFitGoOn ? ASIDE_GOES_ON : null);
 /** The flags of one dry lesson: [{ row, predicate, why, text }]. */
-export function lessonFlags({ rows, script }) {
+/** `lang` (d40 RULING R18 C): the lesson's own language, "english" or "hinglish" (the default: every record walked so far) — ctx.lang. */
+export function lessonFlags({ rows, script, lang = "hinglish" }) {
   const heads = {};
   // (each form is recognised by its longest stretch with no slot in it)
   for (const [kind, forms] of Object.entries(script?.joints ?? {})) heads[kind] = (forms ?? []).map((f) => String(f?.hi ?? f ?? "").split(/\{\w+\}/).map((x) => low(x).replace(/^[\s,.:;!?]+|[\s,.:;!?]+$/g, "")).sort((a, b) => b.length - a.length)[0]?.slice(0, 32) ?? "").map((h) => (h.length >= 8 ? h : null));
@@ -1194,7 +1195,7 @@ export function lessonFlags({ rows, script }) {
   const workedBy = new Map((script?.skills ?? []).map((sk, n) => [`s${n + 1}`, sk.workedExample ?? null]));
   const forms = (k) => (script?.joints?.[k] ?? []).flatMap((f) => [f?.hi ?? f, f?.en]).filter((x) => typeof x === "string" && x.includes("{aside}")).map(formRe);
   const ctx = { o: { said: new Set(), reported: new Set(), pend: null, misses: {}, skill: null }, script, parkRes: forms("asidePark"), retRes: forms("asideReturn"), prevT: null, prevChild: "", prevCls: null, saidCards: new Set(), jointUse: {}, jointHeads: heads, jointHeadStart: headStart, problemSaid: new Set(), returnDue: false, cardTurns: {},
-    workedOf: (r) => workedBy.get(String(r.beat ?? "").split(":")[0]) ?? null };
+    workedOf: (r) => workedBy.get(String(r.beat ?? "").split(":")[0]) ?? null, lang: lang === "english" ? "english" : "hinglish" };
   const out = [];
   rows.forEach((r, i) => {
     if (r.who !== "teacher") { ctx.prevChild = r.text ?? ""; ctx.prevRead = String(r.read ?? ""); ctx.prevCls = ctx.prevRead.split(" ")[0]; ctx.prevIntent = r.intent ?? null; ctx.prevFlags = r.readFlags ?? []; return; }
