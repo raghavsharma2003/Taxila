@@ -938,7 +938,35 @@ function groupRows(c, tl) {
   });
   return { counts: { groups: sizes.length, values: sizes.map(String) }, facts: { view: "rows", groups: sizes.length, sizes: sizes.join(", "), total: sizes.reduce((a, b) => a + b, 0), equal: "no" } };
 }
+/**
+ * round d41 (ST, the c4 pencil worked example: "15 pencil" before they are dealt drew nothing to look at — equal-groups needs
+ * 2-6 groups, a shade-grid of 15 reads as 3 × 5): `heap: N` (2-40) — N things in ONE heap, no groups, no containers, no sum:
+ * the collection before it is shared out. The things are dots on a triangular lattice nearest the centre (the same heap every
+ * time for the same N), one at a time; an optional `title` over it ("15 pencil"). counts { heap: N }.
+ */
+export const HEAP_MAX = 40;
+function heapBoard(c, tl) {
+  const N = c.heap;
+  if (!isInt(N, 2, HEAP_MAX)) return { error: "heap_range" };
+  // (a heap is no groups: it takes none of the groups' own params)
+  if (["groups", "each", "sizes", "equalTo", "as", "hideResult", "showSum"].some((k) => c[k] !== undefined)) return { error: "heap_with_groups" };
+  const head = groupsTitle(c, tl);
+  if (head.error) return head;
+  const r = 8, pitch = 21, cx = 200, cy = head.title ? 160 : 150;
+  // the lattice points nearest the centre (ties broken by angle, so the heap is the same every time and roughly round)
+  const pts = [];
+  for (let j = -7; j <= 7; j++) for (let i = -9; i <= 9; i++) {
+    const x = (i + (j % 2 ? 0.5 : 0)) * pitch, y = j * pitch * 0.866;
+    pts.push({ x, y, d: Math.hypot(x, y * 1.15), a: Math.atan2(y, x) });
+  }
+  pts.sort((p, q) => p.d - q.d || p.a - q.a);
+  const take = pts.slice(0, N).sort((p, q) => p.y - q.y || p.x - q.x);
+  const each = N > 20 ? 50 : 90;
+  take.forEach((p, k) => tl.add({ id: `h${k}`, op: "circle", c: [round1(cx + p.x), round1(cy + p.y)], r, fill: "accent", ink: "accent", weight: 1 }, each, { gap: k ? 30 : 200 }));
+  return { counts: { heap: N }, facts: { ...head, heap: `${N} things in one heap`, groups: "none yet" } };
+}
 function equalGroups(c, tl) {
+  if (c.heap !== undefined) return heapBoard(c, tl);
   if (c.as === "rows") return groupRows(c, tl);
   if (Array.isArray(c.sizes)) return unequalGroups(c, tl);
   const { groups, each } = c;

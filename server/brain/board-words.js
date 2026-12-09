@@ -36,6 +36,11 @@ export function boardWords(board, lang = "hinglish", key = null) {
   } else if (t === "compare") {
     const l = p.left?.title, r = p.right?.title;
     if (l && r) s = en ? `On the screen are two columns: ${l} and ${r}.` : `Screen par do khaane hain: ${l} aur ${r}.`;
+  } else if (t === "equal-groups" && p.heap !== undefined) {
+    // (round d41: a heap — N things before they are grouped)
+    const n = num(p.heap);
+    bare = en ? "On the screen is one heap of things, not yet in groups." : "Screen par cheezon ka ek dher hai, abhi group nahi bane.";
+    if (n) s = en ? `On the screen is one heap of ${n} things, not yet in groups.` : `Screen par ${n} cheezon ka ek dher hai, abhi group nahi bane.`;
   } else if (t === "equal-groups") {
     const g = num(p.groups), e = num(p.each);
     bare = en ? "On the screen are equal groups." : "Screen par barabar group hain.";

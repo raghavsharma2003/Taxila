@@ -812,6 +812,9 @@ function altCall0(ref, { line = "", withheld = [], up = null } = {}) {
     // group, the rows and columns named and the total not written when the board hides it; unequal sizes have none)
     // (main v6.10, Learning's D13 c4 s2 e3: "20 marbles as 2 groups of 10" is written as sizes [10, 10] — sizes all EQUAL are the
     // same equal groups; unequal sizes have no grid)
+    // (round d41: a heap — equal-groups@1 `heap`, N things before they are grouped — has no second view: any rows, grid or
+    // groups of the same N would draw the grouping the card asks for)
+    if (c.template === "equal-groups@1" && c.heap !== undefined) return null;
     const eqSizes = Array.isArray(c.sizes) && c.sizes.length >= 2 && c.sizes.every((n) => Number.isInteger(n) && n === c.sizes[0]) && !c.equalTo;
     const g = c.template === "equal-groups@1" ? (eqSizes ? { groups: c.sizes.length, each: c.sizes[0] } : !Array.isArray(c.sizes) ? { groups: c.groups, each: c.each } : null) : null;
     if (g && Number.isInteger(g.groups) && g.groups >= 2 && g.groups <= 6 && Number.isInteger(g.each) && g.each >= 1 && g.each <= 10)

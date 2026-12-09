@@ -1,0 +1,90 @@
+// Round d41, order ST (docs/design/round7/rounds/d41/ORDER-templates.md): four boards the d39 reads could not draw, each a
+// parameter of an existing template, drawn only with ops the client already draws through the same geometry
+// (shared/whiteboard.js), its second view decided in altCall, its parameters ranged in the checker.
+//   1. equal-groups@1 `heap`: N things in one heap, no groups (the c4 pencil worked example).
+// Every drawing is true of its parameters; out-of-range parameters are refused; the checker's figure rules run on a script
+// that uses it.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { expand } from "../server/forge/explainer/templates.js";
+import { resolveBoardRef, certifyBoardRef } from "../server/forge/explainer/board-ref.js";
+import { altCall } from "../server/stagecraft/board-first.js";
+import { drawnCounts } from "../server/studio/qa/semantics.js";
+import { boardWords } from "../server/brain/board-words.js";
+import { LIMITS } from "../shared/whiteboard.js";
+import * as C from "../scripts/lesson-scripts/check.mjs";
+
+const ok = (call) => { const x = expand(call); assert.ok(x.ok, `${JSON.stringify(call)}: ${x.errors.join()}`); assert.ok(x.script.ops.length <= LIMITS.maxOps, `${x.script.ops.length} ops`); return x; };
+const refused = (call, why) => { const x = expand(call); assert.equal(x.ok, false, `${JSON.stringify(call)} drew`); if (why) assert.ok(x.errors.some((e) => e.startsWith(why)), `${JSON.stringify(call)}: ${x.errors.join()}`); };
+const texts = (sc) => sc.ops.filter((o) => o.op === "text" || o.op === "label").map((o) => String(o.text));
+const inBoard = (sc) => sc.ops.every((o) => !o.c || (o.c[0] - (o.r ?? 0) >= 0 && o.c[0] + (o.r ?? 0) <= sc.board.w && o.c[1] - (o.r ?? 0) >= 0 && o.c[1] + (o.r ?? 0) <= sc.board.h));
+/** The checker's error lines a script gains when one of its boards is replaced (structure, boards and captions, all in memory). */
+async function errorsGained(topic, edit) {
+  const kit = C.kitTopic(topic);
+  const all = async (s) => [...C.structureErrors(s, kit), ...(await C.boardErrors(s, kit)).errors, ...C.d30Errors(s)];
+  const before = await all(C.scriptOf(topic));
+  const s = C.scriptOf(topic);
+  edit(s);
+  return (await all(s)).filter((e) => !before.includes(e));
+}
+
+// ───────────────────────────── 1. a heap ─────────────────────────────
+
+test("heap: N things in one heap — N dots, no group container, no sum; the title as written; the same heap every time", () => {
+  for (const N of [2, 7, 15, 24, 40]) {
+    const x = ok({ template: "equal-groups@1", heap: N });
+    const dots = x.script.ops.filter((o) => o.op === "circle");
+    assert.equal(dots.length, N, `${N} things drawn`);
+    assert.equal(x.script.ops.filter((o) => ["ellipse", "rect", "numwork", "line", "move"].includes(o.op)).length, 0, "no groups, no sum, no dealing");
+    assert.deepEqual(texts(x.script), [], "nothing written without a title");
+    // no two things touch (each is seen as one), all inside the board
+    for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) assert.ok(Math.hypot(dots[i].c[0] - dots[j].c[0], dots[i].c[1] - dots[j].c[1]) >= dots[i].r * 2 + 2, `${N}: dots ${i} and ${j} touch`);
+    assert.ok(inBoard(x.script), `${N}: inside the board`);
+    assert.equal(x.facts.counts.heap, N);
+    assert.equal(x.facts.counts.groups, undefined);
+    // the gate's own reading of the board: things, and no groups among them
+    assert.deepEqual(drawnCounts(x.script.ops).groups, []);
+    assert.equal(drawnCounts(x.script.ops).families.find((f) => f.kind === "dot")?.n, N);
+    assert.deepEqual(x.script, expand({ template: "equal-groups@1", heap: N }).script, "the same every time");
+  }
+  const t = ok({ template: "equal-groups@1", heap: 15, title: "15 pencil" });
+  assert.deepEqual(texts(t.script), ["15 pencil"]);
+  // the title sits above the heap
+  const title = t.script.ops.find((o) => o.op === "text"), top = Math.min(...t.script.ops.filter((o) => o.op === "circle").map((o) => o.c[1] - o.r));
+  assert.ok(title.at[1] + 14 < top, "the title is over the heap, clear of it");
+});
+
+test("heap: refused out of range and with any groups' parameter", () => {
+  for (const heap of [0, 1, 41, 100, 2.5, "15", null]) refused({ template: "equal-groups@1", heap }, "heap_range");
+  for (const extra of [{ groups: 3 }, { each: 5 }, { sizes: [5, 5, 5] }, { as: "rows" }, { hideResult: true }, { showSum: false }, { equalTo: { groups: 3, each: 5 } }])
+    refused({ template: "equal-groups@1", heap: 15, ...extra }, "heap_with_groups");
+  refused({ template: "equal-groups@1", heap: 15, title: "x".repeat(40) }, "groups_title");
+  // the groups' own forms draw exactly as before (pinned in full by the snapshot tests of the live scripts)
+  assert.ok(ok({ template: "equal-groups@1", groups: 3, each: 5 }).facts.counts.groups === 3);
+});
+
+test("heap: a board ref that resolves and certifies against her line; no second view (any rows or grid of the same things would group them)", async () => {
+  const ref = { template: "equal-groups@1", params: { heap: 15, title: "15 pencil" } };
+  assert.equal(resolveBoardRef(ref).ok, true);
+  const cert = await certifyBoardRef(ref, { line: "Dekho, yeh 15 pencil hain, abhi kisi group mein nahi." });
+  assert.ok(cert.ok, JSON.stringify(cert));
+  assert.equal(altCall(ref, {}), null);
+  assert.equal(C.viewOf(ref), null);
+  assert.equal(C.boardKind(ref), "figure", "a heap is no grid: a caption naming a grid over it is refused");
+});
+
+test("heap: the checker's rules — range, figure (the heap dealt out is the same collection), words, and a script that uses it", async () => {
+  assert.equal(C.rangeOk({ template: "equal-groups@1", params: { heap: 15 } }), true);
+  for (const p of [{ heap: 1 }, { heap: 41 }, { heap: 15, groups: 3, each: 5 }]) assert.equal(C.rangeOk({ template: "equal-groups@1", params: p }), false, JSON.stringify(p));
+  assert.equal(C.figureOf({ template: "equal-groups@1", params: { heap: 15 } }), C.figureOf({ template: "equal-groups@1", params: { groups: 3, each: 5 } }));
+  assert.notEqual(C.figureOf({ template: "equal-groups@1", params: { heap: 15 } }), C.figureOf({ template: "equal-groups@1", params: { groups: 3, each: 4 } }));
+  assert.deepEqual(C.wrongKinds("Board par ek jaal hai", "none", C.boardKind({ template: "equal-groups@1", params: { heap: 15 } })), ["grid"]);
+  assert.equal(boardWords({ template: "equal-groups@1", params: { heap: 15 } }), "Screen par 15 cheezon ka ek dher hai, abhi group nahi bane.");
+  assert.equal(boardWords({ template: "equal-groups@1", params: { heap: 15 } }, "english", "15"), "On the screen is one heap of things, not yet in groups.", "never the card's key");
+  // c4-maths-ch05-t01 s2's pencil worked example, drawn on a heap of 15: the board shows the 15 (no "15" not drawn), not the
+  // three groups (the checker still says the "3" and "1/3" of the told step are not on it); out of range, it is refused
+  const heap = await errorsGained("c4-maths-ch05-t01", (s) => { s.skills[1].workedExample.board = { template: "equal-groups@1", params: { heap: 15, title: "15 pencil" } }; });
+  assert.ok(heap.length >= 1 && heap.every((e) => /Learning 023 rule 1/.test(e) && !/"15"/.test(e)), heap.join("\n"));
+  const far = await errorsGained("c4-maths-ch05-t01", (s) => { s.skills[1].workedExample.board = { template: "equal-groups@1", params: { heap: 41 } }; });
+  assert.ok(far.some((e) => /params out of range \{"heap":41\}/.test(e)) && far.some((e) => /heap_range/.test(e)), far.join("\n"));
+});

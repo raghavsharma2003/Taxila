@@ -63,7 +63,9 @@ export const RANGE = {
   "fraction-parts@1": (p) => p.parts >= 2 && p.parts <= 12 && p.shade >= 0 && p.shade <= p.parts,
   "fraction-of@1": (p) => p.b >= 2 && p.b <= 6 && p.d >= 2 && p.d <= 6 && p.a >= 1 && p.a <= p.b && p.c >= 1 && p.c <= p.d,
   // Studio cb7108d7: `sizes` [2-6 groups of 1-10] draws the same heap shared into groups of THOSE sizes (unequal allowed)
-  "equal-groups@1": (p) => (Array.isArray(p.sizes) ? p.sizes.length >= 2 && p.sizes.length <= 6 && p.sizes.every((n) => Number.isInteger(n) && n >= 1 && n <= 10)
+  // (round d41: `heap` 2-40 alone — N things in one heap, no groups — with a title at most)
+  "equal-groups@1": (p) => (p.heap !== undefined ? Number.isInteger(p.heap) && p.heap >= 2 && p.heap <= 40 && ["groups", "each", "sizes", "equalTo", "as", "hideResult", "showSum"].every((k) => p[k] === undefined)
+    : Array.isArray(p.sizes) ? p.sizes.length >= 2 && p.sizes.length <= 6 && p.sizes.every((n) => Number.isInteger(n) && n >= 1 && n <= 10)
     : p.groups >= 2 && p.groups <= 6 && p.each >= 1 && p.each <= 8),
   "compare@1": (p) => p.left?.items?.length >= 1 && p.right?.items?.length >= 1,
   // Studio 3dc6208a: measured@1 also draws polygons (sides 3-8, all labelled; names one per corner, ≤ 3 chars)
@@ -327,7 +329,8 @@ export function figureOf(board) {
     case "fraction-parts@1": return `parts${JSON.stringify([p.parts, p.whole ?? null])}`;
     case "wholes@1": return p.as === "bar" && (p.wholes ?? []).every((w) => w.equal !== false) ? `bars${JSON.stringify(sorted((p.wholes ?? []).map((w) => w.parts)))}`
       : `wholes${JSON.stringify((p.wholes ?? []).map((w) => [w.parts, w.equal !== false]))}`;
-    case "equal-groups@1": return `groups[${Array.isArray(p.sizes) ? p.sizes.reduce((a, b) => a + Number(b), 0) : Number(p.groups) * Number(p.each)}]`;
+    // (round d41: a heap of N is the same undivided collection as N in groups — its answer board may deal it out)
+    case "equal-groups@1": return `groups[${p.heap !== undefined ? Number(p.heap) : Array.isArray(p.sizes) ? p.sizes.reduce((a, b) => a + Number(b), 0) : Number(p.groups) * Number(p.each)}]`;
     case "shade-grid@1": return `groups[${Number(p.rows) * Number(p.cols)}]`;
     case "number-line-scale@1": return `scale${JSON.stringify([p.from, p.to, p.step])}`;
     // (to-studio 006, D14.7a: an answer mark on these four is a highlight on the same figure)
@@ -1460,6 +1463,8 @@ export function boardKind(ref) {
   if (t === "fraction-bars@1") return "strip";
   if (t === "fraction-parts@1") return p.whole === "bar" ? "strip" : "circle";
   if (t === "wholes@1") return p.as === "bar" ? "strip" : "circle";
+  // (round d41: a heap is no grid — its things are not in rows or groups)
+  if (t === "equal-groups@1" && p.heap !== undefined) return "figure";
   if (t === "shade-grid@1" || t === "equal-groups@1") return "grid";
   // (Studio 014: a compare table's to-scale view is bars — pattiyan)
   if (t === "compare@1" && p.scale === true) return "strip";
@@ -2596,7 +2601,7 @@ export function drawnValues(b) {
     }
     case "equal-groups@1": {
       // (one group of the groups is a part: 3 groups of 5 draw "1/3")
-      count(p.groups); count(p.each); if (int(p.groups) != null) frac(1, int(p.groups));
+      count(p.groups); count(p.each); count(p.heap); if (int(p.groups) != null) frac(1, int(p.groups));
       if (int(p.groups) != null && int(p.each) != null) count(int(p.groups) * int(p.each));
       for (const v of p.sizes ?? []) count(v);
       if (Array.isArray(p.sizes)) { count(p.sizes.length); count(p.sizes.reduce((a, v) => a + (int(v) ?? 0), 0)); }
