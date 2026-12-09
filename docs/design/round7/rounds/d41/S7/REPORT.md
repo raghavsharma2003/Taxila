@@ -72,8 +72,22 @@ Each was read and agreed by a later reader (third/fourth/fifth reads). Each topi
   script's "Achha,".
 
 ## Tests
-- Gates (CLAUDE.md) at the end: see the last section (filled after the run).
-- Tests that pin the ready lists fail by the lists' growth alone (M14; named, never edited; main re-pins at merge):
+- Gates (CLAUDE.md) at 439e4d052's tree: `npx tsc -b` 0; `npx vite build` 0; `node scripts/check-prompt-budget.mjs` PASS;
+  `npm run test:all` (CI=1, no database): 8541 tests, 8517 pass, 9 suites fail, every one accounted for below. After the
+  last script edit (0a7efc5ba) the staged-script tests (cards-hear, d32-lists, picture-turn, board-ref, staged-eval,
+  card-stated) were re-run: 73/74, the one failure the d32-lists pin below. The single-process `DATABASE_URL= npm test`
+  is main's integration step and was not run here.
+- Failing suites and why:
+  - by the lists' growth alone (below): `r8-learning-d32-lists`, `r8-learning-director31`, `r8-learning-director32`,
+    `r8-learning-director33`, `r8-learning-director34`;
+  - pins this branch's old c7-ch05-t01: `tests/r8-d41-templates.test.mjs` #19 "straight: the checker on a script that
+    uses it — c7-ch05-t01 s1 e1's reason states 180 over a board that now draws it" (it strips `straight` from s1 e1's
+    answer board and expects one "180 said over a crossing" line; the fixers redrew s1's boards and reasons, so 0). ST's
+    test against S7's script: named, not edited; main re-pins at merge;
+  - pre-existing, not from these scripts: `r8-d40-056a` and `r8-d40-056d` (ENOENT on
+    `docs/design/round7/rounds/d39/drives/*.json`, files not in the repository) and `gate-reads-no-docs` (it lists those
+    two tests' reads of docs/).
+- The tests that pin the ready lists fail by the lists' growth alone (M14; named, never edited; main re-pins at merge):
   `tests/r8-learning-d32-lists.test.mjs` "d32 lists: D32_READY and D32_PICTURES_READY hold the same nine topics, each
   once"; "020 the gate: on for the six live scripts and the rewritten staged one…"; `r8-learning-director32` #27
   "021 rule 3 and 5: D33_READY holds the nine rewrites…"; `r8-learning-director33` #47 "022: D34_READY is the nine
