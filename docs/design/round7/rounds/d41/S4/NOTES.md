@@ -180,3 +180,21 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: ninth read c4-ch03-t01 (a1c9dcab05c2fa4e1) 6fc7c0e24: not closed: B1 s1 e3 says a sentence twice; sample 220 in-scope forms, 31 misses (all right forms not taken), 0 G4 breaches. Fixer 9 started with a GENERATED inventory (AGENTS.md).
 - 2026-12-09: fixer 10 c4-ch04-t01 done f23fb7ea9, 6efd123d6, 7ca88704d: sach/hai forms removed; Hindi form a sahi-ya-nahi choice; sample forms taken; G4 24/24 on scratch. Eleventh (closing) read started. ch04-t02 fixer 3 next in the loop.
 - 2026-12-09: author c4-ch07-t01 done d52271688, 5eb92426f: v2.4, asked steps, pictures on every card (no M8a), filled '?' answer boards (M12), 228 accept forms + 31 wrong (703 drives), G4 clean. Joined STANDARD_STAGED. Cold read queued in the loop. Author c4-ch09-t01 started in the authors' slot.
+
+## Stopped 14:55 UTC, 2026-12-09 (main's STOP order: the owner asked everything to stop)
+No agent is running. Branch `claude/r8-d41-c4` pushed. Per topic, where it is and the next step:
+
+| topic | where it is | next step |
+|---|---|---|
+| c4-ch03-t02 | **READY.** Read loop closed under M17 (closing pass 616f08798); final blind solve 27/27, worked 3/3; in STANDARD_STAGED, D33/D34/D35_READY (a9740203e). Two M8a picture rows (s3 c3, s1 rem then-card), so not in the D32 pair. | None in S4: REPORT entry; main enters the two PICTURE_NONE lines and the D32 pair at the merge. |
+| c4-ch03-t01 | Fixer 9 (generated inventories; s1 e3's repeated sentence cut) committed bee4e032c, 185f398f1. Its report section may be missing (the fixer was stopped). Last read: ninth (6fc7c0e24): 31 misses in a sample of 220, one B, which this pass addresses. | Check the fixer 9 report section and the G4 wall on a scratch copy; then a tenth (closing) read under M17; then the blind solve (s3 e2 has new numbers since the last one). |
+| c4-ch04-t01 | Fixer 10 committed 7ca88704d. The eleventh (closing) read stopped UNFINISHED (87eb49dc1): 91 of 575 in-scope right replies missed (14 marked wrong); no wrong reply read correct; the G4 wall and the full check-run not done. | Fixer 11 on the 91 misses (generated inventory, as c4-ch03-t01's fixer 9 did); a twelfth (closing) read; blind solve. |
+| c4-ch04-t02 | Fixer 2, parts 1 and 2 (a11a07880, cc67986e3). Third read (7b690f541): A1, A2, B1, all reply-form misses (44 sibling forms). Seven modes 0, gate 0, no M8a. | Fixer 3 (generated inventory, G4 on scratch); a fourth read under M17; blind solve. |
+| c4-ch07-t01 | Authored to the full standard (d52271688, 5eb92426f): seven modes 0 as a member (in STANDARD_STAGED, 6a73d95e5), gate 0, no M8a, 228 accept forms driven, G4 clean on scratch. | Cold read (BRIEF-reader), then the loop; blind solve. |
+| c4-ch09-t01 | Author stopped UNFINISHED (977d18d9c): v2.4 fields, asked steps, slot boards, generated accept lists; five modes 0, plain fails on director27 alone (not a member), --d32 10 M8a rows. Walk gate, drives and G4 not done. | The same author agent resumes: walk gate, drives, G4 on scratch, report; then the session joins STANDARD_STAGED and starts the cold read. |
+| c4-ch14-t01 | Not started (the script as at 186ddcdd). | Author (BRIEF-upgrade, AGENTS.md), in the authors' slot. |
+
+Agents to resume with context (SendMessage): fixer/author of c4-ch03-t01 a1cad44da3889eb71; of c4-ch04-t01
+ac5bca274518119b3; of c4-ch04-t02 a5d76c4af88c26ca7; of c4-ch07-t01 a205fba4a7e35d58d; of c4-ch09-t01
+a78992e94c7779d5d; of c4-ch03-t02 ae69e67a170441865 (no work left). Readers are always fresh agents.
+Questions all answered by main (M1 to M18); none open. REPORT.md not yet written (it waits for the end of the round).
