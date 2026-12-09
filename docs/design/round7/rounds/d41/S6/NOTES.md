@@ -301,3 +301,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch05-t01 pass 3 (reply forms) done: 14029c0a (4 forms added; bare "bhar jaayenge"/"poore bhar jaayenge" refused by
   rule 019 A.1 because the hindi states them: M16 vs 019 A.1, listed, like Q5). Started M17 sample on ch05-t01 (opus
   medium, light) and ch02-t03 fixer pass 2. Running: author ch02-t04, fixer ch08-t01, fixer ch02-t03 p2, m17 ch05-t01.
+- Fixer ch08-t01 pass 1 done: cf0006ee (A1, A2 via a closing compass on a slack board, B1-B11; g4 0). Started second reader
+  (a843171b4e659449b) and blind solve at cf0006ee (a923fe0e82b7423aa). M17 sample ch05-t01 = ab9830f3fb492949d.
+  Running: author ch02-t04, fixer ch02-t03 p2, reread ch08-t01 (+ m17, blind light).
