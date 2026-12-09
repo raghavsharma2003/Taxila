@@ -75,3 +75,20 @@
   "Haan, sahi hai nahi hai" with a throw; the live c4-maths-ch05-t01 and the production release carry that form.
 - Model use from here follows the repo's CLAUDE.md (2026-11-10): build and fix agents on the build model at medium
   effort; main had been launching them on its own model.
+- 2026-12-09 12:00 to 13:20 UTC. The verifier could not refute the analysis (`reports/verify-known-red.md`): the 52
+  rows are three check readings older than 053 F and 054 C2. Order to-brain 057 written: Part A (the three readings,
+  by positive match, pinned both ways first) and Part B (ten walk items named for diagnosis, side first; first among
+  them a throw at a second picture request at the closing question, `propose.js:746`, from session S7). Builder K built
+  Part A on main/d40-057 in taxila-d40g (0fa988975 to 8e6283985; `reports/builder-k.md`): on the nine-topic matrix
+  exactly the 52 flags go and nothing else moves; KNOWN-RED empty. Builder R built R8 to R12 in taxila-d39 (51e3f020b
+  to be97fbfb7; `reports/builder-r.md`): the goodbye reads negation, the AI line at the closing question, `waitFourNotTold`
+  restored for a wait that ends at the wrap, `orderStays` (the predicate's side) and `secondClarify` (the walk's side),
+  B2 to B5; 16 review drives joined the gate; `npm run test:drives` walks all 62 (about 185 s). Merged as 5ed0e6651 (two
+  conflicts: both imports kept in d27-predicates; KNOWN-RED empty). On the merged tree: the round's six test files 46
+  pass; `test:drives` 62 lessons, 0 gated flags, 0 known red, rc 0. A second cold reviewer who built none of it is
+  reading both diffs for loosened checks (a66ab57e692d54d48, `reports/review-2.md`).
+- The diagnosis of the miss joint is in `reports/diagnosis-stepmiss.md` (production reaches it; a clipped or doubled
+  turn, nothing false); its script and checker cures go into the live-script fix pass after the close.
+- The rewrite of c5-maths-ch02-t02 (main/rw2): second fixer pass done (36aedb35a to bb7656c1b), third read 9993d905c:
+  no A; three fields in the way (a told answer that does not say who ate less; a help that is the next turn's reason; a
+  help that asks for a number just told). A third, small fixer pass is running (a49cadeca6970016f); a fourth read follows.
