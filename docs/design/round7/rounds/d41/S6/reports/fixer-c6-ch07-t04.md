@@ -125,3 +125,24 @@ Checks:
 - `--all`: 0.
 - The four tests: 58 pass, 0 fail.
 - Walk `S6/fixer-c6-ch07-t04/w7`: matrix rc 0. The only gated rows are steering 16 (M2).
+
+## Fifth pass (read `reports/r4-c6-ch07-t04.md`: 1 A, 3 B): hindi forms and routing
+Every option a changed form offers was tested with driven lessons, using the reader's drive file reworked (`S6/fixer-c6-ch07-t04/drive/d.json`, `out/`).
+
+| # | Change | Each offered option, as classified by the walk |
+|---|---|---|
+| A1 | s2 workedExample.yourStep.hindi → "30 wale hisson mein likhne par 5/6 aur 4/5 mein se badi bhinn kaun si nikalti hai?" It asks only which is bigger. | "5/6": correct (s2your2). "4/5": incorrect, the card's own other option (s2your). |
+| B1, B3 | s1 c2.hindi → "5/6, 5/12 aur 5/8 mein se kis bhinn mein rang ka hissa sabse bada banega?" It no longer says the colour can be seen. s1 c2.wrongIfMis → ["doosri", "5/12", "5/12 wali", "doosri patti"]. | "5/12": misconception, so the remediation (s1c2). "5/6": correct (s1c2b). "5/8": incorrect, as "teesri" is on the card. |
+| B2 | s2 remediation[1].then.hindi → "2/3 rang wali aur 8/9 rang wali, in do pattiyon mein se poori bharne ke kareeb kaun hai, ya dono barabar?" "sabse" is gone; the last option is the named "dono barabar". | "dono barabar": misconception, then its whyAlt (s2then). "8/9 wali" and "8/9 rang wali": correct. "2/3 wali": incorrect, as on the card (s2thenb). |
+| C1 | s3 c2.hindi → "1/2 ko beech ki lakeer maan kar socho: … kiske hisse mein adhik paani hai?" s3 c3.hindi → "Gopi ke 7/6 aur Anjali ke 11/12 litre mein se kaun sa 1 se upar hai, aur isliye adhik kisne piya?" They are no longer one frame, and each asks the card's question. | s3 c2: "Sana ka" is misconception, so the remediation (s3c2). s3 c3: "Anjali ne" is named wrong, so its own reason; "Gopi ne" is correct (s3c3). |
+| C2 | s2 workedExample.steps[0].ask.hindi now says "number", like the simpler: "Aisa kaun sa sabse chhota number hai jo 6 se bhi poora bat jaaye aur 5 se bhi?" | Heard at steady 36 (walk w8); "30" is correct. |
+| C3 | s3 e4.ask.pictureCaption → "Yahan sirf 3/4 ka nishaan hai, 6/8 par; 1 tak abhi 2 gap baaki hain." It no longer repeats the point. | Driven (s3e4pic): picture, then "9/8" is correct. |
+
+Left as stiff but sound (C1): s3 c1 "tel/khaanon" (each option is taken, as the reader found) and s1 rem[0] "khaali hone ke zyada paas" (the card's own earlier wording).
+
+Checks:
+- plain, `--standard`, `--d36`, `--d33`, `--d34`, `--d35`: 0.
+- `--d32`: 4 (PICTURE list).
+- `--all`: 0.
+- The four tests: 58 pass, 0 fail.
+- Walk `w8`: matrix rc 0. The only gated rows are steering 16 (M2).
