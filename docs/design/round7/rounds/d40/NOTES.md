@@ -30,3 +30,7 @@
   script finding (c4-maths-ch05-t01 s2's two whys); R5 find which side is wrong at park-miss-wrap; R6 adds A4, the
   wait at the closing question. G, A and B merged into main/d40 (one conflict in the harness's `driver()`, both
   additions kept; 21e13836e).
+- 2026-12-09 04:45 UTC: builder A resumed for its second pass on main/d40 (agent a173b893bbea87936: merge check,
+  R1 to R3, R5, R6/A4, KNOWN-RED emptied for this round's items); fixer R4 launched (a30dc3c68127dda5b,
+  c4-maths-ch05-t01 s2's two whys); the cold reader of the second rewrite launched (a98a3e41ce45df5e6, in
+  /home/user/taxila-rw2 on main/rw2). All three were told to read only until the leak check's log has its "rc=" line.
