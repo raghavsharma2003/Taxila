@@ -182,3 +182,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | fixer pass 4 | add0e5aa92990247f | | started (B3' + 2 accept forms) |
 | c5-ch13-t01 | fixer pass 4 done | add0e5aa92990247f | 60d4ea71 | B3' fixed (one list against the other), 2 accepts |
 | c5-ch13-t01 | fifth reader | aa440f043fef9e10c | | started |
+| c5-ch03-t02 | fourth reader done | a53b5b8b51f0f26bf | c64ee2ad | 1 A (reask's own words graded wrong), 1 B (s1 e3 Hindi form's answer unheard); C4 "kya hain?" graded right → into the fix (S5-5); ready: no |
+| c5-ch03-t02 | fixer pass 4 | a454f819f58a5e1b2 | | started |
