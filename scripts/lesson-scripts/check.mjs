@@ -832,7 +832,11 @@ export function v22Errors(s) {
       // to count; its answerBoard adds that line. Allowed where the answer's lines begin with the posing board's and the key is a count.)
       const countPosed = /^\d+$/.test(String(c.key ?? "").trim()) && /^line\[/.test(String(a)) && /^line\[/.test(String(b ?? ""))
         && String(a).replace(/\]$/, ",").startsWith(String(b).replace(/\]$/, ",")) && a !== b;
-      if (a !== b && !appended && !countPosed) e.push(at(`${where}: its answerBoard poses ${a}, the board on screen while it is asked draws ${b ?? "nothing"}: give it its own unmarked board`));
+      // (MAIN-RULINGS M11, round d41, S5 Q5: an own step that writes a numeral from its words, posed on a compare@1 word list, answers on
+      // the numeral laid in its places — a place-value@1 board whose value is exactly the step's key. That pair only, that value only)
+      const placeAnswer = where === "workedExample.yourStep" && board?.template === "compare@1" && c.answerBoard?.template === "place-value@1"
+        && c.answerBoard.params?.mark === undefined && keyValueOf(c.key) != null && String(Number(c.answerBoard.params?.value)) === keyValueOf(c.key);
+      if (a !== b && !appended && !countPosed && !placeAnswer) e.push(at(`${where}: its answerBoard poses ${a}, the board on screen while it is asked draws ${b ?? "nothing"}: give it its own unmarked board`));
     }
     // director11 D1/D2 (dc-r7-script-walk-v6-3): the board a card closes over (its answerBoard, else its own board) draws
     // the figure its why names, in the answer state it judges. whyFigureErrors compares them.

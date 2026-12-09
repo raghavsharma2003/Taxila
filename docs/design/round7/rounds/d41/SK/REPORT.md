@@ -101,7 +101,7 @@ Checker before and after:
 - `node scripts/lesson-scripts/check.mjs --all` exits 0. Its output is byte-identical to the baseline at 186ddcdd.
 - The three worked staged scripts exit 0 in plain, `--standard` and `--d36`, with output identical to the baseline.
 - `npx tsc -b`: 0. `node scripts/check-prompt-budget.mjs`: PASS.
-- `tests/r8-d41-checker.test.mjs`: 19/19 (after M7 and S5 Q5).
+- `tests/r8-d41-checker.test.mjs`: 20/20 (after M7, S5 Q5 and M11). The 60 checker test files (with ST's templates test): 703 pass, 0 fail. tsc 0.
 - The 59 test files that import `check.mjs` or `board-first.js`, the new one included, ran four at a time: 681 pass, 0 fail.
 - `npm run test:all` and `vite build` were not run: the order's gates are the ones above, and the machine has four cores.
 - Tests that pin old words or counts of my scripts: none. I changed no script.
@@ -167,6 +167,46 @@ grouping and western grouping both. The `--d35` pair used the western `,(?=\d{3}
   which is the step's answer, and is no other figure's reveal. One condition in the `shown` loop. With it, S5's own step can be cured
   in its script: an answerBoard `{ template: "place-value@1", params: { value: 107040 } }` plus a why worded by digits. Until main
   rules, S5 lists its two lines.
+
+## MAIN-RULINGS M11 (S5 Q5 follow-up): built, and the walk's condition proved
+**The exception.** In director10 cause #2 (`structureErrorsV2`, the `shown` loop), an own step (`workedExample.yourStep`) posed on a
+`compare@1` board may answer on a `place-value@1` board with no `mark` whose `value` is exactly the step's key (`keyValueOf`, so
+"1,07,040" is 107040). Nothing wider.
+
+Tests (`d41 M11`):
+- the pair is accepted;
+- another value (170040) is refused;
+- a marked chart is refused;
+- another cross-figure pair (number-line-hop@1) is refused;
+- an explain card (not an own step) with the same pair is refused.
+
+`--all` is byte-identical to before.
+
+**The condition.** I ran it on a scratch git worktree: this branch, plus S5's c5-maths-ch01-t01 (57c7d7fb) with
+`yourStep.answerBoard = { template: "place-value@1", params: { value: 107040 } }`. The worktree is removed. The drives are kept in
+`m11-drives.json`.
+- **The offline walk** (`d41/dry.sh`, four children): matrix rc 0, check rc 0, every gated predicate 0. Pending only: pointNoFit 7,
+  thenHelpOtherBoard 2, ownStepWorkedHelp 1, returnColdAfterVerdict 1, as on the script without the change.
+- **Three driven lessons at s1's own step** (right; missed to the told answer by "pata nahi"; a wrong "1,70,040" then told): every
+  gated predicate 0, including `boardChange`, `boardOfSaidPart`, `orderStays` and `keyAnswerBoard`. Pending: vpcWhole at row 4 (the
+  e1 card, before the step), and ownStepWorkedHelp at row 14 (the second help, as without the change).
+- **Rows read against `held`:**
+  - Right, row 12: chars 0–228 are said over the chart (L TTh Th H T O; 1 0 7 0 4 0; "1,07,040"): "Bilkul sahi. Toh poora jawab:
+    … numerals mein 1,07,040 hai, kyunki ek lakh chhah ank ka hota hai, toh das-hazaar, sau aur ikai ke khaali khaane 0 se bharte
+    hain: 1,07,040." True of the chart. The page switches to c1's board at char 228, at the card.
+  - Told and wrong-told, rows 16, 18 and 20, all over the chart (row 16 newly drawn, rows 18 and 20 kept):
+    - "Lakh ka 1, hazaar ka group 07, aur baaki 040: 1,07,040.";
+    - "Chhahon khaanon mein se teen khaali the, aur teeno mein 0 likha gaya…";
+    - "Ek lakh chhah ank ka hota hai, toh das-hazaar, sau aur ikai ke khaali khaane 0 se bharte hain: 1,07,040."
+
+    Each is true of the chart. The second is true only of the chart: the posing word list draws no six boxes.
+  - Row 22: the page switches to c1's board at char 38, at the card.
+  - The posing word list stays up through both help turns (rows 13 and 14), so the figure changes only with the told answer or the
+    close.
+- **One term note, not a fault:** the chart writes its columns as L/TTh/Th/H/T/O while she says lakh, das-hazaar…; nothing she says
+  is untrue of it.
+
+The exception stands.
 
 ## The cold review and what was done (`review-cold.md`)
 An agent that built none of this reviewed HEAD 9a949773 at high effort. Each rule caught its source row as the reader found it, and CI

@@ -49,3 +49,6 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
   the worked scripts are the same in all modes, and only batch c5-ch01-t01's d35/d36 lines change. (2) Investigated in a scratch
   copy of S5's script: the live own steps use `yourStep.answerBoard`; place-value@1 there is refused by director10 cause #2 (same
   figure); proposal in REPORT.md.
+- 12:20 UTC: M11 built (the director10 cause #2 exception: own step, compare@1 posing, place-value@1 answer = key). Condition proved on
+  a scratch worktree with S5's script: dry.sh with four children and three driven lessons, all gated 0, rows true of the held chart
+  (REPORT.md). The worktree is removed. 60 test files: 703 pass; tsc 0.
