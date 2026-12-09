@@ -61,3 +61,17 @@ Old → new for every field: `../changes/c7-ch05-t01.md`, section "Fixer". Walk:
 2. s2 rem[0]'s new card and the return to e1 (steady 50–54).
 3. s1 c3 on the straight angle (steady 24–26, offtopic 28–30).
 4. The Zoya help ladder (steering 10–16).
+
+## Straight-angle pass
+- **Changed:** `straight: true` is on 14 answer boards (listed in changes). On each, the reason's 180° is angles 1 and 2 on line 1. I read every close over them in the walk: steady 12, 14, 16, 20, 22, 24, 40, 56 (s2 c2), 72, 84, 86, and the teach-back miss. Every one says the 180° the arc writes.
+- **Not on posing boards:** they would draw the key.
+- **Still saying 180° with no board that can write it:**
+  - Pairs on line 2 or below line 1: s2 c1, s2 remediation[0] and [1] cards, s2 own step (COB with BOD), s3 c2, s3 c3, s3 remediation[1] and [2] cards.
+  - s2's asked step and told step (AOC with COB, over the worked board).
+  - The arc only covers angles 1 and 2.
+  - s1's worked example and s1 c3 are on `angle@1`.
+- **`--d35` lines naming 180:** 40 before, 20 after (record only).
+- **Checks:**
+  - Member checker passes in all three modes.
+  - The real checker passes `--standard`; `--all` exits 0.
+  - Walk: matrix rc 0, check rc 0, no gated row, 16 pending (unchanged).
