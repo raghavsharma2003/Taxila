@@ -197,3 +197,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | fixer pass 5 done | a454f819f58a5e1b2 | 5680a648, 99fe1a75 | s1 e3 prompt + Hindi form share the phrase, accepted; C2 |
 | c5-ch03-t02 | sixth reader | (agent) | | started |
 - 13:55 UTC, M17. S5 ran r8-script-cards-hear (scratch copy, STAGED = our six): G4 right side: ch03-t02 s1 rem0.then "B wali" → misconception (an A); G4 wrong side: clean; 050 W3: ch03-t01 s1 e3 ("A hai/hoga/hogi") and ch05-t01 s3 yourStep ("km hai/hoga/hogi") not right → fixer pass 5 on both. M17 samples (≥100 forms per topic) to follow for all six.
+| c5-ch05-t01 | fixer pass 5 (W3) | aeec24bdc3ab7b28c | 736cc3cf | s3 own step options reordered (km first); W3 rows gone; modes, gate as before |
+| c5-ch01-t01, c5-ch13-t01, c5-ch13-t02 | M17 sample | (agent) | | started (≥100 forms each) |
