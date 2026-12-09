@@ -285,3 +285,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   read + M17 sample queued for ch02-t02.
 - Started author ch02-t04 (opus, medium). Running: fixer ch05-t01 p2, fixer ch02-t03, author ch02-t04. Queued: cold read
   ch08-t01, ch02-t02 read+sample, audits of ch07-t04, ch07-t05, ch02-t01.
+- Fixer ch05-t01 pass 2 done: ab7e4e5b (A1, B1-B6; g4 0). Started blind solve ch05-t01 at ab7e4e5b (afad6d78fd796dac0) and
+  cold reader ch08-t01 (a781039d77beff544). Running: fixer ch02-t03, author ch02-t04, reader ch08-t01 (+ blind). Queued:
+  third read ch05-t01, ch02-t02 read+sample, audits.
