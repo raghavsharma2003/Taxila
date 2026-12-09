@@ -92,3 +92,12 @@ For c5-maths-ch01-t01: s1 `workedExample.yourStep.answerBoard` = { template: "pl
 (no mark; the value equals the key); `yourStep.why` reworded by digits (the groups "07", "040" are not drawn on the
 chart); `whyAlt` checked against the chart now under it. Then --d35 rule 1 is cured there and the topic can join
 D35_READY. SK's drives: SK/m11-drives.json. The change is read in the topic's next read like any other.
+
+## M16 (main, 13:25 UTC, from S4's reads): what the accept list owes, and what is the grader's
+At a card with a short key, a reply that matches no accept form is graded by code, which marks wrong a right answer said
+with its method ("dugna karke 32"), a yes-side reply without "haan" ("yeh sahi hai") and a correction ("18 nahi, 17").
+Ruled: the accept list holds every form the script itself invites (options, Hindi form, reask, a help's ending), the
+bare value, the short yes/no forms with and without haan/nahi, and the bare correction. Method-phrased answers, long
+reasons and multi-number replies are the grader's: listed per topic in REPORT under "Replies the grader marks wrong"
+(card, reply, read), drives kept in the repo; they do not hold a topic back; readers fault only misses inside the
+script's part. No accept form that a wrong answer could also be said with. (Refines S5-5.)
