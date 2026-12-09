@@ -24,3 +24,13 @@ a756e3c890a424d54), q.json only. 23/23 agree; 3/3 worked ok. The rewritten s1/e2
 Flags: s1/rem1 "ambiguous" again (second solver: "is its length still 6 cm?" — the drawn AB part is still 6 cm). **Two
 solvers flag it: to be rewritten** (ask about the line, not the drawn part). s1/e3, s2/e1, s2/e2 "givesAway": each is an
 explain check asked right after the point that teaches it (the lesson's design: point, then a quick check of it); kept.
+
+## Re-solve 3 after the fifth pass (script at 1712ac0c)
+Fresh solver (ac2902b07a70c70b8), q.json only: 23/23 agree (s2/rem1 "the torch at E" = key "E wali"); 3/3 worked ok.
+Flags and decisions:
+- s1/rem1 "ambiguous" a third time ("is AB's whole length still 6 cm?": the drawn part is still 6 cm). **Rewrite to another
+  question**, e.g. whether the line can now be measured end to end with a ruler (key nahi), not about AB's length.
+- s3/rem1 "picture" (PQRST's order around the pentagon unstated). **The prompt says the five points stand in a ring, in
+  order** (one clause).
+- s3/we "givesAway" (the own step lists 5, 4, 3, 2, 1): kept. R10 (main) requires the asking to say the numbers its answer
+  needs; the own step is the worked example's last move (the sum), as the cold reader's B11 asked.
