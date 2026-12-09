@@ -50,3 +50,10 @@
   name the date) and moved the own steps onto scales, whose marks may differ. All seven modes pass that way.
 - **What S4 would do:** let a "?" item that the answer board fills count as the same figure (a checker change: SK's or
   main's); the calendar cards could then draw 15, 7 and 27. Distinct from S4-R5 (`mark.add`).
+
+## Q5 (2026-12-09). `number-line-scale@1` writes "khaane" on a span; the lesson's count word is "chhalaang"
+- **What:** in c4-maths-ch04-t02 s3 (number lines), the answer board of e1 writes the template's "7 khaane" while she
+  says "7 chhalaang"; the span label reads any other count word as a length. One name for one thing is lost on the board.
+- **Where:** `reports/reader-c4-ch04-t02.md`, C2 and "Questions for main"; ST's `number-line-scale@1` spans.
+- **What S4 does meanwhile:** leaves the board as it is (C, not a fault the script can cure).
+- **What S4 would do:** ask ST to accept the lesson's own count word on a span (a template change; not S4's).
