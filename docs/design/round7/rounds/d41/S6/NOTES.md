@@ -162,3 +162,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   r5 reader ch07-t05 = a4ab508db7659ea06.
 - r6 read ch07-t04 done (a3014be0fffcd6ac4): 9d119693, 13e8b3f9. 0 A, 1 B (s2 own-step simpler ends on a refused
   comparison). Seventh pass sent; then a short read and blind re-solve of the packet.
+- 12:25 UTC: main's M14 (lists), M8 addition, M11/M12; merged origin/claude/r8-d41-tools again. Recorded in RULINGS.

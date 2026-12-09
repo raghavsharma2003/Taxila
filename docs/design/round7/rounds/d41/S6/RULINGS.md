@@ -82,3 +82,16 @@ closes without it (a whole answer in a form she did not say, LESSONS). Both hold
 and the close says the mixed one, the close ties them, each in its own construction (e.g. "53/12, yaani 4 poore aur 5/12";
 "35/6 mein 6-6 ke paanch poore aur 5/6 bache"; "7/2 ka matlab 3 poore aur aadha"), no two neighbouring closes on one frame.
 That the walk picks one why whatever the answer's form is the walk's (listed for the walk order), not cured around.
+
+## M8 addition, M10-M14 (main, 2026-12-09; d41/MAIN-RULINGS.md on claude/r8-d40)
+- **M8 addition.** A check card or then-card may take a `pictureBoard` of ANOTHER number/case by the same method where a
+  picture of its own numbers would draw the key, if the other number does not show the key by analogy (a reader solving
+  the card from the picture alone must fail) and the caption says it is another number, names it, and is true of it.
+  Only cards that cannot meet both stay on the M8 picture list.
+- **M11, M12.** Two narrow same-figure exceptions in the checker (`ungroupDigits`/place-value answer board at an own step
+  over compare@1; `filledSlotFigure`: a compare@1 "?" item filled by a value on the answer board counts as the same item).
+  Merged here with origin/claude/r8-d41-tools.
+- **M14 (amends M9).** A ready topic joins STANDARD_STAGED, D33_READY, D34_READY and D35_READY in this session; it joins
+  D32_READY AND D32_PICTURES_READY together, here only if it needs no PICTURE_NONE entry, otherwise at the merge by main.
+  Tests that pin the lists exactly (r8-learning-director32 #27, r8-learning-director33 #47 and #50, r8-learning-d32-lists
+  #10) fail on this branch by the growth alone: name them in REPORT.md, never edit them. Any other failing test is a finding.
