@@ -77,7 +77,7 @@ Rows a third reader should hear first: stuck 40 (railway), stuck 56-58 (c2 help 
 |---|---|---|
 | plain / --d36 | 8 / 8 (M1 quick rows) | 8 / 8 (M1 quick rows) |
 | --standard | 0 | 0 |
-| --d32 | 41 | 17 (16 rule-7 picture rows, the PICTURE list below; plus the --standard-alone 0 — the 17th is the summary count of 16 picture rows and the d32 total line) |
+| --d32 | 41 | 17, all rule 7 (no second view, no pictureBoard): the 17 cards of the PICTURE list below |
 | --d33 | 0 | 0 |
 | --d34 | 5 | 0 |
 | --d35 | 11 | 0 |
