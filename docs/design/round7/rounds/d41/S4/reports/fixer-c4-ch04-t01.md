@@ -300,3 +300,28 @@ I drove all 26 remaining answerable cards: 18 explain cards, checks and own step
 | s2 asked step | "ank", "number" (wrong) | Words of the question; the walk reads no named wrong answer at an asked step. |
 
 **Addition:** s1 rem[0].then's Hindi form now ends "…Kya yeh sach hai?". "theek hai" and "haan, theek hai" are taken, plain and after the Hindi form (80 drives on the card; only the grader rows above fail). The seven modes are as before, and dry.sh is red only at steering 16 and 18.
+
+## Ninth pass (after ninth-c4-ch04-t01)
+
+I took the reader's rig forms as its scratch copy proved them, and added the B2 and C1 forms. Each named wrong answer is one answer with several spellings; no card names more than three.
+
+| # | Status | What changed |
+|---|---|---|
+| A1 | fixed | s1 rem[0].then accepts "sach hai", "haan, sach hai", "yeh sach hai", "bilkul sach", "sach" and a bare "hai" (for its re-ask "…hi hai?"). Its named wrong answer adds "sach nahi hai" and "nahi, (yeh) sach nahi hai". The checker refused "sach hai" as an accept form while the Hindi form asked "…Kya yeh sach hai?". So the Hindi form now ends on the prompt's own words, "…Kya yeh sahi hai?". Those words are accepted already, and the d32 overlap rule still passes. |
+| B1 | fixed | rem[0].then names "nahi, sahi nahi hai", "sahi nahi likha", "theek nahi likha", "wahi nahi hai". s1 c3 and s2 c3 name "theek hai" on their wrong side. s3 c3 takes "60 nahi, 600". |
+| B2 | fixed | s1 c3 takes "nahi, sahi nahi hai", "(nahi,) sahi nahi padha"; it names "haan, usne sahi bola". s2 c3 takes "theek baat nahi hai", "nahi, yeh baat theek nahi hai", "sirf 5 nahi", "nahi, 5 ke barabar nahi". rem[0].then takes "haan, wahi likha hai"; it names "nahi, wahi nahi likha". |
+| C1 | fixed | Named wrong: "600 nahi, 60" (s3 c3), "fourteen nahi, forty" (s1 c3), "500 nahi, 5" (s2 c3). |
+
+**Drives:** the reader's `inv/`, `inv2/` and `inv3/` sets (348 lessons; `inv/` is the set that was also run on the rig) were re-run on the script.
+- 346 pass. The 2 fails were "nahi, sahi nahi padha" at s1 c3; I then added that form, and s1 c3's 74 drives all pass.
+- Every right reply is read right and every wrong reply gets a verdict.
+
+The grader table above now holds only:
+- the given-number replies ("nahi, 7284 nahi hai", "nahi, 8614 hai", "5281 ka 2", "8125 ka 2");
+- the long and several-number replies;
+- the asked step's "ank" and "number".
+
+**Checks:**
+- Six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
+- dry.sh: red only at steering 16 and 18.
+- The four tests: 58 pass.
