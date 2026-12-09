@@ -140,3 +140,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch07-t04 pass 5 done: c75346e1 (hindi forms, s1 c2 wrongIfMis list). Checks unchanged. Started r5 read (id next
   line). Keys/accept unchanged → blind 2 (51d43ed3) stands for every card.
   r5 reader ch07-t04 = adb20a1d20d484260. Running: r4 ch07-t05, reader ch02-t02, r5 ch07-t04. Queued: ch02-t01 M9 pass; authors ch02-t03, ch02-t04, ch05-t01, ch08-t01.
+- Cold reader ch02-t02 done (a5d8923b28d7eab17): f56232fe, 87cfc29c. 1 A (arcs said to differ; angle@1 draws one radius),
+  9 B; agrees steering 16 is the walk's (M4 kind a). Fixer sent (a752e4747e546bef3).
+  Running: r4 ch07-t05, r5 ch07-t04, fixer ch02-t02.
