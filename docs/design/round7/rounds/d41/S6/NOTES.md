@@ -331,3 +331,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   repeats). Third pass sent (a5760dca5eb7a63b2); then a short read + M17 sample.
 - Fixer ch02-t01 ninth pass (M17 forms) done: d1cafa39 (8 forms added, wrong-side checked, g4 ok). Fresh M17 resample
   started (id next turn).
+- Fixer ch07-t04 ninth pass (M17) done: ef0740b4 (removed "Ravi, Neha, Imran"; wrong orders no longer correct; g4 ok).
+  M17: 1 miss fixed and listed → **ch07-t04 closed** (its blind solve stands: no key, prompt or worked step changed).
