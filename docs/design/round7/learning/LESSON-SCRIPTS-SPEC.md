@@ -35,6 +35,18 @@ does in NCERT, not counting exercises.
   Studio (2026-11-05) built it as written; labels are checked against num/den at expand. A CHECK board must not show its
   answer: use `mark: k` (a "?" on the k-th mark, its fraction never written) or `target: [a, den]` (the asked fraction
   written above the line, nothing placed), with no marks and no hop.
+- Round d41 (ST, `docs/design/round7/rounds/d41/ST/REPORT.md`), four more:
+  - a heap: `equal-groups@1` { heap: 2-40, title? } (N things in one heap before they are shared out: no groups, no sum;
+    nothing else with it; no second view, so a card posed on it needs a `pictureBoard`)
+  - pieces by place: `wholes@1` { wholes: [{ parts, shadeAt: [i…] }] } (0 = the first piece: clockwise from 12 o'clock on a
+    circle, from the left on a strip; the middle of three is `[1]`; never with `shade`, which still colours the first pieces)
+  - an oval with nothing written on it: `shape@1` { shape: "oval", centre?, name? } (no `radii`: drawn 3 : 2; its picture
+    view draws three radii of different lengths, unlabelled)
+  - a span on a scale: `number-line-scale@1` { …, spans: [{ from, to, label? }] } (1-2; a brace under the line from tick to
+    tick with its label on the span, never on the end mark; the label is the count of spaces by default, "6 khaane"; "?"
+    asks it; in a label you write, a number before khaane / spaces / gaps is that count, any other number the length `to − from`)
+  - a straight angle on a crossing: `lines@1` { kind: "cross", …, straight: true | "?" } (one arc over line 1 from its right
+    ray to its left, written 180°, angles 1 and 2 inside it; "?" asks it; not on parallel lines; no second view)
 A board ref is `{ "template": "...", "params": { … } }`. Each explain beat and the worked example name the board
 they speak over; the beat's `convey` must point at something visible on that board.
 

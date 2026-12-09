@@ -133,6 +133,18 @@ const LEGEND = {
 /** A template's own focus row (a shaded part). */
 const FOCUS_ROW = { en: "shaded part", hi: "rangin hissa" };
 export const BOARD_WORDS = Object.freeze([...new Set([...Object.values(LEGEND).flatMap((l) => Object.values(l)), ...Object.values(FOCUS_ROW)].flatMap((t) => t.split(/\s+/)))]);
+/** round d41: number-line-scale@1's span label by default — its count of spaces, "6 khaane" / "6 spaces" (one, many). */
+const SPAN_WORD = { hi: ["khaana", "khaane"], en: ["space", "spaces"] };
+/**
+ * round d41 (ST review B2): the words a template writes of its own for THIS call only — a scale's span with no label writes
+ * its count of spaces in the board's language — so a gate takes them as the template's words on that board, never on every
+ * board as BOARD_WORDS. A ref ({ template, params }) or a call. → [] for anything else.
+ */
+export function ownWordsOf(ref) {
+  const p = { ...(ref ?? {}), ...(ref?.params && typeof ref.params === "object" ? ref.params : {}) };
+  if (ref?.template === "number-line-scale@1" && Array.isArray(p.spans) && p.spans.some((sp) => sp && typeof sp === "object" && sp.label === undefined)) return Object.values(SPAN_WORD).flat();
+  return [];
+}
 /** The board's language: "hi" and "hinglish" write Hinglish (as every template's own words do), anything else English. */
 const langOf = (c) => (c.lang === "hi" || c.lang === "hinglish" ? "hi" : "en");
 
@@ -321,29 +333,48 @@ function fractionBars(c, tl) {
  * the other half: "1 bada, 2 chhote") — `shade` pieces coloured, a short title under each. counts.wholes [{ parts, shaded,
  * label: title }]; facts say equal / not equal per whole.
  */
+/**
+ * round d41 (ST, c6-ch07-t01 reread C1: "the middle piece of three" was drawn as the first): a whole's `shadeAt` [i, …] —
+ * which pieces are coloured, by place (0 = the first: from 12 o'clock clockwise on a circle, from the left on a strip),
+ * 1 to all of them, distinct, each a piece of the whole; never with `shade`. → the shaded places in order, or null (none
+ * given), or { error }.
+ */
+function shadeAtOf(w) {
+  if (w?.shadeAt === undefined) return null;
+  const at = w.shadeAt;
+  if (w.shade !== undefined || !Array.isArray(at) || at.length < 1 || at.length > w.parts || at.some((i) => !isInt(i, 0, w.parts - 1)) || new Set(at).size !== at.length) return { error: "wholes_shade_at" };
+  return [...at].sort((a, b) => a - b);
+}
+/** The places a whole colours: its `shadeAt`, else its first `shade` pieces. */
+const shadedPlaces = (w) => (Array.isArray(w.shadeAt) ? [...w.shadeAt].sort((a, b) => a - b) : Array.from({ length: w.shade ?? 0 }, (_, i) => i));
+/** A facts row's shading: "2 shaded" for the first pieces; by place "1 shaded, piece 2" / "2 shaded, pieces 1, 3" (counted
+ *  from 1; the count first, as Brain's propose.js reads it). */
+// (review C2: the places only up to three, so a row cut at 40 characters never reads as fewer places)
+const shadedFact = (w) => (Array.isArray(w.shadeAt) ? `, ${w.shadeAt.length} shaded${w.shadeAt.length <= 3 ? `, piece${w.shadeAt.length > 1 ? "s" : ""} ${shadedPlaces(w).map((i) => i + 1).join(", ")}` : ""}` : w.shade ? `, ${w.shade} shaded` : "");
 function wholes(c, tl) {
   const list = Array.isArray(c.wholes) ? c.wholes : [];
   // (Studio 014 item 5: three wholes — the second view of a three-bar ordering card, each bar round)
   if (list.length < 1 || list.length > 3) return { error: "wholes_count" };
   for (const w of list) {
     if (!isInt(w?.parts, 2, 12) || !isInt(w.shade ?? 0, 0, w.parts) || (w.title !== undefined && (!fitsLabel(String(w.title)) || textProblem(String(w.title))))) return { error: "wholes_range" };
+    if (shadeAtOf(w)?.error) return { error: "wholes_shade_at" };
   }
   if (c.as === "bar") return wholesAsBars(list, tl);
   const n = list.length, colW = 400 / n, r = n === 1 ? 95 : n === 2 ? 72 : 56, cy = 128, counts = [], facts = {};
   list.forEach((w, k) => {
-    const cx = round1(colW * k + colW / 2), shade = w.shade ?? 0;
+    const cx = round1(colW * k + colW / 2), places = shadedPlaces(w), shade = places.length;
     // the cuts, in degrees from 12 o'clock: equal pieces, or one half and the other half shared by the rest
     // (Learning's D1: two unequal pieces — the roti's "ek bada, ek chhota" — two thirds and one third)
     const cuts = w.equal === false ? (w.parts === 2 ? [0, 240] : [0, 180, ...Array.from({ length: w.parts - 2 }, (_, i) => 180 + (180 * (i + 1)) / (w.parts - 1))]) : Array.from({ length: w.parts }, (_, i) => (360 * i) / w.parts);
     tl.add({ id: `w${k}`, op: "circle", c: [cx, cy], r, weight: 2 }, 800, { gap: k ? 300 : 0 });
     for (const a of cuts) tl.add({ op: "line", from: [cx, cy], to: [round1(cx + r * Math.sin(rad(a))), round1(cy - r * Math.cos(rad(a)))], weight: 1 }, 220, { gap: 60 });
     const edges = [...cuts, 360];
-    for (let i = 0; i < shade; i++) tl.add({ op: "sector", c: [cx, cy], r: r - 2, fromDeg: edges[i], toDeg: edges[i + 1], fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 380, { gap: 120 });
+    for (const i of places) tl.add({ op: "sector", c: [cx, cy], r: r - 2, fromDeg: edges[i], toDeg: edges[i + 1], fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 380, { gap: 120 });
     const title = w.title !== undefined ? String(w.title) : "";
     if (title) writeFit(tl, title, cx, cy + r + 34, colW - 12, {}, { id: `t${k}`, ink: "accent", gap: 160, size: "s" });
     counts.push({ parts: w.parts, shaded: shade, label: title });
     // (director11 S2: the whole is named by the title DRAWN under it — her line said "1 wala … 2 wala" over Cake A | Cake B)
-    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shade ? `, ${shade} shaded` : ""}`.slice(0, 40);
+    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shadedFact(w)}`.slice(0, 40);
   });
   return { counts: { wholes: counts }, facts };
 }
@@ -356,18 +387,18 @@ function wholesAsBars(list, tl) {
   const x0 = 30, W = 250, H = 46, gapY = 40, top = Math.round((BOARD.h - (list.length * H + (list.length - 1) * gapY)) / 2);
   const counts = [], facts = {};
   list.forEach((w, k) => {
-    const y0 = top + k * (H + gapY), shade = w.shade ?? 0;
+    const y0 = top + k * (H + gapY), places = shadedPlaces(w), shade = places.length;
     // the cuts, as fractions of the strip: equal pieces, or one half and the other half shared by the rest
     const cuts = w.equal === false ? (w.parts === 2 ? [2 / 3] : [0.5, ...Array.from({ length: w.parts - 2 }, (_, i) => 0.5 + (0.5 * (i + 1)) / (w.parts - 1))]) : Array.from({ length: w.parts - 1 }, (_, i) => (i + 1) / w.parts);
     tl.add({ id: `w${k}`, op: "rect", at: [x0, y0], w: W, h: H, weight: 2 }, 900, { gap: k ? 900 : 0 });
     for (const f of cuts) tl.add({ op: "line", from: [round1(x0 + f * W), y0], to: [round1(x0 + f * W), y0 + H], weight: 1 }, 260, { gap: 140 });
     const edges = [0, ...cuts, 1];
-    for (let i = 0; i < shade; i++) tl.add({ op: "rect", at: [round1(x0 + edges[i] * W + 3), y0 + 3], w: round1((edges[i + 1] - edges[i]) * W - 6), h: H - 6, fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 420, { gap: 260 });
+    for (const i of places) tl.add({ op: "rect", at: [round1(x0 + edges[i] * W + 3), y0 + 3], w: round1((edges[i + 1] - edges[i]) * W - 6), h: H - 6, fill: "accent", ink: "accent", weight: 1, role: ROLE.focus }, 420, { gap: 260 });
     const title = w.title !== undefined ? String(w.title) : "";
     if (title) writeFit(tl, title, x0 + W + 60, y0 + H / 2 + 6, 110, {}, { id: `t${k}`, ink: "accent", gap: 300, size: "s" });
     counts.push({ parts: w.parts, shaded: shade, label: title });
     // (director11 S2: the whole is named by the title DRAWN under it — her line said "1 wala … 2 wala" over Cake A | Cake B)
-    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shade ? `, ${shade} shaded` : ""}`.slice(0, 40);
+    facts[`whole${k + 1}`] = `${title ? `${title}: ` : ""}${w.parts} ${w.equal === false ? "unequal" : "equal"} parts${shadedFact(w)}`.slice(0, 40);
   });
   return { counts: { wholes: counts }, facts: { ...facts, view: "strips" } };
 }
@@ -938,7 +969,44 @@ function groupRows(c, tl) {
   });
   return { counts: { groups: sizes.length, values: sizes.map(String) }, facts: { view: "rows", groups: sizes.length, sizes: sizes.join(", "), total: sizes.reduce((a, b) => a + b, 0), equal: "no" } };
 }
+/**
+ * round d41 (ST, the c4 pencil worked example: "15 pencil" before they are dealt drew nothing to look at — equal-groups needs
+ * 2-6 groups, a shade-grid of 15 reads as 3 × 5): `heap: N` (2-40) — N things in ONE heap, no groups, no containers, no sum:
+ * the collection before it is shared out. The things are dots on a triangular lattice nearest the centre (the same heap every
+ * time for the same N), one at a time; an optional `title` over it ("15 pencil"). counts { heap: N }.
+ */
+export const HEAP_MAX = 40;
+function heapBoard(c, tl) {
+  const N = c.heap;
+  if (!isInt(N, 2, HEAP_MAX)) return { error: "heap_range" };
+  // (a heap is no groups: it takes none of the groups' own params)
+  if (["groups", "each", "sizes", "equalTo", "as", "hideResult", "showSum"].some((k) => c[k] !== undefined)) return { error: "heap_with_groups" };
+  // (review B1: its title names the heap — every number in it is N, and it names no groups and no sum)
+  if (c.title !== undefined) {
+    const t = String(c.title);
+    if ((t.match(/\d+(?:\.\d+)?/g) ?? []).some((v) => Number(v) !== N) || /\b(?:groups?|samooh)\b/iu.test(t) || /[×=÷+*]|\d\s*x\s*\d/i.test(t)) return { error: "heap_title" };
+  }
+  const head = groupsTitle(c, tl);
+  if (head.error) return head;
+  const r = 8, pitch = 21;
+  // the lattice points nearest the centre (ties broken by angle, so the heap is the same every time and roughly round)
+  const pts = [];
+  for (let j = -7; j <= 7; j++) for (let i = -9; i <= 9; i++) {
+    const x = (i + (j % 2 ? 0.5 : 0)) * pitch, y = j * pitch * 0.866;
+    pts.push({ x, y, d: Math.hypot(x, y * 1.15), a: Math.atan2(y, x) });
+  }
+  pts.sort((p, q) => p.d - q.d || p.a - q.a);
+  const take = pts.slice(0, N).sort((p, q) => p.y - q.y || p.x - q.x);
+  // (review C5: centred on the heap's own middle; under a title, its top a fixed gap below the title — no empty band)
+  const mx = (Math.min(...take.map((p) => p.x)) + Math.max(...take.map((p) => p.x))) / 2, ys = take.map((p) => p.y), hh = (Math.max(...ys) - Math.min(...ys)) / 2;
+  const cx = 200 - mx, cy = (head.title ? 62 + r + hh : 150) - (Math.min(...ys) + Math.max(...ys)) / 2;
+  const each = N > 20 ? 50 : 90;
+  take.forEach((p, k) => tl.add({ id: `h${k}`, op: "circle", c: [round1(cx + p.x), round1(cy + p.y)], r, fill: "accent", ink: "accent", weight: 1 }, each, { gap: k ? 30 : 200 }));
+  // (review C3: the screen's shape is a drawing, never "groups" — Brain's screen contract reads facts.shape first)
+  return { counts: { heap: N }, facts: { ...head, shape: "drawing", heap: `${N} things in one heap`, groups: "none yet" } };
+}
 function equalGroups(c, tl) {
+  if (c.heap !== undefined) return heapBoard(c, tl);
   if (c.as === "rows") return groupRows(c, tl);
   if (Array.isArray(c.sizes)) return unequalGroups(c, tl);
   const { groups, each } = c;
@@ -1689,6 +1757,9 @@ function reflexAngle(c, tl, a, i, n, colW, mk) {
  * angle k (one of `angles`: the board labels only those) gets its arc thickened in the answer role and, with "deg" (the
  * default), its degrees written as its label in the answer role (a "?" becomes the angle, e.g. 60°); "ring" rings its
  * label instead. A mark on an angle the board does not label is refused (mark_target_missing), never moved.
+ * round d41 (ST item 5, S7's Q3: c7-ch05-t01's reasons say "… = 180°" over crossings that never write 180): a cross's
+ * `straight: true | "?"` — the STRAIGHT ANGLE on line 1, above it: one wide arc from the right ray round to the left ray,
+ * outside the angles' own arcs and labels, written "180°" (or "?", asked) beside it, so angles 1 and 2 are seen to fill it.
  */
 function lines(c, tl) {
   const okLetter = (t) => typeof t === "string" && /^[A-Z][A-Z]?$/.test(t);
@@ -1704,6 +1775,7 @@ function lines(c, tl) {
   // (a written value must be the angle drawn there: 1 and 3 are `deg`, 2 and 4 its supplement)
   const trueAt = (at) => ((at - 1) % 2 === 0 ? deg : 180 - deg);
   for (const a of list) if (typeof a.value === "number" && a.value !== trueAt(a.at)) return { error: `lines_angle_value:${a.at}` };
+  if (c.straight !== undefined && (kind !== "cross" || (c.straight !== true && c.straight !== "?"))) return { error: "lines_straight" };
   let mk = null;
   if (c.mark != null) {
     const at = c.mark?.at, show = c.mark?.show ?? "deg";
@@ -1757,6 +1829,24 @@ function lines(c, tl) {
     // (the point's name inside the arcs, in the lower right angle, clear of both lines)
     if (c.point) { const [px, py] = ray(x, y, (180 + deg + 360) / 2, 16); tl.add({ op: "text", at: [px, py + 5], text: c.point, size: "s" }, 220, { gap: 40 }); }
     labelAngles(x, y, 0);
+    if (c.straight !== undefined) {
+      // (the straight angle: an arc at 108 — past every angle's label, which sit at most 98 out — from 0° round to 180°; its
+      // words beside the arc in the wider of angles 1 and 2, clear of line 2)
+      const R = 108, text = c.straight === "?" ? "?" : "180°";
+      tl.add({ id: "straight", op: "stroke", points: arcBetween(x, y, R, 0, 180), ink: text === "?" ? "mark" : "accent", weight: 2 }, 700, { gap: 300 });
+      // (out from the arc until the words' box is clear of it)
+      const mid = deg >= 90 ? deg / 2 : (deg + 180) / 2, arcPts = arcBetween(x, y, R, 0, 180);
+      let at = null;
+      for (let d = R + 14; d <= R + 40 && !at; d += 2) {
+        const p = ray(x, y, mid, d), b = opGeometry({ op: "text", at: p, text, size: "s" }).box;
+        if (!arcPts.slice(1).some((q, i) => polyHits([arcPts[i], q], b, 3))) at = p;
+      }
+      if (!at) return { error: "lines_straight_room" };
+      tl.add({ id: "straightT", op: "text", at, text, size: "s", ink: text === "?" ? "mark" : "accent" }, 400, { gap: 100 });
+      marks.push({ at: "straight angle", label: text });
+      if (text !== "?") written.push(180);
+      facts.straight = `angles 1 and 2 on line 1: ${text}`;
+    }
     // (no stray digits in the row her line is written from: "two lines", "first line AB" — a "2" or "line1" is a number W17
     // holds her to)
     Object.assign(facts, { lines: `two lines crossing${c.point ? ` at ${c.point}` : ""}`, ...(ends.length === 4 ? { first: `line ${ends[0]}${ends[1]}`, second: `line ${ends[2]}${ends[3]}` } : {}) });
@@ -1835,6 +1925,14 @@ function roundOutline(c) {
   const ls = labels.map(radiusOf);
   if (ls.some((x) => !x || !(x.n > 0)) || new Set(ls.map((x) => x.unit)).size > 1) return { error: "round_radii_numbers" };
   if (c.shape === "oval") {
+    // (round d41, ST: an oval with NO written radii — c4-ch01-t02's egg, to compare with a circle: the labels answered the card —
+    // is drawn 3 : 2, nothing written on it; its radii view draws three radii unlabelled, the longest, the shortest and one
+    // between, so they are seen to differ. One radius alone still cannot say which oval)
+    if (!ls.length) {
+      const a = 3, b = 2, r = (deg) => { const t = rad(deg); return (a * b) / Math.hypot(b * Math.cos(t), a * Math.sin(t)); };
+      // (150°, upper left: the centre's label, bottom left, has its leader along 225°)
+      return { r, radii: [], more: [0, 90, 150].map((deg) => ({ deg })), unit: "", facts: { shape: "oval, not a circle", radii: "none" } };
+    }
     const ns = ls.map((x) => x.n), a = Math.max(...ns), b = Math.min(...ns);
     if (ns.length < 2) return { error: "oval_radii" };
     if (a === b) return { error: "oval_is_circle" };
@@ -2360,7 +2458,48 @@ function placesBoard(c, tl) {
  * scale. `from` 0-99999 to `to` (≤ 100000), ticks every `step` (2-10 intervals; fewer when the labels are long, so they
  * never touch), `marks` [{ value, label? }] (1-3): a tall tick at the value with its label — the value itself by default,
  * "?" for the asked one, or a short word ("Ram ka ghar"). counts: lines [{ gaps, ticks, innerTicks }], marks [{ at, label }].
+ * round d41 (ST, c4-ch06-t01's reader, Pass 6 C: "6 khaane" written on the 9 tick invites reading the end mark as the length):
+ * `spans` [{ from, to, label? }] (1-2) — a brace UNDER the line from one tick to another, its label at the brace's middle, on
+ * the span itself and on no mark. The label is the count of spaces it covers by default ("6 khaane" / "6 spaces"), "?" for
+ * the asked one (a slot), or a short label whose every number is that count or the span's length (to − from): "6 cm",
+ * "40 m". Both ends lie on ticks of the scale. A second span is drawn under the first.
  */
+/** A span label's numbers, each by the word after it: a count of spaces (khaane, spaces, gaps) is `n`, any other number `len`. */
+export function spanLabelTrue(label, n, len) {
+  for (const m of String(label).matchAll(/(\d+(?:\.\d+)?)\s*(\p{L}*)/gu)) {
+    const v = Number(m[1]), counted = /^(?:khaan\p{L}*|spaces?|gaps?)$/iu.test(m[2]);
+    if (v !== (counted ? n : len)) return false;
+  }
+  return true;
+}
+function scaleSpans(c, tl, X, y) {
+  const spans = c.spans;
+  if (spans === undefined) return { facts: [] };
+  if (!Array.isArray(spans) || spans.length < 1 || spans.length > 2) return { error: "scale_spans" };
+  const out = [];
+  for (const [k, sp] of spans.entries()) {
+    const a = sp?.from, b = sp?.to;
+    if (!isInt(a, c.from, c.to) || !isInt(b, c.from, c.to) || b <= a || (a - c.from) % c.step || (b - c.from) % c.step) return { error: "scale_span_range" };
+    const n = (b - a) / c.step, words = SPAN_WORD[langOf(c)];
+    let label;
+    if (sp.label === undefined) label = `${n} ${words[n === 1 ? 0 : 1]}`;
+    else {
+      label = String(sp.label).trim();
+      if (label !== "?" && (!fitsLabel(label) || textProblem(label))) return { error: "scale_span_label" };
+      // (a number on the span is what the span is, by its word: before khaane / spaces / gaps the count of spaces, else the
+      // length to − from — on a scale of 2s, "12 khaane" over 6 spaces is refused; review A1)
+      if (label !== "?" && !spanLabelTrue(label, n, b - a)) return { error: "scale_span_label_value" };
+    }
+    if (out.some((q) => q.a === a && q.b === b)) return { error: "scale_spans_same" };
+    // (under the tick labels, or under the span before it: the brace's top a little below what is drawn over that stretch)
+    const top = round1(bottomOf(tl.ops, X(a) - 2, X(b) + 2) + 8);
+    // (a label wider than the room at the scale's end is refused by name, not by the validator's id: review C4)
+    { const lb = textBox(label, "m", braceLabelAt({ from: [X(a), top], to: [X(b), top], side: "down" }, label, "m")); if (lb.x < 0 || lb.x + lb.w > BOARD.w) return { error: "scale_span_label_room" }; }
+    tl.add({ id: `span${k}`, op: "brace", from: [X(a), top], to: [X(b), top], side: "down", label, size: "m", ink: label === "?" ? "mark" : "accent", weight: 2, ...(label === "?" ? { role: ROLE.slot } : {}) }, 700, { gap: 400 });
+    out.push({ a, b, n, label });
+  }
+  return { facts: out };
+}
 function numberLineScale(c, tl) {
   const { from, to, step } = c;
   if (!isInt(from, 0, 99999) || !isInt(to, 1, 100000) || to <= from || !isInt(step, 1, 100000) || (to - from) % step) return { error: "scale_range" };
@@ -2393,8 +2532,11 @@ function numberLineScale(c, tl) {
     tl.add({ op: "text", at: [round1(lx), rows[r]], text: label, size: "s", ink: label === "?" ? "mark" : "accent" }, 500, { gap: 120 });
     pts.push({ at: String(m.value), label });
   }
+  const sp = scaleSpans(c, tl, X, y);
+  if (sp.error) return sp;
   return { counts: { lines: [{ gaps: N, ticks: N + 1, innerTicks: N - 1 }], ...(pts.length ? { marks: pts } : {}), labels: shown.filter(Boolean).length },
-    facts: { line: `${from} to ${to}`, step: `every ${step}`, ...(pts.length ? { marks: pts.map((q) => (q.label === "?" ? "?" : q.label)).join(", ").slice(0, 40) } : {}) } };
+    facts: { line: `${from} to ${to}`, step: `every ${step}`, ...(pts.length ? { marks: pts.map((q) => (q.label === "?" ? "?" : q.label)).join(", ").slice(0, 40) } : {}),
+      ...Object.fromEntries(sp.facts.map((q, k) => [`span${k + 1}`, `${q.a} to ${q.b}: ${q.label}`.slice(0, 40)])) } };
 }
 
 function numberLineZoom(c, tl) {
