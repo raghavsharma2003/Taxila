@@ -51,3 +51,50 @@ Each asked step carries reask, hindi, did, right, a help, and noView. `afterKeyR
 
 ## Rows for a second reader
 steady 34 and 62 (the asked worked steps), steady 42 (s1 c3), steady 66 (s2 c3), steady 102 (s3 c3), steady 74 (s3 e2 point), steady 98 (s3 worked close), stuck 74 (s2 remediation).
+
+## Second pass (after reread-c4-ch04-t01; M7, M8)
+
+| # | Status | What changed (row in my walk `f-c4-ch04-t01/walk4`, or the drive `f-c4-ch04-t01/drv`) |
+|---|---|---|
+| A1 | fixed | s1 c3's "Padha" column now reads "eight thousand / six hundred / forty", the reading the prompt speaks. The prompt is now "Scoreboard par jo number likha hai, {friend} ne use eight thousand six hundred forty padha…" (steady 48; this also fixes the C "Board ke scoreboard"). |
+| A2 | fixed | The s2 worked board is now Ticket [3476] beside Ank [3, 4, 7, 6]. No "Jagah" title, so the board no longer shows the asked step's key. |
+| A3 | fixed | Captions on place-value cards point at the number and never read it aloud: s2 e1's and e2's pictures, and the view captions of s2 e1, c1 and rem[0].then ("Yahan wahi board wala number hai…", drive pic7). |
+| B1 | fixed | The s1 close now gives its reason in words the told step does not use: "Twenty-seven ke 2 aur 7 bachi do jagah bharte hain, toh chaaron ank 3, 8, 2, 7 milkar 3827" (steady 34). |
+| B2 | fixed | The s2 close's reason is now a reason, not a second list of the values: "har jagah apne daayen wali se das guna hai, isliye ank ki value jagah ke saath badalti hai". The values are said once (steady 70). |
+| B3 | fixed | The asked step's told now reasons from the words: "Chaar khaane banenge, kyunki sabse bada hissa three thousand hai, aur hazaar se ikai tak chaar jagah hain…" (stuck 48). |
+| B4 | fixed | s3 e3 now asks the other way: "Ab ulta: kis number ka expanded form 8000 + 70 hai?" (key 8070; wrongIfMis 870, routed to drop-zero; re-solved). No number spoken in it is its key (steady 90 and 96). |
+| B5 | fixed | s1 e2's picture caption: "…pehle do hisse ek-ek khaane mein, forty-five do khaanon mein" (drive pic1). |
+
+- **Also added:** s2's own step got a picture (place-value 3476, hundreds marked 400). It cures the drive's `reaskRunning` at pic10.
+- **C fixed:**
+  - s2 c2's board now reads "6 carton: 1000 pencil har carton" (no "1000-1000"), with its reason in the board's words.
+  - s2 e3's help now says "5000 se hazaar ki jagah".
+- **C left:**
+  - "khaane" and "jagah" as two names for one thing. Both are on boards and the W5 board check needs a board's words in the line, so it is not free.
+  - s2 rem[0], spoken to a tens miss.
+- **Checks:**
+  - The checker exits 0 in plain, `--standard` and `--d36`; `--all` exits 0.
+  - dry.sh is red only at steering 16, steering 18 and offtopic 24.
+  - The drive (a picture asked at cards 0 to 19, `f-c4-ch04-t01/drive-pic.json`) has no gated flag.
+  - The four tests: 58 pass, 0 fail.
+
+### Gated rows that are the walk's
+- **steering 16** (orderParts, partOnce, pictureDrawn): a second picture request goes on to e2's card with its point unsaid (M4).
+- **steering 18** (orderDisplaced): knock-on of steering 16 (M8b).
+- **offtopic 24** (`replyPointCardNext`, kind b): may be the predicate's (M4).
+
+### The 12 cards with no honest picture (M8a)
+| Card | What every honest drawing on an existing template would show |
+|---|---|
+| s1 c1 | Any drawing of four thousand seven hundred fifteen's places writes 4, 7, 1, 5, which is the key 4715 digit by digit. A drawing of fifteen alone writes its last two digits. |
+| s1 c2 | The places of nine thousand three hundred forty-one write 9, 3, 4, 1, which is the key. |
+| s1 c3 | The digits of 8614 in their boxes show 1 ten and 4 ones, which is the answer's reason (fourteen, so "No"). |
+| s1 rem[0].then | The places of seven thousand two hundred eighty-four write 7284, the number the card asks to check, so the drawing gives "Yes". |
+| s1 rem[1].then | The places of three thousand one hundred nineteen write 3, 1, 1, 9, which is the key 3119. |
+| s2 c2 | The cartons, packets and loose pencils placed by value write 6, 0, 4, 3, which is the key 6043. |
+| s2 rem[1].then | The abacus spikes drawn as places write 8, 3, 0, 4, which is the key 8304. |
+| s3 c1 | Five thousand nine in places writes 5, 0, 0, 9, which is the key. |
+| s3 c2 | Eight thousand sixty in places writes 8, 0, 6, 0, which is the key. |
+| s3 rem[0].then | Eight thousand three in places writes 8, 0, 0, 3, which is the key. |
+| s3 rem[1].then | Five thousand seventy in four boxes writes 5, 0, 7, 0, which is the key. |
+| teach-back | Four thousand six hundred eight in places writes 4, 6, 0, 8, which is the key. |
