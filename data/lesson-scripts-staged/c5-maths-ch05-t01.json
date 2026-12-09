@@ -401,8 +401,8 @@
       },
       "key": "10",
       "why": {
-       "hi": "ek daud 100 m ki hai, aur 10 × 100 m = 1000 m, jo 1 km hai",
-       "en": "one race is 100 m, and 10 × 100 m = 1000 m, which is 1 km"
+       "hi": "10 daud lagti hain: 10 × 100 m = 1000 m, jo 1 km hai",
+       "en": "it takes 10 races: 10 × 100 m = 1000 m, which is 1 km"
       },
       "accept": [
        "das",
@@ -436,15 +436,36 @@
       "whyAlt": {
        "hi": "1000 m mein 100 m das baar aata hai, isliye das daud lagti hain",
        "en": "100 m goes into 1000 m ten times, so it takes ten races"
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "500 m",
+         "items": [
+          "5 daud"
+         ]
+        },
+        "right": {
+         "title": "1000 m",
+         "items": [
+          "? daud"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 5 daud se 500 m bante dikhaye hain, aur 1000 m ke aage sawaal hai.",
+       "en": "Here 5 races make 500 m, and there is a question beside 1000 m."
       }
      },
      "simpler": {
-      "hi": "100 m ki daud ek ke baad ek jodte jao. Jab kul 1000 m ho jaayein, tab 1 km poora hota hai.",
-      "en": "Keep joining 100 m races one after another. When the total is 1000 m, 1 km is complete."
+      "hi": "Har daud 100 m jodti hai; ek-ek daud jodte jao jab tak kul 1000 m na ho jaaye, aur dekho kitni daud lagi.",
+      "en": "Each race adds 100 m; keep adding races one by one until the total is 1000 m, and see how many races it took."
      },
      "pointAlt": {
-      "hi": "Ek metre ko ek lamba kadam socho. Aise 1000 kadam chalo, tab jaakar ek kilometre ki doori poori hoti hai.",
-      "en": "Think of one metre as one big stride. Walk 1000 such strides, and only then is a kilometre covered."
+      "hi": "Ek lambi sadak socho jo theek 1 km, yaani 1000 m, ki hai. Us par 100 m wali daud ek ke peeche ek lagti jaayein, jab tak sadak khatam na ho.",
+      "en": "Picture a long road exactly 1 km, that is 1000 m, long. Run 100 m races along it one after another, until the road ends."
      },
      "viewCaption": {
       "hi": "Baayein ek daud ke 100 m hain, aur daayein poore 1 km ke 1000 m.",
@@ -503,7 +524,6 @@
        "do sau cm"
       ],
       "targets": "c5-maths-ch05-t01-m-km-100m",
-      "wrongIfMis": "2000 cm",
       "board": {
        "template": "number-line-scale@1",
        "params": {
@@ -549,8 +569,44 @@
        "en": "one metre holds a hundred cm, so two metres hold two hundred cm"
       },
       "viewCaption": {
-       "hi": "Board par 0 se 3 tak nishaan hain, aur kapda 2 m par khatam hota hai.",
-       "en": "The board has marks from 0 to 3, and the cloth ends at 2 m."
+       "hi": "Board par 0 se 3 tak nishaan hain, aur 2 m par ek nishaan bana hai.",
+       "en": "The board has marks from 0 to 3, with one mark at 2 m."
+      },
+      "wrongAnswers": [
+       {
+        "answer": "2000 cm",
+        "accept": [
+         "2000",
+         "do hazaar cm",
+         "do hazaar",
+         "2000 centimetre"
+        ],
+        "why": {
+         "hi": "2000 cm toh 20 m ho jaate. Metre se cm mein 100 ka guna hota hai; 1000 wali jodi km aur metre ki hai.",
+         "en": "2000 cm would be 20 m. From metres to cm we multiply by 100; the 1000 pair is km and metres."
+        }
+       }
+      ],
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1 m",
+         "items": [
+          "100 cm"
+         ]
+        },
+        "right": {
+         "title": "2 m",
+         "items": [
+          "? cm"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 1 m ke saath uske 100 cm likhe hain, aur 2 m ke aage sawaal hai.",
+       "en": "Here 1 m is shown with its 100 cm, and there is a question beside 2 m."
       }
      },
      "simpler": {
@@ -597,8 +653,8 @@
       }
      },
      "point": {
-      "hi": "Ek hi doori ko km mein likho toh chhota number aata hai, metre mein likho toh bada number. Bada unit, chhota number, kyunki ek km mein bahut saare metre samaate hain.",
-      "en": "Write one distance in km and you get a small number; write it in metres and you get a big number. Bigger unit, smaller number, because one km holds many metres."
+      "hi": "Ek hi doori ko km mein likho toh chhota number aata hai, metre mein likho toh bada number, jaise 3 km = 3000 m. Bada unit, chhota number, kyunki ek km mein bahut saare metre samaate hain.",
+      "en": "Write one distance in km and you get a small number; write it in metres and you get a big number, like 3 km = 3000 m. Bigger unit, smaller number, because one km holds many metres."
      },
      "ask": {
       "prompt": {
@@ -607,8 +663,8 @@
       },
       "key": "8 km",
       "why": {
-       "hi": "har 1000 m ka 1 km banta hai, aur 8000 m mein 8 baar 1000 m hai",
-       "en": "every 1000 m makes 1 km, and 8000 m is 8 lots of 1000 m"
+       "hi": "8000 m mein 8 baar 1000 m hai, isliye sadak 8 km lambi hai",
+       "en": "8000 m holds 1000 m 8 times, so the road is 8 km long"
       },
       "accept": [
        "8",
@@ -666,6 +722,27 @@
       "viewCaption": {
        "hi": "Board par sadak 0 se 8000 m tak hai.",
        "en": "On the board the road runs from 0 to 8000 m."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1000 m",
+         "items": [
+          "1 km"
+         ]
+        },
+        "right": {
+         "title": "8000 m",
+         "items": [
+          "? km"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 1000 m ke saath 1 km likha hai, aur 8000 m ke aage sawaal hai.",
+       "en": "Here 1000 m is shown as 1 km, and there is a question beside 8000 m."
       }
      },
      "simpler": {
@@ -718,12 +795,12 @@
       },
       "ask": {
        "prompt": {
-        "hi": "Chakkar metre mein hai; 1 km ko pehle kis unit mein badlenge?",
-        "en": "The round is in metres; into which unit do we first change 1 km?"
+        "hi": "1 km ko pehle kis unit mein badlenge?",
+        "en": "Into which unit do we first change 1 km?"
        },
        "hindi": {
-        "hi": "Chakkar metre mein naapa hai. 1 km ko kis unit mein badloge?",
-        "en": "The round is measured in metres. Into which unit will you change 1 km?"
+        "hi": "Chakkar aur Rahul ki doori ek jaise unit mein ho, iske liye 1 km ko kya banaoge?",
+        "en": "For the round and Rahul's distance to be in the same unit, what will you turn 1 km into?"
        },
        "reask": {
         "hi": "1 km ko kis unit mein badlenge, taaki chakkar se mile?",
@@ -764,8 +841,8 @@
       "chaar chakkar"
      ],
      "simpler": {
-      "hi": "Ek chakkar 250 m ka hai; 1000 m mein 250 m jitni baar aata hai, utne chakkar lagenge.",
-      "en": "One round is 250 m; as many times as 250 m goes into 1000 m, that many rounds are needed."
+      "hi": "Board par 250 m ke barabar nishaan bane hain; 1000 m tak jitne nishaan aate hain, utne chakkar lagenge.",
+      "en": "The board has marks every 250 m; as many marks as there are up to 1000 m, that many rounds are needed."
      },
      "board": {
       "template": "number-line-scale@1",
@@ -818,6 +895,27 @@
      "viewCaption": {
       "hi": "Board par pehla chakkar 250 m par khatam hota hai.",
       "en": "On the board the first round ends at 250 m."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "1 chakkar",
+        "items": [
+         "250 m"
+        ]
+       },
+       "right": {
+        "title": "2 chakkar",
+        "items": [
+         "500 m"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan ek chakkar 250 m ka, aur do chakkar 500 m ke dikhaye hain.",
+      "en": "Here one round is 250 m, and two rounds are 500 m."
      }
     },
     "answer": {
@@ -925,8 +1023,29 @@
       "en": "changed a distance in km into metres"
      },
      "viewCaption": {
-      "hi": "Board par ghar 0 par hai aur market 4 km par.",
-      "en": "On the board home is at 0 and the market at 4 km."
+      "hi": "Board par 0 se 5 tak nishaan hain, aur market 4 par hai.",
+      "en": "The board has marks from 0 to 5, and the market is at 4."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "1 km",
+        "items": [
+         "1000 m"
+        ]
+       },
+       "right": {
+        "title": "4 km",
+        "items": [
+         "? m"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan 1 km ke 1000 m likhe hain, aur market tak ke 4 km ke aage sawaal hai.",
+      "en": "Here 1 km is shown as 1000 m, and there is a question beside the 4 km to the market."
      }
     },
     {
@@ -948,7 +1067,6 @@
       "teen sau cm"
      ],
      "targets": "c5-maths-ch05-t01-m-km-100m",
-     "wrongIfMis": "3000 cm",
      "board": {
       "template": "number-line-scale@1",
       "params": {
@@ -1000,6 +1118,42 @@
      "viewCaption": {
       "hi": "Board par 0 se 4 m tak nishaan hain, aur parda 3 m par khatam hota hai.",
       "en": "The board has marks from 0 to 4 m, and the curtain ends at 3 m."
+     },
+     "wrongAnswers": [
+      {
+       "answer": "3000 cm",
+       "accept": [
+        "3000",
+        "teen hazaar cm",
+        "teen hazaar",
+        "3000 centimetre"
+       ],
+       "why": {
+        "hi": "3000 cm toh 30 m ho jaate. Ek metre mein sirf 100 cm hote hain; 1000 wali jodi km aur metre ki hai.",
+        "en": "3000 cm would be 30 m. One metre holds only 100 cm; the 1000 pair is km and metres."
+       }
+      }
+     ],
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "1 m",
+        "items": [
+         "100 cm"
+        ]
+       },
+       "right": {
+        "title": "3 m",
+        "items": [
+         "? cm"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan 1 m ke 100 cm likhe hain, aur parde ke 3 m ke aage sawaal hai.",
+      "en": "Here 1 m is shown as 100 cm, and there is a question beside the curtain's 3 m."
      }
     },
     {
@@ -1073,6 +1227,27 @@
      "viewCaption": {
       "hi": "Board par 0 se 6000 m tak nishaan hain, aur 600 m shuru ke paas hai.",
       "en": "The board has marks from 0 to 6000 m, and 600 m sits near the start."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "1 km",
+        "items": [
+         "1000 m"
+        ]
+       },
+       "right": {
+        "title": "600 m",
+        "items": [
+         "600 m"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan ek taraf 1 km ke 1000 m hain, doosri taraf 600 m.",
+      "en": "Here one side shows the 1000 m of 1 km, the other side 600 m."
      }
     }
    ],
@@ -1171,6 +1346,27 @@
       "viewCaption": {
        "hi": "Board par sadak 0 se 9 km tak hai.",
        "en": "On the board the road runs from 0 to 9 km."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1 km",
+         "items": [
+          "1000 m"
+         ]
+        },
+        "right": {
+         "title": "9 km",
+         "items": [
+          "? m"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan ek km ke saath uske 1000 m likhe hain, aur 9 km ke aage sawaal hai.",
+       "en": "Here one km is shown with its 1000 m, and there is a question beside 9 km."
       }
      },
      "sayAlt": {
@@ -1259,6 +1455,27 @@
       "viewCaption": {
        "hi": "Board par sadak 0 se 5000 m tak hai.",
        "en": "On the board the road runs from 0 to 5000 m."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1000 m",
+         "items": [
+          "1 km"
+         ]
+        },
+        "right": {
+         "title": "5000 m",
+         "items": [
+          "? km"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 1000 m ek km ke barabar likha hai, aur 5000 m ke aage sawaal hai.",
+       "en": "Here 1000 m is shown equal to one km, and there is a question beside 5000 m."
       }
      },
      "sayAlt": {
@@ -1271,8 +1488,8 @@
     "hi": "Ab hum km, metre aur cm ke beech badalna seekhenge, jab ek doori do unit mein likhi ho.",
     "en": "Next we learn to convert between km, metres and cm, when one distance is written in two units.",
     "simpler": {
-     "hi": "Ab seekhenge ki 2 km 50 m jaisi doori ko sirf metre mein kaise likhte hain.",
-     "en": "Next we learn to write a distance like 2 km 50 m in metres only."
+     "hi": "1 km mein 1000 m aur 1 m mein 100 cm hote hain. Agla kaam: do unit mein likhi doori ko ek hi unit mein likhna.",
+     "en": "1 km has 1000 m and 1 m has 100 cm. Next: writing a distance given in two units in one unit."
     }
    },
    "covered": {
@@ -1334,8 +1551,8 @@
       }
      },
      "point": {
-      "hi": "Har km mein 1000 m hote hain, toh km ko metre banane ke liye km ki sankhya ko 1000 se guna karo. Chhote unit, metre, mein badlo toh number bada ho jaata hai: chhota unit, bada number.",
-      "en": "Every km has 1000 m, so to turn km into metres multiply the number of km by 1000. Change to the smaller unit, the metre, and the number gets bigger: smaller unit, bigger number."
+      "hi": "Har km mein 1000 m hote hain, toh km ko metre banane ke liye km ki sankhya ko 1000 se guna karo, jaise 4 km = 4 × 1000 = 4000 m. Chhote unit, metre, mein badlo toh number bada ho jaata hai: chhota unit, bada number.",
+      "en": "Every km has 1000 m, so to turn km into metres multiply the number of km by 1000, like 4 km = 4 × 1000 = 4000 m. Change to the smaller unit, the metre, and the number gets bigger: smaller unit, bigger number."
      },
      "ask": {
       "prompt": {
@@ -1404,8 +1621,29 @@
        "en": "seven km means a thousand metres seven times, that is seven thousand metres"
       },
       "viewCaption": {
-       "hi": "Board par 1 km ke neeche 1000 m likha hai, aur train 7 km par hai.",
-       "en": "On the board 1000 m is written under 1 km, and the train is at 7 km."
+       "hi": "Board par 1 ke paas 1000 m likha hai, aur train 7 par hai.",
+       "en": "On the board 1000 m is written by the 1, and the train is at 7."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1 km",
+         "items": [
+          "1000 m"
+         ]
+        },
+        "right": {
+         "title": "7 km",
+         "items": [
+          "? m"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 1 km ke 1000 m likhe hain, aur train ke 7 km ke aage sawaal hai.",
+       "en": "Here 1 km is shown as 1000 m, and there is a question beside the train's 7 km."
       }
      },
      "simpler": {
@@ -1444,13 +1682,17 @@
         {
          "value": 2000,
          "label": "2 km"
+        },
+        {
+         "value": 2050,
+         "label": "2050 m"
         }
        ]
       }
      },
      "point": {
-      "hi": "km aur metre wali doori mein pehle km ko metre banao, phir bache metre jodo. Bache metre sau se kam hon, toh sau ki jagah 0 aata hai; use chhodna mat. Rekha par poore km pehle aate hain, phir bache metre.",
-      "en": "In a distance in km and metres, change the km to metres first, then add the metres left over. If the leftover metres are fewer than a hundred, a 0 goes in the hundreds place; don't drop it. On the line the whole km come first, then the metres left over."
+      "hi": "km aur metre wali doori mein pehle km ko metre banao, phir bache metre jodo: jaise 2 km 50 m = 2000 + 50 = 2050 m. Bache metre sau se kam hon, toh sau ki jagah 0 aata hai; use chhodna mat.",
+      "en": "In a distance in km and metres, change the km to metres first, then add the metres left over: like 2 km 50 m = 2000 + 50 = 2050 m. If the leftover metres are fewer than a hundred, a 0 goes in the hundreds place; don't drop it."
      },
      "ask": {
       "prompt": {
@@ -1513,6 +1755,27 @@
       "viewCaption": {
        "hi": "Board par race ke 3 km, yaani 3000 m, par nishaan hai.",
        "en": "The board marks the race's 3 km, that is 3000 m."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "3 km",
+         "items": [
+          "3000 m"
+         ]
+        },
+        "right": {
+         "title": "40 m",
+         "items": [
+          "40 m"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan race ke 3 km aur 40 m alag-alag metre mein likhe hain.",
+       "en": "Here the race's 3 km and 40 m are each written in metres."
       }
      },
      "simpler": {
@@ -1520,12 +1783,12 @@
       "en": "First turn the km into metres, then add the leftover metres. If the hundreds place stays empty, write 0 there."
      },
      "pointAlt": {
-      "hi": "Sau ka khaana kabhi khaali mat chhodo: 2 km 50 m mein 2000 ke baad 50 aata hai, toh beech mein 0 rehta hai.",
-      "en": "Never leave the hundreds place empty: in 2 km 50 m, 50 comes after 2000, so a 0 stays in between."
+      "hi": "Sau ka khaana kabhi khaali mat chhodo: 5 km 7 m mein 5000 ke baad sirf 7 aata hai, toh beech mein do 0 rehte hain: 5007 m.",
+      "en": "Never leave the hundreds place empty: in 5 km 7 m only 7 comes after 5000, so two zeros stay in between: 5007 m."
      },
      "viewCaption": {
-      "hi": "Board par 0 se 3000 m tak nishaan hain, aur 2 km 2000 m par hai.",
-      "en": "The board has marks from 0 to 3000 m, and 2 km is at 2000 m."
+      "hi": "Board par 2 km 2000 m par hai, aur uske thoda aage 2050 m.",
+      "en": "On the board 2 km is at 2000 m, and 2050 m just beyond it."
      }
     },
     {
@@ -1559,8 +1822,8 @@
       }
      },
      "point": {
-      "hi": "Ulta bhi kar sakte hain. Har 1000 m = 1 km, toh metre mein jitne poore hazaar hain, utne km likho, aur jo metre bachein woh metre mein hi likho.",
-      "en": "We can go the other way too. Every 1000 m = 1 km, so write as many km as there are whole thousands in the metres, and the metres left over stay in metres."
+      "hi": "Ulta bhi kar sakte hain. Har 1000 m = 1 km, toh metre mein jitne poore hazaar hain, utne km likho, aur jo metre bachein woh metre mein hi likho, jaise 4500 m = 4 km 500 m.",
+      "en": "We can go the other way too. Every 1000 m = 1 km, so write as many km as there are whole thousands in the metres, and the metres left over stay in metres, like 4500 m = 4 km 500 m."
      },
      "ask": {
       "prompt": {
@@ -1568,7 +1831,7 @@
        "en": "A road is 6200 m long. Give its length in km and metres."
       },
       "key": "6 km 200 m",
-      "targets": "c5-maths-ch05-t01-m-km-100m",
+      "targets": "c5-maths-ch05-t01-m-mixed-concat",
       "why": {
        "hi": "6200 m mein 6000 m yaani 6 km hain, aur 200 m bachte hain",
        "en": "6200 m holds 6000 m, that is 6 km, with 200 m left"
@@ -1622,6 +1885,28 @@
       "viewCaption": {
        "hi": "Board par sadak 6200 m par khatam hoti hai.",
        "en": "On the board the road ends at 6200 m."
+      },
+      "wrongIfMis": "6 km 2 m",
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "6200 m",
+         "items": [
+          "6000 m + 200 m"
+         ]
+        },
+        "right": {
+         "title": "1000 m",
+         "items": [
+          "1 km"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 6200 m ko 6000 m aur 200 m mein likha hai, aur 1000 m ke saath 1 km.",
+       "en": "Here 6200 m is written as 6000 m and 200 m, and 1000 m beside 1 km."
       }
      },
      "simpler": {
@@ -1674,12 +1959,12 @@
       },
       "ask": {
        "prompt": {
-        "hi": "Pehle kise metre mein badlenge, 4 km ko ya 85 m ko?",
-        "en": "Which do we change to metres first, the 4 km or the 85 m?"
+        "hi": "Inmein se kise metre mein badalna hai, 4 km ko ya 85 m ko?",
+        "en": "Which must change to metres, the 4 km or the 85 m?"
        },
        "hindi": {
-        "hi": "4 km aur 85 m mein se kise metre mein badalna padega?",
-        "en": "Of 4 km and 85 m, which one needs changing to metres?"
+        "hi": "4 km aur 85 m mein se kaun abhi metre mein nahi likha hai?",
+        "en": "Of 4 km and 85 m, which is not yet written in metres?"
        },
        "reask": {
         "hi": "4 km ko ya 85 m ko, kise metre mein badalna hai?",
@@ -1770,8 +2055,29 @@
       "en": "85 sits only in the tens and ones, so the hundreds place keeps a 0"
      },
      "viewCaption": {
-      "hi": "Board par 4 km ka nishaan 4000 m par hai; raasta usse thoda aage jaata hai.",
-      "en": "On the board the 4 km mark is at 4000 m; the path goes a little beyond it."
+      "hi": "Board par 0 se 5000 m tak nishaan hain, aur 4000 m par ek nishaan bana hai.",
+      "en": "The board has marks from 0 to 5000 m, with one mark at 4000 m."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "4 km",
+        "items": [
+         "4000 m"
+        ]
+       },
+       "right": {
+        "title": "85 m",
+        "items": [
+         "85 m"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan raaste ke 4 km aur 85 m alag-alag metre mein likhe hain.",
+      "en": "Here the path's 4 km and 85 m are each written in metres."
      }
     },
     "answer": {
@@ -1877,6 +2183,27 @@
      "viewCaption": {
       "hi": "Board par 5 m wala nishaan 500 cm par hai.",
       "en": "On the board the 5 m mark is at 500 cm."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "1 m",
+        "items": [
+         "100 cm"
+        ]
+       },
+       "right": {
+        "title": "5 m 8 cm",
+        "items": [
+         "? cm"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan 1 m ke 100 cm likhe hain, aur rassi ke 5 m 8 cm ke aage sawaal hai.",
+      "en": "Here 1 m is shown as 100 cm, and there is a question beside the rope's 5 m 8 cm."
      }
     },
     {
@@ -1950,6 +2277,27 @@
      "viewCaption": {
       "hi": "Board par 10 km wala nishaan 10000 m par hai.",
       "en": "On the board the 10 km mark is at 10000 m."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "10 km",
+        "items": [
+         "10000 m"
+        ]
+       },
+       "right": {
+        "title": "60 m",
+        "items": [
+         "60 m"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan metro line ke 10 km aur 60 m alag-alag metre mein likhe hain.",
+      "en": "Here the metro line's 10 km and 60 m are each written in metres."
      }
     },
     {
@@ -2023,6 +2371,27 @@
      "viewCaption": {
       "hi": "Board par sadak 11000 m par khatam hoti hai.",
       "en": "On the board the road ends at 11000 m."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "1000 m",
+        "items": [
+         "1 km"
+        ]
+       },
+       "right": {
+        "title": "11000 m",
+        "items": [
+         "? km"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan 1000 m ek km ke barabar likha hai, aur sadak ke 11000 m ke aage sawaal hai.",
+      "en": "Here 1000 m is shown equal to one km, and there is a question beside the road's 11000 m."
      }
     }
    ],
@@ -2126,6 +2495,27 @@
       "viewCaption": {
        "hi": "Board par nahar 0 se 12 km tak hai.",
        "en": "On the board the canal runs from 0 to 12 km."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1 km",
+         "items": [
+          "1000 m"
+         ]
+        },
+        "right": {
+         "title": "12 km",
+         "items": [
+          "? m"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 1 km ke 1000 m likhe hain, aur nahar ke 12 km ke aage sawaal hai.",
+       "en": "Here 1 km is shown as 1000 m, and there is a question beside the canal's 12 km."
       }
      },
      "sayAlt": {
@@ -2227,6 +2617,27 @@
       "viewCaption": {
        "hi": "Board par 1 km wala nishaan 1000 m par hai.",
        "en": "On the board the 1 km mark is at 1000 m."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1 km",
+         "items": [
+          "1000 m"
+         ]
+        },
+        "right": {
+         "title": "5 m",
+         "items": [
+          "5 m"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan daud ke 1 km aur 5 m alag-alag metre mein likhe hain.",
+       "en": "Here the race's 1 km and 5 m are each written in metres."
       }
      },
      "sayAlt": {
@@ -2315,6 +2726,27 @@
       "viewCaption": {
        "hi": "Board par doori 14000 m par khatam hoti hai.",
        "en": "On the board the distance ends at 14000 m."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "1000 m",
+         "items": [
+          "1 km"
+         ]
+        },
+        "right": {
+         "title": "14000 m",
+         "items": [
+          "? km"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 1000 m ek km ke barabar likha hai, aur 14000 m ke aage sawaal hai.",
+       "en": "Here 1000 m is shown equal to one km, and there is a question beside 14000 m."
       }
      },
      "sayAlt": {
@@ -2327,8 +2759,8 @@
     "hi": "Ab hum yeh chunenge ki kis cheez ko cm mein naapein, kise metre mein aur kise km mein.",
     "en": "Next we choose which things to measure in cm, which in metres and which in km.",
     "simpler": {
-     "hi": "Ab dekhenge kaunsi cheez kis unit mein naapein.",
-     "en": "Now we see which unit to measure each thing in."
+     "hi": "Km aur metre wali doori metre mein likhte waqt sau ki khaali jagah par 0 aata hai. Agla kaam: har cheez ke liye theek unit chunna.",
+     "en": "When a distance in km and metres is written in metres, an empty hundreds place gets a 0. Next: choosing the right unit for each thing."
     }
    },
    "covered": {
@@ -2459,6 +2891,27 @@
       "viewCaption": {
        "hi": "Board par nakhoon ki chaudai aur ek lamba kadam, dono ek saath hain.",
        "en": "The board shows a fingernail's width and a big stride side by side."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "rubber",
+         "items": [
+          "kuch nakhoon jitna"
+         ]
+        },
+        "right": {
+         "title": "kamra",
+         "items": [
+          "kuch lambe kadam"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan rubber kuch nakhoon jitna dikhaya hai, aur kamra kuch lambe kadam jitna.",
+       "en": "Here an eraser is shown as a few fingernails long, and a room as a few big strides."
       }
      },
      "simpler": {
@@ -2577,6 +3030,27 @@
       "viewCaption": {
        "hi": "Board par ek kadam aur 12 minute ki chaal aamne-saamne hain.",
        "en": "The board puts one stride and a 12-minute walk face to face."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "tower",
+         "items": [
+          "lagbhag 40 kadam"
+         ]
+        },
+        "right": {
+         "title": "1 km",
+         "items": [
+          "lagbhag 1000 kadam"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan tower lagbhag 40 kadam jitna hai, aur 1 km lagbhag 1000 kadam.",
+       "en": "Here the tower is about 40 strides, and 1 km about 1000 strides."
       }
      },
      "simpler": {
@@ -2620,16 +3094,16 @@
       },
       "result": "metre",
       "why": {
-       "hi": "woh kuch kadam lambi hai",
+       "hi": "woh kuch kadam lamba hai",
        "en": "it is a few strides long"
       },
       "simpler": {
-       "hi": "Cricket pitch kuch lambe kadam jitni hai, aur ek km se bahut chhoti. Isliye uske liye metre theek hai.",
-       "en": "A cricket pitch is a few big strides long, and far less than one km. So metres are right for it."
+       "hi": "Cricket pitch ek km se bahut chhota hai, par ek kadam se kaafi lamba. Isliye uske liye metre theek hai.",
+       "en": "A cricket pitch is far shorter than a km, but much longer than one stride. So metres are right for it."
       },
       "told": {
-       "hi": "Cricket pitch kuch kadam lambi hai, toh uske liye metre theek hai.",
-       "en": "A cricket pitch is a few strides long, so metres suit it."
+       "hi": "Cricket pitch kuch lambe kadam jitna hai, toh uske liye metre theek hai.",
+       "en": "A cricket pitch is a few big strides long, so metres suit it."
       }
      }
     ],
@@ -2681,6 +3155,27 @@
      "whyAlt": {
       "hi": "do shehron ke beech ki doori metre mein bahut bada number banti, isliye km",
       "en": "the distance between two cities would be a huge number in metres, so km"
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Cricket pitch",
+        "items": [
+         "kuch second ki chaal"
+        ]
+       },
+       "right": {
+        "title": "Jaipur se Delhi",
+        "items": [
+         "kai din ki chaal"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan pitch par chalna kuch second ka kaam hai, aur Jaipur se Delhi kai din ka.",
+      "en": "Here walking a pitch takes a few seconds, and Jaipur to Delhi many days."
      }
     },
     "answer": {
@@ -2795,6 +3290,27 @@
      "viewCaption": {
       "hi": "Board par ek taraf ek kadam, doosri taraf kai minute ki chaal.",
       "en": "The board shows one stride on one side, many minutes of walking on the other."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "gira ped",
+        "items": [
+         "15 lambe kadam"
+        ]
+       },
+       "right": {
+        "title": "1 km",
+        "items": [
+         "12 minute ki chaal"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan gira ped 15 lambe kadam jitna hai, aur 1 km 12 minute ki chaal.",
+      "en": "Here the fallen tree is 15 big strides, and 1 km a 12-minute walk."
      }
     },
     {
@@ -2875,6 +3391,27 @@
      "viewCaption": {
       "hi": "Board par ek kadam ka metre hai, aur playground ke aage 90 likha hai.",
       "en": "The board shows a metre as one stride, and 90 beside the playground."
+     },
+     "pictureBoard": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "90 cm",
+        "items": [
+         "ek kadam se bhi kam"
+        ]
+       },
+       "right": {
+        "title": "90 km",
+        "items": [
+         "ghanton ki chaal"
+        ]
+       }
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan 90 cm ek kadam se bhi chhota hai, aur 90 km ghanton ki chaal.",
+      "en": "Here 90 cm is less than one stride, and 90 km is hours of walking."
      }
     }
    ],
@@ -2996,6 +3533,27 @@
       "viewCaption": {
        "hi": "Board par nakhoon aur kadam, do chhote naap ek saath hain.",
        "en": "The board shows a fingernail and a stride, two small measures side by side."
+      },
+      "pictureBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "9 cm",
+         "items": [
+          "ek ungli jitna"
+         ]
+        },
+        "right": {
+         "title": "9 km",
+         "items": [
+          "ghanton ki chaal"
+         ]
+        }
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan 9 cm ek ungli jitna hai, aur 9 km ghanton ki chaal.",
+       "en": "Here 9 cm is about a finger, and 9 km is hours of walking."
       }
      },
      "sayAlt": {
@@ -3042,8 +3600,8 @@
    "en": "wrote a distance in km and metres in metres only"
   },
   "why": {
-   "hi": "7 km = 7000 m, aur 7000 + 30 = 7030; sau ki jagah 0 aata hai, isliye 730 nahi",
-   "en": "7 km = 7000 m, and 7000 + 30 = 7030; the hundreds place holds 0, so not 730"
+   "hi": "7 km = 7000 m, aur 7000 + 30 = 7030; sau ki jagah 0 aata hai",
+   "en": "7 km = 7000 m, and 7000 + 30 = 7030; the hundreds place holds 0"
   },
   "simpler": {
    "hi": "Pehle 7 km ko metre mein badlo, phir 30 m jodo. Sau ki jagah khaali na chhodo.",
