@@ -11,6 +11,8 @@ export const DRIVES_DIR = join(ROOT, "evals/hybrid-side-by-side/drives");
 export const KNOWN_RED = join(DRIVES_DIR, "KNOWN-RED.json");
 /** Every driven lesson's output name starts so; no child's walk does (a child's is `<persona>-…`, the four personas). */
 export const DRIVEN_PREFIX = "drive--";
+/** The seeks the harness's driver() walks to (hybrid-side-by-side.mjs): a card, an asked step, the wrap's closing question. */
+export const DRIVE_SEEKS = Object.freeze(["card", "step", "wrap"]);
 const PART = /^[A-Za-z0-9_.]+(?:-[A-Za-z0-9_.]+)*$/;
 
 /** The output name of a driven lesson walked by the matrix. */
@@ -34,7 +36,8 @@ export function drivesFor(topics, dir = DRIVES_DIR) {
         if (d?.topicId !== topicId) throw new Error(`${rel}: ${d?.name}: topicId ${d?.topicId} is not the folder's ${topicId}`);
         if (!PART.test(String(d.name ?? "")) || !PART.test(file) || /--/.test(`${file}|${d.name}`)) throw new Error(`${rel}: ${d?.name}: a file or lesson name must be letters, digits, '_', '.' and single '-'`);
         if (seen.has(d.name)) throw new Error(`${rel}: two driven lessons named ${d.name}`);
-        if (!["card", "step"].includes(d.seek) || !Array.isArray(d.then)) throw new Error(`${rel}: ${d.name}: seek "card"|"step" and a then list`);
+        // (d40 RULING R12 B4: the seeks driver() takes — "wrap" too, the wrap's closing question — so goodbye drives join the gate)
+        if (!DRIVE_SEEKS.includes(d.seek) || !Array.isArray(d.then)) throw new Error(`${rel}: ${d.name}: seek ${DRIVE_SEEKS.map((x) => `"${x}"`).join("|")} and a then list`);
         seen.add(d.name);
         out.push({ topicId, file, rel, d });
       }

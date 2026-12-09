@@ -5,6 +5,7 @@
 import { drawnContradictionsOf } from "./drawn-pages.mjs";
 import { readFileSync, readdirSync } from "node:fs";
 import { verdictMisplaced } from "./checks.mjs";
+import { wrapTurnOf } from "../../server/director/question-run.js";
 
 const sentences = (t) => (String(t ?? "").match(/[^.!?।]+[.!?।]*/g) ?? []).map((x) => x.trim()).filter(Boolean);
 const words = (t) => String(t ?? "").split(/\s+/).filter(Boolean).length;
@@ -174,7 +175,7 @@ export function proxies(dir) {
         // (a quoted board mark, "'?' wala nishaan", names the mark and asks nothing)
         const qs = sentences(text.replace(/(['"‘“])\s*[?？]\s*(['"’”])/g, "$1mark$2")).filter((x) => /[?？]/.test(x) && !CHECKIN.test(x));
         // (a why-probe and the skill's hook ask their own question with no card, by design: not beatless)
-        if (!r.card && scripted && !/worked|hook/.test(String(r.beat ?? "")) && !["wrap", "worked_example", "break", "probe"].includes(String(r.move ?? "")) && qs.length) {
+        if (!r.card && scripted && !/worked|hook/.test(String(r.beat ?? "")) && !(wrapTurnOf(r.move) || ["worked_example", "break", "probe"].includes(String(r.move ?? ""))) && qs.length) {
           t.cardlessQ++; (t.rows.cardlessQ ??= []).push(`${tag} ${i} ${qs[0].slice(0, 70)}`); }
       }
       { // K2: a remediation's authored say spoken a second time in the lesson

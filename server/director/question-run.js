@@ -134,6 +134,13 @@ export function closingTurnOf(kind, kinds) {
   const k = Array.isArray(kinds) ? kinds.filter(Boolean) : [];
   return String(kind ?? "") === "teachback" && k.length > 0 && CLOSING_ENDS.has(String(k.at(-1))) && !k.includes("key");
 }
+/** d40 RULING R12 B4: the walk's move for the lesson's ending — state.js toWrap and practiceDone plan every wrap turn under this kind (the
+ *  covered turn, the goodbye, a stop's goodbye alone). One definition of "a wrap turn", for the walk and for the predicates that read a
+ *  record's row (its `move`): a wrap turn is at no question of the lesson — the wrap's own closing question ("aasaan laga ya mushkil?") is
+ *  not the lesson's. */
+export const WRAP_MOVE = "wrap";
+/** Whether a move (the walk's `lastMove`, a plan, or a record row's `move`: a kind string or { kind }) is a wrap turn. */
+export const wrapTurnOf = (move) => String((move && typeof move === "object" ? move.kind : move) ?? "") === WRAP_MOVE;
 /** C4: the question a text is at — its path, "?short" for a short ask (the pending question's), or null. An invitation is at none. */
 export function atQuestionOf(script, text) {
   if (!String(text ?? "").trim() || endsOnYourTurn(script, text)) return null;

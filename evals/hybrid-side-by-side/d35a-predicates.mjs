@@ -14,7 +14,7 @@ import { helpPart, ladderOf, ownHintOf, normSentence, sentencesOf, inSaid, goOnP
 import { saidIn } from "../../server/director/script.js";
 import { sameBoardRef } from "../../server/director/state.js";
 import { drawnPagesOf } from "./drawn-pages.mjs";
-import { atQuestionOf, endsOnYourTurn, endsOnAnswerFirst } from "../../server/director/question-run.js";
+import { atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, wrapTurnOf } from "../../server/director/question-run.js";
 import { ownRequest, c1ReturnAt } from "./d38a-predicates.mjs";
 
 const key = (t) => String(t ?? "").toLowerCase().replace(/\{\w+\}/g, " ").replace(/[^\p{L}\p{N}\s]+/gu, " ").replace(/\s+/g, " ").trim();
@@ -177,7 +177,7 @@ export const D35A_PREDICATES = {
     if (k[0] !== "verdict" || k.at(-1) !== "checkin" || k.some((x) => ["key", "bridge", "return", "asideReply"].includes(x))) return null;
     // (the close of the lesson's last card, before the wrap, is no close apart from a next card)
     const next = L.rows.slice(i + 1).find((x) => x.who === "teacher");
-    if (!next || ["wrap", "teachback"].includes(String(next.move ?? "")) || /teachback/.test(String(next.cell?.part ?? ""))) return null;
+    if (!next || (wrapTurnOf(next.move) || String(next.move ?? "") === "teachback") || /teachback/.test(String(next.cell?.part ?? ""))) return null;
     return `a right answer's close apart from its next card ends on a check-in${r.noFit ? ` (noFit ${r.noFit})` : ""}`;
   },
   /** B5: a Hindi request at a card or an asked step with no form ends on the question — never on a check-in (director34 c5-t02 steady 36).

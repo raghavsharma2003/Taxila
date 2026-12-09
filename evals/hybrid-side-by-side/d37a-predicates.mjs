@@ -21,6 +21,7 @@
 //                   help on that point, a park or said-again line, or the switch or easier-words line (a stop, a wrap, a break or a safety
 //                   turn excepted; her AI line, its own turn, is passed over to the turn after it).
 import { VPC_MAX } from "../../server/director/state.js";
+import { wrapTurnOf } from "../../server/director/question-run.js";
 
 const REPLY = new Set(["asideReply", "aiReply", "park"]);
 /** Main's second ruling fix 2 and third ruling item 3: her reply's seam — a reply, a park, or her side-topic line said at a check-in, seam
@@ -38,7 +39,9 @@ const goOnRow = (r) => r?.who === "teacher" && r.noFit === "aside" && !!r.noFitG
 const cardIn = (k) => k.includes("card") || k.includes("returnCard");
 
 /** A turn that is no lesson turn: a stop, a wrap, a break or a safety turn — never read as the lesson stalling. */
-const STOPS = /^(?:wrap|safeguard|break|stop|goodbye)$/;
+// (d40 RULING R12 B4: the wrap by the walk's own definition, question-run.js wrapTurnOf)
+const STOP_KINDS = /^(?:safeguard|break|stop|goodbye)$/;
+const STOPS = { test: (k) => wrapTurnOf(k) || STOP_KINDS.test(String(k ?? "")) };
 const goOnEnd = (r) => r?.who === "teacher" && (r.noFit === "vpc" || !!r.noFitGoOn);
 /** The seam kinds that teach: a point, a card, a bridge, the worked example's parts, help, a remediation, a verdict or a key. */
 // (d40 RULING R6, A4: the closing question said is a question said, as a card is — its wait (a try-first's go-ahead, the short ask, its reask)

@@ -18,13 +18,14 @@
 //                           khela, sixer maara": c4-ch01-t02 offtopic 22).
 import { BACK_TO_LEAD, toldOf } from "../../server/brain/say.js";
 import { tasteNamedIn, asideTopic } from "../../server/director/state.js";
+import { wrapTurnOf } from "../../server/director/question-run.js";
 import { INTERESTS } from "../../server/persona/signals.js";
 
 const seamsOf = (r) => (r?.seams ?? []).map((x) => x.right);
 const sentencesOf = (t) => String(t ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
 const lastQ = (t) => sentencesOf(t).filter((x) => /[?？]\s*$/.test(x)).at(-1) ?? "";
 const wordsOf = (t) => String(t ?? "").toLowerCase().match(/\p{L}+/gu) ?? [];
-const ENDS = (r) => r?.who === "teacher" && (["wrap", "break"].includes(String(r.move ?? "")) || seamsOf(r).some((k) => ["goodbye", "stopLine", "wrapAsk", "tiredBye"].includes(k)));
+const ENDS = (r) => r?.who === "teacher" && ((wrapTurnOf(r.move) || String(r.move ?? "") === "break") || seamsOf(r).some((k) => ["goodbye", "stopLine", "wrapAsk", "tiredBye"].includes(k)));
 const ASKS_SAID = /(?<![\p{L}])(?:kya\s+kehna\s+tha|kya\s+bata\s+rahe\s+the|what\s+you\s+wanted\s+to\s+say|what\s+were\s+you\s+saying)(?![\p{L}])/iu;
 
 /** The interest a topic word belongs to ("virat" → "cricket"), lower-cased; the word itself where none. */

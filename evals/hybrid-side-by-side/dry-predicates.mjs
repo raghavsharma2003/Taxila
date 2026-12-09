@@ -11,7 +11,7 @@ import { asideTopic, wrapAckForms, wrapAckPool, wrapAckAfter } from "../../serve
 import { seamJoint, joinProblem } from "../../server/brain/seams.js";
 import { FALLBACK, RETURN_TOLD_RE } from "../../server/brain/say.js";
 import { FALLBACK_JOINTS } from "../../server/director/help.js";
-import { endsOnYourTurn } from "../../server/director/question-run.js";
+import { endsOnYourTurn, wrapTurnOf } from "../../server/director/question-run.js";
 const GO_ON_FALLBACK = FALLBACK_JOINTS.afterKeyGoOn ?? [];
 
 const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
@@ -869,13 +869,13 @@ export const ORDER_LAWS = {
     // (and the script's own wrap — what was covered, the goodbye — names the lesson's ideas, not a figure on the board: it is checked
     // only for pointing at one — "dekho", "look", "board")
     const w = ctx?.script?.wrap;
-    const authored = String(r.move) === "wrap" && w ? [w.covered?.hi, w.covered?.en, w.goodbye?.hi, w.goodbye?.en, ...(ctx.script.skills ?? []).flatMap((k) => [k.covered?.hi, k.covered?.en])].filter(Boolean).flatMap((x) => sentencesOf(x)).map((x) => low(x)) : [];
+    const authored = wrapTurnOf(r.move) && w ? [w.covered?.hi, w.covered?.en, w.goodbye?.hi, w.goodbye?.en, ...(ctx.script.skills ?? []).flatMap((k) => [k.covered?.hi, k.covered?.en])].filter(Boolean).flatMap((x) => sentencesOf(x)).map((x) => low(x)) : [];
     // (dc-r8-director25 L2: the sentence to her is authored too — a check card's `did` in one of the wrap's didFrames — and names what she
     // did, not a figure on the board)
-    if (String(r.move) === "wrap" && w) for (const sk of ctx.script.skills ?? []) for (const c of sk.checks ?? []) for (const L of ["hi", "en"]) for (const f of [...(w.didFrames ?? []).map((x) => x?.[L]), L === "hi" ? "Aaj tumne {did}." : "Today you {did}."]) {
+    if (wrapTurnOf(r.move) && w) for (const sk of ctx.script.skills ?? []) for (const c of sk.checks ?? []) for (const L of ["hi", "en"]) for (const f of [...(w.didFrames ?? []).map((x) => x?.[L]), L === "hi" ? "Aaj tumne {did}." : "Today you {did}."]) {
       if (c.did?.[L] && f && f.includes("{did}")) authored.push(low(f.replace("{did}", String(c.did[L]).trim().replace(/[.!?\u0964]+$/, "")).replace(/([^.!?\u0964])$/, "$1.")));
     }
-    const said = String(r.move) === "wrap" ? sentencesOf(String(r.text ?? "")).filter((x) => !(tk && x.includes(tk)))
+    const said = wrapTurnOf(r.move) ? sentencesOf(String(r.text ?? "")).filter((x) => !(tk && x.includes(tk)))
       .filter((x) => !authored.includes(low(x)) || /(?<![\p{L}])(?:dekho|look|board)(?![\p{L}])/iu.test(x)).join(" ") : String(r.text ?? "");
     const fig = FIGURE.exec(said)?.[0];
     return up || fig ? `${r.move} turn${up ? ` over ${r.held?.unit ?? "another unit"}'s board` : ""}${fig ? ` names a figure ("${fig}")` : ""}` : null;
@@ -1137,7 +1137,7 @@ PREDICATES.teachbackLeadIn = (L, r, i, ctx) => {
 };
 /** Main's 031 T5: the wrap says the covered sentence of no skill the lesson did not reach. Gated. */
 PREDICATES.coveredReached = (L, r, i, ctx) => {
-  if (String(r.move) !== "wrap") return null;
+  if (!wrapTurnOf(r.move)) return null;
   const reached = new Set(L.rows.slice(0, i).map((x) => /^s(\d+):/.exec(String(x.beat ?? ""))?.[1]).filter(Boolean).map(Number));
   const t = key3(r.text);
   const bad = (ctx.script?.skills ?? []).map((k, n) => ({ n: n + 1, c: [k.covered?.hi, k.covered?.en].filter(Boolean).map((x) => key3(x).slice(0, 40)) }))
@@ -1308,7 +1308,7 @@ PREDICATES.wrapTwoTurns = (L, r, i, ctx) => {
   if (one) {
     // (the safety turn is frozen and comes first, whatever the lesson was doing)
     if (String(r.move ?? "") === "safeguard") return null;
-    if (String(r.move ?? "") !== "wrap") return `her answer to the wrap's closing question was answered with ${String(r.move ?? "a turn")}, not the wrap's second turn`;
+    if (!wrapTurnOf(r.move)) return `her answer to the wrap's closing question was answered with ${String(r.move ?? "a turn")}, not the wrap's second turn`;
     // (to-brain 053 C3: a form that opens on "Hmm" is said without it to a child who liked the lesson — state.js ackFitting)
     // (to-brain 056 B1, B3: the forms of her reply's kind — `wrap.ackLiked`, `wrap.ackHard` where the script has them, else `wrap.ack` — read
     // through the walk's own state.js wrapAckForms, wrapAckPool and wrapAckAfter: turn two opens on one the walk can choose, or on no reply
@@ -1330,7 +1330,7 @@ PREDICATES.wrapTwoTurns = (L, r, i, ctx) => {
     }
     return any ? "the wrap's second turn does not open on a reply form of her answer's kind after her reply" : null;
   }
-  if (String(r.move ?? "") !== "wrap") return null;
+  if (!wrapTurnOf(r.move)) return null;
   const covered = [...(sc?.skills ?? []).map((k) => k.covered), sc?.wrap?.covered].filter(Boolean).flatMap((c) => [c.hi, c.en]).filter(Boolean).map((x) => key3(x).slice(0, 40));
   const bye = [sc?.wrap?.goodbye?.hi, sc?.wrap?.goodbye?.en].filter(Boolean).map((x) => key3(x).slice(0, 30));
   const t = key3(r.text);
