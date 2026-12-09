@@ -1,6 +1,6 @@
 # Cold read, d41 S7: c7-ch05-t02 (c7-maths-ch05-t02, staged, class 7)
 
-Walk: `/tmp/claude-0/s/312180774066/scratchpad/s7/reader-c7-ch05-t02/walk/` (matrix rc 0, check rc 1). The only gated rows are steering 16 orderParts/partOnce and 18 orderDisplaced, the known M4 kind (a) rows. Pending rows: pointNoFit 8, vpcWhole 2, thenHelpOtherBoard 2, returnColdAfterVerdict 1. Rows below are `child row`.
+Walk: `/tmp/claude-0/s/312180774066/scratchpad/s7/reader-c7-ch05-t02/walk/` (matrix rc 0, check rc 1: only steering 16/18, M4 kind (a)). Rows below are `child row`.
 
 ## Pass 6: sentences against the held screen
 - **A1. s2 c3 `board` / `answerBoard` (`shape@1` rectangle, `name: "tirchha frame"`).** shape@1 turns only the second of two copies (`corners(…, k ? 25 : 0)`), so one copy is drawn upright. The child sees an upright rectangle labelled "tirchha frame" while she hears:
@@ -11,21 +11,15 @@ Walk: `/tmp/claude-0/s/312180774066/scratchpad/s7/reader-c7-ch05-t02/walk/` (mat
   The base had the same board, so this is not cured. Draw the turned frame: `copies: 2` with names (seedha / tirchha frame). The `corner` label only draws on one copy, so the answer board needs another mark, such as the turned tester. The picture then needs something new. Boards are the fixer's to choose (R5).
 - **A2. s1 e3 `point`.** After "haan" (steady 13): "Is 20 cm chaude page par bhi yeh do lines nahi milti." The screen holds compare@1: two boxes, "doori 6 cm" and "doori 4 cm". No page and no lines are drawn. This is heard by all four children (steady 14, stuck 16, offtopic 10, steering 18). The old point said "Yeh do seedhi lines" over the same kind of board, so this is not cured either. Say it with no pointing word: "Ek 20 cm chaude page par do seedhi lines hain; page par woh kahin nahi milti."
 - **B1. `teachback.why`.** After "parallel" (steady 80): "Dono lines l se 90° par khadi hain…" The answer board (`lines@1` parallel + transversal 90°) draws the two lines lying flat and the crossing line standing, and l is unnamed. The sentence is untrue of the screen, in a lesson whose skill 2 teaches that khadi or leti decides nothing. Say "l se 90° par milti hain".
-- s1 e1 is now on `lines@1` parallel (AB above CD, 3 cm at two places), so its point is true of the screen. s2 e1's answer board writes the 180° (S6). The s2 e2 squares are drawn, one turned. Pictures heard: steering 14 (the scale bars) and stuck 18 (the gaps listed); both captions are true.
+- Pictures heard (steering 14, stuck 18): both captions are true.
 
 ## Pass 1: method, one name, register
 - The sibling's names hold: "bagal wala", "saamne wale", "seedhi line" for 180°, "right angle"/"90°". "samkon" survives only in `terms`. No clash with t01.
 - **B2. s3 e1 `ask.whyShort`.** After "nahi banega" (steady 66): "Seedhi crease ke do barabar hisse nahi bane." The 180° never reaches the child: the point does not say it, and the short reason drops it. The sentence is then heard as the crease cut into two equal lengths. Name the 180°: "seedhi crease ka 180° do barabar hisson mein nahi bata".
-- C:
-  - "tircha / tirchha / tirchhi / tirche" are spelt four ways.
-  - s3 e3 `pointAlt` says "scale"; every other line says "ruler".
-  - s2 c2 and its reask say "perpendicular se alag ho gayi" (say "ab perpendicular nahi rahi").
-  - EF is a line in s1 e1 and a 4 cm segment in s1 c1.
-  - The s1 worked example is e2's card again, and c1 asks the length idea a third time in the skill.
-  - Stale `convey`: s2 e3 says 88°/2°, s3 e3 says 4 lines/6 cm.
+- C: "tircha / tirchha / tirchhi / tirche" spelt four ways; "scale" (s3 e3 `pointAlt`) against "ruler"; s2 c2 "perpendicular se alag ho gayi" (say "ab perpendicular nahi rahi"); EF is a line in s1 e1 and a segment in c1; the s1 worked example repeats e2's card.
 
 ## Pass 2: every card solved
-All keys check: 5 cm, haan, 40 cm, doori/haan, koi bhi lambai, 5 cm, B, doori naapkar; haan, judi hui, 4°, 30°/120°, haan, nahi, koi nahi, B, nahi; nahi, 95°, 8 cm, khiskayenge/nahi, haan, daayein, nahi, 0.2 cm; parallel. Every accept list holds only right answers.
+All 27 keys check, and every accept list holds only right answers.
 - **B3. s3 c2 `whyShort`.** "daayein doori 5 se 4.6 cm hui" says the right-hand gap went from 5 to 4.6. In fact the gap is 5 cm on the left and 4.6 cm on the right, and the short reason does not say why that means the lines meet on the right. Make it "doori daayein taraf ghat rahi hai, 5 se 4.6 cm".
 - C: s1 c2 routes only "7 cm". "6 cm" (the middle gap carried on) is the likelier slip.
 
@@ -39,14 +33,7 @@ All keys check: 5 cm, haan, 40 cm, doori/haan, koi bhi lambai, 5 cm, B, doori na
 - C: s2 worked close "4 baje 120°" (steady 52) is said over an answer board that does not draw 120. markGroundErrors forbids the add-mark (S4-R5), so this is listed, not cured.
 
 ## Pass 4: numbers
-- e3: a 2 cm drop over 20 cm is 1 cm per 10 cm, and 4 → 0 takes 40 cm.
-- c2: 7 → 6 at the middle gives 5 at the right edge.
-- Clock: 30°, 90°, 120°.
-- 5 lines make 4 gaps, so 8 cm.
-- 90 − 86 = 4.
-- 7 − 6.8 = 0.2.
-
-All correct.
+Every number computed again (40 cm, 5 cm, 30°/90°/120°, 8 cm, 4°, 0.2 cm): all correct.
 
 ## Pass 5: help against the answer that routes to it
 - **B5. A beat's `pointAlt` and `simpler`, said as its card's help, repeat the point instead of giving a way into the card.**
