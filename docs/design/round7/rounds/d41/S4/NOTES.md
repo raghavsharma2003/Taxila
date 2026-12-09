@@ -96,4 +96,4 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   worked numbers half-answer c1; B2 s1 problemAlt points at the blank. Fixer 3 (ae69e67a170441865) started; a fourth read
   on its diff follows (the loop runs until a reader says yes). M8 on Q3 recorded.
 - 2026-12-09: fixer 3 c4-ch03-t02 done b40fb662b, 5eaeb4696 (s1 worked on 6, 14, 22, 30, +8, own step 38; both
-  problemAlts point at the step). Fourth reader started (opus, high).
+  problemAlts point at the step). Fourth reader started (opus, high) a711a6a9af03b562f.
