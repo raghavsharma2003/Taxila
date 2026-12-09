@@ -151,4 +151,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | cold reader done | abdffcacfbd65c36a | 469746f4 | 4 A (s2 e1 card's pairs unsaid; rem1 board settles card; rem2 grader + simpler), many B; 4 pictures give by analogy; agrees 7 gate rows walk's; ready: no |
 | c5-ch13-t02 | fixer pass 1 | ac0d4ba39047f7e7e | | started |
 | c5-ch13-t01 | fixer pass 1 done | add0e5aa92990247f | b88d3356 | all 5 A + 11 B fixed; no PICTURE_NONE; seven modes 0; gate = 5 walk rows |
-| c5-ch13-t01 | second reader | (agent) | | started |
+| c5-ch13-t01 | second reader | a8e409ad207755d2d | | started |
