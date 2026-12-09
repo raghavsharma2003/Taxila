@@ -138,3 +138,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   r8-learning-d32-lists "d32 lists: D32_READY and D32_PICTURES_READY hold the same nine topics"; "020 the gate: on for
   the six live scripts and the rewritten staged one…"; "021 rule 3 and 5: D33_READY holds the nine rewrites…"; "022:
   D34_READY is the nine scripts…"; "023: D35_READY holds the nine scripts of round d35…" (5 of 103 in the list tests).
+- ch03 fifth reader started `a79b75333b5667ff5`. Running: ch05-t02 third, ch02 fourth, ch03 fifth.
