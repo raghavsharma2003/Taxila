@@ -82,3 +82,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | third reader done | a3d08af4f234a65b5 | 5ea73088, 7ed4dc98 | 2nd reader's rows cured; 3 new A from grader probes (own step's named forms = right lakh reading by value; s3.e1 method answer refused; two-number replies) → ruling S5-5, fixer pass 3, then a fourth read |
 | c5-ch05-t01 | second reader done | a2af1b93df51213eb | c1d1dec2 | 1 A (own-step simpler counts marks → 5, key 4), 7 B; ready: no → third read due |
 | c5-ch05-t01 | fixer pass 2 | aeec24bdc3ab7b28c | | started |
+| c5-ch03-t02 | author done | a454f819f58a5e1b2 | 7f04b5f3, 0673da8f, ca4d89d6 | --standard 0; plain/d36 9 quick (S5-4); gate: steering 16 (orderStays, partOnce, captionPart) called the walk's → cold reader to judge; 4 cards proposed for PICTURE_NONE; keys changed for R6 (blind solve) |
+| c5-ch13-t01 | author | add0e5aa92990247f | | started |
