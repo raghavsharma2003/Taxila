@@ -242,3 +242,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   ch02-t02, r8 ch02-t01 (+ blind).
 - c6-maths-ch02-t02 r6 read (a2379561d00db9e03): **Ready: yes** (9ab6fe34, 0ce97f76). Blind 3 at 90e9baea 23/23 (M15).
   **Joined all six lists.** ch02-t02 DONE.
+- Started author ch02-t03 (opus, medium; siblings' reports as lessons). Running: author ch05-t01, r8 ch02-t01, author ch02-t03.
