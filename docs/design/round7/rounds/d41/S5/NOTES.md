@@ -276,3 +276,7 @@ pinned-list tests are named in REPORT). REPORT.md is a draft from before M17-M21
 Agents to resume with SendMessage (ids): authors/fixers ch01 a5ce2e32fd319f286, ch03-t01 a72f99bbb50a9acd5, ch03-t02
 a454f819f58a5e1b2, ch05 aeec24bdc3ab7b28c, ch13-t01 add0e5aa92990247f, ch13-t02 ac0d4ba39047f7e7e. Scratch G4 copy:
 /tmp/claude-0/s/045955851473/scratchpad/d41/g4/g4.test.mjs (line 293's assert is commented there; uncomment to use).
+- Stop, the two agents' last rows: c5-ch13-t01 fifth sample afc5c4035862399c7 → c4d1f861e UNFINISHED (pass 8 heard and
+  walked; no replies graded): rerun the sample. c5-ch01-t01 read of pass 9 aaccd8ed9cdb681a4 → b8dd284c7 UNFINISHED (the
+  M20 read's three findings cured; 11 gate-check flags not yet explained): rerun that read, settle the 11 flags first.
+  No agent runs now.
