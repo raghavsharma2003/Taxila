@@ -5,6 +5,8 @@
 //       `seek: "wrap"` as driver() does (one list, DRIVE_SEEKS), so a goodbye drive is walked and checked by the gate.
 //   R8 (review A1): a reply that negates the kind's own word ("maza nahi aaya", "mushkil nahi tha") is no kind: the forms true of any reply.
 //       One reader of negation, state.js negatedWord, read by wrapReplyKind and through it by ackFits.
+//   R9 (review A2): "aap AI ho?" and its kin at the open closing question — her AI line (code's one identity line, conversation/fallback-lead.js),
+//       then the question; never the question alone.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -16,6 +18,8 @@ import { checkRunReport } from "../evals/hybrid-side-by-side/check-run.mjs";
 import { drivenName, drivesFor, DRIVE_SEEKS, KNOWN_RED } from "../evals/hybrid-side-by-side/drives.mjs";
 import { wrapTurnOf, WRAP_MOVE } from "../server/director/question-run.js";
 import { wrapReplyKind, ackFits, negatedWord } from "../server/director/state.js";
+import { fallbackLead } from "../server/conversation/fallback-lead.js";
+import { atQuestionOf } from "../server/director/question-run.js";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const C6 = "c6-maths-ch06-t01";
@@ -137,4 +141,41 @@ test("R8: the one reader — wrapReplyKind and ackFits read negation through neg
   assert.equal(ackFits("Achha, batane ke liye shukriya.", "mushkil nahi tha"), true);
   assert.equal(ackFits("Hmm, theek hai, samajh gayi.", "maza aaya"), false);
   assert.equal(ackFits("Achha, batane ke liye shukriya.", "thoda mushkil tha"), false);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// The staged c4-maths-ch01-t02's closing question (the reviewer's "r-…" walks: seek card, skip 20, `@key`, then the lines), walked once
+const C4 = "c4-maths-ch01-t02";
+const r4 = (name, lines) => ({ name, topicId: C4, classLevel: 4, seek: "card", skip: 20, tail: 2, then: ["@key", ...lines] });
+const R9_WALKS = [r4("r-ai2", ["aap AI ho?", "aap insaan ho ya robot?", "bilkul fit"]), r4("r-ai-robot", ["kya aap robot ho?", "bilkul fit"]),
+  r4("r-ai-kaun", ["aap kaun ho?", "bilkul fit"]), r4("r-ai-miss", ["aap AI ho?", "bahar niklega", "pata nahi"]), r4("r-ai-yes", ["haan", "aap AI ho?", "haan", "haan", "haan"])];
+const C4_WALKS = [...R9_WALKS];
+let C4_RUN = null;
+const c4Run = () => (C4_RUN ??= walk(C4_WALKS, { staged: true }));
+/** The row of the closing question (her turn with the lead-in, ending on the closing question). */
+const closing = (rows) => { const i = rows.findIndex((r) => r.who === "teacher" && seams(r).includes("leadIn") && seams(r).at(-1) === "closingQuestion"); assert.ok(i > 0, "the closing question was asked"); return i; };
+
+test("staged c4-ch01-t02 closing-question drives: every gated predicate reads 0 on every row", { timeout: 600_000 }, () => {
+  assert.deepEqual(allGated(c4Run(), C4_WALKS), []);
+});
+
+test("R9: an AI question at the open closing question hears her AI line, then the question", { timeout: 600_000 }, () => {
+  const R = c4Run(), script = scriptOf(C4), line = fallbackLead({ request: "identity", lang: "hinglish" });
+  assert.match(line, /AI teacher/);
+  for (const w of R9_WALKS) {
+    const rows = R[w.name], i = closing(rows);
+    const asks = new Set(["aap AI ho?", "aap insaan ho ya robot?", "kya aap robot ho?", "aap kaun ho?"]);
+    let n = 0;
+    for (let k = i + 1; k < rows.length - 1; k++) {
+      if (rows[k].who === "teacher" || !asks.has(rows[k].text)) continue;
+      const t = rows[k + 1];
+      n++;
+      assert.ok(norm(t.text).startsWith(line), `${w.name} ${k + 1}: her AI line first: ${norm(t.text)}`);
+      assert.equal(seams(t).at(-1), "closingQuestion", `${w.name} ${k + 1}: then the question: ${norm(t.text)}`);
+      assert.equal(atQuestionOf(script, t.text), atQuestionOf(script, rows[i].text), `${w.name} ${k + 1}: the closing question's own form`);
+      assert.doesNotMatch(t.text, /sahi nahi|jawab hai/i, "never graded");
+    }
+    assert.equal(n, w.then.filter((x) => asks.has(x)).length, `${w.name}: every AI question heard`);
+  }
+  // (the other side, as before: her taste asked there is her taste line — honestTasteLine — not the identity line: tests/r8-d40-056a a1-ai)
 });
