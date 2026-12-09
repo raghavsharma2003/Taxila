@@ -22,3 +22,11 @@
   c6-ch07-t05, rule 6 on c4-ch07-t01, rule 7 on c5-ch13-t01 and c7-ch05-t02. S4 to S7 were told to merge SK's branch
   into theirs now and hold every topic to the new rules before calling it ready. S5 asked whether to move stages to a
   smaller model while waiting for the limit: no (the limit is back; no downgrades).
+- 2026-12-09 11:15 UTC: ST reported DONE (claude/r8-d41-templates 80dc529c; ST/REPORT.md): five boards, each a
+  parameter of an existing template (equal-groups@1 heap; wholes@1 shadeAt; shape@1 oval with no radii;
+  number-line-scale@1 spans; lines@1 cross straight for 180 degrees), 19 tests, every existing board ref drawn as
+  before (1480 refs), cold review fixed. Its three failing suites are the base's (tests that read the drives folder
+  builder G moved; repointed on main/d40 since). Main merged SK and ST into `claude/r8-d41-tools` (d8edfeb0c, in
+  /home/user/taxila-d40b on main/d41-tools; no conflict; check --all rc 0; the two new test files 37 pass) and told S4
+  to S7 to merge that one branch and apply ST's listed uses in a read fixer pass. Owed by main on a live lesson: the
+  c4-maths-ch05-t01 pencil example needs a line change or a resultBoard even on a heap (ST's note).
