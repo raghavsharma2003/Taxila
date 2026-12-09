@@ -267,3 +267,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   Started cold reader ch02-t03 (id next line). Running: author ch08-t01, fixer ch05-t01, reader ch02-t03.
 - Fixer ch05-t01 pass 1 done: 0c79f743 (all A, B; s1 c3 on the M8 list). Q5 (M16 vs rule 10, not blocking) written.
   Started second reader ch05-t01 (id next line). Running: author ch08-t01, reader ch02-t03, reread ch05-t01.
+- 13:52 main's M17 (reply-form tail closes on a 100-form sample with ≤2 misses; G4 wall) recorded with the S6 plan.

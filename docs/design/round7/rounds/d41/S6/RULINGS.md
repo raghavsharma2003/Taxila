@@ -121,3 +121,13 @@ and the bare correction. Method-phrased answers, long reasons and multi-number r
 topic in REPORT.md under "Replies the grader marks wrong" (card, reply, read), keep the drives in the repo; they do not hold
 a topic back, and readers fault only misses inside the script's part. No accept form that a wrong answer could also be
 said with. (S6: the finished topics get an M16 audit of their accept lists before the report.)
+
+## M17 (main, 2026-12-09). When the reply-form tail stops
+A topic closes when its last read finds no A or B outside reply forms AND a fresh reader sample of at least 100 in-scope
+reply forms (the forms M16 says the accept list holds, graded by the walk's `classifyFast`) finds at most 2 misses; those
+are fixed and listed, with no further read. Every accept form added in the tail is held against the wrong side
+(`tests/r8-script-cards-hear.test.mjs`, the G4 wall, run with the script; and: could a child with the WRONG answer say
+exactly this? if so, removed). REPORT gives per topic the count of forms added in the tail and the last sample's numbers.
+Method-phrased and multi-number replies are not chased (the grader changes on main's side, to-brain 058).
+S6 plan: each topic, once its read loop says yes, gets one M16/M17 sample-and-audit agent (adds missing in-scope forms,
+G4 wall, a 100-form sample); ≤2 misses fixed and listed; the topic then closes.
