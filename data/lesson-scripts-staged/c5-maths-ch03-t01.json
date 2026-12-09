@@ -245,7 +245,7 @@
       },
       "accept": ["peeche", "peeche hoga", "behind me", "mere peeche", "darwaza peeche"],
       "targets": "c5-maths-ch03-t01-m-half-is-quarter",
-      "wrongIfMis": "at the side",
+      "wrongIfMis": ["at the side", "bagal mein", "ek kinaare", "kinaare par"],
       "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 2, "whole": "circle"}},
       "hindi": {
        "hi": "Muh darwaze ki taraf hai, phir tum aadha ghoom gaye. Ab darwaza tumse peeche rahega ya ek kinaare?",
@@ -468,7 +468,7 @@
      },
      "accept": ["sabse upar", "upar", "top", "at the very top"],
      "targets": "c5-maths-ch03-t01-m-half-is-quarter",
-     "wrongIfMis": "at the side",
+     "wrongIfMis": ["at the side", "ek kinaare par", "kinaare par", "bagal mein"],
      "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 0, "whole": "circle"}},
      "simpler": {
       "hi": "Pahiye ko chaar barabar hisson mein socho. Aadha chakkar unmein se aadhe hisse ghoomna hai, aur cheez theek ulti taraf pahunchti hai.",
@@ -583,7 +583,7 @@
       },
       "accept": ["poster", "poster saamne", "saamne poster", "the poster is in front"],
       "targets": "c5-maths-ch03-t01-m-half-is-quarter",
-      "wrongIfMis": "the window",
+      "wrongIfMis": ["the window", "khidki", "khidki saamne"],
       "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 0, "whole": "circle"}},
       "simpler": {
        "hi": "Socho tumhari naak jis cheez ki taraf hai aur peeth jis cheez ki taraf. Aadha chakkar in dono ko aapas mein badal deta hai.",
@@ -647,8 +647,8 @@
       },
       "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 1, "whole": "circle"}},
       "hindi": {
-       "hi": "Ek lambi-chaudi deewar wali aur ek nanhi haath wali, dono mein minute ki sui 12 se 3 par aayi. Kis sui ka ghoomna zyada hai, lambi wali ka, nanhi wali ka, ya barabar?",
-       "en": "A large wall clock and a tiny wrist one: on both the minute hand came from 12 to 3. Whose hand turned more, the large one's, the tiny one's, or both equal?"
+       "hi": "Ek lambi-chaudi deewar ghadi aur ek nanhi haath ghadi, dono mein minute ki sui 12 se 3 par aayi. Kis ghadi ki sui ka ghoomna zyada hai, deewar wali ka, haath wali ka, ya barabar?",
+       "en": "A large wall clock and a tiny wrist watch: on both the minute hand came from 12 to 3. Whose hand turned more, the wall clock's, the wrist watch's, or equal?"
       },
       "reask": {
        "hi": "12 se 3 tak gayi badi ghadi ki sui aur chhoti ghadi ki sui mein se kaun zyada ghoomi?",
@@ -800,8 +800,8 @@
       }
      },
      "simpler": {
-      "hi": "Board par rangin teen hisse ek quarter turn hain, 12 se 3 tak. Clockwise matlab ghadi ki suiyon wali taraf, jaise 2 se 3 ki taraf.",
-      "en": "The three coloured parts on the board are one quarter turn, 12 to 3. Clockwise means the way the clock hands go, like 2 towards 3."
+      "hi": "Minute ki sui pandrah minute mein jitna ghoomti hai, utna ek quarter turn hai: board par 12 se 3 tak ka rangin hissa.",
+      "en": "As far as the minute hand turns in fifteen minutes is one quarter turn: the coloured stretch from 12 to 3 on the board."
      },
      "viewCaption": {
       "hi": "Yahan wahi gol ek seedhi patti mein hai, barah hisson mein, aur pehle teen hisse rangin hain: 12 se teen tak.",
@@ -832,10 +832,10 @@
       },
       "key": "1 quarter turn",
       "why": {
-       "hi": "3 bhare hisse ek taraf, 1 khaali hissa doosri taraf: dono milkar poora gol, toh dono ek hi jagah pahunchte hain",
-       "en": "3 filled parts one way, 1 empty part the other: together the whole circle, so both end at the same place"
+       "hi": "board par bhara ek hissa hi clockwise ka 1 quarter turn hai; teen-chauthai anticlockwise bhi wahin khatam hota hai",
+       "en": "the one filled part on the board is the 1 quarter turn clockwise; three quarters anticlockwise ends at the same place"
       },
-      "accept": ["1", "ek", "ek quarter turn", "one quarter turn", "one", "quarter turn"],
+      "accept": ["1", "ek", "ek quarter turn", "one quarter turn", "one", "quarter turn", "ek quarter"],
       "targets": "c5-maths-ch03-t01-m-cw-confuse",
       "wrongIfMis": "3 quarter turns anticlockwise",
       "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 1, "whole": "circle"}},
@@ -848,8 +848,8 @@
        "en": "How many quarter turns clockwise reach the same place as a three-quarter turn anticlockwise?"
       },
       "whyAlt": {
-       "hi": "ghadi par 12 se teen quarter anticlockwise chalo, sui 3 par aati hai; wahi 3 clockwise taraf 12 ke bilkul paas hai",
-       "en": "on a clock go three quarters anticlockwise from 12 and the hand comes to 3; that same 3 is right next to 12 the clockwise way"
+       "hi": "ghadi par 12 se teen quarter anticlockwise chalo, sui 3 par aati hai; wahi 3 clockwise taraf 12 ke pehle quarter ke ant par hai",
+       "en": "on a clock go three quarters anticlockwise from 12 and the hand comes to 3; that same 3 ends the first quarter clockwise from 12"
       },
       "answerViewCaption": {"hi": "Patti mein ab bas ek hissa bhara hai: wahi ek quarter turn.", "en": "Now just one part of the strip is filled: that one quarter turn."},
       "whyAltAsHelp": true,
@@ -920,10 +920,10 @@
        "accept": ["6 par", "chhah", "chhe", "six", "at 6", "sui 6 par"],
        "right": {"hi": "Haan, 6 par, kyunki aadha chakkar sui ko 12 ke theek saamne le jaata hai.", "en": "Yes, at 6, because a half turn takes the pointer right opposite 12."},
        "noView": true,
-       "pictureBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 1, "whole": "circle"}},
+       "pictureBoard": {"template": "wholes@1", "params": {"wholes": [{"parts": 12}]}},
        "pictureCaption": {
-        "hi": "Yeh ek aur ghoomna hai: chaar hisson ke gol par sirf ek quarter turn rangin.",
-        "en": "This is another turn: on a circle of four parts, only one quarter turn is coloured."
+        "hi": "Yahan ghadi ka gol barah barabar hisson mein hai, har hissa ek number.",
+        "en": "Here the clock's circle is in twelve equal parts, each part one number."
        }
       },
       "told": {
