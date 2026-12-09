@@ -189,3 +189,5 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   hindi lean to "haan"), 4 B; agrees with 16 of 17 PICTURE cards; stuck 52 returnInsideWorked = walk's (state.js
   boundary/thenDone). Fourth pass sent (incl. blind flags s1/e2, s3/e2). Running: fixer ch02-t02 p2, fixer t05 p6, fixer
   ch02-t01 p4. Queued: r8 read t04.
+- Fixer ch02-t02 pass 2 done: 2020e1b4 (A1 teach-back on a four-part circle, answer board the 270° pair; A2, B1-B4). Third
+  read queued. Started r8 read ch07-t04. Running: fixer t05 p6, fixer ch02-t01 p4, r8 t04.
