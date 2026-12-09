@@ -43,3 +43,6 @@ asked right after the remediation or point that teaches it, a near case by desig
 ## Re-solve 5 after the seventh pass (script at 356031ec)
 Fresh solver (a0a979ada7dda50ab), q.json only: 23/23 agree (the redesigned s1/rem1 "line segment or line?" → line, the key);
 3/3 worked ok; no flags (notes only: s2/c3 "what part" answered as the segment, accepted; s3/we's listed addends, R10).
+
+## After the eighth pass (359aab46)
+The packet remade at 359aab46 is byte-identical to the one solved at 356031ec (`cmp`): re-solve 5 (23/23) stands.
