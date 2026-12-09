@@ -427,6 +427,16 @@
       "simpler": {
        "hi": "Chaar ank mein 9,999 se aage jagah nahi bachti, toh 1 jodne par number ko ek aur khaana chahiye. Woh khaana jodkar 9,999 ke baad wala number banao.",
        "en": "Four digits have no room beyond 9,999, so adding 1 needs one more place. Add that place and make the number after 9,999."
+      },
+      "pictureBoard": {
+       "template": "place-value@1",
+       "params": {
+        "value": 9999
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yeh chaar ank ka sabse bada number chart mein hai: uske chaaron khaane bhare hain.",
+       "en": "This is the biggest four-digit number in the chart: all four of its places are full."
       }
      },
      "simpler": {
@@ -462,7 +472,7 @@
       }
      },
      "point": {
-      "hi": "Screen par 10,700 hai: 1 das-hazaar mein, 0 hazaar mein, 7 sau mein. Comma se pehle ka 10 hazaar ke saath padhte hain, aur 0 khaali khaane ki jagah rakhta hai: das hazaar saat sau.",
+      "hi": "Screen par 10,700 hai: 1 das-hazaar mein, 0 hazaar mein, 7 sau mein. Comma se pehle ka 10 hazaar ke saath padhte hain, aur 0 khaali jagah rakhta hai: das hazaar saat sau.",
       "en": "On the screen is 10,700: 1 in the ten thousands, 0 in the thousands, 7 in the hundreds. The 10 before the comma is read with thousand, and the 0 keeps the empty place: ten thousand seven hundred."
      },
      "ask": {
@@ -503,8 +513,8 @@
        }
       },
       "hindi": {
-       "hi": "Board ke naye number mein comma se pehle 70 hai aur comma ke baad 080. Ise bolkar kaise padhoge?",
-       "en": "In the new number on the board, 70 comes before the comma and 080 after it. How will you read it out?"
+       "hi": "70 aur 080 ko jodkar jo ginti bani, use zubaani kaise kahoge?",
+       "en": "Joining 70 and 080, how will you say aloud the count they make?"
       },
       "reask": {
        "hi": "Comma se pehle 70 aur comma ke baad 080 wala number words mein kaise padhoge?",
@@ -742,6 +752,25 @@
       "simpler": {
        "hi": "Saat hazaar sirf chaar ank ka number hai, aur das-hazaar paanchwa khaana hai. Dekho ki saat hazaar paanchwe khaane tak pahunchta hai ya nahi.",
        "en": "Seven thousand is only a four-digit number, and ten thousands is the fifth place. See whether seven thousand reaches the fifth place."
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "lakh, hazaar",
+         "items": [
+          "lakh mein 1",
+          "das-hazaar mein 0",
+          "hazaar mein 7"
+         ]
+        },
+        "right": {
+         "title": "baaki",
+         "items": [
+          "chaalees"
+         ]
+        }
+       }
       }
      },
      {
@@ -761,6 +790,27 @@
       "simpler": {
        "hi": "Chaalees do ank ka number hai: 4 dahai aur ikai mein kuch nahi. Sau ka khaana bhi khaali hai.",
        "en": "Forty is a two-digit number: 4 tens and nothing in the ones. The hundreds place is empty too."
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "lakh, hazaar",
+         "items": [
+          "lakh mein 1",
+          "das-hazaar mein 0",
+          "hazaar mein 7"
+         ]
+        },
+        "right": {
+         "title": "sau, dahai, ikai",
+         "items": [
+          "sau mein 0",
+          "dahai mein 4",
+          "ikai mein 0"
+         ]
+        }
+       }
       }
      }
     ],
@@ -785,8 +835,8 @@
       "en": "the lakh 1, the thousand group 07, and the rest 040: 1,07,040"
      },
      "hindi": {
-      "hi": "Ek lakh saat hazaar chaalees ke chhahon ank ek ke baad ek likho: kaunsa number bana?",
-      "en": "Write the six digits of one lakh seven thousand forty one after another: which number is it?"
+      "hi": "Ek lakh saat hazaar chaalees ko ginti ke roop mein kaise utaaroge?",
+      "en": "How will you set down one lakh seven thousand forty as a figure?"
      },
      "reask": {
       "hi": "Ek lakh saat hazaar chaalees ko ankon mein kaise likhoge?",
@@ -795,6 +845,28 @@
      "whyAlt": {
       "hi": "chhahon khaanon mein se teen khaali the, aur teeno mein 0 likha gaya, tabhi saat hazaar aur chaalees apni jagah par rahe",
       "en": "three of the six places were empty, and each got a 0; that is what kept seven thousand and forty in their places"
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "lakh, hazaar",
+        "items": [
+         "ek lakh",
+         "saat hazaar"
+        ]
+       },
+       "right": {
+        "title": "baaki",
+        "items": [
+         "chaalees"
+        ]
+       }
+      }
+     },
+     "viewCaption": {
+      "hi": "Board par number ka naam do hisson mein hai: baayein ek lakh aur saat hazaar, daayein baaki, chaalees.",
+      "en": "On the board the number's name is in two parts: one lakh and seven thousand on the left, the rest, forty, on the right."
      }
     },
     "answer": {
@@ -873,8 +945,8 @@
       "en": "The group before the comma takes the name thousand, so put it after 60. Then add the group after the comma and say the whole number."
      },
      "hindi": {
-      "hi": "Board wale number mein comma se pehle 60 hai aur baad mein 040. Ise bolkar kaise padhenge?",
-      "en": "In the number on the board, 60 comes before the comma and 040 after it. How do we read it out?"
+      "hi": "60 aur 040 milkar jo ginti banti hai, use zubaani kaise kahoge?",
+      "en": "How will you say aloud the count that 60 and 040 make together?"
      },
      "reask": {
       "hi": "Comma se pehle 60 aur comma ke baad 040 wala number words mein kaise padhenge?",
@@ -895,6 +967,16 @@
      "viewCaption": {
       "hi": "Board par number ke do hisse hain: comma se pehle 60, aur comma ke baad 040.",
       "en": "The board shows the number's two parts: 60 before the comma, and 040 after it."
+     },
+     "pictureBoard": {
+      "template": "place-value@1",
+      "params": {
+       "value": 60040
+      }
+     },
+     "pictureCaption": {
+      "hi": "Ab yahi number place-value chart mein dekho, har khaane ke naam ke saath.",
+      "en": "Now see this number in the place-value chart, with each place's name."
      }
     },
     {
@@ -1048,6 +1130,16 @@
      "viewCaption": {
       "hi": "Board par baayein number ke teen group hain, aur daayein unke naam: lakh, hazaar, baaki.",
       "en": "On the board, the number's three groups are on the left, and their names on the right: lakh, thousand, the rest."
+     },
+     "pictureBoard": {
+      "template": "place-value@1",
+      "params": {
+       "value": 506070
+      }
+     },
+     "pictureCaption": {
+      "hi": "Chart mein yahi number hai: lakh se ikai tak har ank apni jagah par.",
+      "en": "The chart holds this number: from lakhs to ones, each digit in its place."
      }
     }
    ],
@@ -1126,8 +1218,8 @@
        "en": "Say the whole group before the comma with thousand, and see how many digits it has. Match the name you get with what {friend} read."
       },
       "hindi": {
-       "hi": "Board par comma se pehle 50 hai, baad mein 600. {friend} ne ise 'five thousand six hundred' padha: kya yeh theek hai?",
-       "en": "On the board, 50 is before the comma, 600 after it. {friend} read it as 'five thousand six hundred': is that correct?"
+       "hi": "50 aur 600 wali ginti {friend} ke hisaab se 'five thousand six hundred' hai: theek?",
+       "en": "By {friend}'s reckoning, the count with 50 and 600 is 'five thousand six hundred': correct?"
       },
       "reask": {
        "hi": "Comma se pehle 50 aur baad mein 600 wale number ko 'five thousand six hundred' padhna sahi hai?",
@@ -1260,8 +1352,8 @@
        }
       },
       "hindi": {
-       "hi": "Board par ank hain 7 2 3 5 0. Daayein se teen ank chhodkar comma lagao: comma se pehle kaunsa number bachega?",
-       "en": "The digits on the board are 7 2 3 5 0. Leave three digits from the right and put a comma: which number is left before the comma?"
+       "hi": "7 2 3 5 0 mein daayein ke teen ank chhodkar jo ank rehte hain, woh kaunsi ginti banate hain?",
+       "en": "In 7 2 3 5 0, leaving the three digits on the right, which figure do the remaining digits make?"
       },
       "reask": {
        "hi": "7 2 3 5 0 mein right se 3 ank ke baad pehla comma lagao: comma ke left mein kaunsa number aata hai?",
@@ -1374,8 +1466,8 @@
        }
       },
       "hindi": {
-       "hi": "Board par ank hain 6 1 5 2 0 0. Indian tareeke se dono comma lagao: hazaar wale group mein kaunsa number aayega?",
-       "en": "The digits on the board are 6 1 5 2 0 0. Put both commas the Indian way: which number goes in the thousand group?"
+       "hi": "6 1 5 2 0 0 ko lakh, hazaar aur baaki mein baanto: beech wale hisse mein kaunsi ginti hai?",
+       "en": "Split 6 1 5 2 0 0 into lakh, thousand and the rest: which figure is in the middle part?"
       },
       "reask": {
        "hi": "6 1 5 2 0 0 mein Indian commas lagao toh hazaar wale group mein kaunsa number aata hai?",
@@ -1463,9 +1555,7 @@
        "5 ke baad",
        "paanch ke baad",
        "5 ank ke baad",
-       "paanch ank ke baad",
-       "4 ke baad",
-       "chaar ke baad"
+       "paanch ank ke baad"
       ],
       "why": {
        "hi": "right se 018 ke teen ank, phir 72 ke do: 5 ank ke baad lakh wala comma, 4,72,018",
@@ -1511,8 +1601,8 @@
        "en": "On the left is 7,30,060 with its names, and on the right the new number with no comma."
       },
       "simpler": {
-       "hi": "Right se ek-ek ank gino: pehle baaki ke teen ank, phir hazaar ke do ank. Lakh wala comma unke theek baad lagta hai.",
-       "en": "Count the digits from the right one by one: first the rest's three digits, then the thousand's two. The lakh comma goes right after them."
+       "hi": "Lakh wala comma tab aata hai jab baaki aur hazaar, dono groups ke saare ank gine ja chuke hon; right se unhe ek-ek karke gino.",
+       "en": "The lakh comma comes once every digit of the rest and of the thousands has been counted; count them one by one from the right."
       },
       "targets": "c5-maths-ch01-t01-m-comma-anywhere",
       "wrongIfMis": "6"
@@ -1600,6 +1690,23 @@
       "simpler": {
        "hi": "Sau, dahai aur ikai ke khaane gino; woh khatam hote hi hazaar shuru hota hai, aur wahin pehla comma lagta hai.",
        "en": "Count the hundreds, tens and ones places; thousand begins right after them, and that is where the first comma goes."
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "ank",
+         "items": [
+          "6 0 9 , 2 7 5"
+         ]
+        },
+        "right": {
+         "title": "pehla comma",
+         "items": [
+          "right se 3 ank ke baad"
+         ]
+        }
+       }
       }
      },
      {
@@ -1627,11 +1734,13 @@
       "hi": "Toh 6 0 9 2 7 5 mein hazaar ka group kaunsa number hai?",
       "en": "So in 6 0 9 2 7 5, which number is the thousand group?"
      },
-     "key": "09",
+     "key": "nau",
      "accept": [
-      "nau",
+      "9",
+      "09",
       "nine",
       "nau hazaar",
+      "9 hazaar",
       "nine thousand",
       "zero nau",
       "zero nine"
@@ -1641,8 +1750,8 @@
       "en": "There are three groups, each with its own name: first lakh, second thousand, third the rest. A 0 at the start of the second group is not said."
      },
      "why": {
-      "hi": "2 7 5 ke baad agle do ank 0 9 hazaar ke hain; 0 bola nahi jaata: hazaar ke saath 9",
-      "en": "after 2 7 5 the next two digits, 0 9, are thousands; the 0 is not said: 9 with thousand"
+      "hi": "2 7 5 ke baad agle do ank, zero aur nau, hazaar ke hain; zero bola nahi jaata: hazaar ke saath nau",
+      "en": "after 2 7 5 the next two digits, zero and nine, are thousands; the zero is not said: nine with thousand"
      },
      "hindi": {
       "hi": "6 0 9 2 7 5 ke beech wale group mein, jo hazaar ka hai, kaunsa number aata hai?",
@@ -1659,7 +1768,6 @@
         "title": "group",
         "items": [
          "6",
-         "?",
          "2 7 5"
         ]
        },
@@ -1667,15 +1775,14 @@
         "title": "naam",
         "items": [
          "lakh",
-         "hazaar",
          "baaki"
         ]
        }
       }
      },
      "viewCaption": {
-      "hi": "Board par lakh aur baaki ke group likhe hain, aur hazaar wale group ki jagah sawaal ka nishaan hai.",
-      "en": "The board shows the lakh and remaining groups, with a question mark where the thousand group goes."
+      "hi": "Board par lakh aur baaki ke group likhe hain; beech wala group abhi nahi likha.",
+      "en": "The board shows the lakh group and the remaining group; the middle group is not written yet."
      },
      "whyAlt": {
       "hi": "6 lakh ka alag group hai, isliye woh hazaar mein nahi judta; hazaar ka group sirf 09 hai",
@@ -1685,12 +1792,12 @@
      "wrongIfMis": "609"
     },
     "answer": {
-     "hi": "aabaadi 6,09,275 hai: hazaar ke saath 9, yaani chhah lakh nau hazaar do sau pachhattar",
-     "en": "the population is 6,09,275: 9 with thousand, that is six lakh nine thousand two hundred seventy-five"
+     "hi": "aabaadi chhah lakh nau hazaar do sau pachhattar hai: hazaar ke saath nau",
+     "en": "the population is six lakh nine thousand two hundred seventy-five: nine with thousand"
     },
     "why": {
-     "hi": "commas ne chhah ank ko teen naam diye, aur har group apne naam ke saath bola gaya",
-     "en": "the commas gave the six digits three names, and each group was said with its name"
+     "hi": "commas ne chhah ank ko teen group diye: lakh ka 6, hazaar ka 09, aur baaki 275",
+     "en": "the commas gave the six digits three groups: 6 for lakh, 09 for thousand, and 275 the rest"
     },
     "board": {
      "template": "compare@1",
@@ -1765,8 +1872,8 @@
       "en": "three lakh fifty thousand is 3,50,000: a thousand comma before 000, a lakh comma before 50, 2 commas"
      },
      "simpler": {
-      "hi": "Board par teeno naam hain, lakh, hazaar aur baaki, har naam ka apna hissa; har do naamon ke beech ek comma lagta hai.",
-      "en": "The board has all three names, lakh, thousand and the rest, each with its own part; a comma goes between each two names."
+      "hi": "Board par lakh, hazaar aur baaki ke naam hain; comma wahan lagta hai jahan ek naam khatam hokar agla shuru hota hai.",
+      "en": "The board has the names lakh, thousand and the rest; a comma goes where one name ends and the next begins."
      },
      "hindi": {
       "hi": "Teen lakh pachaas hazaar ko Indian tareeke se comma lagakar likho, toh kitne comma aayenge?",
@@ -1834,8 +1941,8 @@
       "en": "Both have a comma after the first three digits from the right. Now see which one has the next comma only two digits later."
      },
      "hindi": {
-      "hi": "Chaar lakh saath hazaar paanch sau board par do tarah likha hai, A aur B mein. Indian comma kismein theek lage hain, A ya B?",
-      "en": "Four lakh sixty thousand five hundred is written two ways on the board, in A and in B. In which are the Indian commas placed correctly, A or B?"
+      "hi": "Chaar lakh saath hazaar paanch sau ke do roop dikhe hain: Hindustani dhang se A theek hai ya B?",
+      "en": "Two forms of four lakh sixty thousand five hundred are shown: by the Indian way, is A correct or B?"
      },
      "reask": {
       "hi": "Board par chaar lakh saath hazaar paanch sau do tarah likha hai: Indian commas kismein sahi hain, A ya B?",
@@ -1899,8 +2006,8 @@
       "en": "the rest group is 125, the thousands 06, and the 8 left of the second comma is lakh"
      },
      "simpler": {
-      "hi": "Right se pehla group baaki hai, doosra hazaar. Teesra group usse agla naam leta hai.",
-      "en": "From the right the first group is the rest, the second thousand. The third group takes the name after that."
+      "hi": "Right se pehla group baaki hai, aur har comma par naam badalta hai. Gino ki 8 tak pahunchne mein kitne comma paar hote hain.",
+      "en": "From the right the first group is the rest, and the name changes at each comma. Count how many commas you pass to reach 8."
      },
      "answerBoard": {
       "template": "compare@1",
@@ -1924,8 +2031,8 @@
       }
      },
      "hindi": {
-      "hi": "Ek number ke group hain 8, 06 aur 125. Sabse baayein wale group 8 ka naam kya hai, hazaar ya lakh?",
-      "en": "A number's groups are 8, 06 and 125. What is the name of the left-most group 8, thousand or lakh?"
+      "hi": "8, 06 aur 125 mein baayein kinaare wale 8 ka naam hazaar hai ya lakh?",
+      "en": "In 8, 06 and 125, is the name of the 8 at the left edge thousand or lakh?"
      },
      "reask": {
       "hi": "Group 8, 06 aur 125 wale number mein 8 ka naam hazaar hai ya lakh?",
@@ -2171,8 +2278,8 @@
        }
       },
       "hindi": {
-       "hi": "89,000 aur 1,10,000 mein ank gino. Inme bada number kaunsa hai?",
-       "en": "Count the digits in 89,000 and 1,10,000. Which number is the bigger of them?"
+       "hi": "89,000 aur 1,10,000 mein se kiski keemat zyada hai?",
+       "en": "Of 89,000 and 1,10,000, which has the greater value?"
       },
       "reask": {
        "hi": "89,000 aur 1,10,000 mein kaun bada hai?",
@@ -2191,8 +2298,8 @@
        "en": "The board writes both numbers digit by digit, so they can be counted."
       },
       "simpler": {
-       "hi": "Dono ke ank gino, 89,000 ke bhi aur 1,10,000 ke bhi. Zyada ank wala number bada hota hai.",
-       "en": "Count the digits of both, 89,000 and 1,10,000. The number with more digits is bigger."
+       "hi": "Dono ke ank gino, 89,000 ke bhi aur 1,10,000 ke bhi. Jis number mein ank adhik hon, wahi bada hota hai.",
+       "en": "Count the digits of both, 89,000 and 1,10,000. The number with more digits is the bigger one."
       }
      },
      "simpler": {
@@ -2325,8 +2432,8 @@
         "en": "Of the three, which train has the shortest distance?"
        },
        "hindi": {
-        "hi": "Teeno trainon mein se sabse kam doori kis train ki hai?",
-        "en": "Of the three trains, which one went the least distance?"
+        "hi": "Kaunsi rail gaadi ne sabse kam rasta tay kiya?",
+        "en": "Which train covered the least ground?"
        },
        "reask": {
         "hi": "A ki 2,48,600 km, B ki 2,84,060 km aur C ki 98,750 km: sabse chhoti doori kis train ki hai?",
@@ -2416,9 +2523,9 @@
        "right": {
         "title": "km",
         "items": [
-         "248600",
-         "284060",
-         "98750"
+         "2,48,600",
+         "2,84,060",
+         "98,750"
         ]
        },
        "mark": {
@@ -2428,12 +2535,12 @@
       }
      },
      "why": {
-      "hi": "2,84,060 ke das-hazaar mein 8 hai aur 2,48,600 ke mein 4, toh B ki doori sabse zyada; C ki 98,750 sabse kam",
-      "en": "2,84,060 has 8 in the ten thousands and 2,48,600 has 4, so B's distance is the most; C's 98,750 the least"
+      "hi": "2,84,060 ka das-hazaar wala ank 2,48,600 ke das-hazaar wale ank se bada hai, toh B sabse door; C ki 98,750 sabse kam",
+      "en": "2,84,060's ten-thousands digit is bigger than 2,48,600's, so B went furthest; C's 98,750 is least"
      },
      "hindi": {
-      "hi": "2,48,600 aur 2,84,060 mein das-hazaar wala ank dekho: sabse lambi doori kis train ki hai?",
-      "en": "Look at the ten-thousands digit in 2,48,600 and 2,84,060: which train has the longest distance?"
+      "hi": "2,48,600 aur 2,84,060 mein kaunsi gaadi ne lamba rasta tay kiya?",
+      "en": "Between 2,48,600 and 2,84,060, which train covered the longer ground?"
      },
      "reask": {
       "hi": "2,48,600 km aur 2,84,060 km mein se sabse zyada doori kis train ki hai?",
@@ -2466,9 +2573,9 @@
       "right": {
        "title": "km",
        "items": [
-        "248600",
-        "284060",
-        "98750"
+        "2,48,600",
+        "2,84,060",
+        "98,750"
        ]
       }
      }
@@ -2546,8 +2653,8 @@
       }
      },
      "hindi": {
-      "hi": "Pehle shehar mein 96,800 log hain aur doosre mein 1,04,500. Kis shehar mein log zyada hain?",
-      "en": "The first town has 96,800 people and the second 1,04,500. Which town has more people?"
+      "hi": "96,800 aur 1,04,500 ki aabaadi mein badi kaun si hai, shuru wali ya baad wali?",
+      "en": "Of populations 96,800 and 1,04,500, which is bigger, the first or the later one?"
      },
      "reask": {
       "hi": "96,800 log wala pehla shehar ya 1,04,500 log wala doosra: kismein zyada log hain?",
@@ -2633,8 +2740,8 @@
       }
      },
      "hindi": {
-      "hi": "Pehle gaane par 4,35,000 views hain aur doosre par 4,53,000. Kis gaane ke views zyada hain?",
-      "en": "The first song has 4,35,000 views and the second 4,53,000. Which song has more views?"
+      "hi": "4,35,000 aur 4,53,000 mein se badi ginti kaun si hai, shuru wali ya baad wali?",
+      "en": "Of 4,35,000 and 4,53,000, which figure is bigger, the first or the later one?"
      },
      "reask": {
       "hi": "4,35,000 views wala pehla gaana ya 4,53,000 views wala doosra: kise zyada views mile?",
@@ -2726,8 +2833,8 @@
       }
      },
      "hindi": {
-      "hi": "Truck X 1,08,000 km chala, Y 98,500 km aur Z 1,80,000 km. Sabse kam kaunsa truck chala?",
-      "en": "Truck X went 1,08,000 km, Y 98,500 km and Z 1,80,000 km. Which truck went the least?"
+      "hi": "In teen dooriyon 1,08,000, 98,500 aur 1,80,000 mein sabse chhoti doori kis gaadi ki hai, X, Y ya Z?",
+      "en": "Of the three distances 1,08,000, 98,500 and 1,80,000, which vehicle's is shortest, X, Y or Z?"
      },
      "reask": {
       "hi": "X ke 1,08,000 km, Y ke 98,500 km aur Z ke 1,80,000 km mein sabse kam kis truck ne chalaya?",
@@ -2846,8 +2953,8 @@
        }
       },
       "hindi": {
-       "hi": "Pehle mele mein 1,09,000 log aaye aur doosre mein 98,000. Kis mele mein zyada log aaye?",
-       "en": "1,09,000 people came to the first fair and 98,000 to the second. Which fair had more people?"
+       "hi": "1,09,000 aur 98,000 mein se badi bheed kaunsi thi, shuru wali ya baad wali?",
+       "en": "Of 1,09,000 and 98,000, which crowd was bigger, the first or the later one?"
       },
       "reask": {
        "hi": "1,09,000 log wala pehla mela ya 98,000 log wala doosra: zyada log kahan aaye?",
