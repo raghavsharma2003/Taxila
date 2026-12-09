@@ -1658,7 +1658,9 @@ export const AFTER_WORKED_MAX = 6;
 // (to-brain 052 D: c4-maths-ch01-t02 left it for D29_PILOTS when it went live, b3c7e81fd; director35 clause 53: back, staged again)
 export const STANDARD_STAGED = ["c4-maths-ch01-t02",
   // (2026-11-23, main: the two new staged scripts written to Learning 021, read cold in two passes and fixed)
-  "c4-maths-ch06-t01", "c6-maths-ch07-t03"];
+  "c4-maths-ch06-t01", "c6-maths-ch07-t03",
+  // (round d41 S5, 2026-12-09: brought to the standard, read loop ready yes)
+  "c5-maths-ch01-t01"];
 /** English words that have a plain Hindi word a child uses at home (Learning 019 A.1): never in a `hindi` form's hi. */
 export const HINDI_FORM_ENGLISH = /\b(and|or|but|so|the|are|was|were|of|what|which|who|how|many|much|equal|equally|part|parts|piece|pieces|colou?r|colou?red|shaded?|same|total|left|count|whole|half|bigger|smaller|biggest|smallest|more|less|than|answer|find|first|second|third|then|now|yes|right|wrong|side|sides|length|breadth|width|cost|times|each|every|between|after|before|top|bottom|distance|share|shared|divide|divided|add|subtract|multiply|correct|think|tell|cut|eat|ate|eaten|take|took|give|gave|walk|walked|run|ran|fence|wire|round|rounds)\b/i;
 /** Every card the child answers, with where it is (A.1). */
@@ -1796,6 +1798,8 @@ export const D32_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch
   "c4-maths-ch01-t02", "c6-maths-ch07-t01",
   // (2026-11-23, main: the two new staged scripts written to Learning 021, read cold in two passes and fixed)
   "c4-maths-ch06-t01", "c6-maths-ch07-t03"];
+  // (round d41 S5: c5-maths-ch01-t01 joins D32_READY with D32_PICTURES_READY at the merge, when main enters its PICTURE_NONE cards: M9, M8;
+  // the d32 lists test holds the two lists equal)
 /** Rule 7 (a picture has something to draw): on for a topic listed here, with --d32, or when forced. Studio 014's views are in. */
 export const D32_PICTURES_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
   "c4-maths-ch01-t02", "c6-maths-ch07-t01",
@@ -2086,7 +2090,9 @@ export function d32Listing(s) {
  *     question): three { hi, en } forms each, statements under 14 words; checked when present, required in D33_READY. */
 // (2026-11-23, main: each written to Learning 021, read cold in two passes and fixed; the six live, then three staged)
 export const D33_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
-  "c6-maths-ch07-t01", "c4-maths-ch01-t02", "c4-maths-ch06-t01", "c6-maths-ch07-t03"];
+  "c6-maths-ch07-t01", "c4-maths-ch01-t02", "c4-maths-ch06-t01", "c6-maths-ch07-t03",
+  // (round d41 S5, 2026-12-09: brought to the standard, read loop ready yes)
+  "c5-maths-ch01-t01"];
 export const isD33 = (s) => D33_READY.includes(s?.topicId);
 /** Staged, unserved scripts whose forms trip the safety reader, each rewritten before it is served: { topicId, at, form }. */
 export const SAFETY_STAGED_KNOWN = [];
@@ -2285,7 +2291,9 @@ export function d33Errors(s, { force = false } = {}) {
  *  Rules 1, 2, 3, 4 and 7 are errors for a topic in D34_READY or named with --d34; 5 and 6 are always report lines. */
 // (2026-11-23: empty; an author's script joins when main says. 2026-11-24, d34: the nine scripts, fixed after director33, all pass)
 export const D34_READY = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
-  "c6-maths-ch07-t01", "c4-maths-ch01-t02", "c4-maths-ch06-t01", "c6-maths-ch07-t03"];
+  "c6-maths-ch07-t01", "c4-maths-ch01-t02", "c4-maths-ch06-t01", "c6-maths-ch07-t03",
+  // (round d41 S5, 2026-12-09: brought to the standard, read loop ready yes)
+  "c5-maths-ch01-t01"];
 export const isD34 = (s) => D34_READY.includes(s?.topicId);
 const hasQ = (o) => {
   if (typeof o === "string") return o.includes("?");
@@ -2599,7 +2607,9 @@ export const d34ReportLines = (s) => [...givenChangeLines(s), ...nameLines(s), .
  *  Rules 1-5 are errors for a topic in D35_READY or named with --d35. */
 // (2026-11-24: the nine scripts of round d35, read cold and fixed — main's closing item 8)
 export const D35_READY = ["c4-maths-ch05-t01", "c4-maths-ch01-t02", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01",
-  "c6-maths-ch07-t01", "c4-maths-ch06-t01", "c6-maths-ch07-t03"];
+  "c6-maths-ch07-t01", "c4-maths-ch06-t01", "c6-maths-ch07-t03",
+  // (round d41 S5, 2026-12-09: brought to the standard, read loop ready yes)
+  "c5-maths-ch01-t01"];
 export const isD35 = (s) => D35_READY.includes(s?.topicId);
 export const D35_FIRST_MAX = 60, D35_WRONG_MAX = 3, D35_FRAME_RUN = 6;
 // ---- rule 1: what a board draws
