@@ -391,7 +391,15 @@
        "yes",
        "haan, 1 bachcha",
        "yes, one child",
-       "1 akela"
+       "1 akela",
+       "haan rahega",
+       "haan, rahega",
+       "rahega",
+       "haan, ek akela rahega",
+       "ek bachcha akela rahega",
+       "haan, reh jaayega",
+       "haan, ek bachcha akela reh jaayega",
+       "haan akela rahega"
       ],
       "why": {
        "hi": "4 jodiyon mein 8 bachche hain, 1 aur aaya toh 9 hue, aur naya bachcha akela reh gaya",
@@ -431,7 +439,12 @@
        "hi": "Board par wahi 4 jodiyan hain; naya bachcha abhi board par nahi hai.",
        "en": "The board shows the same 4 pairs; the new child is not on the board yet."
       },
-      "wrongIfMis": "No",
+      "wrongIfMis": [
+       "No",
+       "nahi",
+       "nahi, koi akela nahi",
+       "koi akela nahi rahega"
+      ],
       "whyShort": {
        "hi": "naya bachcha akela reh gaya",
        "en": "the new child was left alone"
@@ -498,7 +511,12 @@
        "odd",
        "visham",
        "visham sankhya",
-       "odd hai"
+       "odd hai",
+       "9 odd hai",
+       "9 odd",
+       "odd hoga",
+       "9 odd hoga",
+       "visham hai"
       ],
       "why": {
        "hi": "9 bachchon ki 4 jodiyan banti hain aur 1 akela bachta hai",
@@ -526,8 +544,8 @@
        }
       },
       "hindi": {
-       "hi": "Shuru mein 7 log, phir 2 naye jude, toh kul 9 hue. 9 odd hai ya even?",
-       "en": "At first 7 people, then 2 new ones joined, so 9 in all. Is 9 odd or even?"
+       "hi": "Shuru mein 7 log, phir 2 naye jude, toh kul 9 hue. In 9 ko odd kahenge ya even?",
+       "en": "At first 7 people, then 2 new ones joined, so 9 in all. Do we call these 9 odd or even?"
       },
       "viewCaption": {
        "hi": "Board par 9 khaane hain, har khaana ek bachcha.",
@@ -628,7 +646,11 @@
        "sam",
        "sam sankhya",
        "0 even hai",
-       "0 is even"
+       "0 is even",
+       "even hai",
+       "0 even",
+       "even hoga",
+       "0 even hoga"
       ],
       "targets": "c4-maths-ch03-t01-m-zero-not-even",
       "wrongIfMis": [
@@ -636,7 +658,9 @@
        "koi nahi",
        "koi bhi nahi",
        "dono mein se koi nahi",
-       "in mein se koi nahi"
+       "in mein se koi nahi",
+       "in mein se koi bhi nahi",
+       "dono nahi"
       ],
       "why": {
        "hi": "2 laddoo ki 1 jodi ki tarah, khaali plate ke 0 laddoo mein bhi koi akela nahi bachta",
@@ -799,7 +823,11 @@
       "visham",
       "visham sankhya",
       "11 odd hai",
-      "11 is odd"
+      "11 is odd",
+      "11 odd",
+      "odd hai",
+      "odd hoga",
+      "11 odd hoga"
      ],
      "simpler": {
       "hi": "Ek chudi ka koi saathi nahi bana. Yaad karo, jab ek cheez akeli bache toh us number ko kya kehte hain.",
@@ -823,8 +851,8 @@
       }
      },
      "hindi": {
-      "hi": "11 chudiyon mein ek chudi ko saathi nahi mila. Toh 11 odd hai ya even?",
-      "en": "Among 11 bangles, one bangle got no partner. So is 11 odd or even?"
+      "hi": "11 chudiyon mein ek chudi ko saathi nahi mila. Toh in 11 ko odd kahenge ya even?",
+      "en": "Among 11 bangles, one bangle got no partner. So do we call these 11 odd or even?"
      },
      "whyAlt": {
       "hi": "jab ek cheez ko jodi ka saathi na mile, toh poori ginti odd kehlati hai",
@@ -850,7 +878,21 @@
      "pictureCaption": {
       "hi": "Yahan chudiyan do-do ki jodiyon mein hain, aur ek chudi alag.",
       "en": "Here the bangles are in pairs of two, with one bangle apart."
-     }
+     },
+     "wrongAnswers": [
+      {
+       "answer": "even",
+       "accept": [
+        "sam",
+        "11 even hai",
+        "even hai"
+       ],
+       "why": {
+        "hi": "11 chudiyon mein ek chudi ko saathi nahi mila; jahan ek bina saathi ke bache, wahan saari ginti jodiyon mein nahi baithti",
+        "en": "one of the 11 bangles found no partner; where one is left without a partner, the count does not all sit in pairs"
+       }
+      }
+     ]
     },
     "answer": {
      "hi": "1 chudi akeli bachi, isliye 11 odd hai",
@@ -889,7 +931,12 @@
       "shunya",
       "0 aayega",
       "zero aayega",
-      "0 is next"
+      "0 is next",
+      "0 hoga",
+      "shunya hoga",
+      "shunya aayega",
+      "0 hai",
+      "zero hai"
      ],
      "targets": "c4-maths-ch03-t01-m-zero-not-even",
      "wrongIfMis": "koi nahi",
@@ -1108,7 +1155,15 @@
       "koi nahi",
       "ek bhi nahi",
       "none",
-      "0 chappal"
+      "0 chappal",
+      "0 bachengi",
+      "koi chappal nahi",
+      "ek bhi chappal nahi",
+      "koi akeli nahi",
+      "sab jodi mein",
+      "sab jodi mein hongi",
+      "0 hogi",
+      "zero chappal"
      ],
      "targets": "c4-maths-ch03-t01-m-any-odd-digit",
      "wrongIfMis": "1",
@@ -1224,10 +1279,22 @@
        "nahin",
        "no",
        "nahi, 0 even hai",
-       "no, 0 is even"
+       "no, 0 is even",
+       "galat hai",
+       "sahi nahi hai",
+       "theek nahi hai",
+       "nahi, galat hai",
+       "0 even hai",
+       "nahi, theek nahi hai"
       ],
       "targets": "c4-maths-ch03-t01-m-zero-not-even",
-      "wrongIfMis": "Yes",
+      "wrongIfMis": [
+       "Yes",
+       "haan",
+       "haan sahi hai",
+       "sahi hai",
+       "haan, theek hai"
+      ],
       "board": {
        "template": "compare@1",
        "params": {
@@ -1333,10 +1400,21 @@
        "yes",
        "sahi hai",
        "haan sahi hai",
-       "haan, koi akela nahi"
+       "haan, koi akela nahi",
+       "haan banengi",
+       "haan, poori banengi",
+       "banengi",
+       "haan theek hai",
+       "haan, sach hai",
+       "haan, theek hai"
       ],
       "targets": "c4-maths-ch03-t01-m-any-odd-digit",
-      "wrongIfMis": "No",
+      "wrongIfMis": [
+       "No",
+       "nahi",
+       "nahi banengi",
+       "galat hai"
+      ],
       "board": {
        "template": "compare@1",
        "params": {
@@ -1490,10 +1568,20 @@
        "sam",
        "sam sankhya",
        "36 even hai",
-       "36 is even"
+       "36 is even",
+       "36 even",
+       "even hai",
+       "even hoga",
+       "poora 36 even hai",
+       "36 even hoga"
       ],
       "targets": "c4-maths-ch03-t01-m-any-odd-digit",
-      "wrongIfMis": "Odd",
+      "wrongIfMis": [
+       "Odd",
+       "odd hai",
+       "36 odd hai",
+       "visham"
+      ],
       "why": {
        "hi": "36 ke 6 ekai ki 3 jodiyan banti hain, aur dahaai pehle hi jodi mein lag gaye",
        "en": "the 6 ones of 36 make 3 pairs, and the tens are already in pairs"
@@ -1592,7 +1680,12 @@
        "odd",
        "visham",
        "odd column",
-       "odd wala"
+       "odd wala",
+       "odd wali taraf",
+       "odd taraf",
+       "odd column mein",
+       "odd hai",
+       "odd mein"
       ],
       "why": {
        "hi": "12153 ka ekai ka ank 3 hai, jo Odd wale column mein hai",
@@ -1646,11 +1739,13 @@
         "accept": [
          "even column",
          "even wala",
-         "even hai"
+         "even hai",
+         "even wali",
+         "even taraf"
         ],
         "why": {
-         "hi": "12153 ka aakhri ank 3 hai, aur 3 us column mein likha hai jismein 1, 3, 5, 7, 9 hain",
-         "en": "the last digit of 12153 is 3, and 3 is written in the column with 1, 3, 5, 7, 9"
+         "hi": "3 ki jodi banane par ek bachta hai, aur aisa ank us list mein nahi aata jismein 0, 2, 4, 6, 8 hain",
+         "en": "pairing 3 leaves one, and such a digit is not in the list with 0, 2, 4, 6, 8"
         }
        }
       ]
@@ -1702,10 +1797,18 @@
        "sam",
        "sam sankhya",
        "90 even hai",
-       "90 is even"
+       "90 is even",
+       "90 even",
+       "even hai",
+       "even hoga",
+       "90 even hoga"
       ],
       "targets": "c4-maths-ch03-t01-m-any-odd-digit",
-      "wrongIfMis": "Odd",
+      "wrongIfMis": [
+       "Odd",
+       "odd hai",
+       "90 odd hai"
+      ],
       "why": {
        "hi": "90 ka ekai ka ank 0 hai, aur 9 dahaai ki poori jodiyan banti hain",
        "en": "90 has ones digit 0, and its 9 tens all make full pairs"
@@ -1726,8 +1829,8 @@
        }
       },
       "hindi": {
-       "hi": "7 dahaai ki jagah 9 dahaai lo, toh number 90 ban gaya. 90 odd hai ya even?",
-       "en": "Take 9 tens instead of 7 tens, and the number becomes 90. Is 90 odd or even?"
+       "hi": "7 dahaai ki jagah 9 dahaai lo, toh number 90 ban gaya. Is 90 ko odd kahenge ya even?",
+       "en": "Take 9 tens instead of 7 tens, and the number becomes 90. Do we call this 90 odd or even?"
       },
       "viewCaption": {
        "hi": "Board par 90 ke dahaai aur ekai ke ank alag-alag khaanon mein hain.",
@@ -1858,7 +1961,11 @@
       "visham",
       "visham sankhya",
       "247 odd hai",
-      "247 is odd"
+      "247 is odd",
+      "247 odd",
+      "odd hai",
+      "odd hoga",
+      "247 odd hoga"
      ],
      "simpler": {
       "hi": "7 ko do-do karke rakho, aur dekho koi akela bachta hai ya nahi. Ek akela bache toh number kaisa hota hai, yaad karo.",
@@ -1878,8 +1985,8 @@
       }
      },
      "hindi": {
-      "hi": "247 ka aakhri ank 7 hai; 7 ko do-do karke rakho. Toh 247 odd hai ya even?",
-      "en": "The last digit of 247 is 7; put 7 in twos. So is 247 odd or even?"
+      "hi": "247 ka aakhri ank 7 hai; 7 ko do-do karke rakho. Toh 247 ko odd kahenge ya even?",
+      "en": "The last digit of 247 is 7; put 7 in twos. So do we call 247 odd or even?"
      },
      "whyAlt": {
       "hi": "7 ki 3 jodiyan banti hain aur ek bachta hai; jab ek bache, toh poora number odd hota hai",
@@ -1898,7 +2005,21 @@
      "pictureCaption": {
       "hi": "Yahan ekai ki cheezein alag ek dher mein hain.",
       "en": "Here the ones are set apart in one heap."
-     }
+     },
+     "wrongAnswers": [
+      {
+       "answer": "even",
+       "accept": [
+        "sam",
+        "247 even hai",
+        "even hai"
+       ],
+       "why": {
+        "hi": "ekai ke 7 mein teen jodiyan banti hain aur ek bach jaata hai, aur sau aur dahaai us bache hue ko saathi nahi dete",
+        "en": "the 7 ones make three pairs and leave one, and the hundreds and tens give that one no partner"
+       }
+      }
+     ]
     },
     "answer": {
      "hi": "247 ek odd number hai",
@@ -1936,10 +2057,26 @@
       "nahin",
       "no",
       "nahi, 50 even hai",
-      "no, 50 is even"
+      "no, 50 is even",
+      "galat hai",
+      "nahi, galat hai",
+      "50 even hai",
+      "sahi nahi hai",
+      "nahi, sahi nahi hai",
+      "theek nahi hai",
+      "nahi, theek nahi hai",
+      "nahi, yeh theek nahi",
+      "50 even",
+      "even hai"
      ],
      "targets": "c4-maths-ch03-t01-m-any-odd-digit",
-     "wrongIfMis": "Yes",
+     "wrongIfMis": [
+      "Yes",
+      "haan",
+      "haan, sahi hai",
+      "haan theek hai",
+      "50 odd hai"
+     ],
      "board": {
       "template": "place-value@1",
       "params": {
@@ -2128,7 +2265,11 @@
       "sam",
       "sam sankhya",
       "20 even hai",
-      "20 is even"
+      "20 is even",
+      "20 even",
+      "even hai",
+      "even hoga",
+      "20 even hoga"
      ],
      "targets": "c4-maths-ch03-t01-m-zero-not-even",
      "wrongIfMis": [
@@ -2136,7 +2277,8 @@
       "koi nahi",
       "koi bhi nahi",
       "dono mein se koi nahi",
-      "in mein se koi nahi"
+      "in mein se koi nahi",
+      "in mein se koi bhi nahi"
      ],
      "board": {
       "template": "place-value@1",
@@ -2201,8 +2343,8 @@
         "20 odd hai"
        ],
        "why": {
-        "hi": "20 ki seats 10 jodiyon mein baith jaati hain, aur ekai ke 0 mein koi seat bina saathi ke nahi rehti",
-        "en": "the 20 seats fit into 10 pairs, and the 0 in the ones leaves no seat without a partner"
+        "hi": "seats ko do-do karke bithao, toh ek bhi seat akeli nahi bachti",
+        "en": "seat them two by two, and not one seat is left alone"
        }
       }
      ]
@@ -2251,10 +2393,17 @@
        "sam",
        "sam sankhya",
        "54 even hai",
-       "54 is even"
+       "54 is even",
+       "54 even",
+       "even hai",
+       "even hoga"
       ],
       "targets": "c4-maths-ch03-t01-m-any-odd-digit",
-      "wrongIfMis": "Odd",
+      "wrongIfMis": [
+       "Odd",
+       "odd hai",
+       "54 odd hai"
+      ],
       "board": {
        "template": "place-value@1",
        "params": {
@@ -2337,10 +2486,21 @@
        "nahin",
        "no",
        "nahi, 60 even hai",
-       "no, 60 is even"
+       "no, 60 is even",
+       "galat hai",
+       "theek nahi hai",
+       "sahi nahi hai",
+       "60 even hai",
+       "nahi, galat hai",
+       "nahi, theek nahi hai"
       ],
       "targets": "c4-maths-ch03-t01-m-zero-not-even",
-      "wrongIfMis": "Yes",
+      "wrongIfMis": [
+       "Yes",
+       "haan",
+       "haan theek hai",
+       "theek hai"
+      ],
       "board": {
        "template": "place-value@1",
        "params": {
@@ -2484,10 +2644,24 @@
        "no",
        "koi nahi",
        "nahi, sab jodi mein",
-       "no, all are in pairs"
+       "no, all are in pairs",
+       "sab jodi mein hain",
+       "sab jodi mein",
+       "nahi raha",
+       "nahi, koi nahi raha",
+       "nahi, ek bhi nahi",
+       "ek bhi nahi",
+       "nahi, koi akela nahi bacha",
+       "koi akela nahi bacha",
+       "koi dot akela nahi"
       ],
       "targets": "c4-maths-ch03-t01-m-odd-plus-odd-odd",
-      "wrongIfMis": "Yes",
+      "wrongIfMis": [
+       "Yes",
+       "haan",
+       "haan, ek dot bacha",
+       "haan bacha"
+      ],
       "why": {
        "hi": "3 aur 5 ke dono akele dots milkar ek jodi ban gaye, toh 8 mein koi akela nahi, 8 even hai",
        "en": "the lone dots of 3 and 5 pair up together, so none of the 8 is alone, and 8 is even"
@@ -2594,11 +2768,20 @@
        "no",
        "nahi, total odd hoga",
        "no, the total must be odd",
-       "galat hai"
+       "galat hai",
+       "nahi ho sakta",
+       "nahi, 14 nahi ho sakta",
+       "nahi, odd hoga",
+       "odd hoga",
+       "aisa nahi ho sakta",
+       "nahi, aisa nahi ho sakta",
+       "14 nahi ho sakta",
+       "14 galat hai",
+       "kul odd hoga"
       ],
       "why": {
-       "hi": "6 ki poori jodiyan banti hain, par 9 ka 1 aam akela rehta hai, toh total odd hoga; 14 even hai, galat",
-       "en": "6 makes full pairs but 1 of the 9 stays alone, so the total is odd; 14 is even, so wrong"
+       "hi": "odd + even ka jod hamesha odd hota hai, aur 14 even hai, isliye 14 galat hai",
+       "en": "odd + even always makes odd, and 14 is even, so 14 is wrong"
       },
       "board": {
        "template": "combine-count@1",
@@ -2735,7 +2918,10 @@
         "even hain",
         "16 even",
         "even hai",
-        "16 is even"
+        "16 is even",
+        "16 even hain",
+        "even hoga",
+        "16 even hoga"
        ],
        "did": {
         "hi": "pehli tokri ke 16 aam ko odd ya even bataya",
@@ -2754,7 +2940,21 @@
        "pictureCaption": {
         "hi": "Yahan pehli tokri ke saare aam ek dher mein hain.",
         "en": "Here all the first basket's mangoes are in one heap."
-       }
+       },
+       "wrongAnswers": [
+        {
+         "answer": "odd",
+         "accept": [
+          "visham",
+          "16 odd hai",
+          "odd hain"
+         ],
+         "why": {
+          "hi": "16 aam saare jodiyon mein baith jaate hain, ek bhi bina saathi ke nahi rehta",
+          "en": "all 16 mangoes sit in pairs, not one is without a partner"
+         }
+        }
+       ]
       }
      }
     ],
@@ -2768,7 +2968,13 @@
       "odd",
       "visham",
       "visham sankhya",
-      "25 odd hai"
+      "25 odd hai",
+      "odd honge",
+      "kul odd",
+      "odd hain",
+      "kul aam odd honge",
+      "kul odd honge",
+      "25 odd"
      ],
      "simpler": {
       "hi": "9 aam ko do-do karke rakho: ek aam akela bachta hai. Pehli tokri mein koi akela nahi tha, toh ab kul mein kitne akele hain, socho.",
@@ -2816,7 +3022,21 @@
      "pictureCaption": {
       "hi": "Yahan doosri tokri ke aam ek dher mein hain.",
       "en": "Here the second basket's mangoes are in one heap."
-     }
+     },
+     "wrongAnswers": [
+      {
+       "answer": "even",
+       "accept": [
+        "sam",
+        "even honge",
+        "kul even"
+       ],
+       "why": {
+        "hi": "16 ki jodiyan poori hain, par 9 ka ek aam akela hai, aur milane par bhi use saathi nahi milta",
+        "en": "16 pairs fully, but one mango of the 9 is alone, and putting them together gives it no partner"
+       }
+      }
+     ]
     },
     "answer": {
      "hi": "kul aam odd hain",
@@ -2866,10 +3086,23 @@
       "yes",
       "haan, 14 even hai",
       "yes, 14 is even",
-      "sahi hai"
+      "sahi hai",
+      "sach hai",
+      "haan, sach hai",
+      "haan sach hai",
+      "14 even hai",
+      "haan, even hain",
+      "haan, theek hai",
+      "haan, yeh theek hai",
+      "haan theek hai"
      ],
      "targets": "c4-maths-ch03-t01-m-odd-plus-odd-odd",
-     "wrongIfMis": "No",
+     "wrongIfMis": [
+      "No",
+      "nahi",
+      "nahi, sach nahi hai",
+      "jhooth hai"
+     ],
      "board": {
       "template": "combine-count@1",
       "params": {
@@ -2943,10 +3176,21 @@
       "seven",
       "7 laddoo",
       "7 wala",
-      "saat laddoo"
+      "saat laddoo",
+      "7 daalein",
+      "7 rakhein",
+      "7 rakho",
+      "7 hai",
+      "7 hoga",
+      "saat daalein"
      ],
      "targets": "c4-maths-ch03-t01-m-odd-plus-odd-odd",
-     "wrongIfMis": "6",
+     "wrongIfMis": [
+      "6",
+      "6 daalein",
+      "6 laddoo",
+      "chhe"
+     ],
      "board": {
       "template": "compare@1",
       "params": {
@@ -3070,10 +3314,21 @@
        "ek bhi nahi",
        "none",
        "0 laddoo",
-       "koi laddoo nahi"
+       "koi laddoo nahi",
+       "0 bachenge",
+       "koi akela nahi",
+       "sab jodi mein",
+       "koi laddoo akela nahi",
+       "0 hai",
+       "0 hoga"
       ],
       "targets": "c4-maths-ch03-t01-m-odd-plus-odd-odd",
-      "wrongIfMis": "1",
+      "wrongIfMis": [
+       "1",
+       "ek",
+       "1 laddoo",
+       "ek laddoo"
+      ],
       "board": {
        "template": "combine-count@1",
        "params": {
@@ -3166,10 +3421,18 @@
    "sam",
    "sam sankhya",
    "358 even hai",
-   "358 is even"
+   "358 is even",
+   "358 even",
+   "even hai",
+   "even hoga",
+   "358 even hoga"
   ],
   "targets": "c4-maths-ch03-t01-m-any-odd-digit",
-  "wrongIfMis": "Odd",
+  "wrongIfMis": [
+   "Odd",
+   "odd hai",
+   "358 odd hai"
+  ],
   "why": {
    "hi": "358 ka ekai ka ank 8 hai, aur 8 ki 4 poori jodiyan banti hain",
    "en": "the ones digit of 358 is 8, and 8 makes 4 whole pairs"
