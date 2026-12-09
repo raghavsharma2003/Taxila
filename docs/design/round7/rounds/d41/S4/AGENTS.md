@@ -54,3 +54,7 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
 - Pictures: S4-R6 (another example; main's two conditions), S4-R7 (own numbers, keyless), S4-R8 (which keys a picture
   must never draw; a lean to a wrong answer is a fault; yes/no cards with no honest picture go on the M8a list).
 - A Hindi form keeps the card's whole question and the board's nouns, and its accept list takes the words it invites.
+- A named wrong form must not hold every content word of a right reply ("15 waala group" against the right "14 waala
+  group"): `classify.js` (value_names_wrong) then sends the right reply to the model and it goes unheard. Keep wrong
+  forms short and distinct; check each option card's right answer and each wrong option on a drive, plain and after its
+  Hindi form.
