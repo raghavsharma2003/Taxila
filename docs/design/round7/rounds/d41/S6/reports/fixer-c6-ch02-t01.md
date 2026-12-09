@@ -24,6 +24,8 @@ C fixed: s1 c1 and c2 open "Socho," (imagined drawings); s2 c1 why "dono kiranei
 Keys re-solved: s3 e1 (6: AB BC CD DA + AC BD), own step (5 + 4 + 3 + 2 + 1 = 15), c1 (7), c2 (28), s1 c1/c2, rem then-cards: all agree; no key or accept list changed.
 
 ## Checks
+- M6: both asked worked steps kept (s1 step (b), s3 step B); B11 folded only the told step (c) into the own step. M7: no read-aloud card here.
+- The script and this report were committed as they stood at the usage stop (8aa78f89); the walk, checker and tests above were run on that exact file (regenerated, byte-identical).
 - Checker: --standard 0; plain and --d36 only the 8 M1 quick-question rows; `--all` 0.
 - Walk: matrix 0, check 1 with one gated row, steering 14 `noPictureThenBoard` (M2). Pending 15 (pointNoFit 8, thenHelpOtherBoard 6, workedNoFit 1).
 - Tests: 57 pass, 1 fail from this script: `tests/r8-picture-turn.test.mjs` "main 21:08 (director20 c6 stuck 18, steering 14)", line 318 pins `inScriptTerms("Yeh rekha hai aur yeh rekhakhand", lines) === "Yeh line hai aur yeh line segment"`, i.e. that this script says line / line segment. It now says rekha / rekhakhand, and the rule (a picture line takes the script's own term) still holds. A pinned old word; test not edited.
