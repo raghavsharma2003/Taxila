@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { remediationCardValueHits, wrongIsNextKeyHits, answerLabelHits, remediationBarsUnsaidHits, remediationWordNumberHits, captionViewOf,
-  d30Errors, d41Errors, d41Hits, d41ReportLines, D41_SEEN, numbersSaid, numberWordsSaid, fractionsNamed, keyValueOf, walkCards, routedCards, askingNumberHits, deadCaptionLines } from "../scripts/lesson-scripts/check.mjs";
+  d30Errors, d41Errors, d41Hits, d41ReportLines, D41_SEEN, numbersSaid, numberWordsSaid, fractionsNamed, keyValueOf, walkCards, routedCards, askingNumberHits, deadCaptionLines, askingReadLines } from "../scripts/lesson-scripts/check.mjs";
 import { scriptBoardSpoken, scriptLineSays, altCall } from "../server/stagecraft/board-first.js";
 
 const LIVE = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01", "c6-maths-ch07-t01"];
@@ -217,4 +217,17 @@ test("d41 cold review B3: a label whose parts the drawn parts group into is draw
   const s = script("c6-maths-ch07-t03"), e3 = s.skills[1].explain[2].ask.answerBoard;
   assert.deepEqual([e3.params.bars[0].label, e3.params.bars[0].parts], ["2/3", 12]);
   assert.deepEqual(answerLabelHits(s).filter((h) => h.at.startsWith("skills[1].explain[2]")), []);
+});
+
+// ---- rule 7 and MAIN-RULINGS M7 (read-aloud and place-value cards)
+test("d41 rule 7 (M7): a card that asks how a number on its board is read keeps that number on the board — an R41 info line, never an error", () => {
+  const s = script("c6-maths-ch06-t01"), b = s.skills[0].explain[0];
+  b.point = { hi: "Board par likha number dekho.", en: "x" };
+  b.ask.prompt = { hi: "Board wale number ko words mein kaise padhoge?", en: "x" };
+  b.ask.why = { hi: "4, 5 aur 6 milkar 15", en: "x" };
+  const h = askingNumberHits(s).filter((x) => x.at === "c6-maths-ch06-t01-s1/e1");
+  assert.equal(h.length, 1);
+  assert.equal(h[0].read, true);
+  assert.deepEqual(d41Errors(s).filter((e) => /s1\/e1: its .* board writes/.test(e)), []);
+  assert.ok(askingReadLines(s).some((l) => /^R41 c6-maths-ch06-t01-s1\/e1: a card that asks how a number on its measured@1 board is read or placed/.test(l)));
 });

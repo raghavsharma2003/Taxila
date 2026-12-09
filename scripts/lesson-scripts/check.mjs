@@ -37,6 +37,7 @@ import { pictureTurn, altCall, scriptLineSays } from "../../server/stagecraft/bo
 // (Learning 021 rule 1: the frozen safety predicate the walk reads a child's reply with, imported, never copied or changed)
 import { scanSafety } from "../../server/director/safety.js";
 // (to-brain 052 A5: the engine's own word count and its limit for the turn after a right answer, imported, never copied)
+import { spanLabelTrue } from "../../server/forge/explainer/templates.js";
 import { wordsIn as engineWords, VPC_MAX, ackFitsKind } from "../../server/director/state.js";
 import { FRAMES } from "../../server/brain/say.js";
 // (Learning 024 rule 3: the walk's own start-line forms, said where a script has no joints.startAnyway; read, never copied)
@@ -63,9 +64,31 @@ export const RANGE = {
   "fraction-parts@1": (p) => p.parts >= 2 && p.parts <= 12 && p.shade >= 0 && p.shade <= p.parts,
   "fraction-of@1": (p) => p.b >= 2 && p.b <= 6 && p.d >= 2 && p.d <= 6 && p.a >= 1 && p.a <= p.b && p.c >= 1 && p.c <= p.d,
   // Studio cb7108d7: `sizes` [2-6 groups of 1-10] draws the same heap shared into groups of THOSE sizes (unequal allowed)
-  "equal-groups@1": (p) => (Array.isArray(p.sizes) ? p.sizes.length >= 2 && p.sizes.length <= 6 && p.sizes.every((n) => Number.isInteger(n) && n >= 1 && n <= 10)
+  // (round d41: `heap` 2-40 alone — N things in one heap, no groups — with a title at most)
+  "equal-groups@1": (p) => (p.heap !== undefined ? Number.isInteger(p.heap) && p.heap >= 2 && p.heap <= 40 && ["groups", "each", "sizes", "equalTo", "as", "hideResult", "showSum"].every((k) => p[k] === undefined)
+      // (its title names the heap: every number N, no groups, no sum — as the template takes it)
+      && (p.title === undefined || (!(String(p.title).match(/\d+(?:\.\d+)?/g) ?? []).some((v) => Number(v) !== p.heap) && !/\b(?:groups?|samooh)\b/iu.test(String(p.title)) && !/[×=÷+*]|\d\s*x\s*\d/i.test(String(p.title))))
+    : Array.isArray(p.sizes) ? p.sizes.length >= 2 && p.sizes.length <= 6 && p.sizes.every((n) => Number.isInteger(n) && n >= 1 && n <= 10)
     : p.groups >= 2 && p.groups <= 6 && p.each >= 1 && p.each <= 8),
   "compare@1": (p) => p.left?.items?.length >= 1 && p.right?.items?.length >= 1,
+  // (round d41: as the template takes it — 2-10 steps from `from` to `to`, ≤ 3 marks on the scale, and `spans` 1-2 from tick to tick
+  // whose label's numbers are the span's count of spaces or its length)
+  "number-line-scale@1": (p) => {
+    const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    if (!int(p.from, 0, 99999) || !int(p.to, 1, 100000) || p.to <= p.from || !int(p.step, 1, 100000) || (p.to - p.from) % p.step || !int((p.to - p.from) / p.step, 2, 10)) return false;
+    if (p.marks != null && (!Array.isArray(p.marks) || p.marks.length > 3 || !p.marks.every((m) => int(m?.value, p.from, p.to)))) return false;
+    if (p.spans === undefined) return true;
+    return Array.isArray(p.spans) && p.spans.length >= 1 && p.spans.length <= 2 && new Set(p.spans.map((sp) => `${sp?.from}-${sp?.to}`)).size === p.spans.length && p.spans.every((sp) => int(sp?.from, p.from, p.to) && int(sp?.to, p.from, p.to) && sp.to > sp.from
+      && (sp.from - p.from) % p.step === 0 && (sp.to - p.from) % p.step === 0
+      // (a label's numbers by their words: before khaane / spaces / gaps the count of spaces, else the length — the template's rule)
+      && (sp.label === undefined || (String(sp.label).trim() !== "" && (String(sp.label).trim() === "?" || spanLabelTrue(String(sp.label).trim(), (sp.to - sp.from) / p.step, sp.to - sp.from)))));
+  },
+  // (round d41: as the template takes them — 1-3 wholes of 2-12 pieces, `shade` the first pieces or `shadeAt` the pieces by place
+  // (0 = the first; distinct; 1 to all of them), never both)
+  "wholes@1": (p) => Array.isArray(p.wholes) && p.wholes.length >= 1 && p.wholes.length <= 3 && p.wholes.every((w) => Number.isInteger(w?.parts) && w.parts >= 2 && w.parts <= 12
+    && (w.shade == null || (Number.isInteger(w.shade) && w.shade >= 0 && w.shade <= w.parts))
+    && (w.shadeAt === undefined || (w.shade === undefined && Array.isArray(w.shadeAt) && w.shadeAt.length >= 1 && w.shadeAt.length <= w.parts && new Set(w.shadeAt).size === w.shadeAt.length
+      && w.shadeAt.every((i) => Number.isInteger(i) && i >= 0 && i < w.parts)))),
   // Studio 3dc6208a: measured@1 also draws polygons (sides 3-8, all labelled; names one per corner, ≤ 3 chars)
   "measured@1": (p) => ["m", "cm"].includes(p.unit) && (["rect", "square", "triangle", "circle"].includes(p.shape)
     || (["pentagon", "hexagon", "octagon", "quadrilateral", "polygon"].includes(p.shape) && Array.isArray(p.sides)
@@ -327,7 +350,8 @@ export function figureOf(board) {
     case "fraction-parts@1": return `parts${JSON.stringify([p.parts, p.whole ?? null])}`;
     case "wholes@1": return p.as === "bar" && (p.wholes ?? []).every((w) => w.equal !== false) ? `bars${JSON.stringify(sorted((p.wholes ?? []).map((w) => w.parts)))}`
       : `wholes${JSON.stringify((p.wholes ?? []).map((w) => [w.parts, w.equal !== false]))}`;
-    case "equal-groups@1": return `groups[${Array.isArray(p.sizes) ? p.sizes.reduce((a, b) => a + Number(b), 0) : Number(p.groups) * Number(p.each)}]`;
+    // (round d41: a heap of N is the same undivided collection as N in groups — its answer board may deal it out)
+    case "equal-groups@1": return `groups[${p.heap !== undefined ? Number(p.heap) : Array.isArray(p.sizes) ? p.sizes.reduce((a, b) => a + Number(b), 0) : Number(p.groups) * Number(p.each)}]`;
     case "shade-grid@1": return `groups[${Number(p.rows) * Number(p.cols)}]`;
     case "number-line-scale@1": return `scale${JSON.stringify([p.from, p.to, p.step])}`;
     // (to-studio 006, D14.7a: an answer mark on these four is a highlight on the same figure)
@@ -521,7 +545,7 @@ export function answerOnBoardErrors(s) {
     const p = board?.params ?? {};
     const xs = board?.template === "fraction-bars@1" ? (p.bars ?? []) : board?.template === "wholes@1" ? (p.wholes ?? []) : [];
     // (a "?" bar is the one asked: its shading is the given and its name the question)
-    return xs.filter((x) => x.label !== "?").filter((x) => (x.shade ?? 0) > 0 || (x.label != null && x.label !== "?" && x.label !== "" && /\d+\s*\/\s*\d+/.test(String(x.label))) || /\d+\s*\/\s*\d+/.test(String(x.title ?? ""))).length;
+    return xs.filter((x) => x.label !== "?").filter((x) => (x.shade ?? 0) > 0 || (Array.isArray(x.shadeAt) && x.shadeAt.length > 0) || (x.label != null && x.label !== "?" && x.label !== "" && /\d+\s*\/\s*\d+/.test(String(x.label))) || /\d+\s*\/\s*\d+/.test(String(x.title ?? ""))).length;
   };
   for (const k of s.skills) {
     const we = k.workedExample;
@@ -998,7 +1022,7 @@ export async function ownBoardTaken(s, kit, board, text, { spoken = true } = {})
   return !!BF.takePreselected(real, gateCtxFor(real, { kit, redact: [], prior: [] })) && (!spoken || BF.scriptBoardSpoken(real));
 }
 export async function boardErrors(s, kit) {
-  const [{ resolveBoardRef }, { expand, BOARD_WORDS = [] }, { gateWhiteboard }, { retimeToLine, refWholes }] = await Promise.all([
+  const [{ resolveBoardRef }, { expand, BOARD_WORDS = [], ownWordsOf }, { gateWhiteboard }, { retimeToLine, refWholes }] = await Promise.all([
     import("../../server/forge/explainer/board-ref.js"), import("../../server/forge/explainer/templates.js"),
     import("../../server/studio/qa/whiteboard.js"), import("../../server/stagecraft/board-sync.js")]);
   const errors = [], w6 = [];
@@ -1026,7 +1050,8 @@ export async function boardErrors(s, kit) {
     const g = gateWhiteboard(retimeToLine(expand(r.call).script, text), { reply: text, speechMs: Math.max(1500, text.split(/\s+/).length * 400), withhold: b.withhold ?? { values: [] }, kit, asked: true, ...(wn ? { wholes: wn } : {}),
       // (to-learning 010, Studio r8 board grammar: the legend Studio draws from a board's roles — "shaded part", "your answer"
       // — is the template's own words, accepted as board-sync's TEMPLATE_WORDS accepts them)
-      ...(BOARD_WORDS.length ? { extraWords: [...BOARD_WORDS] } : {}) });
+      // (round d41: and the words this board writes of its own — a scale's unlabelled span, "6 khaane" / "6 spaces")
+      ...(BOARD_WORDS.length ? { extraWords: [...BOARD_WORDS, ...(ownWordsOf ? ownWordsOf(r.call) : [])] } : {}) });
     const failed = g.checks.filter((c) => !c.pass);
     const timingOnly = (c) => c.id === "W6.timing" || (c.id === "W19.settled" && Array.isArray(c.detail) && c.detail.every((d) => d === "W6.timing"));
     const bad = failed.filter((c) => !timingOnly(c));
@@ -1460,6 +1485,8 @@ export function boardKind(ref) {
   if (t === "fraction-bars@1") return "strip";
   if (t === "fraction-parts@1") return p.whole === "bar" ? "strip" : "circle";
   if (t === "wholes@1") return p.as === "bar" ? "strip" : "circle";
+  // (round d41: a heap is no grid — its things are not in rows or groups)
+  if (t === "equal-groups@1" && p.heap !== undefined) return "figure";
   if (t === "shade-grid@1" || t === "equal-groups@1") return "grid";
   // (Studio 014: a compare table's to-scale view is bars — pattiyan)
   if (t === "compare@1" && p.scale === true) return "strip";
@@ -2610,7 +2637,7 @@ export function drawnValues(b) {
   switch (b.template) {
     case "fraction-parts@1": shaded(p.parts, p.shade); break;
     case "fraction-bars@1": for (const y of p.bars ?? []) shaded(y?.parts, y?.shade); break;
-    case "wholes@1": for (const y of p.wholes ?? []) shaded(Array.isArray(y?.parts) ? y.parts.length : y?.parts, y?.shade); break;
+    case "wholes@1": for (const y of p.wholes ?? []) shaded(Array.isArray(y?.parts) ? y.parts.length : y?.parts, y?.shadeAt ?? y?.shade); break;
     case "shade-grid@1": {
       // (a row or a column is a part: 15 pencils in 5 rows of 3 draw "1/3"; 5 laddoos as rows of thirds with a block of 5 shaded draw "5/3")
       const R = int(p.rows), K = int(p.cols), sh = Array.isArray(p.block) ? int(p.block[0]) * int(p.block[1]) : int(p.shade);
@@ -2622,7 +2649,7 @@ export function drawnValues(b) {
     }
     case "equal-groups@1": {
       // (one group of the groups is a part: 3 groups of 5 draw "1/3")
-      count(p.groups); count(p.each); if (int(p.groups) != null) frac(1, int(p.groups));
+      count(p.groups); count(p.each); count(p.heap); if (int(p.groups) != null) frac(1, int(p.groups));
       if (int(p.groups) != null && int(p.each) != null) count(int(p.groups) * int(p.each));
       for (const v of p.sizes ?? []) count(v);
       if (Array.isArray(p.sizes)) { count(p.sizes.length); count(p.sizes.reduce((a, v) => a + (int(v) ?? 0), 0)); }
@@ -3253,10 +3280,11 @@ export function remediationWordNumberHits(s) {
  *  said, as digits or words (numbersSaid), in the turn that asks: a card with its beat's point; a follow-up card with its remediation's say;
  *  a check or the closing question alone; an own step with its worked problem and the steps told before it; the worked problem itself.
  *  Not read: a scale's tick labels (number-line-scale@1, fraction-line@1, number-line-hop@1 — reading the ruler is what such a card asks,
- *  c4-ch06-t01 s1) and a place-value chart's digits (place-value@1: the numeral stays on the board only, spokenKeyErrors, main on batch 3); an
- *  asked step (R10 names none); a card that asks how a numeral on the board is read, written or named (R10_READ, the same reason); a number the reason does not say, unless the key is the sum (see REPORT.md). Hindi only.
+ *  c4-ch06-t01 s1); an asked step (R10 names none). A card that asks how a numeral on its board is read, written, named or placed
+ *  (place-value@1, R10_READ; MAIN-RULINGS M7 and spokenKeyErrors: the number read stays on the board) is measured the same way, but
+ *  its misses are R41 info lines (askingReadLines): which written number is the one read is not readable mechanically; a number the reason does not say, unless the key is the sum (see REPORT.md). Hindi only.
  *  → [{ at, kind, board, missing }] */
-const R10_SCALES = /^(?:number-line-scale|fraction-line|number-line-hop|place-value)@/;
+const R10_SCALES = /^(?:number-line-scale|fraction-line|number-line-hop)@/;
 // (a card that asks how a numeral on the board is read, written or named — "words mein kaise padhoge", "numbers mein likha … sahi hai?",
 // "kaunsa naam leta hai" — keeps it on the board only: spoken, it is the answer, spokenKeyErrors)
 const R10_READ = /(?<![\p{L}])(?:words|shabdon|padh\p{L}*|likh\p{L}*|read|write|written|naam\s+leta|naam\s+kya)(?![\p{L}])/iu;
@@ -3287,7 +3315,11 @@ export function askingNumberHits(s) {
     TAUGHT.set(k.skillId, new Set(acc));   // (the worked example, checks and follow-ups come after every beat of their skill)
   }
   const ask = (at, kind, board, turn, reason, key, skillId, derived = "") => {
-    if (!board?.template || R10_SCALES.test(board.template) || (kind !== "worked problem" && R10_READ.test(turn.slice(-400)))) return;
+    if (!board?.template || R10_SCALES.test(board.template)) return;
+    // (MAIN-RULINGS M7: a card whose answer is how a number is read or what a digit's place gives keeps that number on its held board;
+    // every other given is still spoken. Which written number is the one read is not readable here: such a card's misses are info lines
+    // (askingReadLines), never errors)
+    const read = kind !== "worked problem" && (board.template === "place-value@1" || R10_READ.test(turn.slice(-400)));
     const w = boardWrites(board);
     if (!w.length) return;
     // (numbers compared by value: a group "080" written and said is 80; a digit a said number writes — the 7 of "0.7" rewritten
@@ -3300,7 +3332,7 @@ export function askingNumberHits(s) {
     const need = w.filter((n) => (sum || why.has(n)) && n !== kv && !taught.has(n) && !R10_UNIT_FACTS.has(n) && !got.has(n));
     const have = norm(numbersSaid(turn)), digits = [...have].map((n) => n.replace(/\D/g, ""));
     const missing = need.filter((n) => !have.has(n) && !(n.includes("/") && n.split("/").every((y) => have.has(y))) && !(/^\d$/.test(n) && digits.some((d) => d.length > 1 && d.includes(n))));
-    if (missing.length) out.push({ at, kind, board: board.template, missing });
+    if (missing.length) out.push({ at, kind, board: board.template, missing, ...(read ? { read: true } : {}) });
   };
   for (const k of s?.skills ?? []) {
     const id = k.skillId, we = k.workedExample;
@@ -3359,7 +3391,7 @@ export function d41Hits(s) {
     ...wrongIsNextKeyHits(s).map((h) => ({ rule: 2, at: h.at, vals: [h.wrong], msg: `${h.at}: its named wrong answer "${h.form}" is ${h.next}'s key (${h.key}, as "${h.as}"), the next card posed: a named wrong option is never the next card's key (RULINGS R7)${r(2)}` })),
     ...answerLabelHits(s).map((h) => ({ rule: 3, at: h.at, vals: [h.fraction], msg: `${h.at}: "${h.label}" names ${h.fraction} over ${h.parts} parts, and no whole or bar of the board has ${h.fraction.split("/")[1]}: an answer board's title or label names only what it draws${r(3)}` })),
     ...remediationBarsUnsaidHits(s).map((h) => ({ rule: 4, at: h.at, vals: h.missing, msg: `${h.at}: says nothing of ${h.missing.join(", ")}, drawn on its ${h.board} board: over bars or wholes the say names each drawing — its coloured parts of its parts, as the fraction or as the two counts${r(4)}` })),
-    ...askingNumberHits(s).map((h) => ({ rule: 7, at: h.at, vals: h.missing, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
+    ...askingNumberHits(s).filter((h) => !h.read).map((h) => ({ rule: 7, at: h.at, vals: h.missing, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
     ...remediationWordNumberHits(s).map((h) => ({ rule: 6, at: h.at, vals: h.numbers, msg: `${h.at}${h.lang === "en" ? " (en)" : ""}: says ${h.numbers.join(", ")} in words, outside its givens (its say): a number word is a number${r(6)}` })),
   ];
 }
@@ -3371,7 +3403,10 @@ export function d41Errors(s) {
   return e;
 }
 /** The listed rows, for --d41: N41 lines. */
-export const d41ReportLines = (s) => [...deadCaptionLines(s)].concat(d41Hits(s).filter((h) => d41Listed(s, h)).map((h) => `N41 ${h.msg.replace(/ \(round d41 rule \d\)$/, "")} [D41_SEEN: ${d41Listed(s, h).seen}] (round d41 rule ${h.rule})`));
+/** Rule 7's read-aloud and place-value cards (M7): numbers their board writes that the turn does not say — the number read stays on the
+ *  board; any other given among them should be said. Info lines. */
+export const askingReadLines = (s) => askingNumberHits(s).filter((h) => h.read).map((h) => `R41 ${h.at}: a card that asks how a number on its ${h.board} board is read or placed; the turn does not say ${h.missing.join(", ")} (M7: the number read stays on the board, any other given is said; read by hand)`);
+export const d41ReportLines = (s) => [...deadCaptionLines(s), ...askingReadLines(s)].concat(d41Hits(s).filter((h) => d41Listed(s, h)).map((h) => `N41 ${h.msg.replace(/ \(round d41 rule \d\)$/, "")} [D41_SEEN: ${d41Listed(s, h).seen}] (round d41 rule ${h.rule})`));
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2);

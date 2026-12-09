@@ -41,3 +41,6 @@ Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd).
   answer's unit), B2 (R10 constants only from relations before the asking, 12 off the unit facts, a TAUGHT bug), B3 (labels at a
   common denominator), and the C items listed in REPORT.md.
 - Final: the checker gates as in REPORT.md; 59 test files, 681 pass, 0 fail; tsc 0. Done: REPORT.md.
+- 11:10 UTC, after the usage stop: nothing was uncommitted (0b15a9c4 was pushed before it). Main's M7 (MAIN-RULINGS on claude/r8-d40,
+  ff445810b) is built: read-aloud and place-value cards are measured, and their misses are R41 info lines, never errors. Gates:
+  `--all` byte-identical; the worked scripts the same in every mode; tsc 0; the d41, director29, d10 and d36 test files 40/40.

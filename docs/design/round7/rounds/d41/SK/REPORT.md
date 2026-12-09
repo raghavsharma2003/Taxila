@@ -101,10 +101,24 @@ Checker before and after:
 - `node scripts/lesson-scripts/check.mjs --all` exits 0. Its output is byte-identical to the baseline at 186ddcdd.
 - The three worked staged scripts exit 0 in plain, `--standard` and `--d36`, with output identical to the baseline.
 - `npx tsc -b`: 0. `node scripts/check-prompt-budget.mjs`: PASS.
-- `tests/r8-d41-checker.test.mjs`: 17/17.
+- `tests/r8-d41-checker.test.mjs`: 18/18 (after M7).
 - The 59 test files that import `check.mjs` or `board-first.js`, the new one included, ran four at a time: 681 pass, 0 fail.
 - `npm run test:all` and `vite build` were not run: the order's gates are the ones above, and the machine has four cores.
 - Tests that pin old words or counts of my scripts: none. I changed no script.
+
+## MAIN-RULINGS M7 (after the usage stop, 2026-12-09 11:10 UTC)
+M7: on a card whose answer is how a number is read or what a digit's place gives, the number stays on the held board, and every other
+given is still spoken. Rule 7 had skipped such cards (place-value@1 boards, and prompts that ask how a numeral is read, written or
+named: R10_READ). It now measures them the same way as other cards. Because the checker cannot tell which written number is the one
+being read, a miss on such a card is an info line (`R41 …`, printed with `--d41` by `askingReadLines`), never an error. Today: 5 R41
+lines, all batch:
+- c4-ch04-t01 s1 rem[0].then (7284);
+- c4-ch04-t01 s2 e1 (7382);
+- c5-ch01-t01 s1 rem[0].then (50, 600);
+- c5-ch01-t01 s2 e1 (800);
+- c5-ch01-t01 s2 c3 (6).
+
+Each is the number read, so none is a missed other given. Rule 7's errors are unchanged. Test: `d41 rule 7 (M7)`, 18/18 in the file.
 
 ## The cold review and what was done (`review-cold.md`)
 An agent that built none of this reviewed HEAD 9a949773 at high effort. Each rule caught its source row as the reader found it, and CI
