@@ -63,3 +63,15 @@ scripts already say), glossed ONCE at its first point with the Hindi book's word
 rekhakhand"; oneTermErrors allows a gloss in a point or its mustSay); `hindi` help forms may use the Hindi word as the
 checker requires there. Keys are the English names with the Hindi word in `accept`. c6-ch02-t01 goes back to the English
 names (its other fixes stay); t02-t04 keep theirs. Reverses if main rules the chapter Hindi-named.
+
+## M8, M9 (main, 2026-12-09; d41/MAIN-RULINGS.md on claude/r8-d40)
+- **M9 (answer to S6 Q3).** Ready = passes plain, `--standard`, `--d36` AND `--d32`, `--d33`, `--d34`, `--d35` as a member
+  (the live six and the worked three are in D32_READY, D32_PICTURES_READY, D33_READY, D34_READY, D35_READY: Learning
+  020-023). At ready a topic joins STANDARD_STAGED, D32_READY, D33_READY, D34_READY and D35_READY in one commit (the
+  orchestrator's). D32_PICTURES_READY only if it needs no PICTURE_NONE entry; otherwise (M8) the cards are listed in
+  REPORT.md, one line each on what every honest drawing would show, and main enters them and the topic at the merge.
+  c6-maths-ch07-t04 is NOT ready under M9: one more fixer pass on its d32-d35 rows, read like any other, changed cards
+  solved blind again (its earlier STANDARD_STAGED line, 920ddebc, stays: it passes those three modes as a member).
+- **M8.** No session adds a PICTURE_NONE entry. A gated row that is a knock-on of an M4 row goes under M4 with it, marked
+  as a knock-on, if the second reader finds no script cure. `markGroundErrors` holds that a compare answer board does not
+  mark.add its key: reader findings asking for one are listed, not cured.

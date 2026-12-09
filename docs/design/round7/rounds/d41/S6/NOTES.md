@@ -96,3 +96,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   --d34, --d35 (t04 28/2/6, ch02-t01 41/5/11, t05 5/13/10). Q3 to main (387173ce). New authors check those modes too.
 - Started author c6-ch02-t02 (opus, medium; with S3, M6, d32-d35, lines@1 straight) = id on next line.
   Author ch02-t02 = a752e4747e546bef3. Running: third ch02-t01, reread ch07-t05, author ch02-t02.
+- Main answered Q3 → M9 (and M8) in RULINGS.md. ch07-t04 back to a fixer pass on --d32..--d35 rows (queued: starts when a
+  slot frees), then a read, then blind re-solve of changed cards. ch02-t01 and ch07-t05: a d32-d35 fixer pass after their
+  current read.

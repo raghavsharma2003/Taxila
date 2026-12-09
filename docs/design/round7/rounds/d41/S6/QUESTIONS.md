@@ -23,7 +23,7 @@
   count the topic's gate as met with this one row listed. If you rule it the script's, say which way (a picture on e1
   that the walk can carry, or a different e1 board).
 
-## Q3 (2026-12-09). The d32-d35 lists: is a d41 topic also held to --d32, --d34, --d35?
+## Q3 (2026-12-09; answered by main: RULINGS M9). The d32-d35 lists: is a d41 topic also held to --d32, --d34, --d35?
 - What: the three worked staged scripts (c4-ch01-t02, c4-ch06-t01, c6-ch07-t03) and the six live ones are members of
   `D32_READY`, `D32_PICTURES_READY`, `D33_READY`, `D34_READY`, `D35_READY` as well as `STANDARD_STAGED`, so they are held to
   Learning 020-023's rules (hindi forms that are not the card's words, rule 1; a picture for every asked/own step board with no
