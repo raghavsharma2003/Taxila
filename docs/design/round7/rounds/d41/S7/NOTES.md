@@ -154,3 +154,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   Blind packet scratch/s7/blind-c7-ch02-t01. ch03 fixer5 done (2a5a36437, the gullak help only) → sixth read of it.
 - ch02 blind solver `ac45b0291e783906f` (21 q, 3 worked); ch03 sixth reader `a494e2a20497c8202` (one field). Running: ch05-t02 fourth, ch02 blind, ch03 sixth.
 - ch02 blind (`ac45b0291e783906f`): 21/21, 3/3; no rewrite. ch02 JOINED all six lists (no M8 card), 8b5ff784a. Member copies rebuilt: add ch03 + ch05-t02 to six lists, ch05-t01 to the two D32 lists.
+- ch05-t02 fourth read (`a10f9a3062444c0e9`, c70efddd7): 3 B (help wordings) → ruled S11 → fixer4 (author id) → a fifth
+  read of those fields. ch03 sixth read still running.

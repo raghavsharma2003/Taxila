@@ -76,3 +76,10 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   named in REPORT, never edited; any other failing test is a finding. Applied to c7-ch05-t01 (1f0a93c50). Also new:
   M8's addition (a pictureBoard of ANOTHER number or case by the same method, if it does not show the key by analogy and
   its caption says so), M11/M12 (two same-figure exceptions in the checker; tools branch merged again, 3fd01da62).
+- **S11. c7-ch05-t02 after the fourth read (to converge).** (a) B1: the s2 e1 `pointAlt` is said both at the point's
+  check-in and as the card's help; three passes found no wording true on both at no cost, and it is cured at the card:
+  the check-in row (drv2 s2e1-point-nahi:20) is listed for the walk order (d39 R4), the field stays. (b) B2: s3
+  remediation[0].simpler takes a handle neither the say nor the sayAlt (paper corner) uses: the straight line's halves
+  ("crossing par dono taraf ke angle barabar hon, toh har ek 180° ka aadha, 90°"), ending on the card's question. (c) B3:
+  s3 remediation[1].simpler counts the difference in millimetres (each 0.1 cm is 1 mm), ending on the card's question
+  in cm. (d) C: the clock's Hindi form says 12 (R10). Nothing else changes.
