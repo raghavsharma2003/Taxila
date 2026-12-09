@@ -182,3 +182,27 @@ C rows fixed:
   - offtopic 50–52: "609", then the remediation
   - offtopic 66: s2.c3's hint
 - Re-solve: s2's own step (nau), s2.e3.
+
+## Fifth pass (fifth-c5-ch01-t01.md; M10)
+
+Every A and B is fixed. Only the fields the read names were changed; rows are from walk qw1.
+
+| # | Fixed | Probes (`classifyFast`) / heard |
+|---|---|---|
+| A1 | The s1.e2 and s1.c1 Hindi forms now describe one number split by a comma: "Ek hi number mein comma ke baayein 70 aur daayein 080 hai; use zubaani kaise kahoge?" and "Comma ke baayein 60 aur daayein 040 wala yeh ek number zubaani kaise bolenge?" | "sattar hazaar assi", "70,080", "saath hazaar chaalees" → correct; "150", "sau pachaas", "100" → incorrect |
+| B1 | s2 step 0's result board "6 0 9 , 2 7 5" → `ank [2 7 5] \| pehla comma [right se 3 ank ke baad]`. No board shows 609 as a group. | offtopic 50–51 |
+| B2 | The s2.c3 hint now ends on the name and names neither option: "…8 ka naam wahi hai jo doosre comma ke baad shuru hota hai." | — |
+| B3 | The s3.c1, c2 and follow-up-card Hindi forms now offer the card's own option words: "pehle shehar ki ya doosre ki", "pehle gaane ki ya doosre ki", "pehle ya doosre". Learning 019 A.1 refuses a form that names other accepted words, so the forms use the card's words instead. `accept` adds "doosre shehar ki", "doosre shehar mein", "doosre gaane ki", "doosre gaane ko". | "doosre ki", "doosre shehar ki", "doosre gaane ki", "pehle", "pehle wali" → correct; "pehle ki" → misconception or incorrect |
+| B4 | The s3.c3 Hindi form ties each distance to its letter: "X ki doori 1,08,000, Y ki 98,500, Z ki 1,80,000: …" | "Y ki", "Y" → correct; "X ki" → misconception |
+| B5 | The s1 own step's Hindi form: "Ek lakh saat hazaar chaalees ko ankon mein kaise dikhaoge?" | "1,07,040", "107040" → correct; "1740" → misconception |
+| B6 | s1.c2 gets an M8 picture of another number: place-value 3,08,000, captioned "Yeh ek doosra number hai, teen lakh aath hazaar, chart mein: das-hazaar ka khaali khaana 0 rakhta hai." | offtopic 26 |
+
+**Modes** (S5-4's 8 quick-question lines aside)
+- Plain, `--standard`, `--d36`, `--d33` and `--d34`: 0.
+- `--d32`: 19, the PICTURE_NONE list less s1.c2.
+- `--d35`: 2, s1's own step, blocked outside the script (M10).
+- `--all`: 0.
+
+**Walk** (qw1): both rc 0, gated 0. Pending: 11 (pointNoFit 7, thenHelpOtherBoard 2, ownStepWorkedHelp 1, returnColdAfterVerdict 1).
+
+**Left**: "doosri", "baad wali", "pehle shehar ki", "pehle mele mein" and "Y gaadi" go to the model. None of them is offered any more.
