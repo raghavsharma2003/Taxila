@@ -127,3 +127,11 @@ final walk `…/a-c5-ch13-t02/w11/`, with the turns before and after it.
 ## Sixth pass (M17 sample d)
 - **Accepted:** "tetis" on s2 rem1's follow-up card; "pandra" on s3 c3. Both probe correct, and no wrong number grades right.
 - **Checks:** the G4 wall (six-topic copy, line 293 on) passes 24/24 with no row of this script. All seven modes are 0. Walk w17 gates only the six M4 rows.
+
+## Seventh pass (M20)
+- **s3 rem0's follow-up card:** "A/B" is now two names, Gopal and Lata. The key is "Gopal"; `wrongIfMis` is "Lata".
+- **Changed everywhere the label appeared:** the prompt, `hindi`, `reask`, accept list, board, answer board (mark on Gopal), caption and `why`. The why now ends "Lata ne baat ulti kar di".
+- **Re-solved:** Gopal (17 × 2 = 34).
+- **Probe:** Gopal's forms are correct and "Lata" reads as the mix-up. "Lata sahi hai", "34 factor hai" and "dono" go to the model; none grades right.
+- **No other single-letter label** is in the script. No number spellings were added (M21).
+- **Checks:** G4 24/24, with no row of this script. All seven modes are 0. Walk w18 gates only the six walk rows, and the card is heard in it.
