@@ -25,7 +25,7 @@ None.
 
 ## C
 - **s1 c2's picture** (+4, +5, +4): its odd step comes second, so it copies to "doosra".
-- **Far-off keys still drawn in another relation:** 26, 9, 27 and "+6".
+- **Far-off keys drawn in another relation:** 26, 9, 27, "+6".
 - **Two reasons repeat a clause of the next confirmation:** "14 se 20 tak 6" and "23 se 29".
 
 ## s1 c2 with four choices
@@ -39,16 +39,10 @@ The change is sound.
 ## Pictures and M8a
 - The remediation's picture draws no routed key.
 - Every caption is true.
-- Both M8a lines convince: a constant step leans to "haan", and an odd or doubling step copies to "nahi". There a picture request hears the no-picture line, the simpler and the reask.
+- Both M8a lines convince (constant step leans "haan"; odd or doubling copies "nahi"); a picture request there hears the no-picture line, simpler and reask.
 
 ## Sixth reader's rows
-| Row | Verdict |
-|---|---|
-| A1 | Cured; the new picture is part of B2. |
-| A2 | Cured; its dates are B2. |
-| B1 | Cured by the M8a entries. |
-| B2 | Cured, except my B3. |
-| B3 | Cured as S4-R8 defines a fault; the rest is C. |
+A1 cured (picture now B2). A2 cured (dates B2). B1 cured (M8a). B2 cured except my B3. B3 cured as S4-R8 defines a fault; the rest C.
 
 ## For the walk order
 - Steering 16 (M4).
