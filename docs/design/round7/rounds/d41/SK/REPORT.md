@@ -101,7 +101,7 @@ Checker before and after:
 - `node scripts/lesson-scripts/check.mjs --all` exits 0. Its output is byte-identical to the baseline at 186ddcdd.
 - The three worked staged scripts exit 0 in plain, `--standard` and `--d36`, with output identical to the baseline.
 - `npx tsc -b`: 0. `node scripts/check-prompt-budget.mjs`: PASS.
-- `tests/r8-d41-checker.test.mjs`: 21/21 (after M7, S5 Q5, M11 and M12). The 60 checker test files: 704 pass, 0 fail; tsc 0. tsc 0.
+- `tests/r8-d41-checker.test.mjs`: 21/21 (after M7, S5 Q5, M11 and M12). The 60 checker test files: 704 pass, 0 fail; tsc 0.
 - The 59 test files that import `check.mjs` or `board-first.js`, the new one included, ran four at a time: 681 pass, 0 fail.
 - `npm run test:all` and `vite build` were not run: the order's gates are the ones above, and the machine has four cores.
 - Tests that pin old words or counts of my scripts: none. I changed no script.
