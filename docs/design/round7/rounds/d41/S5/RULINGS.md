@@ -110,3 +110,9 @@ each new form whether a child with the WRONG answer could say exactly this; a fo
 count of forms added in the tail and the last sample's numbers. Method-phrased and multi-number replies are not chased.
 S5 runs that test on its six scripts from a scratch copy whose STAGED list names them (the test itself unedited):
 `/tmp/claude-0/s/045955851473/scratchpad/d41/g4/g4.test.mjs`.
+
+## M18 (main, 13:56 UTC): the G4 wall on this round's topics
+`tests/r8-script-cards-hear.test.mjs` reads only its own STAGED list; each topic is run on a scratch copy with STAGED
+naming it (S5 does so: M17's note). A reply read correct that a child with the wrong answer could say is a G4 breach:
+always an A, always removed, the card re-solved. REPORT says the wall was run and what it found. Main adds every merged
+topic to that list at the merge. (S5's first run, 13:55: wrong side clean on all six; right side: c5-ch03-t02 "B wali".)
