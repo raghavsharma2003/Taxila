@@ -85,3 +85,11 @@
 - **What S4 would do:** the grader reads "<method> karke N" / "... toh N" as N, and at a yes/no key passes an unmatched
   reply that carries "sahi/theek/sach" to the model rather than marking it wrong (a classify.js change: main's /
   to-brain's). Then the scripts' lists stop where S4-R9 draws the line.
+
+## Q8 (2026-12-09). When does the reply-form tail close a topic?
+- **What:** since M16 every A/B a reader finds on the four topics in the loop is one kind: a reply form inside the
+  script's part not taken (a sibling of the last fixer's forms: the question's own verb, a restatement, a correction).
+  Each read drives 200-960 fresh lessons and finds 2-44 new misses; each fixer adds them and their kin. The tail shrinks
+  but does not end, while ch07-t01, ch09-t01, ch14-t01 wait unstarted.
+- **What S4 would do:** close a topic when its last read finds no A/B outside reply forms and a fresh reader sample of
+  ≥ 100 in-scope forms finds ≤ 2 misses (those fixed and listed, no further read); or start the unstarted authors now.
