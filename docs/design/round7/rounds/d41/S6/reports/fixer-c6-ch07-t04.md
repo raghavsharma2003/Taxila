@@ -146,3 +146,38 @@ Checks:
 - `--all`: 0.
 - The four tests: 58 pass, 0 fail.
 - Walk `w8`: matrix rc 0. The only gated rows are steering 16 (M2).
+
+## Sixth pass (read `reports/r5-c6-ch07-t04.md`: A1)
+- **A1, s2 workedExample.yourStep.**
+  - **hindi** → "30 wale hisson mein likhne par kaun si bhinn badi nikalti hai: 5/6 ya 4/5?" It ends on the card's two names.
+  - **accept** adds "25/30 wali", "25/30 hai", "25 by 30" and "pachchees bata tees". The bare string "25/30" is not in the list; Learning 019 B and d35 make it impossible:
+    - Learning 019 B: a bare "25/30" makes the why name "25/30".
+    - d35: that why must then be drawn on the answer board.
+    - The answer board must be the posing board, marked.
+    - W9: "25/30" on the posing board reveals an accepted form. Tried; W9 fired.
+  - The walk's classifier still takes a bare "25/30" as correct, through the forms above (driven lesson `out6/y2530`).
+  - **why** → "30 ke hisson mein pehli bhinn ke 25 hain, doosri ke 24; yeh 25 tees-hisse hi pehli bhinn hain".
+  - **workedExample.why** (the close) → "dono ab tees-tees hisson mein hain, aur pehli bhinn ke pachchees hisse doosri se ek zyada hain". With the answer "Paanch bata chhah bada hai…" it ties 25 thirtieths to 5/6 when she said "25/30". It is said at steady, stuck and offtopic in walk w9, and after "25/30" in out6b.
+  - The own-step board, step 1's resultBoard and the answerBoard keep the four products ("5 × 5 = 25" …).
+- **C1.** s3 c2.hindi now ends "…inmein kiske jug mein adhik paani hai?"
+- **C2.** s2 remediation[1].then.hindi now says "poori rangne ke kareeb".
+
+Classifier (driven lessons, `S6/fixer-c6-ch07-t04/drive/out6`):
+
+| Card | Option | Result |
+|---|---|---|
+| s2 own step | "25/30" | correct |
+| s2 own step | "25/30 wali" | correct |
+| s2 own step | "5/6" | correct |
+| s2 own step | "4/5" | incorrect (the card's other option) |
+| s3 c2 | "Rahul ka" | correct |
+| s3 c2 | "Sana ka" | misconception, then the remediation |
+| s2 rem[1].then | "dono barabar" | misconception, then the whyAlt |
+| s2 rem[1].then | "8/9 wali" | correct |
+
+Checks:
+- plain, `--standard`, `--d36`, `--d33`, `--d34`, `--d35`: 0.
+- `--d32`: 4 (PICTURE list).
+- `--all`: 0.
+- The four tests: 58 pass, 0 fail.
+- Walk `w9`: the only gated rows are steering 16 (M2).
