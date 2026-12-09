@@ -206,3 +206,40 @@ Script at the commit below. Walk: `/tmp/claude-0/s/270297527662/scratchpad/d41/f
 **For the walk order:**
 - "pehla" (no longer offered) is read as no evidence and gets a bare reask (`o4a`).
 - After a Hindi form, a wrong option's turn ends "Ab tum batao" with the question unsaid (`h3B`, `h4b`, `h4d`; R4).
+
+## Seventh pass (after `reports/seventh-c4-ch03-t02.md`)
+
+**Checks:**
+- **Seven modes:** six exit 0. `--d32` gives 2, the two M8a rows. `--all` exits 0.
+- **Walk** (`.../f-c4-ch03-t02/w8/`): rc 0. The only gated rows are steering 16 (M4). 13 pending.
+- **The four tests:** 58 pass, 0 fail.
+
+| # | Fixed | What |
+|---|---|---|
+| B1 | yes | s1 c2's board and answer board draw the three options alike: "doosra", "teesra", "chautha", one per box. |
+| B2 | yes | The s3 pictures have dates of their own, and no pair repeats: step "Saturday 6 → do hafte baad 20"; own step "Sunday 11, 25 \| Beech mein 14 din"; calendar remediation "Monday 3 → do khaane neeche 17" (the same weekday run as c1's Monday 10 → 24); c1 "Monday 10 → 24"; c2 "Wednesday 25 → 11". Each caption says what its own picture draws. |
+| B3 | yes | Below. |
+
+**B3, worked as a list:**
+- **s1 c1, right (accepted):** A, "A mein", "sirf A mein", "A wale mein", "A pattern", "A hai", "A wala pattern", "pattern A mein", "A mein judta hai", "haan A", and the old forms.
+- **s1 c1, wrong:** B (named) with "B mein", "sirf B mein", "B hai"; and `wrongIfMis` Dono / donon / "donon mein" / "dono mein" / both / "A aur B" / "A aur B dono" / "dono hi", which go to the remediation.
+- **s1 c1 Hindi form:** now invites "A, B, ya donon". Its "A ke number…" no longer reads out "A hai" or "A mein".
+- **s1 c2, right:** adds "teesra kadam mel nahi khata", "teesra alag hai", "teesra kadam alag hai", "teesra hai", "teesre wala", "teesra wala kadam", "16 se 23 wala kadam", "teesra kadam hai".
+- **s1 c2, wrong:** doosra and chautha (named) add "… wala", "… hai", "… alag hai". `wrongIfMis` adds "koi kadam nahi", "sab barabar hain", "koi alag nahi".
+- **The two yes/no cards, right (key No):** nahi / no / "nahi hai", "(nahi,) theek nahi hai", "(nahi,) sahi nahi hai", galat / "galat hai" / "nahi, galat hai", "nahi chalta", "(nahi,) yeh niyam nahi hai".
+- **The two yes/no cards, wrong (`wrongIfMis`):** Yes / haan / "haan hai" / "haan, sahi hai" / "sahi hai" / "theek hai" / "haan, theek hai" / "haan ji".
+
+No wrong form holds every content word of a right one. Each card still has three named wrong answers or fewer.
+
+**Drive:** `.../f-c4-ch03-t02/d7/`, 242 runs (each of the four cards, every form, plain and after its Hindi form). Every right form is taken (correct). Every wrong form hears a verdict: the named ones with their reason, `wrongIfMis` with the remediation or, at a then-card, its help. **No form fails.**
+
+**C fixed:**
+- s1 c2's picture → "1, 6, 10, 14 \| +5, +4, +4". Its odd step is the first, which the card does not offer.
+- The B reason → "B ke kadam 4, phir 5, phir 6 hain; ek jaise nahi.".
+- The chautha reason → "Aakhri kadam bhi 6 ka hai, pehle do kadam jaisa.". Neither repeats the next confirmation's clause.
+
+**C left:** far-off keys drawn in another relation (26, 9, 27, "+6"), per S4-R8.
+
+**For the walk order:**
+- After Hindi, a wrong pick ends "Ab tum batao" with the question unsaid (R4).
+- The "lautte hain" after a then-card (the walk's).
