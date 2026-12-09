@@ -97,3 +97,44 @@ These forced edits followed:
 - **Heard:** steady 54–56 and offtopic 50–59. In offtopic, "609" goes to the comma remediation, then help, then "nau" graded right.
 - **Checks:** `--standard` 0. Plain and `--d36` still have only the 8 quick-question lines. `--all` 0. Gate 0.
 - **Re-solve:** s2's own step (key 9).
+
+## Third pass (third-c5-ch01-t01.md, S5-5)
+
+All three A findings are fixed. Rows are from walk kw1.
+
+| # | Fixed | Heard at |
+|---|---|---|
+| A1 | s2's own step lost its `wrongAnswers`: "609 hazaar" and "six hundred nine thousand" equal a right lakh reading by value. The only named wrong answer left is "609". | offtopic 50–51 |
+| A2 | s3.e1's `accept` now holds the method's answer: "chhah ank wala", "6 ank wala", "zyada ank wala", "jisme chhah ank hain", "doosra kyunki usme chhah ank hain". | offtopic 72–73 |
+| A3 | Each asking now asks one thing. | see below |
+
+The three A3 askings:
+- **Own step.** The problem is now "Ise Indian commas se groups mein baantna hai." The asking is "Toh 6 0 9 2 7 5 mein hazaar ka group kaunsa number hai?" (key 09).
+- **s2.e3.** "Indian commas mein iska lakh wala comma right se kitne ank ke baad aata hai?"
+- **Teach-back.** "Indian commas mein iska hazaar wala group kaunsa number hai?" It now uses new digits, 2 3 7 0 4 0 (key 37), because 45 was already said in the hook.
+- Heard at steady 50–55 and steady 82–85.
+
+C rows fixed:
+- The own step's board is now `group [6, ?, 2 7 5]`. The voice no longer says 09.
+- Its `why` now speaks of the one group.
+- The s2.e3 hint counts digit by digit.
+- At s2.e3, "4 ke baad" (after the digit 4) now grades right.
+
+**Probes** (`classifyFast`):
+- **Own step:** "9", "09", "nau", "nau hazaar", "nine thousand", "zero nau" → correct. "609" and "chhah sau nau" → misconception. "six hundred nine thousand", "275", "6" → incorrect.
+- **s2.e3:** "5", "paanch", "5 ank ke baad", "4 ke baad", "chaar ke baad" → correct. "6" → misconception. "3", "4" → incorrect.
+- **Teach-back:** "37", "saintees", "37 hazaar", "thirty-seven thousand" → correct. "237" and "do sau saintees" → misconception. "2", "040" → incorrect.
+- **s3.e1:** "1,10,000", "110000", "doosra", "second" and all five method forms → correct. "89,000" → misconception. "paanch ank wala", "pehla" → incorrect.
+
+**Re-solve (S5):** the own step (09), s2.e3, the teach-back (37), s3.e1.
+
+**Checks**
+- `--standard`: 0.
+- Plain and `--d36`: only the 8 quick-question lines.
+- `--all`: 0.
+- Walk gate: 0; 15 pending.
+
+**For the walk order (S5-5):**
+- The grader reads replies without commas.
+- It reads lakh and hundred-thousand readings as one value.
+- It grades a reply with two numbers incorrect.
