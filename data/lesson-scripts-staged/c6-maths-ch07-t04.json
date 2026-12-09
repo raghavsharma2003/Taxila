@@ -439,7 +439,6 @@
        "hi": "2/9 se aage chalo: 3/9, 4/9, 5/9, 6/9 aur phir 7/9, har nishaan ek gap aage.",
        "en": "Walk on from 2/9: 3/9, 4/9, 5/9, 6/9 and then 7/9, each mark one gap further."
       },
-      "whyAltAsHelp": true,
       "simpler": {
        "hi": "2/9 wale nishaan par ungli rakho, aur 7/9 tak har gap par ek-ek kar ke aage badho.",
        "en": "Put a finger on the mark for 2/9, and move on one gap at a time up to 7/9."
@@ -653,8 +652,8 @@
         "en": "Yes, Ravi's: a part of the cake cut into 11 is the smallest."
        },
        "hindi": {
-        "hi": "Ravi, Neha aur Imran mein se kiske cake ka ek hissa sabse chhota hoga?",
-        "en": "Of Ravi, Neha and Imran, whose cake has the smallest single part?"
+        "hi": "Ravi, Neha ya Imran: kaun sa cake sabse baarik kata hai?",
+        "en": "Ravi, Neha or Imran: whose cake is cut the finest?"
        }
       }
      }
@@ -712,7 +711,9 @@
        "right": {
         "title": "Khaye",
         "items": [
-         "4 hisse"
+         "Ravi 4/11",
+         "Neha 4/9",
+         "Imran 4/7"
         ]
        }
       }
@@ -932,8 +933,8 @@
       "en": "All three fractions have the same top number. Now the size of the parts alone tells which strip has the most colour."
      },
      "hindi": {
-      "hi": "Jis patti ka 5/6 rangeen hai, jiska 5/12, aur jiska 5/8, unmein se kis patti par rang sabse zyada hai?",
-      "en": "Of the strip with 5/6 coloured, the one with 5/12 and the one with 5/8, which has the most colour?"
+      "hi": "Rang ka sabse bada hissa kahan dikhega: 5/6 par, 5/12 par ya 5/8 par?",
+      "en": "Where will the biggest share of colour show: on 5/6, on 5/12 or on 5/8?"
      }
     }
    ],
@@ -1054,8 +1055,8 @@
        "en": "The count of water parts is the same in both glasses; the size of one part alone tells which has less water."
       },
       "hindi": {
-       "hi": "Ek glass 3/4 tak bhara hai aur ek 3/7 tak: kismein paani kam hai?",
-       "en": "One glass is filled to 3/4 and one to 3/7: which has less water?"
+       "hi": "Do glass, ek mein 3/4 tak aur ek mein 3/7 tak: thoda paani kaunse mein bacha hai?",
+       "en": "Two glasses, one up to 3/4 and one up to 3/7: which has a little water left?"
       }
      }
     }
@@ -1161,8 +1162,8 @@
        "en": "2/3 reaches 4 gaps on this line, and 4 gaps are further on than 3"
       },
       "whyShort": {
-       "hi": "2/3 chaar gap tak jaata hai, 3/6 sirf teen tak",
-       "en": "2/3 reaches four gaps, 3/6 only three"
+       "hi": "2/3 chaar gap tak jaata hai",
+       "en": "2/3 reaches four gaps"
       },
       "whyAlt": {
        "hi": "3/6 ke numbers bade dikhte hain, par uske hisse chhathe hain; 2/3 ke tihai hisse do guna bade hain.",
@@ -1170,8 +1171,8 @@
       },
       "whyAltAsHelp": true,
       "simpler": {
-       "hi": "Har tihai hissa is line par 2 gap ka hai. 2 tihai kitne gap hue, yeh dekh kar 3 gap se tulna karo.",
-       "en": "Each third is 2 gaps on this line. See how many gaps 2 thirds make, and compare that with 3 gaps."
+       "hi": "Har tihai hissa is line par 2 gap ka hai. Toh 2/3 aur 3/6 kitne gap tak jaate hain, yeh dekh kar tulna karo.",
+       "en": "Each third is 2 gaps on this line. So see how many gaps 2/3 and 3/6 reach, and compare."
       },
       "hindi": {
        "hi": "Is line par 2/3 aur 3/6 mein se kaunsi bhinn aage padti hai?",
@@ -1285,8 +1286,8 @@
        "en": "Multiply the top and bottom of 2/5 by the number that makes the bottom 40; then see who has more fortieths."
       },
       "hindi": {
-       "hi": "2/5 ko 40 wale hisson mein likho; ab Rahul aur Sana mein se kisne deewar ka zyada hissa rangaa?",
-       "en": "Write 2/5 in parts of 40; now, of Rahul and Sana, who painted more of the wall?"
+       "hi": "2/5 ko 40 ke hisaab se likh kar socho: Rahul aur Sana mein deewar ka bada bhaag kisne rangaa?",
+       "en": "Write 2/5 by 40 and think: of Rahul and Sana, who coloured the bigger share of the wall?"
       },
       "answerBoard": {
        "template": "compare@1",
@@ -1494,20 +1495,91 @@
         "en": "Yes, 30: 6 × 5 is 30, and so is 5 × 6."
        },
        "hindi": {
-        "hi": "Kaunsi ginti 6 ke pahade mein bhi milti hai aur 5 ke pahade mein bhi, sabse pehle?",
-        "en": "Which number turns up first in the table of 6 and also in the table of 5?"
+        "hi": "6 ki ginti aur 5 ki ginti aage badhao: dono mein ek saath pehli baar kaun si sankhya milti hai?",
+        "en": "Count on by 6 and by 5: which number do both reach together first?"
+       },
+       "pictureBoard": {
+        "template": "number-line-hop@1",
+        "params": {
+         "start": 0,
+         "hops": [
+          6,
+          6,
+          6,
+          6
+         ]
+        }
+       },
+       "pictureCaption": {
+        "hi": "Yahan 0 se 6-6 karke aage badhe hain: 6, 12, 18, 24; 5 ki ginti bhi aise hi aage badhao.",
+        "en": "Here we go on from 0 in sixes: 6, 12, 18, 24; count on in fives the same way."
+       }
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Pehli bhinn",
+         "items": [
+          "6 × 5 = 30"
+         ]
+        },
+        "right": {
+         "title": "Doosri bhinn",
+         "items": [
+          "5 × 6 = 30"
+         ]
+        }
+       }
+      }
+     },
+     {
+      "do": {
+       "hi": "Dono bhinn ko 30 ke hisson mein likho",
+       "en": "Write both fractions in parts of 30"
+      },
+      "result": "5 × 5 = 25 aur 4 × 6 = 24",
+      "why": {
+       "hi": "ek hi number se guna karne par bhinn wahi rehti hai",
+       "en": "multiplying by one number keeps the fraction"
+      },
+      "simpler": {
+       "hi": "5/6 ke upar aur neeche ko 5 se guna karo, aur 4/5 ke upar aur neeche ko 6 se.",
+       "en": "Multiply the top and bottom of 5/6 by 5, and the top and bottom of 4/5 by 6."
+      },
+      "told": {
+       "hi": "Pehli bhinn ke upar-neeche 5 se guna: 25 aur 30; doosri ke 6 se: 24 aur 30.",
+       "en": "The first fraction top and bottom times 5: 25 and 30; the second times 6: 24 and 30."
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "Pehli bhinn",
+         "items": [
+          "5 × 5 = 25",
+          "6 × 5 = 30"
+         ]
+        },
+        "right": {
+         "title": "Doosri bhinn",
+         "items": [
+          "4 × 6 = 24",
+          "5 × 6 = 30"
+         ]
+        }
        }
       }
      }
     ],
     "yourStep": {
      "prompt": {
-      "hi": "Ab dono ko 30 ke hisson mein likho. Kaunsa bada hai: 5/6 ya 4/5?",
-      "en": "Now write both in parts of 30. Which comes out bigger: 5/6 or 4/5?"
+      "hi": "Ab dono 30 ke hisson mein hain. Kaunsa bada hai: 5/6 ya 4/5?",
+      "en": "Now both are in parts of 30. Which is bigger: 5/6 or 4/5?"
      },
      "reask": {
-      "hi": "30 ke hisson mein likh kar batao, 5/6 aur 4/5 mein kaunsa bada hai?",
-      "en": "Writing them in parts of 30, which is bigger, 5/6 or 4/5?"
+      "hi": "30 ke hisson mein dekh kar batao, 5/6 aur 4/5 mein kaunsa bada hai?",
+      "en": "Looking at parts of 30, which is bigger, 5/6 or 4/5?"
      },
      "key": "5/6",
      "did": {
@@ -1516,15 +1588,16 @@
      },
      "accept": [
       "5 by 6",
-      "25/30",
       "5/6 bada hai",
-      "paanch bata chhah"
+      "paanch bata chhah",
+      "pehli bhinn",
+      "pehli"
      ],
      "targets": "c6-maths-ch07-t04-m-gap",
      "wrongIfMis": "dono barabar",
      "why": {
-      "hi": "pehli bhinn 5/6 = 25/30, doosri bhinn 4/5 = 24/30: 25 hisse 24 se zyada",
-      "en": "the first fraction 5/6 = 25/30, the second 4/5 = 24/30: 25 parts are more than 24"
+      "hi": "ek jaise hisson mein pehli bhinn ka upar wala number doosri se bada hai",
+      "en": "in parts of one size the first fraction has a bigger top number than the second"
      },
      "whyAlt": {
       "hi": "Ek-ek hissa peeche hona barabar nahi banata. 5/6 ke upar aur neeche ko 5 se guna karo, aur 4/5 ke dono ko 6 se; phir upar ke number dekho.",
@@ -1532,12 +1605,12 @@
      },
      "whyAltAsHelp": true,
      "simpler": {
-      "hi": "Dono bhinn ke upar aur neeche ko aise number se guna karo ki neeche 30 bane; phir upar ke numbers ki tulna karo.",
-      "en": "Multiply the top and bottom of both fractions by the number that makes the bottom 30; then compare the tops."
+      "hi": "Neeche dono taraf 30 hai, toh hisse ek size ke hain; ab sirf upar ke numbers ki tulna karo.",
+      "en": "Both bottoms are 30, so the parts are one size; now compare only the tops."
      },
      "hindi": {
-      "hi": "5/6 aur 4/5 ko 30 wale hisson mein badlo: ab dono mein badi bhinn kaun si hai?",
-      "en": "Change 5/6 and 4/5 into parts of 30: now which is the bigger fraction?"
+      "hi": "5/6 aur 4/5, dono 30 ki ginti par aa gaye: ab kaun si bhinn aage nikalti hai?",
+      "en": "5/6 and 4/5 have both come to a count of 30: now which fraction comes out ahead?"
      },
      "answerBoard": {
       "template": "compare@1",
@@ -1555,17 +1628,43 @@
          "4 × 6 = 24",
          "5 × 6 = 30"
         ]
+       },
+       "mark": {
+        "side": "left"
        }
       }
+     },
+     "board": {
+      "template": "compare@1",
+      "params": {
+       "left": {
+        "title": "Pehli bhinn",
+        "items": [
+         "5 × 5 = 25",
+         "6 × 5 = 30"
+        ]
+       },
+       "right": {
+        "title": "Doosri bhinn",
+        "items": [
+         "4 × 6 = 24",
+         "5 × 6 = 30"
+        ]
+       }
+      }
+     },
+     "viewCaption": {
+      "hi": "Board par dono bhinn ke guna likhe hain: pehli ke 25 aur 30, doosri ke 24 aur 30.",
+      "en": "On the board both fractions' products are written: 25 and 30 for the first, 24 and 30 for the second."
      }
     },
     "answer": {
-     "hi": "5/6 bada hai, 4/5 se thoda sa zyada.",
+     "hi": "Paanch bata chhah bada hai, chaar bata paanch se thoda sa zyada.",
      "en": "5/6 is bigger, a little more than 4/5."
     },
     "why": {
-     "hi": "30 ke ek jaise hisson mein 5/6 ke 25 hisse hain aur 4/5 ke sirf 24",
-     "en": "in equal parts of 30, 5/6 has 25 parts and 4/5 only 24"
+     "hi": "dono ab tees-tees hisson mein hain, aur pehli ke paas ek hissa zyada hai",
+     "en": "both are now in thirty parts, and the first has one part more"
     },
     "board": {
      "template": "compare@1",
@@ -1672,8 +1771,8 @@
       "en": "Find a number in the tables of both bottom numbers of 4/7 and 5/9; write both fractions over it and look at the tops."
      },
      "hindi": {
-      "hi": "Sohan ki bottle 4/7 tak bhari hai aur Meena ki 5/9 tak: kiski bottle mein paani zyada hai?",
-      "en": "Sohan's bottle is filled to 4/7 and Meena's to 5/9: whose bottle holds more water?"
+      "hi": "Sohan ke 4/7 aur Meena ke 5/9 mein se kiske hisse mein paani adhik aaya?",
+      "en": "Of Sohan's 4/7 and Meena's 5/9, whose share got more water?"
      }
     },
     {
@@ -1753,8 +1852,8 @@
       "en": "Write 4/5 and 6/7 over one bottom number that is in both tables; then look at the tops."
      },
      "hindi": {
-      "hi": "Gopi ne pizza ka 4/5 khaya aur Anjali ne 6/7; {friend} ka kehna hai barabar. Asal mein kisne zyada khaya?",
-      "en": "Gopi ate 4/5 of the pizza and Anjali 6/7; {friend} says it is the same. Who really ate more?"
+      "hi": "{friend} ka kehna hai 4/5 aur 6/7 ek jitne hain; sach mein Gopi aur Anjali mein kiska hissa bada tha?",
+      "en": "{friend} says 4/5 and 6/7 are as much; really, of Gopi and Anjali, whose share was bigger?"
      }
     },
     {
@@ -1839,8 +1938,8 @@
       "en": "Write both glasses' fractions in parts of one size: choose a bottom number that both 7/10 and 3/4 can be turned into."
      },
      "hindi": {
-      "hi": "Ali ka glass 7/10 tak bhara hai aur Sana ka 3/4 tak: kiske glass mein zyada paani hai?",
-      "en": "Ali's glass is filled to 7/10 and Sana's to 3/4: whose glass has more water?"
+      "hi": "Ali ke 7/10 aur Sana ke 3/4 mein se kiske paas adhik paani aaya?",
+      "en": "Of Ali's 7/10 and Sana's 3/4, who got more water?"
      }
     }
    ],
@@ -1945,8 +2044,8 @@
        "en": "1/2 equals 6/12"
       },
       "whyAlt": {
-       "hi": "Isha ke 5 aur 12 bade dikhte hain, par baarahve hisse bahut chhote hain; 1/2 aur 5/12 ko ek jaise hisson mein likh kar hi tulna karo.",
-       "en": "Isha's 5 and 12 look bigger, but twelfths are very small parts; compare 1/2 and 5/12 only after writing them in parts of one size."
+       "hi": "5 aur 12 bade dikhte hain, par baarahve hisse bahut chhote hain; 1/2 aur 5/12 ko ek jaise hisson mein likh kar hi tulna karo.",
+       "en": "5 and 12 look bigger, but twelfths are very small parts; compare 1/2 and 5/12 only after writing them in parts of one size."
       },
       "whyAltAsHelp": true,
       "simpler": {
@@ -1954,8 +2053,8 @@
        "en": "Write 1/2 in the same parts as 5/12, then look at both tops."
       },
       "hindi": {
-       "hi": "Rahul ne roti ka 1/2 khaya aur Isha ne 5/12: kiske hisse zyada roti aayi?",
-       "en": "Rahul ate 1/2 of the roti and Isha 5/12: who got more roti?"
+       "hi": "Rahul ke 1/2 aur Isha ke 5/12 mein se kiska hissa bada hai?",
+       "en": "Of Rahul's 1/2 and Isha's 5/12, whose share is bigger?"
       }
      }
     },
@@ -2053,8 +2152,8 @@
        "en": "On each strip compare the size of the one part left uncoloured, a third or a ninth; that tells where less room is empty."
       },
       "hindi": {
-       "hi": "Ek patti ka 2/3 aur doosri ka 8/9 rangeen hai: kis patti par khaali jagah kam bachi?",
-       "en": "One strip has 2/3 coloured and the other 8/9: which strip has less empty room left?"
+       "hi": "2/3 aur 8/9 bhari pattiyon mein se kis par sabse thoda safed bacha hai, ya dono par ek jitna?",
+       "en": "Of the strips filled 2/3 and 8/9, which has the least white left, or both as much?"
       }
      }
     }
@@ -2168,8 +2267,8 @@
        "en": "4 is less than 5"
       },
       "whyAlt": {
-       "hi": "1/2 ka 1 nahi dekhna; beech ka nishaan 5/10 hai, aur 4/10 usse ek gap pehle aata hai.",
-       "en": "Do not look at the 1 of 1/2; the middle mark is 5/10, and 4/10 comes one gap before it."
+       "hi": "1/2 ka 1 nahi dekhna; beech ka nishaan 5/10 hai, aur 4/10 us tak pahunchne se ek gap door hai.",
+       "en": "Do not look at the 1 of 1/2; the middle mark is 5/10, and 4/10 is one gap short of it."
       },
       "whyAltAsHelp": true,
       "simpler": {
@@ -2507,7 +2606,6 @@
        "hi": "3/4 ke hisse bade hain, par 3 hisse 4 tak nahi pahunchte; 9/8 mein 8 hisse poora 1 bana dete hain aur ek hissa aur bachta hai.",
        "en": "The parts of 3/4 are bigger, but 3 parts do not reach 4; in 9/8, 8 parts make a whole 1 and one part is still left."
       },
-      "whyAltAsHelp": true,
       "simpler": {
        "hi": "Har bhinn mein upar aur neeche ke numbers ki tulna karo: upar bada ho toh bhinn 1 se zyada hai.",
        "en": "In each fraction compare the top and bottom numbers: a bigger top means the fraction is more than 1."
@@ -2533,6 +2631,24 @@
          }
         ]
        }
+      },
+      "pictureBoard": {
+       "template": "fraction-line@1",
+       "params": {
+        "den": 4,
+        "from": 0,
+        "to": 2,
+        "marks": [
+         {
+          "num": 3,
+          "label": "3/4"
+         }
+        ]
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan line 0 se 2 tak hai, har 1 mein 4 barabar gap: 3/4 ka nishaan 1 se pehle hai.",
+       "en": "Here the line runs from 0 to 2, with 4 equal gaps in each 1: the mark for 3/4 is before 1."
       }
      },
      "simpler": {
@@ -2615,6 +2731,24 @@
        "hindi": {
         "hi": "12 ke aadhe 6 ko dekh kar batao, 5/12 aadhe tak pahunchta hai ya nahi?",
         "en": "Looking at 6, half of 12, does 5/12 reach half or not?"
+       },
+       "pictureBoard": {
+        "template": "fraction-line@1",
+        "params": {
+         "den": 12,
+         "from": 0,
+         "to": 1,
+         "marks": [
+          {
+           "num": 6,
+           "label": "6/12 = 1/2"
+          }
+         ]
+        }
+       },
+       "pictureCaption": {
+        "hi": "Yahan 0 se 1 ki line 12 barabar gap mein hai, aur aadha 6/12 par hai.",
+        "en": "Here the line from 0 to 1 is in 12 equal gaps, and half is at 6/12."
        }
       }
      }
@@ -2655,8 +2789,8 @@
       "en": "In 7/13, think whether the top number is past 6.5 or short of it; 5/12 is below half."
      },
      "hindi": {
-      "hi": "13 ka aadha 6.5 hai; ab batao, Anil aur Bina mein kiski bottle mein paani zyada hai?",
-      "en": "Half of 13 is 6.5; now say, of Anil and Bina, whose bottle holds more water?"
+      "hi": "13 ke aadhe 6.5 ko dekh kar socho: Anil aur Bina mein se kaun aadhe se aage hai?",
+      "en": "Think with 6.5, half of 13: of Anil and Bina, who is past half?"
      },
      "answerBoard": {
       "template": "compare@1",
@@ -2790,8 +2924,8 @@
       "en": "Think of the tank's 8 parts as two equal halves, and compare the full parts with one half."
      },
      "hindi": {
-      "hi": "Rocket ke tank ke 8 hisson mein se 4 bhare hain: tank aadhe se zyada bhara hai, kam, ya theek aadha?",
-      "en": "4 of the 8 parts of the rocket's tank are full: is it filled more than half, less, or just half?"
+      "hi": "8 mein se 4 khaane bharne par tank kitna bharega: aadhe se adhik, aadhe se thoda, ya theek aadha?",
+      "en": "With 4 of 8 boxes filled, how full is the tank: over half, under half, or just half?"
      }
     },
     {
@@ -2876,8 +3010,8 @@
       "en": "Find half of each jug's bottom number, and see whether the top number is bigger or smaller than that half."
      },
      "hindi": {
-      "hi": "Rahul ka jug 2/3 tak bhara hai aur Sana ka 5/11 tak; 1/2 ko dekh kar batao, kiske jug mein zyada hai?",
-      "en": "Rahul's jug is filled to 2/3 and Sana's to 5/11; looking at 1/2, whose jug holds more?"
+      "hi": "1/2 ko beech ki lakeer maano: Rahul ka 2/3 aur Sana ka 5/11, inmein kiske paas adhik doodh hai?",
+      "en": "Take 1/2 as the middle line: of Rahul's 2/3 and Sana's 5/11, who has more milk?"
      }
     },
     {
@@ -2958,8 +3092,8 @@
       "en": "In each fraction compare the top and bottom: a bigger top means more than 1 litre, a smaller one less."
      },
      "hindi": {
-      "hi": "Gopi ne 7/6 litre piya aur Anjali ne 11/12 litre; 1 litre se tulna karke batao, kisne zyada piya?",
-      "en": "Gopi drank 7/6 litre and Anjali 11/12 litre; comparing with 1 litre, who drank more?"
+      "hi": "Ek poora 1 litre beech mein rakho: Gopi ke 7/6 aur Anjali ke 11/12 mein se kaun aage nikla?",
+      "en": "Put one whole 1 litre in the middle: of Gopi's 7/6 and Anjali's 11/12, who went past it?"
      },
      "wrongAnswers": [
       {
@@ -3067,7 +3201,7 @@
       },
       "whyAlt": {
        "hi": "1/2 ka 1 dekh kar pehla nishaan mat chuno; aadha wahan hai jahan dono taraf barabar gap bachen.",
-       "en": "Do not pick the first mark because of the 1 in 1/2; half is where equal gaps are left on both sides."
+       "en": "Never pick the first mark for the one in a half; half is the middle of the line."
       },
       "whyAltAsHelp": true,
       "simpler": {
@@ -3281,8 +3415,8 @@
    "en": "Here both boxes are on two strips: the 3/8 one in 8 equal parts, the 5/12 one in 12."
   },
   "hindi": {
-   "hi": "Pehle dabbe ka 3/8 aur doosre ka 5/12 bacha hai: kis dabbe mein laddoo zyada bache?",
-   "en": "3/8 of the first box and 5/12 of the second are left: which box has more laddoos left?"
+   "hi": "3/8 aur 5/12 mein se kaun si bachi mithai adhik hai?",
+   "en": "Of 3/8 and 5/12, which leftover sweets are more?"
   }
  },
  "wrap": {

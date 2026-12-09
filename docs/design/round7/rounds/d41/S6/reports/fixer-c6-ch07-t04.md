@@ -58,3 +58,51 @@ Checks:
 - Four tests: 58 pass, 0 fail.
 
 Third reader, hear first: steady 16 and 70; stuck 22; steering 32; offtopic 16.
+
+## Third pass (M9): the d32–d35 rows
+Before this pass: `--d32` 28, `--d34` 2, `--d35` 6.
+
+Now: plain 0, `--standard` 0, `--d36` 0, `--d33` 0, `--d34` 0, `--d35` 0, and `--d32` 4. The 4 are the PICTURE list below, left for main under M8. `--all` 0. The four tests: 58 pass, 0 fail. The board-ref loops on this file: 9 boards, 0 misses.
+
+Walk `S6/fixer-c6-ch07-t04/w6`: matrix rc 0. The only gated rows are steering 16 (M2). The s2 worked close now says its reason in all four children (steady, offtopic, stuck, steering); before this fix it was dropped at steady 40 and offtopic 64.
+
+### Changed fields by card (for the blind re-solve). Keys are unchanged.
+- **Hindi forms in other words (020 rule 1):**
+  - s1: c2, remediation[0].then, workedExample.steps[0].ask
+  - s2: e2.ask, c1, c2, c3, remediation[0].then, remediation[1].then, workedExample.steps[0].ask, workedExample.yourStep
+  - s3: c1, c2, c3, workedExample.yourStep
+  - teachback
+- **whyAltAsHelp removed (022 rule 4):** s1 e1.ask, s3 e4.ask.
+- **Help wordings (020 rules 9, 10):**
+  - s2 e1.ask.simpler now names both 2/3 and 3/6.
+  - s2 remediation[0].then.whyAlt no longer names Isha.
+  - s3 e1.ask.whyAlt no longer says "pehle aata hai".
+  - s3 remediation[0].then.whyAlt.en no longer says "Do"; "do" is an accepted form of "2".
+- **Fit (020 rule 6):** s2 e1.ask.whyShort is now "2/3 chaar gap tak jaata hai". The s2 e2 turn is 60 words, within 62.
+- **Said over a board that draws it (023 rule 1):**
+  - s1 workedExample.yourStep.answerBoard: the right column is now "Ravi 4/11, Neha 4/9, Imran 4/7".
+  - s2 workedExample is restructured:
+    - steps[0] (asked, key 30) gains resultBoard "6 × 5 = 30 / 5 × 6 = 30" and a pictureBoard (number-line-hop 6, 12, 18, 24, which does not reach 30).
+    - A new told steps[1] says "Pehli bhinn ke upar-neeche 5 se guna: 25 aur 30; doosri ke 6 se: 24 aur 30", over a resultBoard showing the four products.
+    - yourStep now has that board as its own and its answerBoard (marked left). Its prompt is "Ab dono 30 ke hisson mein hain. Kaunsa bada hai: 5/6 ya 4/5?".
+    - yourStep.accept drops "25/30" and adds "pehli bhinn" and "pehli". Its why and simpler are reworded.
+    - answer: "Paanch bata chhah bada hai, chaar bata paanch se thoda sa zyada." (in words: the key cannot be drawn on an unmarked compare board, and a compare answer board does not add its key, M8).
+    - why: "dono ab tees-tees hisson mein hain, aur pehli ke paas ek hissa zyada hai" (other words than the told step, so the walk says it).
+- **Pictures that do not draw the key (020 rule 7):**
+  - s3 e4.ask: a 0–2 line in quarters with 3/4 marked only.
+  - s3 workedExample.steps[0].ask: a 12-gap line with 6/12 = 1/2 marked only.
+
+Re-solved by hand: the s2 own step (25 parts of 30 against 24 → 5/6); all other keys stand.
+
+### PICTURE list (M8: every honest drawing shows the key; no PICTURE_NONE entry added)
+- s1 workedExample.steps[0].ask ("Kiske cake ka ek hissa sabse chhota hai"): any drawing of the three cakes shows Ravi's 11 parts as the smallest.
+- s1 workedExample.yourStep (order 4/11, 4/9, 4/7): drawing the three fractions shows their order.
+- s2 workedExample.yourStep (5/6 or 4/5 in thirtieths): a to-scale drawing shows 25 of 30 past 24 of 30.
+- s3 workedExample.yourStep (Anil 5/12 or Bina 7/13): drawing 7/13 shows it past half; thirteenths also go beyond the templates' 12 parts.
+
+Rows a reader should hear first:
+- steady 34–40 (s2 worked, with its new told step and close)
+- steady 36 (new hindi)
+- steady 30 / stuck 56 (the shorter short reason)
+- stuck 62–72
+- offtopic 60–64
