@@ -29,4 +29,4 @@ These 9 rows are the only changes in the before/after diff of all rows, and only
   - `r8-d40-056a:149` R3
 
 ## Commits
-See git log below.
+f2e6a4a51 (script and this report); this line added in the next commit.
