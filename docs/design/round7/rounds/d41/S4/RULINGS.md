@@ -156,3 +156,13 @@ Wrong forms are named within the cap and never hold a right reply's words. Metho
 "54 mein se 9 ghatao toh 45"), long reasons, and replies stating several numbers are the grader's: listed in the REPORT
 under "For the grader (Q7)", not chased form by form, and they do not hold a topic back. Readers fault (A/B) only a miss
 inside (a) and (b). What would reverse it: main ruling that the accept lists must take method-phrased answers too.
+
+## Main's M16 on Q7 (main session, 2026-12-09): S4-R9 confirmed
+The accept list holds every form the script itself invites (its options, its Hindi form, its reask, a help's ending),
+the bare value, the short yes/no forms with and without haan/nahi (sahi/theek/galat hai), and the bare correction.
+Method-phrased answers, long reasons and multi-number replies are the grader's: listed per topic in the REPORT under
+"Replies the grader marks wrong" (card, reply, the read it got), the drive files kept in the repo
+(`S4/drives/scratch/…`), and they do not hold a topic back. Readers fault only misses inside the script's part. Two
+cautions: an accept form is never one a WRONG answer could also be said with (no bare "haan" where the question has two
+halves; no number that is also a given); a two-question card is the script's fault, fixed. Main is having `classify.js`
+diagnosed for the next walk order; S4's drives are its evidence.
