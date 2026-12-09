@@ -76,3 +76,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 - 11:20 UTC: merged origin/claude/r8-d41-tools (SK rules + ST's five boards) at 984c08bb (main's order; replaces the
   checker-only merge). Rule hits on our topics unchanged. New boards for later fixer passes: lines@1 straight (180°) for
   c5-ch03-t01/t02 half turns; equal-groups@1 heap (needs a pictureBoard) for ch13 grouping cards. ST names no S5 uses.
+| c5-ch01-t01 | fixer pass 2 done | a5ce2e32fd319f286 | 8a26b614, 5c78416a | A1, A2, B1, B2 fixed; left: own step grades a right "6,09,275" as misconception → sent back (pass 2b): an A |
