@@ -186,3 +186,25 @@ No key, accept list or board changed.
 - Plain 8 and `--d36` 8: only the M1 `quick` rows.
 - `--standard`, and `--standard` with `--d32`, `--d33`, `--d34`, `--d35` or `--d36`: 0 each.
 - `--all` exits 0. The four tests: 58 pass.
+
+## Sixth pass (sixth reader fa7e5592)
+
+**Walk:** `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch07-t05/fix6-walk1/`. Both rc 0, every gated predicate 0, pending rows unchanged.
+
+**Drives:** `/tmp/claude-0/s/046805458998/scratchpad/S6/author-c6-ch07-t05/drv6/` (r213, r146, r226, r73, and the reader's stepmiss).
+
+| # | fix | drive result |
+|---|---|---|
+| B1 | **s3 rem0 then `why`** → "rassi 4 1/6 = 3 7/6; 1 5/6 lagi toh 2 2/6 bachi, yaani 2 1/3, jise 14/6 ya 7/3 bhi kehte." It opens on the board's 4 1/6 written as 3 7/6, gives the method's result 2 2/6 first, ties 2 1/3 with "yaani", and ties both improper forms in one construction, "jise … bhi kehte". 22 words | r213 ("2 1/3"), r146 ("14/6"), r226 ("2 2/6") and r73 ("7/3"), row 41 each: all hear this line. True for each |
+| C | **s3 worked steps[1] `told`** "Phir chhathe hisse jode: 7/6 km hue." → "Phir unhe jode: 7/6 km hue." | stepmiss: "…dono chhathe hisse ban gaye. Phir unhe jode: 7/6 km hue." Steady: "…aadha 3/6. Phir unhe jode: …" |
+
+**Changed fields by card id:**
+- **s3 rem0 then:** why.
+- **s3 worked example:** steps[1].told.
+
+No key, accept list or board changed.
+
+**Checks:**
+- Plain 8 and `--d36` 8: only the M1 `quick` rows.
+- `--standard`, and `--standard` with `--d32`, `--d33`, `--d34`, `--d35` or `--d36`: 0 each.
+- `--all` exits 0. The four tests: 58 pass.
