@@ -62,3 +62,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   steps; member 0; walk gate clean (offtopic 28 gone). Its M7 question ruled S7. Second reader waits for a slot.
 - ch05-t01 fixer resumed for the straight-angle pass (S6). Running: ch05-t01 fixer, ch05-t02 author, ch02 reader.
   Queue: ch05-t01 reread (after straight pass), ch03 reread.
+- ch05-t01 straight pass done (73c392b8b): 14 answer boards `straight: true`; checks pass; gate clean. Second reader
+  started `ad8e159a930d835be`. Running: ch05-t01 reread, ch05-t02 author, ch02 reader. Queue: ch03 reread.
