@@ -206,3 +206,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Third reader ch02-t02 done (af7012a0152155899): e1202dad. 1 A (teach-back W reason gives the key), 1 B (c3's "aadhe
   chakkar ka aadha" invites "2"). Third pass sent (a752e4747e546bef3). Running: r5 ch02-t01, author ch05-t01, fixer
   ch02-t02 p3.
+- r5 read ch02-t01 done (a0bb1de54d3cc4837): 1d9f2f40, 7f35530c, 415d935a. 0 A, 2 B (s2/c1 hindi gives the key; "line"
+  at s1/c2 reaches nothing). Agrees: all three gated rows the walk's; PICTURE list 18. Fifth pass sent (+ s1/rem1 rewrite
+  from the blind flags). Running: author ch05-t01, fixer ch02-t02 p3, fixer ch02-t01 p5.
