@@ -666,7 +666,11 @@ function altSay(ac0, variant = 0, { quiet = new Set() } = {}) {
   if (ac.template === "shade-grid@1") return v ? `Ab inhe ek jaal mein gino: ${ac.rows} qatarein hain, aur har qatar mein ${ac.cols}`
     : `Wahi ${NUM_HI[ac.rows] ?? ac.rows} group ab ek jaal mein hain: ${ac.rows} qatarein, har qatar mein ${ac.cols}`;
   if (ac.wholes) {
-    const kind = (w) => `${w.parts} ${w.equal === false ? "alag-alag" : "barabar"} tukde${w.shade ? `, ${w.shade} rangin` : ""}`;
+    // (round d41: a whole that colours pieces by place — `shadeAt` — says which by place on STRIPS, where "doosra" is seen (the
+    // second from the left); on circles, where no piece is first, the count, as `shade` says it — review B4)
+    const ORD = ["pehla", "doosra", "teesra", "chautha", "paanchvaan", "chhatha", "saatvaan", "aathvaan", "nauvaan", "dasvaan", "gyarahvaan", "barahvaan"];
+    const placed = (at) => { const o = [...at].sort((a, b) => a - b).map((i) => ORD[i]); return o.length > 1 ? `${o.slice(0, -1).join(", ")} aur ${o.at(-1)} tukda rangin` : `${o[0]} tukda rangin`; };
+    const kind = (w) => `${w.parts} ${w.equal === false ? "alag-alag" : "barabar"} tukde${Array.isArray(w.shadeAt) && w.shadeAt.length ? `, ${ac.as === "bar" ? placed(w.shadeAt) : `${w.shadeAt.length} rangin`}` : w.shade ? `, ${w.shade} rangin` : ""}`;
     const form = ac.as === "bar" ? "pattiyon" : "golon";
     // (an untitled whole is named by its place: pehle, doosre, teesre)
     const who = (w, i) => w.title ?? ["pehle", "doosre", "teesre"][i] ?? "agle";
@@ -817,6 +821,9 @@ function altCall0(ref, { line = "", withheld = [], up = null } = {}) {
     // group, the rows and columns named and the total not written when the board hides it; unequal sizes have none)
     // (main v6.10, Learning's D13 c4 s2 e3: "20 marbles as 2 groups of 10" is written as sizes [10, 10] — sizes all EQUAL are the
     // same equal groups; unequal sizes have no grid)
+    // (round d41: a heap — equal-groups@1 `heap`, N things before they are grouped — has no second view: any rows, grid or
+    // groups of the same N would draw the grouping the card asks for)
+    if (c.template === "equal-groups@1" && c.heap !== undefined) return null;
     const eqSizes = Array.isArray(c.sizes) && c.sizes.length >= 2 && c.sizes.every((n) => Number.isInteger(n) && n === c.sizes[0]) && !c.equalTo;
     const g = c.template === "equal-groups@1" ? (eqSizes ? { groups: c.sizes.length, each: c.sizes[0] } : !Array.isArray(c.sizes) ? { groups: c.groups, each: c.each } : null) : null;
     if (g && Number.isInteger(g.groups) && g.groups >= 2 && g.groups <= 6 && Number.isInteger(g.each) && g.each >= 1 && g.each <= 10)
@@ -897,6 +904,8 @@ function altCall0(ref, { line = "", withheld = [], up = null } = {}) {
     // angle, or an answer board's mark, has none)
     if (c.template === "angle@1") return Array.isArray(c.angles) && c.angles.length && c.mark == null && c.angles.every((a) => Number.isInteger(a?.deg) && a.deg <= 180)
       ? { template: "angle@1", angles: c.angles, tester: true, view: "tester" } : null;
+    // (round d41: number-line-scale@1 — its marks or its spans — has no second view: none is decided for a scale; nor lines@1,
+    // its straight angle included: a crossing's view is still to be decided, S7 Q3)
     if (!["fraction-line@1", "compare@1"].includes(c.template)) return null;
     const frac = (t) => { const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(t ?? "")); return m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[1]) <= Number(m[2]) ? [Number(m[1]), Number(m[2])] : null; };
     const fs = [];   // [a, b], or { at: [a, b] } for the asked mark

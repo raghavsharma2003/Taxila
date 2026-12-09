@@ -61,6 +61,8 @@ export interface ScreenCounts {
   /** labelled points: `at` is the point ("1/4", or "mark 3" for an asked mark), `label` what is written ("?" asked, "" none) */
   marks?: { at: string; label: string }[];
   parts?: number; shaded?: number; rows?: number; cols?: number; groups?: number; each?: number;
+  /** round d41: equal-groups@1 `heap` — N things in one heap, not yet in groups */
+  heap?: number;
   sides?: number; corners?: number; sideValues?: string[]; radius?: string;
   /** director6 #2: word and other boards — compare columns (title, item count, quantities their items state), steps, events,
    *  bars with values, labels, places, hops, digits, halves, angles, amounts */
