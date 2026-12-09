@@ -50,3 +50,6 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
 - **S6. ST's straight angle (main, 11:17 UTC).** With the tools branch merged, `lines@1` { kind: "cross", straight:
   true | "?" } writes 180°: M3 (main's M5) no longer holds. c7-ch05-t01 applies it where a crossing's reason says 180°
   (ST REPORT §5), in a fixer pass read like any other; c7-ch05-t02 uses it from the start.
+- **S7. M7 and the bill card (c7-ch03-t01 s3 e4, the fixer's question).** M7 covers a card where saying the number
+  says the key. Here the key is "₹3 aur 8 paise" and the trap is reading 3.08 as 80 paise: saying "3.08" does not say
+  the key, so it is not M7's case, and R10 holds: the number stays spoken (as the fixer kept it). Not sent to main.

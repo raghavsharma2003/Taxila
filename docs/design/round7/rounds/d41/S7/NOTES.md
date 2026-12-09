@@ -58,3 +58,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   now ends near line 1657). ch02/ch03/ch05-t01 still 0 as members. ST's `lines@1 straight: true|"?"` ends M3/M5's hold:
   ch05-t01 gets a short fixer pass (ST REPORT §5: `straight: true` on crossing answer boards whose reason says 180°)
   BEFORE its second read; ch05-t02 author told. Queue: ch05-t01 straight pass → ch05-t01 second read.
+- ch03-t01 fixer pass 1 done (`a303909a3afbf563c`; 2570fab98, 40231c2a4, b3764d24e): 1 A + 13 B + 6 C fixed; asked
+  steps; member 0; walk gate clean (offtopic 28 gone). Its M7 question ruled S7. Second reader waits for a slot.
+- ch05-t01 fixer resumed for the straight-angle pass (S6). Running: ch05-t01 fixer, ch05-t02 author, ch02 reader.
+  Queue: ch05-t01 reread (after straight pass), ch03 reread.
