@@ -243,3 +243,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
   S5's. Pinned-list tests as named in REPORT. test:all to run again when no agent runs.
 | c5-ch01-t01 | M20 read | ac5df5017eb2f011b | 67ca0d7fc, fca598c7f | 2 A (laal/neela not drawn; truck "pehla" = then-card key), 1 B (ordinals as labels in an ordering task); sample 96, 0 misses → pass 9 |
 | c5-ch01-t01 | fixer pass 9 | a5ce2e32fd319f286 | | started: names written on boards |
+| c5-ch13-t02 | fixer pass 7 (M20) done | ac0d4ba39047f7e7e | 91e77ae4c | s3 rem0.then A/B → Gopal/Lata; G4 clean; modes 0 |
+| c5-ch03-t01, c5-ch13-t02 | M20 read + small samples | (agent) | | started |
