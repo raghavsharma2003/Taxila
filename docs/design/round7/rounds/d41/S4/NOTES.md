@@ -27,7 +27,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 |---|---|---|---|---|---|---|---|---|
 | c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 984150b21, 037b162f6, 163ba96cc | a8268bb926bd9cfb7 running | | | | | | |
 | c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a 3d66adc50: no (A1, A2, B1-B3) | ae69e67a170441865 925269a35, fcda0df32 | a2ce6a88995ca3cae ac18b727d/c96291e11: no (A1, B1, B2); fixer 3 b40fb662b/5eaeb4696; 4th read running | | | | | | |
-| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 fc4e99069, 3842f7910 | a98310c9b425d5640 running | | | | | | |
+| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 fc4e99069, 3842f7910 | a98310c9b425d5640 6a2418f9d/75f375cc1: no (A1-A3, B1-B5) | ac5bca274518119b3 running | needed (A found) | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
 | c4-ch09-t01 | | | | | | | | |
@@ -97,3 +97,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   on its diff follows (the loop runs until a reader says yes). M8 on Q3 recorded.
 - 2026-12-09: fixer 3 c4-ch03-t02 done b40fb662b, 5eaeb4696 (s1 worked on 6, 14, 22, 30, +8, own step 38; both
   problemAlts point at the step). Fourth reader started (opus, high) a711a6a9af03b562f.
+- 2026-12-09: reread c4-ch04-t01 done 6a2418f9d, 75f375cc1: A1 s1 c3's board reading column not updated to 8614; A2 s2
+  asked step's key "jagah" is the board's column title; A3 a picture caption reads 7382 aloud; B1-B5 (s1 close loses its
+  reason; s2 close lists values twice; s1 asked step circular reason; s3 e3 speaks 8070; s1 e2 caption false). Steering 18
+  confirmed a knock-on of 16 (M8b). Fixer 2 started (ac5bca274518119b3); third read due.
