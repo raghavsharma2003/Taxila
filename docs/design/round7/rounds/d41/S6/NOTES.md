@@ -168,3 +168,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   S6/blind3-c6-ch07-t04). Running: fixer ch02-t01 p3, r5 t05, r7 t04 (+ blind).
 - r5 read ch07-t05 done (a4ab508db7659ea06): 0 A, 1 B (s3 rem0 then why lists four forms). Fifth pass sent; then a short
   read and a blind re-solve (s3 step 0 prompt changed after the last blind).
+- Fixer ch02-t01 pass 3 (M9) done: 2c2a90ab, 571ecb55. --d34/--d35 0; --d32 17 rows = the M8 PICTURE list (no template draws
+  dot/arrow ends; s1 e1's honest picture re-breaks steering 16/18) → D32 lists at main's merge (M14). New gated row stuck 52
+  returnInsideWorked (author: the walk's; a reader to verify). Started blind solve at 571ecb55 (a30066ed070f8efef); read of
+  the pass queued.
+- Started second reader ch02-t02 (ae58aab95d0646b52). Running: r7 t04, fixer t05 p5, reread ch02-t02 (+ blind ch02-t01).
