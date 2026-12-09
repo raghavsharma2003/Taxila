@@ -178,3 +178,31 @@ Script at the commit below. Walk: `/tmp/claude-0/s/270297527662/scratchpad/d41/f
 **Keys:** unchanged. The blind solve should hold the 18 pictures to condition 1.
 
 **Tests:** the four tests of the brief: 58 pass, 0 fail.
+
+## Sixth pass (after `reports/sixth-c4-ch03-t02.md`)
+
+**Checks:**
+- **Seven modes:** six exit 0. `--d32` gives 2, the two M8a rows below. `--all` exits 0.
+- **Walk** (`.../f-c4-ch03-t02/w7/`): rc 0. The only gated rows are steering 16 (M4). 13 pending.
+- **Drives:** the sixth reader's `drive-opt`, `drive-k` and `drive-pic` were re-run, together with four new drives (Hindi, then an option) in `.../f-c4-ch03-t02/d6/`.
+- **The four tests:** 58 pass, 0 fail.
+
+| # | Fixed | Old → new; where heard |
+|---|---|---|
+| A1 | yes | The calendar remediation's picture "Tuesday 5 → 19" → "Sunday 4 → do khaane neeche 18". It no longer draws 19, and copying it gives 34. Heard in the picture drive. |
+| A2 | yes | s3 own-step picture → "Sunday 4, 18 \| Beech mein: 14 din". Its caption is now "…dono ke Beech mein 14 din, yaani do hafte." (no "agla"). Heard in `card14`. |
+| B1 | listed (M8a, S4-R8) | Pictures removed from two yes/no cards (one line each below). |
+| B2 | yes | s1 c1 names B with "B mein 9 se 14 tak 5 juda, par 14 se 20 tak 6; uske kadam barabar nahi." For s1 c2, Learning 023 rule 2 allows three named wrong answers, `wrongIfMis` included, so the card now offers "doosra, teesra, chautha, ya koi nahi". Doosra and chautha are named, each with a reason. `wrongIfMis` is "koi nahi" / "ek bhi nahi" / "koi bhi nahi", which go to the remediation. The board, Hindi form and accept list were updated to match. Heard on `o3B`, `o4b`, `o4d`, `o4n`, `ekbhi`, `ekbhi0`, and after Hindi on `h3B`, `h4b`, `h4d`, `k-c2`. Each wrong pick hears a verdict and its reason; the right pick is taken. |
+| B3 | yes, as far as S4-R8 makes it a fault, and the far-off ones at no cost | These pictures no longer draw any key of the lesson: s1 c1 → 21, 26, 31, 36; s2 step → 144, 36, 9 (also the C: no card numbers); s2 own step → 160, 40, 10; s2 c2 → 4, 12, 36; s2 c3 → 31, 33, 37, 43; s2 rem then 2 → 21, 23, 27, 33; s3 rem then 2 → 4, 12, 36, 108; s3 c1 → Monday 10 → 24. Each still copies to a wrong answer. |
+
+**M8a lines:**
+- **s3 c3** ("6, 12, 24: is the rule 'har baar 6 jodo'?"): any other example either keeps a constant step, which leans to "haan", or doubles, which copies to the key "nahi".
+- **s1 `remediation[0].then`** ("33, 39, 45, 52: is the rule 'har baar 6 jodo'?"): the same holds. A constant-step picture leans to "haan"; a picture with one odd step copies to "nahi".
+
+**C fixed:** "tak aayi" → "tak pahunchi" in two Hindi forms; s1 c2's Hindi form names "Pattern".
+
+**C left:** the s1 step's Hindi form says no numbers, because its card's prompt names none (the numbers must match the prompt). The problem said in the same turn carries them.
+
+**For the walk order:**
+- "pehla" (no longer offered) is read as no evidence and gets a bare reask (`o4a`).
+- After a Hindi form, a wrong option's turn ends "Ab tum batao" with the question unsaid (`h3B`, `h4b`, `h4d`; R4).
