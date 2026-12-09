@@ -315,6 +315,30 @@
     "hi": "Apna jawab bolo, galat ho toh bhi chalega.",
     "en": "Say your answer, it's fine even if it's wrong."
    }
+  ],
+  "afterKeyReturn": [
+   {
+    "hi": "Aisa sawaal phir aayega; chalo, ab pichhle sawaal ko dekhte hain.",
+    "en": "A question like this will come again; now let's look at the earlier question."
+   },
+   {
+    "hi": "Is tarah ka hisaab phir aayega; tab tak pehle wala sawaal saath mein dekhte hain.",
+    "en": "This kind of working will come again; for now let's look at the earlier question together."
+   },
+   {
+    "hi": "Yeh baat phir aayegi; tab tak pichhla sawaal ek baar aur dekhte hain.",
+    "en": "This will come up again; for now let's look at the earlier question once more."
+   }
+  ],
+  "tiredBye": [
+   {
+    "hi": "Thakaan ho toh aaram karna bilkul theek hai.",
+    "en": "If you're tired, resting is perfectly fine."
+   },
+   {
+    "hi": "Thak jaana theek hai; thoda aaram karo aur paani pi lo.",
+    "en": "Being tired is fine; rest a little and drink some water."
+   }
   ]
  },
  "skills": [
@@ -591,13 +615,13 @@
     "steps": [
      {
       "do": {
-       "hi": "Hisson ki tulna",
-       "en": "Compare a part"
+       "hi": "Ek hisse ki tulna karo",
+       "en": "Compare one part"
       },
-      "result": "Ravi ka sabse chhota",
+      "result": "Ravi ka hissa sabse chhota, Imran ka sabse bada",
       "why": {
-       "hi": "11 sabse zyada",
-       "en": "11 is the most"
+       "hi": "ek jaisa cake jitne zyada hisson mein kata, utna chhota har hissa",
+       "en": "the more parts a cake of one size is cut into, the smaller each part"
       },
       "simpler": {
        "hi": "Ek cake ko zyada logon mein baanto toh har ek ka hissa bada hoga ya chhota, yeh socho.",
@@ -606,6 +630,32 @@
       "told": {
        "hi": "Ravi ka cake sabse zyada hisson mein kata, 11 mein, toh uska ek hissa sabse chhota hai.",
        "en": "Ravi's cake is cut into the most parts, 11, so one of its parts is the smallest."
+      },
+      "ask": {
+       "prompt": {
+        "hi": "Kiske cake ka ek hissa sabse chhota hai: Ravi, Neha ya Imran ka?",
+        "en": "Whose cake has the smallest single part: Ravi's, Neha's or Imran's?"
+       },
+       "reask": {
+        "hi": "11, 9 aur 7 hisson wale cake mein se kiska ek hissa sabse chhota hai?",
+        "en": "Of the cakes in 11, 9 and 7 parts, whose single part is the smallest?"
+       },
+       "key": "Ravi",
+       "accept": [
+        "Ravi ka",
+        "Ravi ke cake ka",
+        "11 wala",
+        "11 hisson wala",
+        "Ravi's"
+       ],
+       "right": {
+        "hi": "Haan, Ravi ka: 11 hisson mein kate cake ka hissa sabse chhota.",
+        "en": "Yes, Ravi's: a part of the cake cut into 11 is the smallest."
+       },
+       "hindi": {
+        "hi": "Ravi, Neha aur Imran mein se kiske cake ka ek hissa sabse chhota hoga?",
+        "en": "Of Ravi, Neha and Imran, whose cake has the smallest single part?"
+       }
       }
      }
     ],
@@ -673,8 +723,8 @@
      "en": "The order is 4/11, 4/9, 4/7: Ravi ate the least cake and Imran the most."
     },
     "why": {
-     "hi": "sabne utne hi hisse khaye, toh jiska har hissa bada, uska cake zyada",
-     "en": "everyone ate as many parts, so whoever's parts are bigger has more cake"
+     "hi": "sabne utne hi hisse khaye, toh bade hisson wale ka cake zyada",
+     "en": "everyone ate as many parts, so the one with bigger parts has more cake"
     },
     "board": {
      "template": "compare@1",
@@ -704,8 +754,8 @@
     {
      "id": "c1",
      "prompt": {
-      "hi": "Do ek jaisi chocolate: pehli 6 barabar hisson mein bani hai, doosri 9 mein. Farhan ne pehli ka 4/6 liya, Isha ne doosri ka 4/9. Zyada chocolate kisne li: Farhan ne ya Isha ne?",
-      "en": "Two chocolates of one size: the first is made of 6 equal parts, the second of 9. Farhan took 4/6 of the first, Isha 4/9 of the second. Who took more chocolate: Farhan or Isha?"
+      "hi": "Do ek jaisi chocolate: Farhan ne pehli ka 4/6 liya, Isha ne doosri ka 4/9. Zyada kisne li: Farhan ne ya Isha ne?",
+      "en": "Two chocolates of one size: Farhan took 4/6 of the first, Isha 4/9 of the second. Who took more: Farhan or Isha?"
      },
      "reask": {
       "hi": "4/6 chocolate aur waisi chocolate ka 4/9: zyada kisne li, Farhan ne ya Isha ne?",
@@ -784,8 +834,8 @@
       "en": "Both fractions have the same top number, so the count is equal. Now the size of one part alone tells who took more chocolate."
      },
      "hindi": {
-      "hi": "Farhan ko 6 hisson wali chocolate ka 4/6 mila aur Isha ko 9 hisson wali ka 4/9: kisko zyada chocolate mili?",
-      "en": "Farhan got 4/6 of the chocolate in 6 pieces and Isha 4/9 of the one in 9: who got more chocolate?"
+      "hi": "Farhan ko chocolate ka 4/6 mila aur Isha ko waisi chocolate ka 4/9: kisko zyada chocolate mili?",
+      "en": "Farhan got 4/6 of a chocolate and Isha 4/9 of one like it: who got more chocolate?"
      }
     },
     {
@@ -1290,18 +1340,18 @@
        "marks": [
         {
          "num": 9,
-         "label": "9/12 = 3/4"
+         "label": "3/4"
         },
         {
          "num": 10,
-         "label": "10/12 = 5/6"
+         "label": "5/6"
         }
        ]
       }
      },
      "viewCaption": {
-      "hi": "Yahan wahi nishaan do pattiyon par hain: dono 12 barabar hisson mein, ek par 9 rangeen, doosri par 10.",
-      "en": "Here the same marks are on two strips: both in 12 equal parts, one with 9 coloured, the other with 10."
+      "hi": "Yahan dono nishaan do pattiyon par hain: ek 4 barabar hisson mein 3 rangeen, doosri 6 mein 5 rangeen.",
+      "en": "Here both marks are on two strips: one in 4 equal parts with 3 coloured, the other in 6 with 5 coloured."
      },
      "point": {
       "hi": "Is line par 12 barabar gap hain: 3/4 = 9/12 aur 5/6 = 10/12. Dono 1 se ek hissa peeche hain, par 3/4 ke baad 3 gap bache, 5/6 ke baad sirf 2.",
@@ -1408,13 +1458,13 @@
     "steps": [
      {
       "do": {
-       "hi": "Common denominator ka number",
-       "en": "The common denominator"
+       "hi": "Dono ke liye common denominator dhoondo",
+       "en": "Find a common denominator for both"
       },
       "result": "30",
       "why": {
-       "hi": "dono ke pahade mein",
-       "en": "in both tables"
+       "hi": "30, 6 ke pahade mein bhi aata hai aur 5 ke pahade mein bhi",
+       "en": "30 is in the table of 6 and in the table of 5"
       },
       "simpler": {
        "hi": "5/6 aur 4/5 ke neeche wale numbers ke pahade saath-saath bolo, aur jo number dono mein pehle aaye, use chuno.",
@@ -1423,6 +1473,30 @@
       "told": {
        "hi": "6 aur 5, dono ke pahade mein 30 aata hai: yahi common denominator hai.",
        "en": "30 is in the tables of both 6 and 5: that is the common denominator."
+      },
+      "ask": {
+       "prompt": {
+        "hi": "6 aur 5, dono ke pahade mein sabse pehle kaunsa number aata hai?",
+        "en": "Which number comes first in the tables of both 6 and 5?"
+       },
+       "reask": {
+        "hi": "Kaunsa sabse chhota number 6 ke pahade mein bhi hai aur 5 ke bhi?",
+        "en": "Which smallest number is in the table of 6 and of 5?"
+       },
+       "key": "30",
+       "accept": [
+        "tees",
+        "thirty",
+        "30 aata hai"
+       ],
+       "right": {
+        "hi": "Haan, 30: 6 × 5 bhi 30 hai, aur 5 × 6 bhi.",
+        "en": "Yes, 30: 6 × 5 is 30, and so is 5 × 6."
+       },
+       "hindi": {
+        "hi": "Kaunsi ginti 6 ke pahade mein bhi milti hai aur 5 ke pahade mein bhi, sabse pehle?",
+        "en": "Which number turns up first in the table of 6 and also in the table of 5?"
+       }
       }
      }
     ],
@@ -1499,20 +1573,20 @@
       "left": {
        "title": "Pehli bhinn",
        "items": [
-        "6 × 5 = 30"
+        "neeche 6"
        ]
       },
       "right": {
        "title": "Doosri bhinn",
        "items": [
-        "5 × 6 = 30"
+        "neeche 5"
        ]
       }
      }
     },
     "viewCaption": {
-     "hi": "Board par dono taraf 30 likha hai: 6 × 5 bhi 30, aur 5 × 6 bhi.",
-     "en": "On the board 30 is written on both sides: 6 × 5 is 30, and so is 5 × 6."
+     "hi": "Board par dono bhinn ke neeche ke number hain: pehli ka 6, doosri ka 5.",
+     "en": "The board shows both fractions' bottom numbers: 6 for the first, 5 for the second."
     }
    },
    "checks": [
@@ -2501,13 +2575,13 @@
     "steps": [
      {
       "do": {
-       "hi": "Anil ki",
-       "en": "Anil's"
+       "hi": "5/12 ki aadhe se tulna karo",
+       "en": "Compare 5/12 with half"
       },
-      "result": "aadhe se kam",
+      "result": "12 ka aadha 6, aur 5 kam: 5/12 aadhe se kam",
       "why": {
-       "hi": "12 ka aadha 6",
-       "en": "half of 12 is 6"
+       "hi": "upar ka 5, aadhe ke 6 tak nahi pahunchta",
+       "en": "the 5 on top does not reach 6, the half"
       },
       "simpler": {
        "hi": "Anil ki 5/12 mein upar wala number, neeche wale ke aadhe tak pahunchta hai ya nahi, yeh socho.",
@@ -2516,6 +2590,32 @@
       "told": {
        "hi": "12 ka aadha 6 hai, aur 5, 6 se kam: Anil ki 5/12 aadhe se kam bhari hai.",
        "en": "Half of 12 is 6, and 5 is less than 6: Anil's 5/12 is less than half full."
+      },
+      "ask": {
+       "prompt": {
+        "hi": "12 ka aadha 6 hai. Toh 5/12 aadhe se zyada hai ya kam?",
+        "en": "Half of 12 is 6. So is 5/12 more than half or less?"
+       },
+       "reask": {
+        "hi": "5/12, 1/2 se zyada hai ya kam?",
+        "en": "Is 5/12 more than 1/2 or less?"
+       },
+       "key": "kam",
+       "accept": [
+        "aadhe se kam",
+        "1/2 se kam",
+        "less",
+        "less than half",
+        "kam hai"
+       ],
+       "right": {
+        "hi": "Haan, kam: 5, aadhe ke 6 se ek kam hai.",
+        "en": "Yes, less: 5 is one short of 6, the half."
+       },
+       "hindi": {
+        "hi": "12 ke aadhe 6 ko dekh kar batao, 5/12 aadhe tak pahunchta hai ya nahi?",
+        "en": "Looking at 6, half of 12, does 5/12 reach half or not?"
+       }
       }
      }
     ],
@@ -2609,8 +2709,8 @@
      }
     },
     "viewCaption": {
-     "hi": "Yahan Anil ki 5/12 ek patti par hai: 12 barabar hisson mein se 5 rangeen.",
-     "en": "Here Anil's 5/12 is on a strip: 5 of 12 equal parts coloured."
+     "hi": "Board par baayein Anil ki 5/12 aur 12 ka aadha 6 hai, daayein Bina ki 7/13 aur 13 ka aadha 6.5.",
+     "en": "On the board, the left has Anil's 5/12 and 6, half of 12; the right Bina's 7/13 and 6.5, half of 13."
     }
    },
    "checks": [
@@ -2767,8 +2867,8 @@
       "en": "2/3 is more than half, 5/11 less"
      },
      "whyAlt": {
-      "hi": "Sana ke 5 aur 11 bade dikhte hain, par 5 hisse 11 ke aadhe tak bhi nahi pahunchte; Rahul ka jug aadhe ke upar hai.",
-      "en": "Sana's 5 and 11 look bigger, but 5 parts do not even reach half of 11; Rahul's jug is above half."
+      "hi": "Sana ke 5 aur 11 bade dikhte hain, par 5 hisse 11 ke aadhe tak bhi nahi pahunchte; Rahul ka jug aadhe se zyada bhara hai.",
+      "en": "Sana's 5 and 11 look bigger, but 5 parts do not even reach half of 11; Rahul's jug is more than half full."
      },
      "whyAltAsHelp": true,
      "simpler": {
@@ -2984,8 +3084,8 @@
      "targets": "c6-maths-ch07-t04-m-only-num-den",
      "move": "read each fraction as one amount against its own half: the top against half the bottom → the one above half is bigger, whatever its top and bottom numbers look like; the then-card: Rahul's claim that 7/15 beats 3/5",
      "say": {
-      "hi": "Bhinn ek maatra hai. Har upar wale number ki apne neeche wale ke aadhe se tulna karo: kam ho toh bhinn aadhe se kam, zyada ho toh zyada.",
-      "en": "A fraction is one amount. Compare each top number with half its bottom number: less means less than half, more means more."
+      "hi": "Bhinn ek maatra hai. Har upar wale number ki apne neeche wale ke aadhe se tulna karo: kam ho toh bhinn aadhe se kam, warna zyada.",
+      "en": "A fraction is one amount. Compare each top number with half its bottom number: less means less than half, else more."
      },
      "sayAlt": {
       "hi": "Upar ka bada number apne aap badi bhinn nahi banata. Dekho woh apne neeche wale ke aadhe tak pahuncha ya nahi; jo aadhe ke paar hai, woh badi hai.",
@@ -3187,8 +3287,8 @@
  },
  "wrap": {
   "covered": {
-   "hi": "Aaj dekha ki ek jaise neeche ya ek jaise upar wale number se bhinn ki tulna kaise karte hain, aur alag hon toh common denominator se. Phir 1/2 aur 1 se tulna karke bhi bada-chhota pehchana.",
-   "en": "Today we saw how fractions with the same bottom or the same top number are compared, and with a common denominator when they differ. Then we told bigger from smaller by comparing with 1/2 and 1."
+   "hi": "Aaj ek jaise upar ya neeche wali bhinn ki tulna dekhi, aur alag hon toh common denominator se. Phir 1/2 aur 1 se tulna karke bhi bada-chhota pehchana.",
+   "en": "Today we compared fractions with the same top or bottom, and with a common denominator when they differ. Then we told bigger from smaller with 1/2 and 1."
   },
   "goodbye": {
    "hi": "Aaj ke liye itna hi, phir milte hain.",
