@@ -206,3 +206,32 @@ Checks:
 - `--all`: 0.
 - The four tests: 58 pass, 0 fail.
 - Walk `w10`: the only gated rows are steering 16 (M2).
+
+## Eighth pass (read `reports/r7-c6-ch07-t04.md`: B1, B2, C2)
+- **B1 and C2, s2 workedExample.yourStep.simpler** → "Neeche dono taraf 30 hai, toh hisse ek size ke hain, aur jiska upar ka number bada, wahi bhinn badi hai. Jawab bhinn ke naam se do, upar ke number se nahi."
+  - It ends on a statement of the answer's form, not a question.
+  - It says "upar ka number", not "upar ke hisse".
+- **B2** is not cured, by the orchestrator's decision (R4's `ownStepWorkedHelp`). The worked `simpler` stays as it is.
+
+Drives (`S6/fixer-c6-ch07-t04/drive/out8`), at the s2 own step:
+
+| Child says | What she hears |
+|---|---|
+| "pata nahi" | the simpler, then the walk's reask once ("…5/6 aur 4/5 mein kaunsa bada hai?") |
+| "samajh nahi aaya" | the same |
+| "4/5" | the verdict, the simpler, then the reask once |
+| "25" | the same |
+| "pata nahi", then "25" | the second help is the worked simpler (true), then "Ab tum batao" |
+| "5/6" after any of these | the close with its reason |
+
+Each turn asks the question once, and every line is true.
+
+Checks:
+- plain, `--standard`, `--d36`, `--d33`, `--d34`, `--d35`: 0.
+- `--d32`: 4 (PICTURE list).
+- `--all`: 0.
+- The four tests: 58 pass, 0 fail.
+- Walk `w11`: the only gated rows are steering 16 (M2).
+
+### For the walk order (added)
+`ownStepWorkedHelp`, the worked simpler said as the second help at the s2 own step. Reader r7's drives: pn3 28, pn_25_pn 28, m45_25 28, m45_25b 28. Also my drive out8 pn25.
