@@ -177,3 +177,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r7 read ch07-t04 done (adb8e9254c5b29ecf): 0c88e5ff, 6c4efdb3. 0 A, 2 B. Decision: B2 = R4's ownStepWorkedHelp (listed, not
   cured); B1 (simpler ends question-shaped, walk's reask repeats) → eighth pass sent. Running: reread ch02-t02, fixer t04 p8,
   blind t05. Queued: read of ch02-t01 M9 pass (+ rewrite of s1 e2, s3 e2 from its blind flags); r6 read t05; authors x4.
+  Started m9 read ch02-t01 (id next turn). Running: reread ch02-t02, fixer t04 p8, m9read ch02-t01 (+ blind t05).
