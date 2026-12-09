@@ -255,3 +255,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - c6-maths-ch02-t01 r9 read (abfbb3ce0610810b8): **Ready: yes** (82894781, 2a45f76d). Packet at 359aab46 = blind 5 (23/23).
   **Joined STANDARD_STAGED, D33-35_READY**; D32 lists at the merge (18 PICTURE cards). ch02-t01 DONE.
 - Started author ch08-t01 (opus, medium). Running: authors ch05-t01, ch02-t03, ch08-t01. Queued: author ch02-t04; M16 audit of finished topics.
+- Author ch05-t01 done (a81428a1e667976db): 489dd5fd. All seven modes 0 (plain/d36 8 M1 rows); walk gate 36→0 gated; no
+  PICTURE list; tests 57/58 (list growth). Its questions: s1 c3 picture shows 8 (= given and key); asked steps' wrongIfMis
+  not read by the walk (for the walk order). Started cold reader ch05-t01 (id next line). Running: authors ch02-t03,
+  ch08-t01; reader ch05-t01.
