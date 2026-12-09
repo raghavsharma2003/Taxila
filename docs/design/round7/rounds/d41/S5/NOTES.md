@@ -205,3 +205,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | fixer pass 6 | a454f819f58a5e1b2 | | started: S5's exact shape for s1 e3; G4 "B wali" |
 | c5-ch03-t02 | fixer pass 6 done | a454f819f58a5e1b2 | 46ce9952, 3488d527 | s1 e3 in S5's shape; "B wali" right (G4 clean for this script) |
 | c5-ch03-t02 | seventh read + M17 sample | (agent) | | started |
+| c5-ch01-t01, c5-ch13-t01, c5-ch13-t02 | M17 sample A | add76672c2685b1a5 | 5ce401a0 | ch01 315 forms, 2 misses (at limit) + G4 breach "khaali" (A); ch13-t01 353, 3 misses + accept "21" lets "21 July" pass (A); ch13-t02 376, 3 forms missed. No wrong graded right in the sample |
+| c5-ch01-t01 | fixer pass 7 | a5ce2e32fd319f286 | | started: remove "khaali", add bare corrections (no further read: M17) |
