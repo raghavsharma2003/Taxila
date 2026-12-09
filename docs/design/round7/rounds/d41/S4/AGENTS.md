@@ -75,3 +75,7 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
 - M16's two cautions: an accept form is never one a WRONG answer could also be said with (no bare "haan" where the
   question has two halves; no number that is also a given); a card that asks two questions is the script's fault.
   Grader rows go in the report under "Replies the grader marks wrong" (card, reply, the read it got).
+- Build each yes/no card's forms FROM ITS OWN PREDICATE: the question's verb or adjective with "haan"/"nahi" and alone
+  ("haan, rahega" / "nahi rahega", "nahi bacha", "koi nahi bachega", "sahi nahi ho sakta", "poori banengi"), and every
+  word its reask and Hindi form invite ("haan, maan lein"). Read 8 of c4-ch03-t01 found these missed after a 458-lesson
+  inventory that used only "sahi/theek/galat".
