@@ -47,3 +47,9 @@ Also for the walk order (M1, c7-ch02-t01): steering 16 orderParts + partOnce, 18
 picture request with nothing left to draw ("Iski aur koi tasveer mere paas nahi hai. Theek hai, ab agli baat dekhte
 hain."), the walk poses e2's card without e2's point; help.js says it goes on "as the check-in would have". The base
 script did not reach this path.
+
+## Q5, corrected (2026-12-09)
+S7's measurement in Q5 was wrong: the sed that added the topics matched six lists in `check.mjs` that end on the same
+two topics. With `STANDARD_STAGED` (line 1604) alone, c7-ch03-t01 and c7-ch05-t01 pass all three modes as members with
+0 errors; c7-ch02-t01 too after its Hindi fix (026440d11). No picture or template-blocked rows remain. All three join
+under main's M1 when their read loop says ready; ch03 and ch05 get asked steps in their fixer pass.

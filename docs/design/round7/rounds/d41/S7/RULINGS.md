@@ -24,12 +24,11 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
 ## S7's own
 - **S1. Who adds a topic to `STANDARD_STAGED`.** S7 itself, after the last read says ready and the blind solve is done,
   one commit per topic; then the checker in all three modes and `--all` again. An agent never edits `check.mjs`.
-- **S2. What joining `STANDARD_STAGED` costs (measured 2026-12-09 by S7, a temporary local edit of the list, reverted).**
-  Membership switches on the pilots' rules that `--standard` alone does not: `hindi` forms with no more than half their
-  content words from the card (Learning 020 rule 1), a second view (`pictureBoard`) for every card whose board has one,
-  and Learning 020's other rules. Measured as members: c7-ch02-t01 11 S (all Hindi overlap); c7-ch03-t01 31 S (17 "no
-  second view" on compare@1 / number-line-zoom@1, the rest Hindi overlap and similar); c7-ch05-t01 34 S (24 "no second
-  view" on lines@1, which has none: M3).
+- **S2. What joining `STANDARD_STAGED` costs (CORRECTED 2026-12-09).** S7's first measurement edited six lists in
+  `check.mjs` that end on the same two topics, not `STANDARD_STAGED` alone, and its counts (ch03 31 S, ch05 34 S, the
+  "no second view" rows) came from the other lists. Measured again with line 1604 alone: c7-ch02-t01 11 S, all Hindi
+  overlap (Learning 020 rule 1; fixed in 026440d11, now 0); c7-ch03-t01 0; c7-ch05-t01 0, in all three modes. So all
+  three can join. Once members, their worked examples get asked steps as the live six have (main's M1, Learning 017 A.4).
 - **Main on Q5 (2026-12-09 06:09 UTC), binding:** the target is membership with asked steps (the live standard).
   Dropping asked steps to pass without membership is an interim only where membership is blocked from outside the
   script. (1) c7-ch02-t01: fix the Hindi overlap, join under M2. (2) c7-ch03-t01 and c7-ch05-t01: do the membership work
@@ -38,7 +37,8 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   template-blocked errors remain, the topic stays out for now, without asked steps, REPORT says "joins when lines@1 gets
   a second view", and main brings it in after ST merges. Out of budget: stop cleanly with finished-but-unjoined topics,
   never half-joined. c7-ch02-t01 steering 16/18 (orderParts, partOnce, orderDisplaced) go under M1.
-- **S4. How S7 does it.** The membership work goes into the fixer's first pass with the reader's A and B, so the second
-  reader hears it all. The fixer checks membership by a temporary copy-edit-restore of `check.mjs` (never committed;
+- **S4. How S7 does it.** For c7-ch03-t01 and c7-ch05-t01 the membership work is the asked steps (no picture or Hindi
+  rows remain, S2 corrected): it goes into the fixer's first pass with the reader's A and B, so the second reader hears
+  it all; the fixer checks it as a member. The fixer checks membership by a temporary copy-edit-restore of `check.mjs` (never committed;
   `git diff scripts/lesson-scripts/check.mjs` empty before every commit); S7 itself makes the one commit that adds a topic.
 - **S3. The ch02 card quoting the book's English ("9 less than 45").** Left to the readers to hear; not ruled.
