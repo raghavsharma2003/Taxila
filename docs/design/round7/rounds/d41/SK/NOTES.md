@@ -1,0 +1,37 @@
+# SK notes (round d41, the checker rules of ORDER-checker.md)
+
+Session SK, branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd). Running log; newest last.
+
+## 2026-12-09
+- Branch made and pushed; `npm ci` ok. Read CLAUDE.md, d41 README, RULES, ORDER-checker, d39 RULINGS and the named reports.
+- Baseline: the checker on all 34 scripts (live `--all`; staged plain, `--standard`, `--d36`), outputs kept in the session
+  scratch (`base/`). Live `--all` exits 0; the three worked staged scripts (c4-ch01-t02, c4-ch06-t01, c6-ch07-t03) exit 0
+  in all three modes; of the 25 batch scripts, 15 fail plain and all 25 fail `--standard`.
+- Plan: one `check.mjs` file, so no two agents edit it; I build the rules myself and start one agent at the end for the
+  cold review (it builds nothing). Each new rule is a function `…Hits(s)` beside its source rule, collected in one
+  `d41Errors(s)` with a row-level list (`D41_SEEN`) for findings on live and worked scripts, so CI stays green and the
+  rule stays on for every other row.
+- Readings so far:
+  - Rule 1: `remediationKeyErrors` already refuses a later card's key in say/simpler, but skips the own then-card
+    (`a.card === r.then`), reads no prompt fraction, no `sayAlt` and no board. Routing: compile.js `remedy` lookup
+    (`findIndex(x => x.targets === target)` within the skill).
+  - Rule 4: `scriptBoardSpoken` (server/stagecraft/board-first.js, SC2) is the walk's; it returns true for any line when the
+    board writes no number (unlabelled bars).
+  - Rule 5: `viewOf` calls `pictureTurn`; for c6-ch07-t01 s1 e2's `wholes@1 as:bar` board (titles "A: 4, 4, 4 cm", "B: 6, 3, 3
+    cm") `pictureTurn` returns no view because `splitBoard` refuses the layout (`heldStats().splitRefused`), while `altCall`
+    gives `wholes@1` circles, the view say.js `viewCaptionOf` holds a caption against (`viewKindOf(altCall(board))`).
+  - Rule 6: the simpler-givens rule is v22Errors' `items` loop (`numbers … are not in its givens or key`), digits only.
+- Built (one pass, all in `scripts/lesson-scripts/check.mjs`, section "Round d41" above the CLI block — consts after the CLI
+  block are in TDZ when it runs): rule 1 `remediationCardValueHits`, 2 `wrongIsNextKeyHits`, 3 `answerLabelHits`, 4
+  `remediationBarsUnsaidHits` (SC2's reading exported from board-first.js as `scriptLineSays`, `scriptBoardSpoken` now calls it),
+  5 `captionViewOf` (d30 A.1 reads it), 6 `remediationWordNumberHits`, 7 `askingNumberHits`; gate `d41Errors` in
+  structureErrorsV2's v2.3 list, `D41_SEEN` (20 rows on live/worked scripts), `--d41` prints them as N41 lines.
+- Each rule checked on its source row from git history (b49c1daf, 444ccd26, ee70e8f7, 34d1d7af, 4912d742; the c5-t01 row is
+  still live). Refinements after measuring on 34 scripts are in the functions' comments (rule 1: two counts only when said
+  together; taught prompt fractions; then-key a fraction or >10, its compared fractions in lowest terms. Rule 2: numbers only,
+  units, asked steps unread. Rule 4: "ek", "aadhi", the uncoloured count. Rule 6: ordinals on the givens' side, "the two".
+  Rule 7: reason ∩ board writes, or the sum; scales, place-value, numeral-reading cards, step results, enumerated names out).
+- Checker: live `--all` output byte-identical to baseline; three worked staged scripts identical in all three modes; batch:
+  c4-ch07-t01 (rule 6) and c6-ch07-t05 (rule 2) gain errors; rule 7 fires on c5-ch13-t01 and c7-ch05-t02 (batch).
+- `tests/r8-d41-checker.test.mjs` 13/13; `npx tsc -b` 0; the 58 files that import check.mjs or board-first.js: first run on
+  the pre-rule-7 tree all passing so far (rerun at the end).
