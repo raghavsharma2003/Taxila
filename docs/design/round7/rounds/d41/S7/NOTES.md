@@ -111,3 +111,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   drive throw (propose.js:746) is the walk's: the same drive throws on c6-maths-ch07-t03 → REPORT "for the walk order".
   Third read queued. ch05-t01 fourth reader started `a60743f4900fb964a`. Running: ch05-t02 fixer2, ch03 fixer3, ch05-t01 fourth.
   Queue: ch02 third read.
+- ch03 fixer3 done (bb3de1564): A1, B2–B4, C1/C2/C5 fixed; B1 (s2 e2, the 0.62 card's picture) listed under M8 (picture
+  removed; member 1 line, that card). Fourth read queued. ch02 third reader started `abee6ee1827d5821d`. Running: ch05-t02
+  fixer2, ch05-t01 fourth, ch02 third.
+  Queue: ch03 fourth read.
