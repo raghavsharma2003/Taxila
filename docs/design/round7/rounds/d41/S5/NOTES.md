@@ -122,3 +122,7 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch05-t01 | third reader done | ad1fff0b9954af81c | 20f77691 | no A, 1 B (B5 repeated rule); agrees 3 PICTURE_NONE; skillRemediation = predicate's (M4, reasons given) |
 | c5-ch05-t01 | fixer pass 4 | aeec24bdc3ab7b28c | | started: B5 + cheap Cs |
 | c5-ch01-t01 | blind solve done | a43149558570a4bc0, a4e85f3ec17c75d7c | fbd5a4a0 | 23/23 + teachback agree; 3/3 worked ok; s2/c2 flag = M7 (kept); teachback accept + "37,000", "37000" (S5) |
+| c5-ch01-t01 | lists (S5) | — | (commit above) | joined STANDARD_STAGED, D33/D34/D35_READY; not D32 (the d32 lists test holds D32_READY = D32_PICTURES_READY; 19 PICTURE_NONE for main). Pinned tests now red: director32 #27, director33 #47, #50 (main repins at merge) |
+| c5-ch05-t01 | fixer pass 4 done | aeec24bdc3ab7b28c | 3a5d1ea0 | B5 + 3 C fixed |
+| c5-ch05-t01 | fourth reader | aee61e09b65b0fb55 | | started on 3a5d1ea0 |
+| c5-ch03-t01 | fourth reader | ad5dd7961e4c1e30f | | started on f9078366 |
