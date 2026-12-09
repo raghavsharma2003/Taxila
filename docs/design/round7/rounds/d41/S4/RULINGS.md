@@ -94,3 +94,7 @@ an honest picture (it gives the child something to look at that the card's board
 line, is the cure where it exists; a card keeps a PICTURE_NONE line (M8a) only where even another number would draw the
 key (e.g. a yes/no card whose reason is the drawing itself). Told to main (it reads the PICTURE_NONE lines at the merge);
 what would reverse it: main ruling that a card's picture must be of its own numbers.
+- **Main on S4-R6 (2026-12-09, added to M8): accepted, with two conditions.** (1) The other number's picture does not
+  show the card's key by analogy: it does not put the asked digit in the asked place, nor draw the same place's value the
+  card asks for; a reader solving the card from the picture alone must fail. (2) The caption says it is another number,
+  names it, and is true of the picture as drawn. Cards that cannot meet both stay on the M8a list.
