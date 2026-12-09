@@ -107,3 +107,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   Running: ch02 fixer2, ch05-t01 fixer3, ch05-t02 fixer2. Queue: ch03 fixer3.
 - ch05-t01 fixer3 done (b8f09d6d0, 179872a7b): third read A1, B1, B2 + C fixed. Fourth read queued. ch03 fixer3
   started (author id). Running: ch02 fixer2, ch05-t02 fixer2, ch03 fixer3. Queue: ch05-t01 fourth read.
+- ch02 fixer2 done (861c3309e, c6ed8e3bf): reread A1, B1–B5 fixed; 7 modes 0; gate steering 16/18 only. The tb-pic
+  drive throw (propose.js:746) is the walk's: the same drive throws on c6-maths-ch07-t03 → REPORT "for the walk order".
+  Third read queued. ch05-t01 fourth reader started `a60743f4900fb964a`. Running: ch05-t02 fixer2, ch03 fixer3, ch05-t01 fourth.
+  Queue: ch02 third read.
