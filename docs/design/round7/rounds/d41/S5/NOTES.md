@@ -31,3 +31,5 @@ All six topics, base commit: `/tmp/claude-0/s/045955851473/scratchpad/d41/before
 | c5-ch03-t01 | author | a72f99bbb50a9acd5 | | started 2026-12-09 |
 | c5-ch03-t01 | author done | a72f99bbb50a9acd5 | bdd0383c, 77076cce, cea0b547 | --standard 0; plain/d36 8 each, all quick (S5-4); gate 0; asks a clock board (to main at the end, ST) |
 | c5-ch03-t01 | cold reader | a586a3d862b119880 | | started |
+| c5-ch01-t01 | author done | a5ce2e32fd319f286 | 499d4193, bb507a88, cfdc6515 | --standard 0; plain/d36 8 each, all quick (S5-4); gate 0; comma cards reworked (answer reader drops commas) |
+| c5-ch01-t01 | cold reader | ad7862b9bb22e39b8 | | started |

@@ -21,3 +21,8 @@ c5-maths-ch03-t01 (s2, s3) teaches turns by a clock hand ("sui 2 par… 5 par") 
 numbers; --d36 counts 8 card reasons that state such numbers. No clock template exists and order ST has none. The author
 kept the circles (the sentences say "socho" and are true of the quarters drawn). Ask: a clock face (12 numbers, one or
 two hands) for a later ST order? S5 keeps the circles meanwhile.
+
+## Q3 (2026-12-09, for the walk order, no answer needed now): the answer reader drops commas
+c5-maths-ch01-t01 (Indian place-value commas): the reader takes "723,50" as 72350, so no card can test where a comma goes
+(before-walk steady 48, 68; offtopic 60). The author rewrote those cards to ask a group, a count or a choice. A card that
+tests comma placement needs the grader to read commas first; S5 leaves it to main.
