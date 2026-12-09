@@ -118,8 +118,8 @@
     "en": "No, it isn't that."
    },
    {
-    "hi": "Sahi jawab nahi hai.",
-    "en": "Not the right answer."
+    "hi": "Nahi, aisa nahi hai.",
+    "en": "No, that's not it."
    },
    {
     "hi": "Nahi, kuch aur hai.",
@@ -406,17 +406,14 @@
        "en": "every pair already has 2 children, so no pair has room for the new child"
       },
       "pictureBoard": {
-       "template": "shade-grid@1",
+       "template": "equal-groups@1",
        "params": {
-        "rows": 3,
-        "cols": 3,
-        "shade": 0,
-        "labels": false
+        "heap": 9
        }
       },
       "pictureCaption": {
-       "hi": "Yahan har khaana ek bachcha hai; inhe do-do karke gino.",
-       "en": "Here each box is one child; count them two by two."
+       "hi": "Yahan saare bachche ek jhund mein hain; inhe do-do karke gino.",
+       "en": "Here all the children stand in one bunch; count them two by two."
       },
       "whyAltAsHelp": true,
       "reask": {
@@ -656,8 +653,8 @@
    ],
    "workedExample": {
     "problem": {
-     "hi": "Ek dibbe mein 11 chudiyan hain. Unki jodiyan banao, har jodi mein 2 chudiyan. Kitni jodiyan bani, kitni chudi akeli bachi, aur 11 odd hai ya even?",
-     "en": "A box has 11 bangles. Put them in pairs of 2. How many pairs are made, how many bangles are left alone, and is 11 odd or even?"
+     "hi": "Ek dibbe mein 11 chudiyan hain, aur har jodi mein 2 chudiyan jaati hain. Jodiyan banakar dekhna hai ki 11 odd hai ya even.",
+     "en": "A box holds 11 bangles, and each pair takes 2 bangles. We pair them up to find whether 11 is odd or even."
     },
     "simpler": {
      "hi": "11 chudiyon ko do-do karke jodi mein rakho. Aakhir mein jitni akeli bachen, usi se 11 ka naam tay karo.",
@@ -689,8 +686,8 @@
        "en": "10 bangles went into 5 pairs, and 1 was left alone."
       },
       "simpler": {
-       "hi": "Har jodi mein 2 chudiyan rakhte jao, jab tak 11 khatam na ho. Aakhir mein gino, kitni chudiyan akeli bachi.",
-       "en": "Keep putting 2 bangles in each pair until the 11 run out. At the end, count how many bangles are left alone."
+       "hi": "Har jodi mein 2 chudiyan rakhte jao, jab tak 11 khatam na ho; jo chudi bina jodi ke rahe, use alag rakh do.",
+       "en": "Keep putting 2 bangles in each pair until the 11 run out; set aside any bangle left without a pair."
       },
       "ask": {
        "prompt": {
@@ -785,20 +782,10 @@
      "en": "in an even number everything goes into pairs, and in an odd number exactly 1 is left alone"
     },
     "board": {
-     "template": "compare@1",
+     "template": "equal-groups@1",
      "params": {
-      "left": {
-       "title": "Chudiyan",
-       "items": [
-        "11 chudiyan"
-       ]
-      },
-      "right": {
-       "title": "Jodi",
-       "items": [
-        "2-2 chudiyan"
-       ]
-      }
+      "heap": 11,
+      "title": "11 chudiyan"
      }
     },
     "problemAlt": {
@@ -806,8 +793,8 @@
      "en": "There are 11 bangles. They go into pairs of 2, and we find whether 11 is odd or even."
     },
     "viewCaption": {
-     "hi": "Board par 11 chudiyan hain, aur ek jodi mein 2-2 chudiyan.",
-     "en": "The board shows 11 bangles, with 2 bangles to a pair."
+     "hi": "Board par 11 chudiyan ek dher mein rakhi hain.",
+     "en": "The board shows the 11 bangles in one heap."
     }
    },
    "checks": [
@@ -1612,8 +1599,8 @@
        "en": "The hundreds and tens make whole pairs; the ones place has 7."
       },
       "simpler": {
-       "hi": "247 ke 2 sau aur 4 dahaai hamesha poori jodiyan banate hain. Toh socho, inke alawa kaunsa ank bacha.",
-       "en": "The 2 hundreds and 4 tens of 247 always make whole pairs. So think which digit is left besides them."
+       "hi": "247 ke 2 sau aur 4 dahaai hamesha poori jodiyan banate hain. Unhe chhod do, aur jo ank bacha use dekho.",
+       "en": "The 2 hundreds and 4 tens of 247 always make whole pairs. Leave them, and look at the digit that is left."
       },
       "ask": {
        "prompt": {
@@ -2338,8 +2325,8 @@
    ],
    "workedExample": {
     "problem": {
-     "hi": "Ek tokri mein 16 aam hain aur doosri mein 9 aam. Jode bina batao, kul aam odd honge ya even?",
-     "en": "One basket has 16 mangoes and another has 9 mangoes. Without adding, say whether the total number of mangoes is odd or even."
+     "hi": "Ek tokri mein 16 aam hain aur doosri mein 9 aam. Jode bina dekhna hai ki kul aam odd honge ya even.",
+     "en": "One basket holds 16 mangoes and the other 9. Without adding, we find whether the mangoes in all are odd or even."
     },
     "simpler": {
      "hi": "Pehle dekho ki 16 odd hai ya even, aur 9 kya hai. Phir dono ko saath socho.",
@@ -2371,8 +2358,8 @@
        "en": "16 mangoes make 8 pairs, none alone."
       },
       "simpler": {
-       "hi": "16 aam ko do-do karke rakho; jitne akele bachen, usi se 16 ka naam tay karo.",
-       "en": "Put the 16 mangoes two by two; name 16 from however many are left alone."
+       "hi": "16 aam ko do-do karke jodiyon mein rakho, aur jo aam akela rahe use alag rakhte jao.",
+       "en": "Put the 16 mangoes into pairs of two, and set aside any mango left alone."
       },
       "ask": {
        "prompt": {
