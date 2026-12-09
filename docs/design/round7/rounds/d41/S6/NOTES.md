@@ -291,3 +291,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch02-t03 pass 1 done: 5658a989 (A1, B1-B8; worked examples restructured; g4 0; walk 0 gated). Started second reader
   ch02-t03 (id next turn). Running: author ch02-t04, reader ch08-t01, reread ch02-t03. Queued: third read ch05-t01,
   ch02-t02 read+sample, audits, blind ch02-t03 (by-eye facts: s2 e2 angle AOB 50°, s2 c2 angle 35°).
+- Second reader ch02-t03 = a02d12fb99f80fe4e. Cold reader ch08-t01 done (a781039d77beff544): 06fb0174. 2 A (s1 board's
+  radius is not OA; s2 e3 answer board draws a perfect circle for a slipped compass), 11 B; agrees steering 16/18 and 14
+  are the walk's. Fixer sent (abd906106b69c8c63). Running: author ch02-t04, reread ch02-t03, fixer ch08-t01.
