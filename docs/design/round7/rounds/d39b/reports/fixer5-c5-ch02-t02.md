@@ -3,12 +3,12 @@
 **Struck** (hand-walked first; scratch `fix5/candidates.md`):
 - A. Sharing: `remediation[0]` is laddoo sharing, heard right after P1 on "aage" (the same way in twice).
 - B. Cutting the gap: a fifth is not a cut of a third.
-- C. Walkers: "kadam" and a bare 5 are refused; it is e3's move.
+- C. Walkers: "kadam" and a bare 5 are refused.
 - D. Ending on the card's question: asked twice at P1 and P2.
 - E. "jo kam pade… is mark tak nahi pahunchta": one branch only.
 - F. "…1/5 ke 3 gap 1 se pehle rukenge ya aage.": walked. "1 se pehle" gets "Nahi, yeh theek nahi hai" (R3).
 
-**Chosen:** "Is pehle gap jaise 3 gap 1 tak jaate hain; 1/5 ke 3 gap jodkar socho, toh mark ka jawab milega." Three of the first gap make 1, and three fifths fall short of it. That decides which is smaller; the help ends on the mark and poses no choice.
+**Chosen:** "Is pehle gap jaise 3 gap 1 tak jaate hain; 1/5 ke 3 gap jodkar socho, toh mark ka jawab milega." Three of the first gap make 1, and three fifths fall short of it. It ends on the mark and poses no choice.
 
 **Heard** (held: the one 3-gap line):
 - P1, s1c3-pn 16/18/20: bare card / help + reask / "Is sawaal ka sahi jawab: mark se pehle…". After "aage", the laddoo remediation follows (f5-s1c3-pn-aage 20).
@@ -25,10 +25,10 @@
 **Checks:**
 - Checker (plain, `--standard`, `--d36`, `--all`): exit 0, identical.
 - Walk and `check-run`: exit 0, identical to the fifth read.
-- 123 drives (the fifth reader's, rewrite-2's teach-back variants, `drives/c5-ch02-t02-fixer-5.json`): earlier drives' flags unchanged. New drives carry only flags s1c3-wa-mark_par already has.
+- 123 drives (the fifth reader's, rewrite-2's, `drives/c5-ch02-t02-fixer-5.json`): earlier drives' flags unchanged; new drives carry only s1c3-wa-mark_par's flags.
 - Turn length: nothing new over 45; two 49-word returns are now under 45.
-- Tests: `r7-learning-d9.test.mjs:17` pins the old prompt words "pehle mark par koi number nahi likha" (new: "pehla mark dekho"). The rule it holds (mark named in words, no "?") passes. The `r8-picture-turn` P6 `wholes@1` pin was already failing.
+- Tests: `r7-learning-d9.test.mjs:17` pins the old prompt words "pehle mark par koi number nahi likha" (new: "pehla mark dekho"). Its rule (no spoken "?") holds. `r8-picture-turn` P6 `wholes@1` already failed.
 
 **For the walk order (R4):** at P3 and f4 32, "Ab tum batao." follows with the question unsaid.
 
-**Commits:** 7011bf5b0 (script, drives); e4f7cf1c3 and this trim (report).
+**Commits:** 7011bf5b0 (script, drives); e4f7cf1c3, 0d4f59b9b and this trim (report).
