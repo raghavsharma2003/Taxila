@@ -184,3 +184,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | fifth reader | aa440f043fef9e10c | | started |
 | c5-ch03-t02 | fourth reader done | a53b5b8b51f0f26bf | c64ee2ad | 1 A (reask's own words graded wrong), 1 B (s1 e3 Hindi form's answer unheard); C4 "kya hain?" graded right → into the fix (S5-5); ready: no |
 | c5-ch03-t02 | fixer pass 4 | a454f819f58a5e1b2 | | started |
+| c5-ch13-t02 | fourth reader done | a010c0f2bd210b559 | 5d5bd16a | READY: YES (no A/B) |
+| c5-ch13-t02 | blind solver | (agent) | | started: 26 + teach-back, 3 worked |
