@@ -86,3 +86,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Fixer ch02-t01 pass 2 done: 5ff4cf91. B1-B5, C1-C3 fixed; "6" now a named wrong answer (driven lesson own6); std 0, tests
   58/58, walk only steering 14 (M2); new pending ownStepWorkedHelp steady 88 (steady child "17" twice). Started third
   reader ch02-t01 (id next line).
+  Third reader ch02-t01 = ab2ddc7d45fdb726c. Running: third ch07-t04, reread ch07-t05, third ch02-t01.
