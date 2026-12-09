@@ -1,43 +1,53 @@
-# Second read: c7-ch03-t01 (staged, class 7), round d41 S7
+# Second read: c7-ch03-t01, round d41 S7
 
-I heard the fixer's diff (2570fab98~1..b3764d24e) in my own walk and in 20 driven lessons. Walk: `s7/rr-c7-ch03-t01/walk` (matrix 0, check 0, every gated predicate 0, 18 pending). Drives: `s7/rr-c7-ch03-t01/dr`, `dr2`.
+Diff heard: 2570fab98~1..b3764d24e. My walk is `s7/rr-c7-ch03-t01/walk`: matrix 0, check 0, every gated predicate 0. Drives are in `.../dr` and `.../dr2`.
 
-Checker: as a member, plain, `--standard` and `--d36` all give 0. On the real `check.mjs`, `--standard` gives 0. Plain and `--d36` fail only on the 9 `quick` lines that membership removes. `--all` gives 0. The wrap forms meet R1 (checked with `ackFits`).
+Checker:
+- As a member: 0 in all three modes.
+- Real `--standard`: 0.
+- Real plain and `--d36`: only the 9 `quick` lines.
+- `--all`: 0.
+
+`wrap.ack` meets R1 (`ackFits`).
 
 ## A
-- **A1. The s3 own step's picture caption is false of its screen.** Drive s3y-pic, rows 45→46, child "picture dikhao". She hears "Yahan 7 cm aur 1 m naap ke hisaab se do pattiyon mein bane hain…". The held board is the `pictureBoard`, a plain `compare@1` table ("7 cm | 7 cm", "1 m | 100 cm"). It has no `scale: true`, so no strips are drawn. The picture must draw what the caption says (the to-scale view is `scale: true`, the view altCall gives), or the caption must name the table.
-- **A2. The s1 asked step refuses a right value.** Drive st1-wrong, rows 7→8. The step asks "3 cm ke aage ke 4 chhote hisse centimetre ka kaunsa fraction hain?" She says "0.4", the form the point before it taught ("har ek 0.1 cm"). She hears "Nahi, yeh nahi hai." 0.4 cm is 4/10 cm. The step must take 0.4 cm as right, and its confirm must tie 0.4 to 4/10.
+- **A1. The s3 own step's picture says what is not drawn.** Drive s3y-pic 45→46, "picture dikhao". She hears "…naap ke hisaab se do pattiyon mein bane hain". The board held is the `pictureBoard`: a plain `compare@1` table with no `scale: true`, and no strips. The board must draw the strips (`scale: true`), or the caption must name the table.
+- **A2. The s1 asked step refuses a right value.** Drive st1-wrong 7→8. She says "0.4", the form the point just taught, and hears "Nahi, yeh nahi hai." The step must take 0.4 cm, and the confirm must tie it to 4/10.
 
 ## B
-- **B1. The s1 own step's picture leans to 1.4** (steady 18; drive s1y-pic, rows 10→11, "1.4 cm"). The picture draws one whole cm and 4/10. The rubber has three whole cm. The picture must draw the problem's own 3 cm, or must not show a count of wholes that differs from it.
-- **B2. Gullak help.** Drive gullak-44, rows 24 and 26, "44 paise" three times. After the card's own `simpler`, she hears the point's `pointAlt` and then its `simpler`: "Pehli jagah ka 2 das-das paise ke do jhund…" and then "Pehli jagah ka 2 matlab… 20 paise". That is the same idea twice running, both times about the 2s of ₹0.2, while her card has 4s. Since the numbers changed, one of these two must be another way in.
-- **B3. s3 rem[1] `sayAlt`** (steady 88; drive pen 54). The child said "dono barabar" for ₹3.5 and ₹3.05, and hears "aakhir ka 0 kuch nahi badalta". She already believes the 0 changes nothing. The help must set where the 0 sits against her two prices (3.50 against 3.05).
-- **B4. s2 rem[1] `sayAlt` ends on rows** (steering 60, stuck 64). It says "Point ke baad pehla ank batata hai kitni poori rows rangni hain". Read on its own, that gives "0". The card asks for khaane (R3). It must end on what the card asks.
-- **B5. s3 asked step, steady 77→78.** She says "7/100 m" and hears "Haan, 0.07 m, kyunki…", with nothing tying the two forms. The confirm must tie them (one word: "yaani").
+- **B1. The s1 own step's picture draws one whole cm and 4/10.** Steady 18; drive s1y-pic 10→11, "1.4 cm". The rubber has 3 whole cm. The picture must not show a different count of wholes.
+- **B2. Gullak help says the same idea twice, about other numbers.** Drive gullak-44 24 and 26, "44 paise". The point's `pointAlt` and then its `simpler` both say "Pehli jagah ka 2…". Her card has 4s. One of the two must be another way in.
+- **B3. s3 rem[1] `sayAlt` agrees with her mistake.** Steady 88; drive pen 54. She said "dono barabar" for ₹3.5 and ₹3.05, and hears "aakhir ka 0 kuch nahi badalta". It must contrast where the 0 sits in her two prices.
+- **B4. s2 rem[1] `sayAlt` ends on a sub-task.** Steering 60, stuck 64. It ends on "kitni poori rows rangni hain", which points to "0". The card asks for khaane (R3).
+- **B5. The s3 asked step's confirm does not tie her form to its own.** Steady 77→78. She says "7/100 m" and hears "Haan, 0.07 m". The confirm must tie them ("yaani").
 
 ## C
-- C1. Steady 40→42: "4 tenths aur 7 hundredths" is said three times in two turns: the told step, the close and the answer.
-- C2. Steering 8: the Hindi request is answered with "numerator… denominator". Offtopic 70 still says "Upar wale number" (s2 c2 `simpler`), so the reader's C2 is only half done.
-- C3. Steering 24: two "later" lines are stacked ("Cricket ki baat bhi hogi…" and then "Is tarah ka hisaab phir aayega"), and "saath mein dekhte hain" is followed by a question she answers alone.
-- C4. Steady 42: "47/100 = 0.47" is said over 4/10 shaded. This is the template's limit.
-- C5. Steady 80: "kyunki 7 cm das se kam hai, isliye…" uses two connectives, and "das" has no unit.
-- C6. Drive gullak-0, row 26: the 0.06 card's why says "koi poori row nahi" to a child who has not yet met rows. Likewise, the s1 coin `sayAlt` (steady 8) ends in rupees.
-- C7. The s1 `then` answerViewCaption names "laal ki 0.2 m", which is not drawn (not reached). The gullak card accepts a bare "0.36" as an answer to "kitne paise".
+- C1. Steady 40→42: "4 tenths aur 7 hundredths" three times in two turns.
+- C2. Steering 8: the Hindi request gets "numerator/denominator". Offtopic 70 still says "Upar wale number".
+- C3. Steering 24: two "later" lines are stacked; "saath mein" is followed by a question she answers alone.
+- C4. Steady 42: 0.47 is said over 4/10 shaded (the template's limit).
+- C5. Steady 80: "kyunki… isliye", and "das" with no unit.
+- C6. Drive gullak-0 26: "poori row" before rows are met. Steady 8: the coin help ends in rupees.
+- C7. The s1 `then` answerViewCaption names an undrawn 0.2 m. Gullak accepts a bare "0.36".
 
-Solved again: 36 paise, 82 cm, 4/10 cm, 4 rows, 0.07 m, 2.07 m, kitaab, 6 khaane. All are right. The named wrong answers "0 paise" (stuck 59), "3 hundredths" (offtopic 75), "2.7 m" (drive s3y-27) and "dono barabar" each reach a turn that hears her mistake.
+Solved again: 36 paise, 82 cm, 4/10 cm, 4 rows, 0.07 m, kitaab and 6 khaane are right. These named wrong answers each reach a turn that hears her mistake:
+- "0 paise" (stuck 59)
+- "3 hundredths" (offtopic 75)
+- "2.7 m" (drive s3y-27)
+- "dono barabar"
 
 ## First reader's rows
-| Row | Verdict | Walk row |
+| Row | Verdict | Row heard |
 |---|---|---|
-| A1 | cured | stuck 60, steering 56, offtopic 76 |
-| B1 | cured within S5 | steady 38 |
-| B2 | cured for its captions; a new caption is false (A1) | steering 14, drives e1-pic, s2e1-pic, tb-pic |
+| A1 | cured | stuck 60, offtopic 76 |
+| B1 | cured (S5) | steady 38 |
+| B2 | cured; a new caption is false (A1) | steering 14 |
 | B3 | boards cured; the picture is cured by something worse (B1) | steady 14–20 |
-| B4 | cured; the help ladder is new (B2) | steady 34–38 |
+| B4 | cured; new help fault (B2) | steady 34–38 |
 | B5 | cured | steady 68 |
 | B6 | cured | steady 94–98 |
 | B7 | cured | offtopic 74 |
-| B8 | cured at s1; at s3 cured by something worse (B3) | steering 10–18, steady 88 |
+| B8 | cured at s1; s3 cured by something worse (B3) | steering 10–18 |
 | B9 | cured | stuck 26 |
 | B10 | cured | steady 26 |
 | B11 | cured | stuck 50 |
@@ -45,6 +55,10 @@ Solved again: 36 paise, 82 cm, 4/10 cm, 4 rows, 0.07 m, 2.07 m, kitaab, 6 khaane
 | B13 | cured | steady 80 |
 
 ## For the walk order
-The pending rows are pointNoFit 7, thenHelpOtherBoard 8, returnColdAfterVerdict 2 and ownStepWorkedHelp 1 (offtopic 18). The no-picture line at the asked steps (drive st3-pic 44) is also the walk's.
+Pending, all the walk's:
+- pointNoFit: 7
+- thenHelpOtherBoard: 8
+- returnColdAfterVerdict: 2
+- ownStepWorkedHelp: 1 (offtopic 18)
 
 **Ready for a judged run: no.** A1, A2 and B1 to B5 stand in the way.
