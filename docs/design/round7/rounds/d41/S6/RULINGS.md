@@ -46,3 +46,20 @@ t01 is not this session's to change: listed for main in REPORT.md.
   held board.
 
 ## S1 superseded by M6 (2026-12-09).
+
+## S3 (S6, 2026-12-09). Chapter 2 speaks the English names, each glossed once with the Hindi book's word
+The c6-ch02-t01 author moved the chapter's names to Hindi (bindu, rekhakhand, rekha, kiran). Against it:
+- the chapter's other three scripts speak English (t02: "ray" 49, "point" 72, "angle" ~400; t03: "point" 38, "line" 13;
+  t04: "line" 46, "angle" ~330), and t01 itself did before this round ("line segment" 69, "ray" 210, "endpoint" 84):
+  the chapter rule (main 2026-11-15) takes the root used most, and moving all four would restyle hundreds of lines
+  (RULES 6);
+- `tests/r8-picture-turn.test.mjs` "main 21:08 (director20 c6 stuck 18, steering 14)" holds that a picture line says the
+  script's own terms and pins that c6-ch02-t01 says "line" and "line segment" (a test that names a rule is read as the rule
+  first: `rj-r8-numbers-left-on-the-board-only`);
+- the cold reader's B4: the child answers in English and nothing ties it to the Hindi word;
+- the live c6-maths-ch06-t01 says "triangle" (the same test).
+So in chapter 2: the spoken name is the English one (point, line segment, line, ray, endpoint, angle, vertex/arm as the
+scripts already say), glossed ONCE at its first point with the Hindi book's word where it helps ("line segment, yaani
+rekhakhand"; oneTermErrors allows a gloss in a point or its mustSay); `hindi` help forms may use the Hindi word as the
+checker requires there. Keys are the English names with the Hindi word in `accept`. c6-ch02-t01 goes back to the English
+names (its other fixes stay); t02-t04 keep theirs. Reverses if main rules the chapter Hindi-named.

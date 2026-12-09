@@ -51,3 +51,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   11:09 UTC main: limit reset; resume. Committed the two fixers' in-flight work as UNFINISHED (ch02-t01: checker std 0,
   plain/d36 8 M1 rows; ch07-t04: std 6, boards 1). Recorded main's M6 (asked steps: supersedes S1), M7, M4-applied, M3.
   Resuming the three agents by SendMessage (same ids).
+- Fixer ch02-t01 pass 1 done (a1c77432274d6cbb2): 8aa78f89 (script), e857069c (report). All A, 10/11 B fixed; B4 partly
+  (glosses refused by the chapter one-word rule); test r8-picture-turn "main 21:08" fails (pins "line", "line segment").
+  Ruling S3: chapter 2 speaks English names glossed once with the Hindi word; t01 reverts its names. Fixer sent back
+  (pass 1b) before the second read.
