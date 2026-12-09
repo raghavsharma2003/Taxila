@@ -40,3 +40,21 @@ Reader `reports/reader-c6-ch07-t04.md` (4 A, 10 B). Rulings applied: M1, M2, M6 
 - The four tests: 58 pass, 0 fail.
 
 **Second reader, hear first:** steady 12–16, 30, 34–40, 66–70, 76–80; stuck 2, 16–22; offtopic 44.
+
+## Second pass (reread `reports/reread-c6-ch07-t04.md`: 1 A, 3 B)
+| # | Result |
+|---|---|
+| A1 | Fixed. s3 rem[1] say: "…kam ho toh bhinn aadhe se kam, **warna zyada**" → "…kam ho toh bhinn aadhe se kam, **zyada ho toh aadhe se zyada**." The exact-half case is no longer misdescribed. "Bhinn ek maatra hai." was dropped so the say and its card fit 49. Heard at steady 70. |
+| B1 | Fixed. s1 worked why → "sabne 4-4 hisse khaye, toh jiske hisse bade the, usne zyada cake khaya". It says the 4 parts and who ate more, and needs nothing said before it. Said at steady 16, stuck 22, offtopic 16 and steering 32. |
+| B2 | Fixed. s2 own-step whyAlt → "Ek-ek hissa peeche hona barabar nahi banata. 5/6 ke upar aur neeche ko 5 se guna karo, aur 4/5 ke dono ko 6 se; phir upar ke number dekho." This is the way in (×5, ×6), not the card's instruction again. No child reaches it. |
+| B3 | Fixed. s3 e2 hindi → "Saat gap wali is line par, aadhe yaani 1/2 ke saath tulna karo: 2/7 kam padta hai ya zyada?" It asks in the card's accepted words (kam/zyada). No child reaches it. |
+| C | Fixed. didFrames[2] → "Aaj ke bhinn wale paath mein tumne {did}." so "tulna" is not said twice. "ko" → "ki tulna" in s2 e2 pointAlt ("3 aur 2 ki seedhi tulna…"), s3 worked problemAlt, s2 e3 did and c2 did. Left: the 68-word turns at steady 30 and stuck 56 (vpcWhole, pending). |
+
+Keys: all unchanged; s3 e2 solved again (2 < 3.5: kam).
+
+Checks:
+- `--standard` 0; plain and `--d36` show only the 9 M1 quick rows; `--all` 0.
+- Walk `S6/fixer-c6-ch07-t04/w3`: matrix rc 0. Gated: only steering 16 (M2).
+- Four tests: 58 pass, 0 fail.
+
+Third reader, hear first: steady 16 and 70; stuck 22; steering 32; offtopic 16.
