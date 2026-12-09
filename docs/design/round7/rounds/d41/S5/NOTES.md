@@ -160,3 +160,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | fixer pass 2 | add0e5aa92990247f | | started |
 | c5-ch03-t02 | fixer pass 2 done | a454f819f58a5e1b2 | ed658cef, 9ae65ed8 | A1-A3, B1-B7 fixed; modes: quick + 4 PICTURE_NONE; gate: 2 walk rows |
 | c5-ch03-t02 | third reader | afc9babc9511998f0 | | started |
+| c5-ch13-t01 | fixer pass 2 done | add0e5aa92990247f | ef5f925a | A1, B1-B6 fixed; 4 PICTURE_NONE (s1 c2, s1 rem0.then, s2 c2, s2 rem1.then); modes ok; gate 5 walk rows |
+| c5-ch13-t01 | third reader | (agent) | | started |
