@@ -67,3 +67,50 @@ Keys re-solved: s1 step (1: 11 = 5 pairs + 1), s2 step (ekai ka ank), s3 step (e
 - Four tests: 58 pass, 0 fail.
 
 A second reader should hear first: the s1 and s3 problem turns; the s1 step simpler with its reask (offtopic); steering 14.
+
+## Third pass (after `third-c4-ch03-t01.md` and M9)
+
+Walk: scratch `f-c4-ch03-t01/walk8/`. Drives re-run: the third reader's `s1`, `s2`, `s3`, `s3b`, in `f-c4-ch03-t01/drv3-*`.
+
+| row | kind | fixed (heard at) |
+|---|---|---|
+| B1 | R3 | s3 step simpler "…jo aam akela rahe use alag rakhte jao." → "16 aam ko do-do karke rakho, aur jitne akele bachen, unse 16 ka naam batao." (drives s3-koinahi, s3-zero; the "Ab tum batao" after it is the walk's) |
+| M9 d32 r1 (11) | hindi forms over 50% the card's | all 11 rewritten in other words (e.g. s1 c1 "8, 6, 4, 2 se peeche chalte jao. 2 ke turant baad kaunsi ginti milegi?") |
+| M9 d32 r5 (3) | cards ending alike | s2 rem1.then "Kya {friend} ki baat theek hai?", s2 c1 "Kya {friend} ka yeh kehna sahi hai?", s3 c1 "Kya {friend} ki baat sach hai?" |
+| M9 d32 r6 + d34 (3 + 3) | turn lengths | whyShort on s1 e1, s2 e1 and s3 e1; s2 e2 point cut to 32 words; s3 e2 card cut to its givens ("Tokriyon mein 9 aur 6 aam hain. {friend} ne kul 14 gine. Kya 14 sahi ho sakta hai?") |
+| M9 d32 r7 (25) | pictures | 16 keyless pictures of the card's own numbers (heaps, ones-digit heaps, the hop line 8 back to 2, the 7 + 2 dots, pairs and lone parts); 6 by another example (S4-R6, caption "Ek aur misaal / Ek aur number dekho: …"): s1 c2 (6 and 7), s1 worked step (8 in 4 pairs), s2 e3 (34), s2 rem1.then (52), s2 c1 (76), s2 c3 (48); 3 left (M8a, below) |
+| M9 d32 r9 (3) | whyAlt as help naming the wrong option | s2 e1, s2 e3 and s3 c2 reworded without "odd" or "6" |
+| M9 d32 r10 (1) | reask naming the answer | s1 c2 reask without "pehla" |
+| M9 d35 (7) | numbers over boards that do not draw them | s1 and s3 step `told` and `right` without the pair counts; s1, s3 worked answers and s2 own-step why without 5, 25, 3 |
+
+C fixed:
+- stepMiss form 2 → "Yeh jawab theek nahi." (forms 1 and 2 differed by one word).
+- The hop caption says "kadam" (chapter word).
+
+## M8a: cards left without a picture (`--d32` rule 7)
+- `s1/e3` (0 odd, even or neither): a drawing of 0 things is empty, and another number's pairing is the very reason asked.
+- `s1/remediation[0].then` (the tray's 0 cups): the same reason.
+- `s2/workedExample.steps[0].ask` (which digit decides): any drawing of the method marks the ones place, which is the key.
+
+## Modes (error lines, before → after)
+| mode | before | after |
+|---|---|---|
+| plain | 0 | 0 |
+| --standard | 0 | 0 |
+| --d36 | 0 | 0 |
+| --d32 --standard | 45 | 3 (the M8a rows above) |
+| --d33 --standard | 0 | 0 |
+| --d34 --standard | 3 | 0 |
+| --d35 --standard | 7 | 0 |
+
+## Other checks
+- `--all` exits 0.
+- Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (M4). Pending: 15.
+- Drives s1, s2, s3 and s3b: rc 0.
+- Four tests: 58 pass, 0 fail.
+- The script now has 25 cards with re-solved hindi forms. The keys are unchanged, and so are the three steps' keys.
+
+## A reader should hear first
+- s3 step simpler (drive s3b).
+- s3 e2 turn (steady).
+- The S4-R6 pictures on a picture request (s1 worked step, offtopic).
