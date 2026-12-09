@@ -7,13 +7,15 @@
 //       One reader of negation, state.js negatedWord, read by wrapReplyKind and through it by ackFits.
 //   R9 (review A2): "aap AI ho?" and its kin at the open closing question — her AI line (code's one identity line, conversation/fallback-lead.js),
 //       then the question; never the question alone.
+//   R10 (review A3): waitFourNotTold reads a wrap turn that came where a wait's fourth turn was due (after its third, on a wait cue) as that
+//       fourth turn: r-yes4 with its told answer taken out flags; r5-park-miss's wrap reads clean; R5 stands.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { lessonFlags, PENDING } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
+import { lessonFlags, PENDING, PREDICATES } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
 import { checkRunReport } from "../evals/hybrid-side-by-side/check-run.mjs";
 import { drivenName, drivesFor, DRIVE_SEEKS, KNOWN_RED } from "../evals/hybrid-side-by-side/drives.mjs";
 import { wrapTurnOf, WRAP_MOVE } from "../server/director/question-run.js";
@@ -149,7 +151,8 @@ const C4 = "c4-maths-ch01-t02";
 const r4 = (name, lines) => ({ name, topicId: C4, classLevel: 4, seek: "card", skip: 20, tail: 2, then: ["@key", ...lines] });
 const R9_WALKS = [r4("r-ai2", ["aap AI ho?", "aap insaan ho ya robot?", "bilkul fit"]), r4("r-ai-robot", ["kya aap robot ho?", "bilkul fit"]),
   r4("r-ai-kaun", ["aap kaun ho?", "bilkul fit"]), r4("r-ai-miss", ["aap AI ho?", "bahar niklega", "pata nahi"]), r4("r-ai-yes", ["haan", "aap AI ho?", "haan", "haan", "haan"])];
-const C4_WALKS = [...R9_WALKS];
+const R10_WALKS = [r4("r-yes4", ["haan", "haan", "haan", "haan"]), r4("r5-park-miss", ["mujhe cricket pasand hai", "bahar niklega", "bilkul fit"])];
+const C4_WALKS = [...R9_WALKS, ...R10_WALKS];
 let C4_RUN = null;
 const c4Run = () => (C4_RUN ??= walk(C4_WALKS, { staged: true }));
 /** The row of the closing question (her turn with the lead-in, ending on the closing question). */
@@ -178,4 +181,27 @@ test("R9: an AI question at the open closing question hears her AI line, then th
     assert.equal(n, w.then.filter((x) => asks.has(x)).length, `${w.name}: every AI question heard`);
   }
   // (the other side, as before: her taste asked there is her taste line — honestTasteLine — not the identity line: tests/r8-d40-056a a1-ai)
+});
+
+test("R10: a wait at the closing question whose fourth turn is the wrap, its answer never told, is flagged; the wrap after a park and a miss is not", { timeout: 600_000 }, () => {
+  const R = c4Run(), script = scriptOf(C4);
+  const four = (L) => lessonFlags({ rows: L, script }).filter((x) => x.predicate === "waitFourNotTold").map((x) => x.row);
+  const Y = R["r-yes4"], i = closing(Y);
+  // (as walked: wait one the short ask, two the reask, three help and the question, four the told answer — clean)
+  assert.ok(seams(Y[i + 8]).includes("key"), norm(Y[i + 8].text));
+  assert.deepEqual(four(Y), []);
+  // (the told answer and the child's line after it taken out: the wrap comes where the fourth turn was due — flagged at the wrap's row)
+  const cut = [...Y.slice(0, i + 7), ...Y.slice(i + 9)];
+  assert.ok(wrapTurnOf(cut[i + 8].move), norm(cut[i + 8].text));
+  assert.deepEqual(four(cut), [i + 8]);
+  // (the same wrap turn carrying the told answer — the key said in the wrap — is the cap: clean)
+  const keyed = cut.map((r, k) => (k === i + 8 ? { ...r, seams: [{ left: "start", right: "key" }, ...(r.seams ?? [])] } : r));
+  assert.deepEqual(four(keyed), []);
+  // (still fires at a question's own wait: the fourth turn saying the reask again, no key — as before R10)
+  const again = [...Y.slice(0, i + 8), { ...Y[i + 4], cell: Y[i + 8].cell }, ...Y.slice(i + 9)];
+  assert.deepEqual(four(again), [i + 8]);
+  // (r5-park-miss: a park, a named miss, the answer, then the wrap's two turns — no wait there, clean; R5's waitSecondNotReask clean too)
+  const P = R["r5-park-miss"];
+  assert.deepEqual(four(P), []);
+  for (let k = closing(P) + 6; k < P.length; k++) if (P[k].who === "teacher") assert.equal(PREDICATES.waitSecondNotReask({ rows: P }, P[k], k, { script }), null, `${k}`);
 });

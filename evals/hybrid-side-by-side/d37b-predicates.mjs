@@ -217,6 +217,16 @@ function stoodFor(L, j, script) {
   }
   return null;
 }
+/** d40 RULING R10: whether row i is a wrap turn (the walk's move, wrapTurnOf) on a wait cue whose turn before — a side-topic's turn passed
+ *  over — is a wait's third turn: the wrap came where that wait's fourth turn was due. */
+function wrapInFourth(L, i, script) {
+  const r = L.rows[i];
+  if (!script || r?.who !== "teacher" || !wrapTurn(script, r) || !waitCue(r) || tryCue(r)) return false;
+  let j = prevTeacher(L, i);
+  while (j >= 0 && asideTurn(L.rows[j]) && !waitCue(L.rows[j])) j = prevTeacher(L, j);
+  const w = j >= 0 ? waitAt(L, j, script) : null;
+  return !!w && w.turns.length === 3;
+}
 /** RULING-B3: whether the turn that last said the wait's question before the wait (row `first`) ended on the question's own `reask`. */
 function reaskHeardBefore(L, first, script, P) {
   for (let k = prevTeacher(L, first); k >= 0; k = prevTeacher(L, k)) if (atQuestionOf(script, L.rows[k].text) === P) return endsOnReaskOf(script, P, L.rows[k].text);
@@ -291,7 +301,10 @@ export const D37B_PREDICATES = {
   },
   /** RULING-B5 item 3: a fourth wait turn (the wait counted from her turns) that is not the cap — the step told or the key. Gated. */
   waitFourNotTold(L, r, i, ctx) {
-    if (r.who !== "teacher" || waitPlace(L, i, ctx?.script) !== 4) return null;
+    // (d40 RULING R10, review A3: R5 stands — a wrap turn is no wait turn — but a wait whose fourth turn never comes because the wrap arrived
+    // is a wait that ends untold: a wrap turn on a wait cue right after the wait's third turn (side-topic turns passed over, as waitAt does)
+    // stands in the fourth turn's place, and is read so. r-yes4 with its told answer taken out flags; r5-park-miss's wrap does not)
+    if (r.who !== "teacher" || (waitPlace(L, i, ctx?.script) !== 4 && !wrapInFourth(L, i, ctx?.script))) return null;
     // (main's sixth ruling, item 7 — pr3's D: or a turn that carries the cap — a yes-or-no card's cap is said as its verdict and check-in)
     return r.stepAnswer?.told || seamsOf(r).some((k) => k === "key" || k === "workedStep") || r.heardCap ? null : `the wait's fourth turn is not the step told or the key: "${sentencesOf(r.text).at(-1) ?? ""}"`;
   },
