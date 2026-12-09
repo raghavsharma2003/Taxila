@@ -369,8 +369,8 @@
           {
             "interest": "cooking",
             "use": {
-              "hi": "Gol roti ko theek beech se modo, toh mod ki line kinaare se kinaare tak jaati hai.",
-              "en": "Fold a round roti exactly through the middle, and the fold line runs from edge to edge."
+              "hi": "Gol roti ko beech se modo toh mod ki line kinaare se kinaare tak jaati hai.",
+              "en": "Fold a round roti through the middle and the fold line runs from edge to edge."
             }
           }
         ]
@@ -407,8 +407,8 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Kinaare par do points lo; centre se dono ki doori jodo toh kitne cm?",
-              "en": "Take two points on the edge; add their distances from the centre: how many cm?"
+              "hi": "Kinaare ke do points, har ek centre se 4 cm: dooriyon ka jod kitne cm?",
+              "en": "Two points on the edge, each 4 cm from the centre: the sum of the distances, how many cm?"
             },
             "key": "8 cm",
             "accept": [
@@ -416,7 +416,10 @@
               "8 centimetre",
               "8 centimetres",
               "aath",
-              "aath cm"
+              "aath cm",
+              "jod 8 hai",
+              "jod 8",
+              "8 cm hai"
             ],
             "why": {
               "hi": "kinaare ka har point centre se 4 cm par hai, aur 4 + 4 = 8",
@@ -432,12 +435,12 @@
               }
             },
             "reask": {
-              "hi": "Kinaare ke do points, har ek centre se 4 cm par: dono dooriyan milakar kitne cm?",
-              "en": "Two points on the edge, each 4 cm from the centre: both distances together, how many cm?"
+              "hi": "4 cm radius wale circle ke kinaare ke do points: centre se unki dooriyon ka jod kitne cm hai?",
+              "en": "Two points on the edge of a circle of radius 4 cm: what is the sum of their distances from the centre, in cm?"
             },
             "hindi": {
-              "hi": "Gol ke kinaare par do jagah chuno; beech wale bindu se dono ki doori ka jod kitne cm hai?",
-              "en": "Pick two spots on the round's edge; what is the sum, in cm, of their distances from the middle dot?"
+              "hi": "Gol ke kinaare par do jagah chuno, dono beech wale bindu se 4 cm door; dono dooriyon ka jod kitne cm hai?",
+              "en": "Pick two spots on the round's edge, both 4 cm from the middle dot; what is the sum of the two distances, in cm?"
             },
             "whyShort": {
               "hi": "dono points centre se 4 cm par hain",
@@ -488,7 +491,7 @@
               "shape": "circle",
               "centre": "O",
               "diameter": "diameter AB",
-              "radius": "OA"
+              "radius": "radius"
             }
           },
           "point": {
@@ -497,72 +500,75 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Is circle mein OA 6 cm ho, toh diameter AB kitna lamba hoga?",
-              "en": "If OA is 6 cm in this circle, how long is the diameter AB?"
+              "hi": "Is circle mein diameter AB 22 cm ho, toh radius kitne cm hoga?",
+              "en": "If the diameter AB of this circle is 22 cm, how many cm is the radius?"
             },
-            "key": "12 cm",
+            "key": "11 cm",
             "accept": [
-              "12",
-              "12 centimetre",
-              "12 centimetres",
-              "barah",
-              "baarah cm"
+              "11",
+              "11 centimetre",
+              "11 centimetres",
+              "gyaarah",
+              "gyarah",
+              "gyaarah cm",
+              "radius 11 cm"
             ],
             "targets": "c6-maths-ch08-t01-m-diameter-radius",
-            "wrongIfMis": "3 cm",
+            "wrongIfMis": "44 cm",
             "why": {
-              "hi": "AB mein centre ke dono taraf ek-ek radius hai, aur 6 + 6 = 12",
-              "en": "AB has one radius on each side of the centre, and 6 + 6 = 12"
+              "hi": "AB centre se hokar do radius jitni hai, toh 22 ÷ 2 = 11",
+              "en": "AB through the centre is two radii long, so 22 ÷ 2 = 11"
             },
             "answerBoard": {
               "template": "shape@1",
               "params": {
                 "shape": "circle",
                 "centre": "O",
-                "radius": "OA = 6 cm",
-                "diameter": "AB = 12 cm"
+                "diameter": "AB = 22 cm",
+                "radius": "radius 11 cm"
               }
             },
             "reask": {
-              "hi": "Radius OA 6 cm hai; poora AB kitne cm hai?",
-              "en": "Radius OA is 6 cm; how many cm is the whole of AB?"
+              "hi": "Diameter AB 22 cm hai; radius kitne cm hai?",
+              "en": "The diameter AB is 22 cm; how many cm is the radius?"
             },
             "hindi": {
-              "hi": "Beech ke bindu O se kinaare tak OA 6 cm hai; toh kinaare se kinaare tak AB kitni lambi hogi?",
-              "en": "From the middle dot O to the edge, OA is 6 cm; so how long will AB be, edge to edge?"
+              "hi": "Beech ke bindu O se hote hue kinaare se kinaare tak AB 22 cm hai; beech se kinaare tak kitne cm hoga?",
+              "en": "AB is 22 cm from edge to edge through the middle dot O; how many cm is it from the middle to the edge?"
             },
             "whyShort": {
-              "hi": "AB mein centre ke dono taraf 6 cm ka radius",
-              "en": "AB holds a 6 cm radius on each side"
+              "hi": "radius AB ka aadha hai",
+              "en": "the radius is half of AB"
             },
             "pictureBoard": {
               "template": "shape@1",
               "params": {
                 "shape": "circle",
                 "centre": "O",
-                "radius": "OA = 6 cm"
+                "diameter": "AB 22 cm",
+                "radius": "radius ?"
               }
             },
             "pictureCaption": {
-              "hi": "Is picture mein sirf radius OA bana hai, centre O se kinaare tak.",
-              "en": "This picture shows only the radius OA, from the centre O to the edge."
+              "hi": "Is picture mein AB ke saath ek radius bhi bana hai, centre O se kinaare tak.",
+              "en": "In this picture a radius is drawn beside AB, from the centre O to the edge."
             },
             "whyAlt": {
-              "hi": "OA jitni ek aur line OB centre ke doosri taraf hai; dono milkar AB = 12 cm.",
-              "en": "A line OB as long as OA lies on the other side of the centre; together AB = 12 cm."
+              "hi": "AB mein centre ke dono taraf ek-ek radius aata hai; 11 aur 11 milkar hi 22 bante hain.",
+              "en": "AB holds one radius on each side of the centre; only 11 and 11 together make 22."
             }
           },
           "simpler": {
-            "hi": "AB centre O se hokar jaati hai, isliye AB mein do radius aate hain: OA aur OB.",
-            "en": "AB goes through the centre O, so AB holds two radii: OA and OB."
+            "hi": "AB centre O se hokar jaati hai, isliye AB mein do radius aate hain, centre ke dono taraf ek-ek.",
+            "en": "AB goes through the centre O, so AB holds two radii, one on each side of the centre."
           },
           "pointAlt": {
             "hi": "Bike ke pahiye mein ek spoke ke theek saamne doosra spoke ho, toh dono milkar hub se hote hue kinaare se kinaare tak ek seedhi line banate hain.",
             "en": "If one spoke of a bike wheel has another spoke straight opposite it, the two together make one straight line from rim to rim through the hub."
           },
           "viewCaption": {
-            "hi": "Yahan AB centre O se hokar kinaare se kinaare tak hai, aur OA centre se kinaare tak.",
-            "en": "Here AB runs edge to edge through the centre O, and OA from the centre to the edge."
+            "hi": "Yahan AB centre O se hokar kinaare se kinaare tak hai, aur ek radius centre se kinaare tak.",
+            "en": "Here AB runs edge to edge through the centre O, and a radius from the centre to the edge."
           }
         },
         {
@@ -655,12 +661,12 @@
             }
           },
           "simpler": {
-            "hi": "AB centre ko chhoo kar nikalti hai, toh diameter wahi hai. CD centre se door rehti hai, isliye woh sirf ek chord hai.",
-            "en": "AB goes through the centre, so it is the diameter. CD stays away from the centre, so it is only a chord."
+            "hi": "AB centre se guzarti hai, toh diameter wahi hai; CD sirf ek chord hai. Radius AB ka aadha hai, CD ka nahi.",
+            "en": "AB passes through the centre, so it is the diameter; CD is only a chord. The radius is half of AB, not of CD."
           },
           "pointAlt": {
-            "hi": "Circle par kinaare se kinaare tak koi bhi seedhi line chord hai. Jo chord beech ke centre ko chhoo le, wahi diameter hai, aur woh sabse lambi hai.",
-            "en": "Any straight line across a circle from edge to edge is a chord. The chord that touches the centre is the diameter, and it is the longest."
+            "hi": "Circle par kinaare se kinaare tak koi bhi seedhi line chord hai. Jo chord centre se guzre, wahi diameter hai, aur woh sabse lambi hai.",
+            "en": "Any straight line across a circle from edge to edge is a chord. The chord through the centre is the diameter, and it is the longest."
           },
           "viewCaption": {
             "hi": "Yahan AB centre se guzarti hai aur CD centre se door rehti hai.",
@@ -670,29 +676,25 @@
       ],
       "workedExample": {
         "problem": {
-          "hi": "Ek gol ghadi ka centre O hai. A aur B kinaare par hain, aur seedhi line AB, O se guzarti hai. OA 7 cm hai. AB kitni lambi hai?",
-          "en": "A round clock has centre O. A and B are on its edge, and the straight line AB passes through O. OA is 7 cm. How long is AB?"
+          "hi": "Ek gol ghadi ka centre O hai aur radius 7 cm. Seedhi line AB kinaare se kinaare tak O se guzarti hai. AB kitni lambi hai?",
+          "en": "A round clock has centre O and radius 7 cm. The straight line AB runs edge to edge through O. How long is AB?"
         },
         "simpler": {
-          "hi": "OA centre se kinaare tak hai, aur AB kinaare se kinaare tak centre se hokar. OA 7 cm hai; AB ki lambai OA se nikalni hai.",
-          "en": "OA runs from the centre to the edge, and AB from edge to edge through the centre. OA is 7 cm; AB's length comes from OA."
+          "hi": "Radius centre se kinaare tak hai, 7 cm, aur AB kinaare se kinaare tak centre se hokar. AB ki lambai radius se nikalni hai.",
+          "en": "The radius runs from the centre to the edge, 7 cm, and AB from edge to edge through the centre. AB's length comes from the radius."
         },
         "givens": [
           {
             "hi": "O ghadi ka centre hai",
-            "en": "O is the centre of the clock"
+            "en": "O is the clock's centre"
           },
           {
-            "hi": "A aur B kinaare par hain",
-            "en": "A and B are on the edge"
+            "hi": "radius 7 cm hai",
+            "en": "the radius is 7 cm"
           },
           {
-            "hi": "AB, O se guzarti hai",
-            "en": "AB passes through O"
-          },
-          {
-            "hi": "OA ki lambai 7 cm",
-            "en": "the length of OA, 7 cm"
+            "hi": "AB kinaare se kinaare tak O se guzarti hai",
+            "en": "AB runs edge to edge through O"
           }
         ],
         "find": {
@@ -711,8 +713,8 @@
               "en": "it passes through the centre and joins the two edges"
             },
             "simpler": {
-              "hi": "AB ke dono sire kinaare par hain, aur beech mein woh centre O ko chhooti hai.",
-              "en": "Both ends of AB are on the edge, and in the middle it touches the centre O."
+              "hi": "AB ke dono sire kinaare par hain, aur beech mein woh centre O se guzarti hai.",
+              "en": "Both ends of AB are on the edge, and in the middle it passes through the centre O."
             },
             "told": {
               "hi": "AB centre O se hokar kinaare se kinaare tak jaati hai, toh woh diameter hai.",
@@ -764,28 +766,28 @@
           },
           {
             "do": {
-              "hi": "OA aur OB ko dekho",
-              "en": "Look at OA and OB"
+              "hi": "AB ke dono hisse dekho",
+              "en": "Look at AB's two parts"
             },
-            "result": "OA aur OB dono radius hain",
+            "result": "AB mein do radius hain",
             "why": {
-              "hi": "dono centre O se kinaare tak jaati hain",
-              "en": "both run from the centre O to the edge"
+              "hi": "centre O se AB ke dono sire ek radius door hain",
+              "en": "both ends of AB are one radius from the centre O"
             },
             "simpler": {
-              "hi": "OA aur OB dono centre O se shuru hokar kinaare par khatam hoti hain.",
-              "en": "OA and OB both start at the centre O and end on the edge."
+              "hi": "Centre O se AB ka har sira ek radius door hai.",
+              "en": "Each end of AB is one radius from the centre O."
             },
             "told": {
-              "hi": "OA aur OB dono O se kinaare tak hain, toh dono radius hain.",
-              "en": "OA and OB both run from O to the edge, so both are radii."
+              "hi": "AB mein centre O ke dono taraf ek-ek radius aata hai.",
+              "en": "AB holds one radius on each side of the centre O."
             }
           }
         ],
         "yourStep": {
           "prompt": {
-            "hi": "OA aur OB, dono 7 cm. Toh poora AB kitne cm lamba hai?",
-            "en": "OA and OB, both 7 cm. So how many cm long is the whole of AB?"
+            "hi": "Har radius 7 cm hai. Toh poora AB kitne cm lamba hai?",
+            "en": "Each radius is 7 cm. So how many cm long is the whole of AB?"
           },
           "key": "14 cm",
           "accept": [
@@ -798,71 +800,71 @@
           "targets": "c6-maths-ch08-t01-m-diameter-radius",
           "wrongIfMis": "7 cm",
           "simpler": {
-            "hi": "Centre O ke ek taraf ek radius hai aur doosri taraf doosra; AB in dono se milkar banti hai.",
-            "en": "There is one radius on each side of the centre O; AB is the two of them together."
+            "hi": "Centre se kinaare tak ek radius hai, aur AB ek kinaare se centre tak aur phir doosre kinaare tak jaati hai.",
+            "en": "Centre to edge is one radius, and AB runs from one edge to the centre and on to the other edge."
           },
           "answerBoard": {
             "template": "shape@1",
             "params": {
               "shape": "circle",
               "centre": "O",
-              "radius": "OA = 7 cm",
+              "radius": "radius 7 cm",
               "diameter": "AB = 14 cm"
             }
           },
           "why": {
-            "hi": "OA aur OB dono 7 cm ke radius hain, aur 7 + 7 = 14",
-            "en": "OA and OB are both radii of 7 cm, and 7 + 7 = 14"
+            "hi": "AB mein do radius hain, 7 cm har ek, aur 7 + 7 = 14",
+            "en": "AB holds two radii of 7 cm each, and 7 + 7 = 14"
           },
           "reask": {
-            "hi": "OA 7 cm aur OB 7 cm milakar AB kitne cm?",
-            "en": "OA 7 cm and OB 7 cm together: how many cm is AB?"
+            "hi": "7 cm radius wali ghadi mein AB kitne cm lambi hai?",
+            "en": "In a clock of radius 7 cm, how many cm long is AB?"
           },
           "hindi": {
-            "hi": "Beech ke bindu ke dono taraf 7 cm ki doori hai; poori line AB kitne cm ki hai?",
-            "en": "On each side of the middle dot the distance is 7 cm; how many cm is the whole line AB?"
+            "hi": "Ghadi ke beech se kinaare tak 7 cm hai; beech se hote hue ek kinaare se doosre kinaare tak AB kitne cm ki hai?",
+            "en": "The clock is 7 cm from its middle to its edge; how many cm is AB from one edge to the other through the middle?"
           },
           "pictureBoard": {
             "template": "shape@1",
             "params": {
               "shape": "circle",
               "centre": "O",
-              "radius": "OA = 7 cm"
+              "radius": "radius 7 cm"
             }
           },
           "pictureCaption": {
-            "hi": "Is picture mein sirf OA bana hai: centre O se kinaare tak.",
-            "en": "This picture shows only OA: from the centre O to the edge."
+            "hi": "Is picture mein sirf ek radius bana hai: centre O se kinaare tak.",
+            "en": "This picture shows only one radius: from the centre O to the edge."
           },
           "whyAlt": {
-            "hi": "OA aur OB ek seedh mein judkar AB banate hain: 7 aur 7, kul 14 cm.",
-            "en": "OA and OB join in one straight line to make AB: 7 and 7, 14 cm in all."
+            "hi": "Centre ke ek taraf 7 cm aur doosri taraf 7 cm, toh kinaare se kinaare tak 14 cm.",
+            "en": "7 cm on one side of the centre and 7 cm on the other, so 14 cm edge to edge."
           }
         },
         "answer": {
-          "hi": "OA aur OB radius hain, 7 cm har ek, aur AB diameter hai, 14 cm lamba",
-          "en": "OA and OB are radii, 7 cm each, and AB is the diameter, 14 cm long"
+          "hi": "AB diameter hai, 14 cm lamba",
+          "en": "AB is the diameter, 14 cm long"
         },
         "why": {
-          "hi": "diameter mein centre ke ek taraf ek radius hai aur doosri taraf doosra, isliye diameter radius ka dugna hota hai",
-          "en": "the diameter has one radius on each side of the centre, so the diameter is twice the radius"
+          "hi": "diameter radius ka dugna hota hai, toh 2 × 7 = 14",
+          "en": "a diameter is twice the radius, so 2 × 7 = 14"
         },
         "board": {
           "template": "shape@1",
           "params": {
             "shape": "circle",
             "centre": "O",
-            "radius": "OA = 7 cm",
+            "radius": "radius 7 cm",
             "diameter": "AB"
           }
         },
         "problemAlt": {
-          "hi": "Ghadi ke beech mein O hai, aur A se B tak ki seedhi line O ko paar karti hai. O se A tak 7 cm hai; A se B tak kitna?",
-          "en": "O is the middle of the clock, and the straight line from A to B crosses O. From O to A is 7 cm; how far from A to B?"
+          "hi": "Ghadi ke beech mein O hai, aur beech se kinaare tak 7 cm. A se B tak ki seedhi line O ko paar karti hai; A se B tak kitna?",
+          "en": "O is the clock's middle, 7 cm from the edge. The straight line from A to B crosses O; how far from A to B?"
         },
         "viewCaption": {
-          "hi": "Yahan ghadi ka centre O, kinaare tak OA, aur kinaare se kinaare tak AB hai.",
-          "en": "Here is the clock's centre O, OA to the edge, and AB from edge to edge."
+          "hi": "Yahan ghadi ka centre O, ek radius, aur kinaare se kinaare tak AB hai.",
+          "en": "Here is the clock's centre O, a radius, and AB from edge to edge."
         }
       },
       "checks": [
@@ -962,7 +964,10 @@
             "nahi, zyada hai",
             "isse zyada hai",
             "zyada hai",
-            "4.5 se zyada"
+            "4.5 se zyada",
+            "radius 4.5 se zyada hai",
+            "4.5 cm se zyada",
+            "nahi, radius zyada hai"
           ],
           "targets": "c6-maths-ch08-t01-m-chord-diameter",
           "wrongIfMis": "haan",
@@ -1053,12 +1058,12 @@
           "targets": "c6-maths-ch08-t01-m-diameter-radius",
           "move": "radius and diameter in two colours over one centre: radius = centre → edge, diameter = edge → centre → edge; fold the circle on the diameter at the centre → two radii fill one diameter → radius = half, never double",
           "say": {
-            "hi": "Radius centre se kinaare tak jaata hai. Diameter ko centre par modo, toh uske dono hisse ek-ek radius ban jaate hain.",
-            "en": "A radius runs from the centre to the edge. Fold a diameter at the centre, and each of its two halves is a radius."
+            "hi": "Radius centre se kinaare tak jaata hai. Diameter kinaare se kinaare tak centre se hokar jaata hai, toh usmein centre ke dono taraf ek-ek radius aata hai.",
+            "en": "A radius runs from the centre to the edge. A diameter runs edge to edge through the centre, so it holds one radius on each side of the centre."
           },
           "simpler": {
-            "hi": "Diameter ke beech mein centre hai, aur uske dono taraf ek-ek radius. Isliye radius diameter ka aadha hai.",
-            "en": "The centre sits in the middle of a diameter, with a radius on each side. So a radius is half the diameter."
+            "hi": "Ek radius diameter ka sirf aadha hissa hai, kyunki diameter mein centre ke har taraf ek radius hai.",
+            "en": "A radius is only half of a diameter, because a diameter has a radius on each side of the centre."
           },
           "then": {
             "prompt": {
@@ -1147,8 +1152,8 @@
             "en": "Slide a line across the circle edge to edge: passing through the centre it is longest, and that is the diameter."
           },
           "simpler": {
-            "hi": "Kinaare se kinaare tak wali line centre se guzre tabhi sabse lambi hoti hai. Wahi line diameter hai.",
-            "en": "An edge-to-edge line is longest only when it passes through the centre. That line is the diameter."
+            "hi": "Radius hamesha diameter ka aadha hota hai, kisi aur chord ka nahi; diameter woh line hai jo centre se guzarti hai.",
+            "en": "A radius is always half the diameter, not of any other chord; the diameter is the line through the centre."
           },
           "then": {
             "prompt": {
@@ -1238,8 +1243,8 @@
         "hi": "Har circle mein diameter do radius jitna hota hai. Agle hisse mein compass se khud ek diye hue radius ka circle banayenge.",
         "en": "In every circle the diameter is two radii long. In the next part we will draw a circle of a given radius ourselves with a compass.",
         "simpler": {
-          "hi": "Ab compass se circle banana seekhenge. Board par compass se bana ek circle hai.",
-          "en": "Now we learn to draw a circle with a compass. On the board there is a circle drawn with a compass."
+          "hi": "Diameter do radius jitna lamba hota hai, aur radius centre se kinaare tak. Ab dekhenge ki compass kitna kholna hai.",
+          "en": "A diameter is two radii long, and a radius runs from the centre to the edge. Now we see how far to open a compass."
         }
       },
       "covered": {
@@ -1300,8 +1305,8 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Is circle ka diameter kitna hai?",
-              "en": "What is the diameter of this circle?"
+              "hi": "3 cm khulaav se bane is circle ka diameter kitne cm hai?",
+              "en": "How many cm is the diameter of this circle drawn with a 3 cm opening?"
             },
             "key": "6 cm",
             "accept": [
@@ -1327,12 +1332,12 @@
               }
             },
             "reask": {
-              "hi": "3 cm khulaav se bane circle ka diameter kitne cm hai?",
-              "en": "How many cm is the diameter of a circle drawn with a 3 cm opening?"
+              "hi": "Khulaav 3 cm ho, toh circle kinaare se kinaare tak kitne cm hoga?",
+              "en": "With a 3 cm opening, how many cm is the circle from edge to edge?"
             },
             "hindi": {
-              "hi": "Is gol ki ek kinaare se doosre kinaare tak, beech se hote hue, lambai kitne cm hai?",
-              "en": "How many cm long is this round from one edge to the other, through the middle?"
+              "hi": "Compass ki nok aur pencil 3 cm door rakh kar gol banaya; uski ek kinaare se doosre kinaare tak, beech se hote hue, lambai kitne cm hai?",
+              "en": "A round was drawn with the compass point and pencil 3 cm apart; how many cm is it from one edge to the other, through the middle?"
             },
             "whyShort": {
               "hi": "3 cm ka khulaav hi radius hai",
@@ -1387,65 +1392,65 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Toh is circle ko banane ke liye compass kitna khologe?",
-              "en": "So how wide will you open the compass to draw this circle?"
+              "hi": "Agar compass poora 14 cm khol do, toh bana circle kitne cm chauda hoga?",
+              "en": "If you open the compass the full 14 cm, how many cm across will the circle drawn be?"
             },
-            "key": "7 cm",
+            "key": "28 cm",
             "accept": [
-              "7",
-              "7 centimetre",
-              "7 centimetres",
-              "saat",
-              "saat cm"
+              "28",
+              "28 centimetre",
+              "28 centimetres",
+              "atthais",
+              "atthaees cm",
+              "28 cm chauda"
             ],
             "targets": "c6-maths-ch08-t01-m-diameter-radius",
             "wrongIfMis": "14 cm",
             "why": {
-              "hi": "compass sirf centre se kinaare tak khulta hai, aur 14 ÷ 2 = 7",
-              "en": "the compass opens only from the centre to the edge, and 14 ÷ 2 = 7"
+              "hi": "14 cm ka khulaav radius ban jaata hai, aur diameter 2 × 14 = 28",
+              "en": "the 14 cm opening becomes the radius, and the diameter is 2 × 14 = 28"
             },
             "answerBoard": {
               "template": "shape@1",
               "params": {
                 "shape": "circle",
                 "centre": "O",
-                "diameter": "diameter 14 cm",
-                "radius": "7 cm"
+                "radius": "khulaav 14 cm",
+                "diameter": "28 cm"
               }
             },
             "reask": {
-              "hi": "14 cm diameter ka circle banane ke liye compass kitne cm khologe?",
-              "en": "To draw a circle of 14 cm diameter, how many cm will you open the compass?"
+              "hi": "14 cm khule compass se bana circle kinaare se kinaare tak kitne cm hoga?",
+              "en": "How many cm edge to edge is the circle drawn with the compass opened 14 cm?"
             },
             "hindi": {
-              "hi": "Is gol ko banane ke liye compass ki nok aur pencil ke beech kitni doori rakhoge?",
-              "en": "To draw this round, how far apart will you keep the compass point and the pencil?"
+              "hi": "Compass ki nok aur pencil ke beech poore 14 cm rakh kar gol banao, toh woh ek chhor se doosre chhor tak kitne cm ka hoga?",
+              "en": "Keep the full 14 cm between compass point and pencil and draw a round: how many cm will it be from one end to the other?"
             },
             "whyShort": {
-              "hi": "compass sirf radius jitna khulta hai",
-              "en": "the compass opens only as wide as the radius"
+              "hi": "khulaav radius banta hai, diameter nahi",
+              "en": "the opening becomes the radius, not the diameter"
             },
             "pictureBoard": {
               "template": "shape@1",
               "params": {
                 "shape": "circle",
                 "centre": "O",
-                "diameter": "diameter 14 cm",
-                "radius": "khulaav ?"
+                "radius": "khulaav 14 cm"
               }
             },
             "pictureCaption": {
-              "hi": "Is picture mein diameter ke saath compass ka khulaav bhi bana hai, centre O se kinaare tak.",
-              "en": "In this picture the compass opening is drawn beside the diameter, from the centre O to the edge."
+              "hi": "Is picture mein compass ka 14 cm khulaav centre O se kinaare tak bana hai.",
+              "en": "In this picture the compass's 14 cm opening is drawn from the centre O to the edge."
             },
             "whyAlt": {
-              "hi": "Nok aur pencil ke beech sirf radius aata hai; 14 cm ka aadha 7 cm.",
-              "en": "Only the radius fits between point and pencil; half of 14 cm is 7 cm."
+              "hi": "Nok centre par aur pencil 14 cm door; circle ki poori chaudai mein yeh doori do baar aati hai: 28 cm.",
+              "en": "The point on the centre and the pencil 14 cm away; the circle's full width holds that distance twice: 28 cm."
             }
           },
           "simpler": {
-            "hi": "Nok centre par aur pencil kinaare par, toh compass sirf centre se kinaare tak khulta hai, poore 14 cm tak nahi.",
-            "en": "Point on the centre and pencil on the edge, so the compass opens only centre to edge, not the full 14 cm."
+            "hi": "Compass ka khulaav circle ka radius banta hai, aur kinaare se kinaare tak aise do radius aate hain.",
+            "en": "The compass opening becomes the circle's radius, and edge to edge holds two such radii."
           },
           "pointAlt": {
             "hi": "Socho, nok beech mein gadi hai aur pencil ghere par. Nok se pencil tak sirf beech se ghere tak ki doori hai, ek chhor se doosre chhor tak ki nahi.",
@@ -1487,8 +1492,8 @@
           },
           "ask": {
             "prompt": {
-              "hi": "Ghumate waqt {friend} ka compass 4 cm se 5 cm khul gaya. Kya shape circle banegi: haan ya nahi?",
-              "en": "While turning, {friend}'s compass opened from 4 cm to 5 cm. Will the shape be a circle: yes or no?"
+              "hi": "Ghumate waqt {friend} ka compass 4 cm se simat kar 3 cm ho gaya. Kya shape circle banegi: haan ya nahi?",
+              "en": "While turning, {friend}'s compass closed from 4 cm to 3 cm. Will the shape be a circle: yes or no?"
             },
             "key": "nahi",
             "accept": [
@@ -1499,43 +1504,52 @@
               "circle nahi banegi",
               "nahi banegi",
               "nahi banega",
-              "circle nahi banega"
+              "circle nahi banega",
+              "poora gol nahi banega",
+              "gol nahi banega",
+              "nahi, circle nahi banegi"
             ],
             "targets": "c6-maths-ch08-t01-m-radius-changes",
             "wrongIfMis": "haan",
             "why": {
-              "hi": "pehle points centre se 4 cm par aaye, aur khisakne ke baad wale 5 cm par",
-              "en": "the points drawn before came 4 cm from the centre, and those after the slip 5 cm"
+              "hi": "pehle nishaan centre se 4 cm par pade, aur compass simatne ke baad wale 3 cm par",
+              "en": "the first marks fell 4 cm from the centre, and those after the compass closed at 3 cm"
             },
             "answerBoard": {
               "template": "shape@1",
               "params": {
                 "shape": "circle",
                 "centre": "centre",
-                "radius": "pehle 4 cm",
-                "name": "khisakne ke baad 5 cm"
+                "radius": "4 cm",
+                "slack": {
+                  "from": 20,
+                  "to": 160,
+                  "depth": 1
+                },
+                "guide": true,
+                "name": "baad mein 3 cm"
               }
             },
             "reask": {
-              "hi": "Compass beech mein 4 cm se 5 cm ho gaya, toh kya circle banega: haan ya nahi?",
-              "en": "The compass went from 4 cm to 5 cm on the way, so will a circle form: yes or no?"
+              "hi": "Compass beech mein 4 cm se 3 cm ho gaya, toh kya circle banega: haan ya nahi?",
+              "en": "The compass went from 4 cm to 3 cm on the way, so will a circle form: yes or no?"
             },
             "hindi": {
-              "hi": "Ghumate hue {friend} ke compass ki nok aur pencil ki doori 4 cm se badh kar 5 cm ho gayi; kya poora gol banega, haan ya nahi?",
-              "en": "While turning, the gap between {friend}'s compass point and pencil grew from 4 cm to 5 cm; will a full round form, yes or no?"
+              "hi": "Ghumate hue {friend} ke compass ki nok aur pencil ki doori 4 cm se ghat kar 3 cm reh gayi; kya poora gol banega, haan ya nahi?",
+              "en": "While turning, the gap between {friend}'s compass point and pencil shrank from 4 cm to 3 cm; will a full round form, yes or no?"
             },
             "whyShort": {
-              "hi": "kuch points 4 cm par, kuch 5 cm par",
-              "en": "some points at 4 cm, some at 5 cm"
+              "hi": "kuch nishaan 4 cm par, kuch 3 cm par",
+              "en": "some marks at 4 cm, some at 3 cm"
             },
             "whyAlt": {
-              "hi": "Circle ka kinaara centre se har jagah barabar door hota hai; yahan kuch hissa 5 cm door aaya, toh gol nahi bana.",
-              "en": "A circle's edge is equally far from the centre everywhere; here part of it came 5 cm away, so it did not come out round."
+              "hi": "Circle ka kinaara centre se har jagah barabar door hota hai; yahan ek hissa andar dab kar 3 cm par aa gaya, toh gol nahi bana.",
+              "en": "A circle's edge is equally far from the centre everywhere; here one part dipped in to 3 cm, so it did not come out round."
             }
           },
           "simpler": {
-            "hi": "Circle mein har point centre se ek hi doori par hota hai. Khisakne se pehle aur baad ki dooriyan dekho: 4 cm aur 5 cm.",
-            "en": "In a circle every point is at one distance from the centre. Look at the distances before and after the slip: 4 cm and 5 cm."
+            "hi": "Circle mein har point centre se ek hi doori par hota hai; yahan compass simatne ke baad pencil centre ke paas aa gayi.",
+            "en": "In a circle every point is at one distance from the centre; here, after the compass closed, the pencil came nearer the centre."
           },
           "pointAlt": {
             "hi": "Ghumate hue compass dheela hokar khul jaaye, toh line kahin paas aur kahin door banti hai, gol nahi rehti. Adhoora ghumao toh gol ka sirf ek hissa banta hai, jise arc kehte hain.",
@@ -1710,12 +1724,12 @@
           }
         },
         "answer": {
-          "hi": "compass ko scale se 8 cm kholo, nok O par rakho, aur khulaav badle bina pencil ek poora chakkar ghumao",
-          "en": "open the compass to 8 cm with the ruler, put its point on O, and turn the pencil one full round without changing the opening"
+          "hi": "compass 8 cm kholo, nok O par rakho, aur pencil ek poora chakkar ghumao",
+          "en": "open the compass 8 cm, put the point on O, and turn the pencil one full round"
         },
         "why": {
-          "hi": "compass ka khulaav hi radius banta hai, aur 16 cm diameter ka aadha 8 cm hai",
-          "en": "the compass opening becomes the radius, and half of the 16 cm diameter is 8 cm"
+          "hi": "16 ÷ 2 = 8, aur nok se pencil tak radius jitni doori chahiye",
+          "en": "16 ÷ 2 = 8, and point to pencil must be as long as the radius"
         },
         "board": {
           "template": "shape@1",
@@ -1776,8 +1790,8 @@
             "en": "Anu's 10 cm opening is the radius, so her diameter is 2 × 10 = 20 cm, the same as Ravi's"
           },
           "simpler": {
-            "hi": "Anu ke compass ka khulaav uske design ka radius hai. Uska diameter nikal kar Ravi ke diameter se milao.",
-            "en": "Anu's compass opening is her design's radius. Work out her diameter and compare it with Ravi's."
+            "hi": "Anu ke compass ka khulaav uske design ka radius hai. Uska diameter nikal kar Ravi ke diameter se tulna karo.",
+            "en": "Anu's compass opening is her design's radius. Find its diameter and compare it with Ravi's diameter."
           },
           "answerBoard": {
             "template": "compare@1",
@@ -1860,7 +1874,11 @@
             "haan, har point",
             "haan hoga",
             "hoga",
-            "haan, 5 cm par"
+            "haan, 5 cm par",
+            "haan, har point 5 cm par hoga",
+            "har point 5 cm par hoga",
+            "haan, har bindu 5 cm door hoga",
+            "haan, 5 cm par hoga"
           ],
           "targets": "c6-maths-ch08-t01-m-radius-changes",
           "wrongIfMis": "nahi",
@@ -2036,7 +2054,12 @@
               "haan, 18 cm kaafi hai",
               "bana sakti hai",
               "haan, bana sakti hai",
-              "haan bana legi"
+              "haan bana legi",
+              "haan, bana payegi",
+              "bana payegi",
+              "haan kaafi hai",
+              "kaafi hai",
+              "haan, kaafi hai"
             ],
             "targets": "c6-maths-ch08-t01-m-diameter-radius",
             "wrongIfMis": "nahi",
@@ -2070,7 +2093,7 @@
               "en": "For a 36 cm diameter circle, is a compass that opens up to 20 cm enough: yes or no?"
             },
             "hindi": {
-              "hi": "{friendF} ke compass ki nok aur pencil zyada se zyada 20 cm door ho sakti hain; kya woh beech se 36 cm chauda gol bana payegi, haan ya nahi?",
+              "hi": "{friendF} ke compass ki nok aur pencil zyada se zyada 20 cm door ho sakti hain; kya woh beech se 36 cm chauda gol bana sakti hai, haan ya nahi?",
               "en": "{friendF}'s compass point and pencil can be at most 20 cm apart; can she draw a round 36 cm across, yes or no?"
             },
             "whyShort": {
@@ -2106,31 +2129,29 @@
         },
         {
           "targets": "c6-maths-ch08-t01-m-radius-changes",
-          "move": "stop the compass at three places while turning and measure point to pencil each time → the same opening every time → every mark the same distance from the centre; a fixed opening = the same radius in every direction",
+          "move": "the pencil always lands as far from the point as the compass is open at that moment → an opening that changes moves the marks nearer or farther → not round; only an unchanged opening keeps every mark at one distance",
           "say": {
-            "hi": "Ghumate hue compass ko teen jagah roko aur nok se pencil tak napo: har baar wahi khulaav. Isliye har nishaan centre se utna hi door hai.",
-            "en": "Stop the compass at three places while turning and measure point to pencil: the same opening each time. So every mark is as far from the centre."
+            "hi": "Pencil ka nishaan nok se utni door padta hai jitna us waqt compass khula ho. Khulaav badla toh doori badli, aur line gol nahi rahi.",
+            "en": "The pencil's mark lands as far from the point as the compass is open at that moment. If the opening changes, the distance changes, and the line is not round."
           },
           "simpler": {
-            "hi": "Khulaav kahin bhi napo, woh ek hi rehta hai. Isliye kinaare ka har nishaan centre se ek hi doori par hai.",
-            "en": "Measure the opening anywhere: it stays one length. So every mark on the edge is at one distance from the centre."
+            "hi": "Gol tabhi banta hai jab compass poore chakkar mein ek jitna khula rahe.",
+            "en": "It comes out round only if the compass stays open the same all the way round."
           },
           "then": {
             "prompt": {
-              "hi": "Compass 6 cm khol kar poora ghumaya, khulaav nahi badla. Kinaare ke do points ki centre se doori mein kitna antar hai?",
-              "en": "A compass opened 6 cm turned a full round unchanged. How much do two edge points' distances from the centre differ?"
+              "hi": "Compass 6 cm se chala aur ghumate hue 4 cm ho gaya. Pehle aur baad ke nishaanon ki centre se doori mein kitna antar?",
+              "en": "The compass started at 6 cm and became 4 cm while turning. How much do the first and later marks' distances differ?"
             },
-            "key": "0",
+            "key": "2 cm",
             "accept": [
-              "0 cm",
-              "zero",
-              "shunya",
-              "koi antar nahi",
-              "kuch nahi",
-              "barabar",
-              "koi fark nahi",
-              "fark nahi",
-              "antar nahi"
+              "2",
+              "2 centimetre",
+              "2 centimetres",
+              "do",
+              "do cm",
+              "2 cm ka antar",
+              "2 cm ka fark"
             ],
             "board": {
               "template": "measured@1",
@@ -2141,12 +2162,12 @@
               }
             },
             "why": {
-              "hi": "khulaav 6 cm hi raha, toh dono dooriyan 6 cm hain, aur 6 − 6 = 0",
-              "en": "the opening stayed 6 cm, so both distances are 6 cm, and 6 − 6 = 0"
+              "hi": "shuru ke nishaan 6 cm door the aur baad ke 4 cm, toh 6 − 4 = 2",
+              "en": "the first marks were 6 cm away and the later ones 4 cm, so 6 − 4 = 2"
             },
             "simpler": {
-              "hi": "Khulaav poore chakkar mein 6 cm hi raha, aur dono points ki doori isi khulaav se bani.",
-              "en": "The opening stayed 6 cm all the way round, and both points' distances came from that opening."
+              "hi": "Har nishaan nok se utna hi door padta hai jitna us waqt khulaav tha.",
+              "en": "Every mark lands as far from the point as the opening was at that moment."
             },
             "answerBoard": {
               "template": "shape@1",
@@ -2154,37 +2175,50 @@
                 "shape": "circle",
                 "centre": "centre",
                 "radius": "6 cm",
-                "name": "6 − 6 = 0"
+                "slack": {
+                  "from": 200,
+                  "to": 340,
+                  "depth": 2
+                },
+                "guide": true,
+                "name": "6 − 4 = 2 cm"
               }
             },
             "reask": {
-              "hi": "6 cm ke na badle khulaav se bane circle ke do points ki centre se dooriyon mein kitna antar hai?",
-              "en": "For a circle drawn with an unchanged 6 cm opening, how much do two points' distances from the centre differ?"
+              "hi": "6 cm se 4 cm hue compass ke pehle aur baad ke nishaanon ki doori mein kitna antar hai?",
+              "en": "For a compass that went from 6 cm to 4 cm, how much do the first and later marks' distances differ?"
             },
             "hindi": {
-              "hi": "Compass 6 cm khol kar bina hilaaye poora ghumaya; gol ke do bindu lo, beech se unki doori mein kitna fark hai?",
-              "en": "The compass was opened to 6 cm and turned all the way without slipping; take two spots of the round: how much do their distances from the middle differ?"
+              "hi": "Compass 6 cm khol kar chalaya, beech mein woh 4 cm reh gaya; pehle wale aur baad wale nishaan ki beech ke bindu se doori mein kitna fark hai?",
+              "en": "The compass ran at 6 cm and shrank to 4 cm on the way; how much do the first and later marks' distances from the middle dot differ?"
             },
             "whyShort": {
-              "hi": "dono dooriyan 6 cm hi hain",
-              "en": "both distances are 6 cm"
-            },
-            "answerViewCaption": {
-              "hi": "Is picture mein centre se kinaare tak teen taraf 6 cm hi hai.",
-              "en": "This picture shows 6 cm from the centre to the edge in three directions."
+              "hi": "khulaav ke saath doori bhi badli",
+              "en": "the distance changed with the opening"
             },
             "whyAlt": {
-              "hi": "Har point compass ke usi 6 cm se bana, toh dooriyan ek jaisi hain aur antar 0.",
-              "en": "Every point came from the same 6 cm of the compass, so the distances match and the difference is 0."
+              "hi": "Pencil hamesha khulaav jitni door chalti hai; khulaav 2 cm ghata toh doori bhi 2 cm ghati.",
+              "en": "The pencil always runs as far as the opening; the opening shrank 2 cm, so the distance shrank 2 cm too."
             },
             "viewCaption": {
               "hi": "Is picture mein 6 cm ka khulaav teen alag jagah se centre se kinaare tak hai.",
               "en": "This picture shows the 6 cm opening from the centre to the edge at three different places."
+            },
+            "wrongIfMis": [
+              "0",
+              "0 cm",
+              "koi antar nahi",
+              "barabar",
+              "koi fark nahi"
+            ],
+            "answerViewCaption": {
+              "hi": "Is picture mein ek radius poora 6 cm hai, aur doosra dabe hue hisse mein chhota hai.",
+              "en": "In this picture one radius is the full 6 cm, and the other, in the dipped part, is shorter."
             }
           },
           "sayAlt": {
-            "hi": "Compass ki taangein ghumate waqt hilti nahi, toh pencil ka har nishaan nok se utna hi door padta hai jitna shuru mein tha.",
-            "en": "The compass legs do not move while turning, so every pencil mark lands as far from the point as at the start."
+            "hi": "Compass ki taangein jitni khuli hon, pencil nok se utni hi door chalti hai; taangein beech mein khisken toh line kahin paas, kahin door ho jaati hai.",
+            "en": "However wide the compass legs are, the pencil runs that far from the point; if the legs slip on the way, the line comes near in places and far in others."
           }
         }
       ],
@@ -2192,8 +2226,8 @@
         "hi": "Circle ka har point centre se ek hi doori par hota hai. Agle hisse mein isi baat se pata karenge ki koi cheez circle par hai, andar hai ya bahar.",
         "en": "Every point of a circle is the same distance from the centre. In the next part we will use this to tell whether something is on the circle, inside it or outside it.",
         "simpler": {
-          "hi": "Ab dekhenge ki koi cheez circle par hai, andar hai ya bahar. Board par beech ke bindu ke chaaron taraf ek circle bana hai.",
-          "en": "Now we see whether something is on a circle, inside it or outside it. On the board a circle is drawn all around the middle dot."
+          "hi": "Compass ka khulaav na badle toh circle ka har point centre se barabar door rehta hai. Ab doori dekh kar batayenge ki koi cheez kahan hai.",
+          "en": "If the compass opening does not change, every point of the circle stays equally far from the centre. Now we tell from a distance where a thing is."
         }
       },
       "covered": {
@@ -2359,8 +2393,8 @@
               "andar hoga"
             ],
             "why": {
-              "hi": "4 m radius ke 6 m se kam hai",
-              "en": "4 m is less than the 6 m radius"
+              "hi": "4 m ki doori radius ke 6 m se kam hai, isliye point andar hai",
+              "en": "the 4 m distance is less than the 6 m radius, so the point is inside"
             },
             "answerBoard": {
               "template": "shape@1",
@@ -2390,8 +2424,8 @@
             }
           },
           "simpler": {
-            "hi": "Radius 6 m hai, aur point ki doori 4 m; dono ko milao.",
-            "en": "The radius is 6 m and the point's distance 4 m; set the two side by side."
+            "hi": "Radius 6 m hai, aur point ki doori 4 m; doori ki radius se tulna karo.",
+            "en": "The radius is 6 m and the point's distance 4 m; compare the distance with the radius."
           },
           "pointAlt": {
             "hi": "Centre se radius jitni rassi kheencho: jo cheez rassi ke sire par aaye woh ghere par, sire se pehle aaye toh andar, aur pahunch se door ho toh bahar.",
@@ -2437,7 +2471,7 @@
         "steps": [
           {
             "do": {
-              "hi": "Nal T ki doori radius se milao: 4 m aur 4 m",
+              "hi": "Nal T ki doori ki radius se tulna karo: 4 m aur 4 m",
               "en": "Compare tap T's distance with the radius: 4 m and 4 m"
             },
             "result": "4 = 4, T kinaare par",
@@ -2489,7 +2523,7 @@
           },
           {
             "do": {
-              "hi": "Bench B ki doori radius se milao: 3 m aur 4 m",
+              "hi": "Bench B ki doori ki radius se tulna karo: 3 m aur 4 m",
               "en": "Compare bench B's distance with the radius: 3 m and 4 m"
             },
             "result": "3 < 4, B andar",
@@ -2520,8 +2554,8 @@
             "bahar hai"
           ],
           "simpler": {
-            "hi": "G ki doori 5 m hai aur radius 4 m; doori ko radius se milao.",
-            "en": "G is 5 m away and the radius is 4 m; set the distance against the radius."
+            "hi": "G ki doori 5 m hai aur radius 4 m; doori ki radius se tulna karo.",
+            "en": "G is 5 m away and the radius is 4 m; compare the distance with the radius."
           },
           "answerBoard": {
             "template": "compare@1",
@@ -2565,12 +2599,12 @@
           }
         },
         "answer": {
-          "hi": "nal T kinaare par hai, bench B andar hai, aur gate G bahar hai",
-          "en": "tap T is on the edge, bench B is inside, and gate G is outside"
+          "hi": "nal T kinaare par, bench B andar, gate G bahar",
+          "en": "tap T on the edge, bench B inside, gate G outside"
         },
         "why": {
-          "hi": "kinaare ka har point centre se theek 4 m door hai, isse kam doori andar aur zyada doori bahar hoti hai",
-          "en": "every point of the edge is exactly 4 m from the centre; less than that is inside and more is outside"
+          "hi": "5 m, radius ke 4 m se zyada hai, toh G circle ke paar hai",
+          "en": "5 m is more than the 4 m radius, so G lies beyond the circle"
         },
         "board": {
           "template": "measured@1",
@@ -2593,8 +2627,8 @@
         {
           "id": "c1",
           "prompt": {
-            "hi": "Dhaba D har taraf 3 km tak free delivery deta hai. Ghar A, D se uttar mein 3 km door hai aur ghar B dakshin mein 4 km. Kya dono gharon ko free delivery milegi: haan ya nahi?",
-            "en": "Dhaba D delivers free up to 3 km in every direction. House A is 3 km north of D and house B is 4 km south. Will both houses get free delivery: yes or no?"
+            "hi": "Dhaba D har taraf 3 km tak free delivery deta hai. Ghar A, D se 3 km door hai aur ghar B 4 km. Kya dono gharon ko free delivery milegi: haan ya nahi?",
+            "en": "Dhaba D delivers free up to 3 km in every direction. House A is 3 km from D and house B 4 km. Will both houses get free delivery: yes or no?"
           },
           "key": "nahi",
           "accept": [
@@ -2604,7 +2638,10 @@
             "B ko nahi",
             "nahi milegi",
             "B ko nahi milegi",
-            "sirf A ko"
+            "sirf A ko",
+            "nahi pahunchega",
+            "dono ko nahi pahunchega",
+            "B ko nahi pahunchega"
           ],
           "targets": "c6-maths-ch08-t01-m-radius-changes",
           "wrongIfMis": "haan",
@@ -2621,8 +2658,8 @@
             "en": "delivery goes only up to 3 km, and house B is 4 km away, outside that ring"
           },
           "simpler": {
-            "hi": "Free delivery 3 km radius wale circle ke andar aur us par hai; A aur B ki doori ko 3 km se milao.",
-            "en": "Free delivery reaches inside and on the 3 km circle; set A's and B's distances against 3 km."
+            "hi": "Free delivery 3 km radius wale circle ke andar aur us par hai; A aur B ki doori ki 3 km se tulna karo.",
+            "en": "Free delivery reaches inside and on the 3 km circle; compare A's and B's distances with 3 km."
           },
           "answerBoard": {
             "template": "shape@1",
@@ -2654,8 +2691,8 @@
             "en": "This picture shows the 3 km distance from the dhaba D in three directions."
           },
           "did": {
-            "hi": "dooriyon ko radius se milakar delivery ka faisla kiya",
-            "en": "decided the delivery by setting distances against the radius"
+            "hi": "dooriyon ki radius se tulna karke delivery ka faisla kiya",
+            "en": "decided the delivery by comparing distances with the radius"
           },
           "answerViewCaption": {
             "hi": "Yahan har taraf delivery ki pahunch 3 km hi dikhti hai.",
@@ -2751,8 +2788,8 @@
             "en": "For a rangoli, chalk was turned on a tight string tied to a peg. The string's length never changed, so every mark is just as far from the peg."
           },
           "simpler": {
-            "hi": "Dori ki lambai kabhi nahi badli. Isliye har nishaan khoonti se utni hi door hai.",
-            "en": "The string's length never changed. So every mark is the same distance from the peg."
+            "hi": "Chalk ka nishaan wahin padta hai jahan dori khatam hoti hai, aur dori ki lambai ek hi hai.",
+            "en": "The chalk mark lands where the string ends, and the string has one length."
           },
           "then": {
             "prompt": {
@@ -2767,7 +2804,9 @@
               "nahi ho sakta",
               "nahin ho sakta",
               "nahi ho sakta hai",
-              "galat hai"
+              "galat hai",
+              "mumkin nahi",
+              "nahi, mumkin nahi"
             ],
             "wrongIfMis": "haan",
             "board": {
@@ -2832,8 +2871,8 @@
             "en": "The goat can go one rope-length on one side of the peg, and one rope-length on the opposite side too. So the full width of that round patch is twice the rope."
           },
           "simpler": {
-            "hi": "Bakri ek taraf rassi bhar jaati hai, aur ulti taraf bhi rassi bhar. Isliye poori chaudai rassi ki dugni hai.",
-            "en": "The goat goes one rope-length each way from the peg. So the full width is twice the rope."
+            "hi": "Khoonti gol jagah ke theek beech mein hai, aur dono kinaare usse ek rassi door hain.",
+            "en": "The peg is right in the middle of the round patch, and both edges are one rope from it."
           },
           "then": {
             "prompt": {
@@ -2998,8 +3037,8 @@
   },
   "wrap": {
     "covered": {
-      "hi": "Aaj dekha ki circle ka har point centre se ek radius door hota hai, aur diameter do radius jitna. Compass ka khulaav radius banta hai, aur doori ko radius se milakar point andar, par ya bahar pata chalta hai.",
-      "en": "Today: every point of a circle is one radius from the centre, and a diameter is two radii long. A compass's opening becomes the radius, and a distance set against the radius tells inside, on or outside."
+      "hi": "Aaj dekha ki circle ka har point centre se ek radius door hota hai, aur diameter do radius jitna. Compass ka khulaav radius banta hai, aur doori ki radius se tulna karke pata chalta hai: andar, par ya bahar.",
+      "en": "Today: every point of a circle is one radius from the centre, and a diameter is two radii long. A compass's opening becomes the radius, and comparing a distance with the radius tells: inside, on or outside."
     },
     "goodbye": {
       "hi": "Aaj ke liye itna hi, phir milte hain.",
