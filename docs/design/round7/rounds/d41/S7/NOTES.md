@@ -159,3 +159,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch03 sixth read (`a494e2a20497c8202`, 9f2b86691): **Ready: yes**. Blind packet scratch/s7/blind-c7-ch03-t01 (at 2a5a36437).
 - ch03 blind (`ab9c377cdf10598a1`): 25/25, 3/3; flags kept (report). ch03 JOINED STANDARD_STAGED, D33/34/35_READY;
   D32 pair at merge (s2 c1, M8). Commit below.
+- ch05-t02 fixer4 done (6dd88d3a9, S11). Fifth reader started (scoped). Running: that reader only. Next: ch05-t02 blind solve, membership, REPORT.
