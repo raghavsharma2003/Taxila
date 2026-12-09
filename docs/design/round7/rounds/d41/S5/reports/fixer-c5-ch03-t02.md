@@ -65,3 +65,42 @@ fd6ebee3, plus this report.
 - stuck 16–26 (s1 e3)
 - steady 14–22 (s1 worked)
 - steady 70 (s3 e2)
+
+## Second pass (reread f107eabe)
+
+| Finding | Fixed |
+|---|---|
+| A1 | s1 rem0.then accepts "B wala", "B hai", "B aur sirf B". wrongAnswers (two, the most beside wrongIfMis) are "A aur B" (+"A, B", "B aur A") and "C", each with its own reason. Probe: every B-alone form grades right. Drive g_rem0B: "B wala" → "Haan, bilkul theek". |
+| A2 | The forms ask "…hain, haan ya nahi?". "haan, rahenge" and "haan, hain" are accepted at s1 e3 and s3 c1. |
+| A3 | s1 c2 accepts "chaaron", "chaaron kone", "saare kone", "sab kone", "saare nukkad". |
+| B1 | Every Hindi form uses kona, bhuja, khulaav, board and paper corner. "Right angle" cannot stand in a form: 019 refuses "right" and --d32 refuses "samkon". So it is "paper corner jaisa/jitna" (the live c4 script's way: "kitaab ke kone jaisa"). Where the key is the right angle, the form asks "kis type ka" and names no option the grader cannot read. No nukkad, lakeer, chaukor (for the angle), darmiyan, kism or patre. |
+| B2 | The s2 own step's help is a task: "paper corner ki ek bhuja 12 wali sui par rakh kar socho: 8 wali sui andar padegi ya bahar". The problem's simpler restates the problem. |
+| B3 | s2 rem0.then.simpler: paper corner between the scale's parts. c1.simpler: where the pages fall between paper corner and straight line. |
+| B4 | s3 rem2.then.simpler: put a paper corner on the handkerchief, then turn both. |
+| B5 | s2 rem1.say: "Woh kinaare par bilkul mile, sirf tabhi right angle hai; baaki har jagah ka apna alag naam hai" (drive k_s2c3r, after "kinaare par"). sayAlt likewise. |
+| B6 | "C" gets its own reason: "…bahar gayi, toh yeh kona right angle se bada hai" (g_rem0C). |
+| B7 | s1 e3 point: "Baayein seedhi tile hai, …". |
+
+**C items:**
+- Fixed:
+  - C1: "paper corner rakho" in s2 e2's point.
+  - C2: "socho".
+  - C4: the deewar corner is in s1 step0's picture.
+  - s3 e2.why: "bhujayein".
+- Left: C3 ("obtuse" at s2 c1 grades incorrect, not as the misconception; it costs a field).
+
+**For the walk order** (M4, both readers agree):
+- steering 16;
+- stuck 52 returnInsideWorked.
+
+**Heard:** 46 drives (the second reader's hc/hs/g/k), each with "Hindi mein bolo". Every changed Hindi form is said whole, and the reply it invites is graded right (hc0–17, hs0–2).
+
+**Checks (S lines):**
+- plain 9 (quick lines), --standard 0, --d36 9 (quick lines).
+- --d32 4 (the PICTURE_NONE cards), --d33 0, --d34 0, --d35 0.
+- `--all` exits 0.
+- Walk gate: only the two walk rows.
+
+**Keys:** unchanged. New forms for S5's solver: the 23 Hindi forms and the accept lists.
+
+**Commit:** ed658cef.
