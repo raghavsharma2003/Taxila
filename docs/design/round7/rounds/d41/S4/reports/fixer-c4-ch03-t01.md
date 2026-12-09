@@ -38,3 +38,32 @@ steering 10: whyAlt help ends on "Ab tum batao, main sun rahi hoon." with the qu
 steady 6, 22, 44, 66, 84, 88; stuck 36; steering 14.
 
 Commits: see the final message.
+
+## Second pass (after `reread-c4-ch03-t01.md`)
+
+My walk: scratch `f-c4-ch03-t01/walk6/`; drives re-run in `f-c4-ch03-t01/drv-*`.
+
+| # | fixed (old → new; heard at) |
+|---|---|
+| A1 | s1 problem "…Kitni jodiyan bani, kitni chudi akeli bachi, aur 11 odd hai ya even?" → "Ek dibbe mein 11 chudiyan hain, aur har jodi mein 2 chudiyan jaati hain. Jodiyan banakar dekhna hai ki 11 odd hai ya even." The step is now the turn's only question (steady problem turn; drive s1-step-5: "5" hears "Nahi, aisa nahi hai. 5 jodiyon mein 10 chudiyan lagi, aur 1 akeli bachi.") |
+| B1 | s3 problem "Jode bina batao, kul aam odd honge ya even?" → "Jode bina dekhna hai ki kul aam odd honge ya even." It is followed only by the step (drive s3-step-odd) |
+| B2 | Step simplers end on the doing: s1 "…jo chudi bina jodi ke rahe, use alag rakh do." (heard before its reask); s2 "Unhe chhod do, aur jo ank bacha use dekho."; s3 "…aur jo aam akela rahe use alag rakhte jao." |
+| B3 | stepMiss form 2 "Sahi jawab nahi hai." → "Nahi, aisa nahi hai." (drives s1-step-5, s2-step-2: no throw, the form is said) |
+
+C fixed:
+- s1 worked board → `equal-groups@1 {heap: 11, title: "11 chudiyan"}`, viewCaption "Board par 11 chudiyan ek dher mein rakhi hain."
+- e1 pictureBoard → `{heap: 9}`, caption "Yahan saare bachche ek jhund mein hain; inhe do-do karke gino." (steering 14).
+
+C left:
+- e1's answer board, and the s1 c1 and s3 c2 answer boards: the reader found no honest drawing for them.
+- reasonTwiceAuthored (pending): steady 66, 88.
+
+Keys re-solved: s1 step (1: 11 = 5 pairs + 1), s2 step (ekai ka ank), s3 step (even: 16 = 8 pairs). All unchanged.
+
+## Checks (second pass)
+- Checker: 0 in all three modes; `--all` exits 0.
+- Drives s1-step-5, s2-step-2, s3-step-odd: rc 0, no throw.
+- Walk: matrix rc 0, check rc 1. The only gated row is steering 16 (orderStays, partOnce, boardOfSaidPart, captionPart), the walk's under M4. Pending: 14.
+- Four tests: 58 pass, 0 fail.
+
+A second reader should hear first: the s1 and s3 problem turns; the s1 step simpler with its reask (offtopic); steering 14.
