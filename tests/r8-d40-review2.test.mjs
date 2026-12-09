@@ -15,7 +15,9 @@
 //       mark; a bare "nahi" clause straight after the word's clause denies it. The one reader, state.js negatedWord, read by wrapReplyKind and
 //       through it by ackFits (R8's path, corrected).
 //   R18 B2 (review-2 B2): when helpJoint must leave the rotation (the only forms left open on the closing words of the sentence before), it
-//       takes the form said LEAST recently that does not, never the one said at the last telling (help.js helpJoint, rotationUsed).
+//       takes the form said LEAST recently that does not, never the one said at the last telling (help.js helpJoint, rotationByAge).
+//   R18 B3 (review-2 B3): in state.js stepCells a picture request is passed over in the clarify run, it does not end it: clarify, picture,
+//       clarify counts the second "samajh nahi aaya" as a second (clarifyN 2).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -238,4 +240,32 @@ test("R18 B2: helpJoint out of turn takes the least recently said form that fits
     }
   }
   assert.ok(cases > 50);
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// R18 B3 (review-2 B3): c4b r-clar-pic-clar — clarify (56), picture (58), clarify (60) at the closing question: the second clarify is a second.
+const B3_WALKS = [{ ...C4B, name: "r-clar-pic-clar", then: ["@key", "samajh nahi aaya", "tasveer dikhao", "samajh nahi aaya", "haan"] },
+  { ...C4B, name: "r-clar-clar", then: ["@key", "samajh nahi aaya", "samajh nahi aaya", "haan"] },
+  { ...C4B, name: "r-pic-clar2", then: ["@key", "tasveer dikhao", "samajh nahi aaya", "haan"] }];
+let B3_RUN = null;
+const b3Run = () => (B3_RUN ??= walk(B3_WALKS));
+
+// (the run's count itself is the walk's state: at the closing question the second clarify gets the told answer, which moves to the answer part,
+// so no row records its n (C1's rule, stepCells "moved"); instrumented in scratch it reads 2 at r-clar-pic-clar 60, 1 before. What the rows
+// show: the second clarify after a picture is answered as the second clarify of clarify, clarify is — the told answer and its check-in)
+test("R18 B3: clarify, picture, clarify — the second clarify is answered as clarify, clarify's second is; a picture is no clarify; gated 0", { timeout: 600_000 }, () => {
+  const R = b3Run();
+  assert.deepEqual(allGated(R, B3_WALKS), []);
+  const L = R["r-clar-pic-clar"], i = closingAt(L);
+  const c1 = turnAfter(L, "samajh nahi aaya", i), p = turnAfter(L, "tasveer dikhao", i), c2 = turnAfter(L, "samajh nahi aaya", p);
+  assert.ok(i < c1 && c1 < p && p < c2, `${i} ${c1} ${p} ${c2}`);
+  assert.equal(L[c1].clarifyN, 1);
+  assert.equal(L[p].clarifyN, undefined);
+  const K = R["r-clar-clar"], j = closingAt(K), k2 = turnAfter(K, "samajh nahi aaya", turnAfter(K, "samajh nahi aaya", j));
+  const strip = (t) => norm(t.text).replace(/(?:Yahan tak (?:theek|saaf) hai|Ab tak samajh aaya|Yeh hissa saaf hua)\?$/, "");
+  assert.deepEqual([seams(L[c2]), L[c2].held?.unit, L[c2].clarifyN, strip(L[c2])], [seams(K[k2]), K[k2].held?.unit, K[k2].clarifyN, strip(K[k2])]);
+  assert.ok(seams(L[c2]).includes("key"));
+  // (R11 stands: a picture then a clarify — the clarify is never a second)
+  const P = R["r-pic-clar2"], q = closingAt(P);
+  assert.notEqual(P[turnAfter(P, "samajh nahi aaya", q)].clarifyN, 2);
 });

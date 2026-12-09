@@ -5014,7 +5014,10 @@ function stepCells(prev, input) {
       const moved = !!partKey && !!nowKey && nowKey !== partKey;
       out.state.clarifyRun = { key: nowKey, n: moved ? 0 : n };
       if (out.state.lastMove) out.state.lastMove = { ...out.state.lastMove, clarifyN: moved ? undefined : n };
-    } else out.state.clarifyRun = undefined;
+    // (d40 RULING R18 B3, review-2 B3: a picture request is passed over in the run, it does not end it — clarify, picture, clarify counts
+    // the second "samajh nahi aaya" as a second, c4b r-clar-pic-clar 60 — where the picture's turn stays on the run's part)
+    } else if (visual && prev?.clarifyRun && partOf(out.state, out.state.lastMove) === prev.clarifyRun.key) out.state.clarifyRun = prev.clarifyRun;
+    else out.state.clarifyRun = undefined;
   }
   // (v6.11 G2, main on director19: "Phir se dekho:" on cards never asked — a card is posed when the turn that goes out carries it,
   // whatever path built that turn (a split's held half included); a pose her line did not say, A4's cardUnsaid, is no posing)
