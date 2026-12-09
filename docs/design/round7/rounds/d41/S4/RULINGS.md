@@ -126,3 +126,11 @@ read loop says yes and its blind solve is done (M1, M9).
   `wrongAnswers` entry. S4 leaves the script, changes no predicate, keeps the drives in the repo
   (`S4/drives/c4-ch04-t01-057a3*.json`), and lists the rows in the REPORT under "Rows that order 057 A3 clears". They do
   not hold the topic back. Main agrees with keeping all slots on the four open topics until they close.
+
+## Main's M14 (amends M9; 2026-12-09)
+Tests pin the ready lists exactly: `r8-learning-director32` #27 (D33_READY), `r8-learning-director33` #47 (D34_READY)
+and #50 (D35_READY); `r8-learning-d32-lists` #10 holds D32_READY equal to D32_PICTURES_READY. So a ready topic joins
+`STANDARD_STAGED`, `D33_READY`, `D34_READY`, `D35_READY` in S4's commit; it joins `D32_READY` and `D32_PICTURES_READY`
+TOGETHER, here only if it needs no PICTURE_NONE entry, otherwise at the merge by main with its entries. Edit none of
+those tests: they fail on this branch by the lists' growth alone; name them in the REPORT (main re-pins at the merge).
+Any other failing test is a finding.
