@@ -66,3 +66,22 @@
 - **Where:** `reports/fixer-c4-ch04-t01.md`, "Fifth pass"; drives in scratch `f-c4-ch04-t01/drv5*`; commit 75186a5b3.
 - **What S4 would do:** leave the script; the predicate skips a row where `cell.wrongNamed` ≥ 1 (a predicate change for
   main / to-brain; S4 does not edit predicates). Listed in each REPORT under the walk order.
+
+## Q7 (2026-12-09). The code grader marks right replies wrong; where does the script's accept list stop?
+- **What:** at a card whose key is short (a number, yes/no, an option), a reply that matches no accept form is graded by
+  code, and code marks it WRONG in three families found by four topics' drives (reads 6 to 8 of c4-ch03-t01, c4-ch03-t02,
+  c4-ch04-t01, c4-ch04-t02, about 2,000 driven replies): (1) a right answer said with its method: "dugna karke 32",
+  "5 jodke 15", "aadha karke 6", "54 mein se 9 ghatao toh 45" (the grader reads "dugna"/"aadha" as numbers, sees
+  unmatched numbers, says wrong); (2) a yes-side reply without "haan": "yeh sahi hai", "usne sahi likha", "sach hai";
+  (3) a correction: "18 nahi, 17", "8614 hai", "50 even hai". Each read adds forms the last fixer did not list; the
+  phrasing of a child is open, so accept lists do not converge.
+- **Where:** `reports/eighth-c4-ch03-t02.md` (A1, question), `reports/eighth-c4-ch04-t01.md` (A1),
+  `reports/seventh-c4-ch03-t01.md` (A1); drives in scratch.
+- **What S4 does meanwhile (S4-R9):** the script's accept list takes (a) every form the script itself invites (its
+  prompt's options, its Hindi form, its reask, its help's last words), (b) the bare value and "N hai/hoga", the short
+  yes/no forms with and without "haan"/"nahi" including "sahi hai/theek hai/galat hai", and the bare correction of the
+  value the card asks; wrong forms named within the cap. Method-phrased answers ("X karke N"), long reasons, and replies
+  that state several numbers are listed for the grader and do not hold a topic back.
+- **What S4 would do:** the grader reads "<method> karke N" / "... toh N" as N, and at a yes/no key passes an unmatched
+  reply that carries "sahi/theek/sach" to the model rather than marking it wrong (a classify.js change: main's /
+  to-brain's). Then the scripts' lists stop where S4-R9 draws the line.

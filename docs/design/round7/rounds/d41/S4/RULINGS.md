@@ -147,3 +147,12 @@ Any other failing test is a finding.
 - Every option card (two or more named choices, yes/no included) names each other option as a wrong answer with a
   reason that hears the pick (R6; found on c4-ch03-t01 and c4-ch04-t01 too).
 What would reverse it: main ruling that no picture may draw any key of the lesson.
+
+## S4-R9. Where a script's accept list stops (2026-12-09; provisional, asked of main as Q7)
+A card's accept list takes: (a) every form the script itself invites (its prompt's options, its Hindi form, its reask,
+its help's last words); (b) the bare value and "N hai"/"N hoga"; the short yes/no forms with and without "haan"/"nahi",
+"sahi hai", "theek hai", "galat hai", "sach hai"; the bare correction of the value the card asks ("17", "18 nahi, 17").
+Wrong forms are named within the cap and never hold a right reply's words. Method-phrased answers ("dugna karke 32",
+"54 mein se 9 ghatao toh 45"), long reasons, and replies stating several numbers are the grader's: listed in the REPORT
+under "For the grader (Q7)", not chased form by form, and they do not hold a topic back. Readers fault (A/B) only a miss
+inside (a) and (b). What would reverse it: main ruling that the accept lists must take method-phrased answers too.

@@ -70,3 +70,5 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
   ("nahi ho sakta", "galat hai"), "sab jodi mein hain". Own steps and asked steps name their wrong option too. No Hindi
   form ends on the card's own question word for word (gated `reaskRunning`); no reason comes back near word for word in
   the next confirm.
+- Where the accept list stops: RULINGS S4-R9 (forms the script invites + bare/short value, yes/no and correction forms;
+  method-phrased answers, long reasons and several-number replies are the grader's, listed under "For the grader (Q7)").
