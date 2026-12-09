@@ -95,3 +95,12 @@ That the walk picks one why whatever the answer's form is the walk's (listed for
   D32_READY AND D32_PICTURES_READY together, here only if it needs no PICTURE_NONE entry, otherwise at the merge by main.
   Tests that pin the lists exactly (r8-learning-director32 #27, r8-learning-director33 #47 and #50, r8-learning-d32-lists
   #10) fail on this branch by the growth alone: name them in REPORT.md, never edit them. Any other failing test is a finding.
+
+## S5 (S6, 2026-12-09; put to main as Q4). A card that compares drawn figures by eye: the figure is the given
+c6-ch02-t02 (comparing angles before degrees): s2 e1, s3 e1, s3 e3, s3 rem[1].then ask which drawn angle is bigger; the blind
+solver, who sees no board, flagged them "leans on an undescribed picture". The skill is reading the figure (laying one angle
+on another), and no number exists to speak (degrees come later; saying "N is wider" says the key). As M7 for read-aloud
+cards: the figure stays on the card's own held board, the prompt points at it ("board par…") and names what is asked;
+every other given is spoken. Each such card's held board must decide the answer (a reader checks it on the walk's held
+board). A prompt that does not point at the board (s3 e3 "Draw a very big arc on M…") is rewritten to point at it. Such a
+blind flag is checked against the held board, not rewritten away. Reverses if main rules otherwise.

@@ -36,3 +36,10 @@
 - What I would do: hold every S6 topic to --d32/--d33/--d34/--d35 too (a fixer pass per topic, read like any other, blind
   re-solve of the changed cards), and add each to those lists with STANDARD_STAGED at ready. Until you rule I go on with the
   read loops as they are and start the remaining authors with the d32-d35 modes in their checks.
+
+## Q4 (2026-12-09). Cards that compare drawn angles by eye (c6-ch02-t02): M7's reasoning?
+- What: s2 e1, s3 e1, s3 e3 and s3 rem[1].then ask which drawn angle (A/B, P/Q, M/N, G/H) is bigger; the lesson is before
+  degrees, so no number can be spoken, and "N is wider" says the key. The blind solver (no board) flags them "picture".
+- What I do meanwhile (S6 RULINGS S5): as M7, the figure stays on the card's held board, the prompt points at it, a reader
+  checks the held board decides the answer, and s3 e3's prompt is rewritten to point at the board. If you rule these must
+  be answerable by ear, the cards need another design (say what).
