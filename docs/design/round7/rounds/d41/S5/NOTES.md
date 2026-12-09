@@ -155,4 +155,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | second reader done | a0a113965838f3778 | a533b332, f107eabe | 3 A (grader), 7 B (Hindi forms rename taught things; help repeats); stuck 52 = walk's (M4); ready: no → third read due |
 | c5-ch03-t02 | fixer pass 2 | a454f819f58a5e1b2 | | started |
 | c5-ch13-t02 | fixer pass 1 done | ac0d4ba39047f7e7e | c34f5661 | A1-A4 + all B fixed; no PICTURE_NONE (reader's s2 e2 candidate noted for main); seven modes 0; gate = 6 walk rows |
-| c5-ch13-t02 | second reader | (agent) | | started |
+| c5-ch13-t02 | second reader | a319a0a82e245fc06 | | started |
