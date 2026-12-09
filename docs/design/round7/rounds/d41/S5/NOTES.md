@@ -95,3 +95,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | fixer pass 4 | a5ce2e32fd319f286 | | started: A1 + 2 C + M9 modes (d32 43, d34 1, d35 11) |
 | c5-ch03-t01 | second reader done | a707a027b5557385f | 6da2a6bf | 2 A (rule 7 s2/e2; s3 e2 hindi invites "do quarter", graded incorrect), 6 B; ready: no → third read due |
 | c5-ch03-t01 | fixer pass 2 | a72f99bbb50a9acd5 | | started: reread + M9 modes (d32 24, d33 1, d34 4, d35 8); wholes@1 shadeAt for B3 |
+| c5-ch01-t01 | fixer pass 4 done | a5ce2e32fd319f286 | 57c7d7fb, 746e5955 | 4th read's A + C fixed; modes: d33 0, d34 0, d35 2 (clash → Q5 to main), d32 20 (all rule 7 = D32_PICTURES_READY only: 20 cards for PICTURE_NONE) |
+| c5-ch01-t01 | fifth reader | (id below) | | started on 57c7d7fb (also judges each PICTURE_NONE line) |

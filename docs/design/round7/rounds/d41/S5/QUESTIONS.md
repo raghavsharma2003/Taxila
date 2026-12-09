@@ -40,3 +40,13 @@ What I would do: list both under "For the walk order" (a picture request at a he
 help or the point's own board under its caption, then the card) and count the topic's gate as 0 but for these two rows,
 named, until the walk is changed. Or main tells me which field cures it. Also for the walk order: `noPictureLine(...,
 { first: true })` always takes form 1 (the script cure, a picture at the card, is being made).
+
+## Q5 (2026-12-09): --d35 rule 1 against director10 / markGround at a place-value own step (c5-maths-ch01-t01)
+What: at s1's own step (key 1,07,040) the `workedExample.answer` and `yourStep.why` must name the value (director10),
+and --d35 (Learning 023, `statedValues`) wants every stated value drawn under the sentence. The posing board cannot draw
+it (W9: it would draw the key), and a compare@1 answer board can only ring an existing item, not add one (markGround).
+Also --d35's reader splits "1,07,040" the western way ("07,040").
+Rows: `check.mjs --standard --d35 c5-maths-ch01-t01` → 2 lines, `workedExample.answer` and `yourStep.why` (S5 fixer pass 4,
+57c7d7fb). Everything else in the seven modes passes but rule 7 of --d32 (20 cards listed for PICTURE_NONE under M9/M8).
+What I would do: have `statedValues` read Indian grouping (so 1,07,040 is one value), and allow a place-value answer
+board at an own step; until then list the 2 lines in REPORT. Or tell me which field cures it.
