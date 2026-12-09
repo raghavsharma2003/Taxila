@@ -218,3 +218,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch05-t01 | fixer pass 6 done | aeec24bdc3ab7b28c | 8c503d40, 6dff047d | s3 c2 accepts "sahi hai", "haan, sahi hai"; its Hindi form asks "Kya yeh theek hai, haan ya nahi?"; G4 clean; CLOSED (M17) |
 | c5-ch03-t02 | seventh read + M17 sample C | a05c10227d6fa9da8 | 9b04513a1, f7af03b75 | READY: YES; 249 forms, 0 misses; G4 clean; S5 adds "haan woh hain", "yes they are" (outside the sample, as A/B) → pass 7, listed |
 | c5-ch03-t02 | fixer pass 7 | a454f819f58a5e1b2 | | started |
+| c5-ch03-t02 | fixer pass 7 done | a454f819f58a5e1b2 | 1ec9c87e9 | yes-side forms accepted, "khada"; G4 clean; CLOSED (M17) |
+| c5-ch03-t02 | blind solver | (agent) | | started: 27 + teach-back, 3 worked |
