@@ -30,7 +30,7 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 | c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 fc4e99069, 3842f7910 | a98310c9b425d5640 6a2418f9d/75f375cc1: no (A1-A3, B1-B5) | ac5bca274518119b3 8cf316d81, c4252480d | a844e4b8d026877b5 41a6a6d83/34cc2988e: no (B1 s3 e3 why) | fixer 3 39d906573, e1000a6b2; 4th read 2bdc9bd8d/6d9376bf5: no; fixer 4 fd2ae08f8, 4ad4ff1a6; 5th read 5e34905d4: no; fixer 5 75186a5b3; 6th read 8ba05ef34: no (A1); fixer 6 89571d72d; 7th read c91bd0244: no (A1, A2); fixer 7 e45cf0857 + part 2 7b6e1155d, bba6c6263 (394 drives, 390 heard); 8th read e3f7bb613: no; fixer 8 0d32161cb, 8e1abd6e0; 9th read 5dbe34aff: no (A1, B1, B2); fixer 9 72da071d0, 0069bae8c; 10th read 16c914b09: no; fixer 10 f23fb7ea9, 6efd123d6, 7ca88704d (131 forms over the tail; G4 24/24); 11th read running (closing) | | | | | | |
 | c4-ch04-t02 | a5d76c4af88c26ca7 312097e39, 36202bfb0, 51eead0ca, 50986a96b (seven modes 0 as member; gate 0) | a02aeeb71a7cb3d27 87478d03a: no (A1, A2, B1-B8) | a5d76c4af88c26ca7 18cdbed67, 60c170c4b, 22590a25e | aad02f8e0feb6e9d5 101698ad7: no (A1, B1-B5) | fixer 2 a11a07880 (inventory on 15 option/yes-no cards, 590 drives); part 2 cc67986e3 (286 drives; s3 e1 one question) | third read 7b690f541: no (A1, A2, B1 sibling/predicate forms); fixer 3 queued | | | | | | |
 | c4-ch07-t01 | a205fba4a7e35d58d d52271688, 5eb92426f (seven modes 0 as member; gate 0; 228 accept forms, G4 0/0 on scratch; no M8a) | cold read queued | | | | | | |
-| c4-ch09-t01 | | | | | | | | |
+| c4-ch09-t01 | a78992e94c7779d5d running (author slot) | | | | | | | |
 | c4-ch14-t01 | | | | | | | | |
 
 ## Log (newest last)
