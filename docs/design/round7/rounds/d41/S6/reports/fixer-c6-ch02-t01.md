@@ -133,3 +133,34 @@ writing around the walk.
 
 Rows a reader should hear first: steady and offtopic s3 e1-e2 (shorter points), s3 worked (result board, own step heaps,
 answer); stuck 26-54 (the new path, the return at 52); the picture turns on s3 cards; every hindi form above where asked.
+
+## Fourth pass (m9read 8907860a: A1, A2, B1-B4; blind flags s1/e2, s3/e2)
+| # | fixed | changed fields by card id (old → new) and where heard (walk `fixer-c6-ch02-t01/p4/walk`, drives `p4/drv`) |
+|---|---|---|
+| A1 | yes | s1/workedExample `board` right column "point / line segment / line ya ray" (three rows beside P, laser, door) → one item, title "batao": "point/line segment/line/ray", so no row sets a name beside a thing; `viewCaption` says the names are one list to choose from (drive step0pic) |
+| A2 | yes | s1/e2 `prompt` "…Kya blackboard wali line MN zyada lambi hai, haan ya nahi?" → "Copy par line MN ka 5 cm hissa bana, blackboard par 50 cm ka. Kya isse line MN khud lambi ho gayi, haan ya nahi?"; `reask` likewise ("…kya line MN khud lambi ho gayi…"); `hindi` → "Socho, kisi ne line MN ko pehle chhota aur phir bahut bada kheencha, 5 cm aur 50 cm; kya MN naam wali line isse lambi ho jaati hai, haan ya nahi?"; `pictureBoard`/`pictureCaption` removed (the two bars to scale pointed to "haan"; no template draws one endless line): s1/e2 joins the PICTURE list. Drives e2haan ("haan" routes to the longer-line remediation, then back), e2hp |
+| B1 | yes | s3/e2 `point` "…phir C se 2 aur D se 1." → "Ab 5 point A se E tak hain. A se 4 nayi jodiyan, B se sirf 3, kyunki BA toh AB hi hai; C aur D se bhi sirf nayi." (the child finds C's and D's; drive card13 last row) |
+| B2 | yes | s3/e1 `pictureBoard` lines@1 cross: `point: "O"` removed; caption without it (drive card13) |
+| B3 | yes | s2/c1 `hindi` → "Kaagaz par T se nikli ek ray chalte-chalte S aur R ko chhooti hai; kya iske do naam TS aur TR ek hi ray ke hain, haan ya nahi?" (one question; drives card10, c1ts: "haan" correct) |
+| B4 | yes | s3/c1 `pictureCaption` → "Yeh is sawaal ke jhande nahi, ek chhoti misaal hai: do, teen aur chaar jhandon ki rassiyan."; s3/c2 → "Yeh bhi alag misaal hai: teen se paanch jhande, aur har baar ek jhanda badhne par rassiyan kitni badhin." (drives card16, card17) |
+| C1 | yes | s3/remediation[0].then `pictureBoard` → one row: "P se: PQ, PR, PS, PT | P ke bagal mein: Q, T" (drive s3rem0) |
+| C2 | yes | s1/e2 `whyShort` → "dono ek hi line MN ke hisse hain" (s1/e3 point loses one word for the turn: "…isliye doosri taraf arrow hai, dono taraf nahi.") |
+| C3 | yes | s1/c2 `hindi` → "Bindi ek taraf, teer ulti taraf: is tasveer ko kya kahoge, line segment, line ya ray?" (drive card5) |
+
+Keys unchanged; re-solved: s1/e2 "nahi" (the line itself is not longer), s3/e2 10, s1/c2 ray, s2/c1 haan, s3 rem then 2.
+
+Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18, all rule 7 (the PICTURE list); `--all` 0;
+tests of the fixer brief 58 pass, 0 fail. Walk: matrix 0, check 1, three gated rows, each the walk's (M2):
+- steering 14 `noPictureThenBoard` (known).
+- stuck 52 `returnInsideWorked` (the m9 reader agrees: `boundary`/`thenDone` in state.js; no script field enters it).
+- steering 16 `jointRotation` ("noPicture form 1 again before the others"): new because e2's dishonest picture is gone, so the
+  second picture request there meets the no-picture line again; help.js calls `noPictureLine(script, { first: true })` at
+  both call sites, so the first form is said each time whatever the script holds. Cure tried: none possible in the script
+  (e2's only picture pointed to the wrong answer, A2; no template draws an endless line).
+
+PICTURE list now (18): s1/e1 (M2 reason), s1/e2 (new: an honest picture is one endless line with arrows; no template
+draws it), s1/e3, s1/remediation[0].then, s1/remediation[1].then, s1/c1, s1/c2, s1/workedExample.steps[1].ask,
+s1/workedExample.yourStep, s2/e1, s2/e2, s2/e3, s2/remediation[0].then, s2/remediation[1].then, s2/c1, s2/c2, s2/c3,
+s2/workedExample.yourStep.
+
+Rows to hear first: drives step0pic, e2haan, e2hp, card5, card10, card13, card16, card17, s3rem0; steering 14-18.
