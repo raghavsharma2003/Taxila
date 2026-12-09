@@ -1757,6 +1757,9 @@ function reflexAngle(c, tl, a, i, n, colW, mk) {
  * angle k (one of `angles`: the board labels only those) gets its arc thickened in the answer role and, with "deg" (the
  * default), its degrees written as its label in the answer role (a "?" becomes the angle, e.g. 60°); "ring" rings its
  * label instead. A mark on an angle the board does not label is refused (mark_target_missing), never moved.
+ * round d41 (ST item 5, S7's Q3: c7-ch05-t01's reasons say "… = 180°" over crossings that never write 180): a cross's
+ * `straight: true | "?"` — the STRAIGHT ANGLE on line 1, above it: one wide arc from the right ray round to the left ray,
+ * outside the angles' own arcs and labels, written "180°" (or "?", asked) beside it, so angles 1 and 2 are seen to fill it.
  */
 function lines(c, tl) {
   const okLetter = (t) => typeof t === "string" && /^[A-Z][A-Z]?$/.test(t);
@@ -1772,6 +1775,7 @@ function lines(c, tl) {
   // (a written value must be the angle drawn there: 1 and 3 are `deg`, 2 and 4 its supplement)
   const trueAt = (at) => ((at - 1) % 2 === 0 ? deg : 180 - deg);
   for (const a of list) if (typeof a.value === "number" && a.value !== trueAt(a.at)) return { error: `lines_angle_value:${a.at}` };
+  if (c.straight !== undefined && (kind !== "cross" || (c.straight !== true && c.straight !== "?"))) return { error: "lines_straight" };
   let mk = null;
   if (c.mark != null) {
     const at = c.mark?.at, show = c.mark?.show ?? "deg";
@@ -1825,6 +1829,24 @@ function lines(c, tl) {
     // (the point's name inside the arcs, in the lower right angle, clear of both lines)
     if (c.point) { const [px, py] = ray(x, y, (180 + deg + 360) / 2, 16); tl.add({ op: "text", at: [px, py + 5], text: c.point, size: "s" }, 220, { gap: 40 }); }
     labelAngles(x, y, 0);
+    if (c.straight !== undefined) {
+      // (the straight angle: an arc at 108 — past every angle's label, which sit at most 98 out — from 0° round to 180°; its
+      // words beside the arc in the wider of angles 1 and 2, clear of line 2)
+      const R = 108, text = c.straight === "?" ? "?" : "180°";
+      tl.add({ id: "straight", op: "stroke", points: arcBetween(x, y, R, 0, 180), ink: text === "?" ? "mark" : "accent", weight: 2 }, 700, { gap: 300 });
+      // (out from the arc until the words' box is clear of it)
+      const mid = deg >= 90 ? deg / 2 : (deg + 180) / 2, arcPts = arcBetween(x, y, R, 0, 180);
+      let at = null;
+      for (let d = R + 14; d <= R + 40 && !at; d += 2) {
+        const p = ray(x, y, mid, d), b = opGeometry({ op: "text", at: p, text, size: "s" }).box;
+        if (!arcPts.slice(1).some((q, i) => polyHits([arcPts[i], q], b, 3))) at = p;
+      }
+      if (!at) return { error: "lines_straight_room" };
+      tl.add({ id: "straightT", op: "text", at, text, size: "s", ink: text === "?" ? "mark" : "accent" }, 400, { gap: 100 });
+      marks.push({ at: "straight angle", label: text });
+      if (text !== "?") written.push(180);
+      facts.straight = `angles 1 and 2 on line 1: ${text}`;
+    }
     // (no stray digits in the row her line is written from: "two lines", "first line AB" — a "2" or "line1" is a number W17
     // holds her to)
     Object.assign(facts, { lines: `two lines crossing${c.point ? ` at ${c.point}` : ""}`, ...(ends.length === 4 ? { first: `line ${ends[0]}${ends[1]}`, second: `line ${ends[2]}${ends[3]}` } : {}) });

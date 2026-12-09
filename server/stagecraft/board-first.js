@@ -899,7 +899,8 @@ function altCall0(ref, { line = "", withheld = [], up = null } = {}) {
     // angle, or an answer board's mark, has none)
     if (c.template === "angle@1") return Array.isArray(c.angles) && c.angles.length && c.mark == null && c.angles.every((a) => Number.isInteger(a?.deg) && a.deg <= 180)
       ? { template: "angle@1", angles: c.angles, tester: true, view: "tester" } : null;
-    // (round d41: number-line-scale@1 — its marks or its spans — has no second view: none is decided for a scale)
+    // (round d41: number-line-scale@1 — its marks or its spans — has no second view: none is decided for a scale; nor lines@1,
+    // its straight angle included: a crossing's view is still to be decided, S7 Q3)
     if (!["fraction-line@1", "compare@1"].includes(c.template)) return null;
     const frac = (t) => { const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(String(t ?? "")); return m && Number(m[2]) >= 1 && Number(m[2]) <= 12 && Number(m[1]) <= Number(m[2]) ? [Number(m[1]), Number(m[2])] : null; };
     const fs = [];   // [a, b], or { at: [a, b] } for the asked mark

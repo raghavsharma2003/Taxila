@@ -44,7 +44,9 @@ does in NCERT, not counting exercises.
     view draws three radii of different lengths, unlabelled)
   - a span on a scale: `number-line-scale@1` { …, spans: [{ from, to, label? }] } (1-2; a brace under the line from tick to
     tick with its label on the span, never on the end mark; the label is the count of spaces by default, "6 khaane"; "?"
-    asks it; a label you write may hold only that count or the length `to − from`)
+    asks it; in a label you write, a number before khaane / spaces / gaps is that count, any other number the length `to − from`)
+  - a straight angle on a crossing: `lines@1` { kind: "cross", …, straight: true | "?" } (one arc over line 1 from its right
+    ray to its left, written 180°, angles 1 and 2 inside it; "?" asks it; not on parallel lines; no second view)
 A board ref is `{ "template": "...", "params": { … } }`. Each explain beat and the worked example name the board
 they speak over; the beat's `convey` must point at something visible on that board.
 

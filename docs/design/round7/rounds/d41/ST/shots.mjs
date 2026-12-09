@@ -19,6 +19,7 @@ const BOARDS = [
   ["3-oval", { template: "shape@1", shape: "oval", centre: "centre", name: "anda" }],
   ["4-span", { template: "number-line-scale@1", from: 0, to: 10, step: 1, marks: [{ value: 3, label: "3" }, { value: 9, label: "9" }], spans: [{ from: 3, to: 9 }] }],
   ["4-span-asked", { template: "number-line-scale@1", from: 0, to: 10, step: 1, marks: [{ value: 3, label: "shuru" }, { value: 9, label: "ant" }], spans: [{ from: 3, to: 9, label: "?" }] }],
+  ["5-straight", { template: "lines@1", kind: "cross", deg: 50, angles: [{ at: 1, value: 50 }, { at: 2, value: 130 }], straight: true }],
 ];
 // the second views (altCall) of the boards that have one
 for (const [name, call] of [...BOARDS]) { const alt = altCall({ template: call.template, params: call }, {}); if (alt) BOARDS.push([`${name}-view-${alt.view}`, alt]); }

@@ -1,4 +1,4 @@
-# ST report: four board templates (round d41, 2026-12-09)
+# ST report: four board templates, and a fifth (round d41, 2026-12-09)
 
 Branch `claude/r8-d41-templates`, from `claude/r8-d41-base` (`186ddcdd`). Order: `../ORDER-templates.md`. Running log:
 `NOTES.md`. Cold review: `REVIEW.md` (one agent that built none of it; every A and B fixed, C1-C5 fixed, C6 and C7 below).
@@ -84,6 +84,22 @@ the drawn values, and found it byte-identical.
   - A new `RANGE` entry for `number-line-scale@1`, the template's own range. All 147 live and staged scale boards pass it.
   - `figureOf` leaves spans out, so a card posed on the bare scale may close on the scale with its span.
 
+## 5. A straight angle on a crossing: `lines@1` { kind: "cross", …, straight: true | "?" } (main's optional item 5)
+- **Why:** session S7's Q3. c7-maths-ch05-t01's reasons say "… = 180°" over crossings that never write 180, and the
+  checker's Learning 023 rule 1 lists them (`--d35`).
+- **As built:** one circular arc round the crossing, from line 1's right ray over the top to its left ray (radius 108,
+  outside every angle's own arc and label). Its words, "180°" (or "?", asked), sit beside the arc in the wider of
+  angles 1 and 2, moved out until clear of the arc. The counts give 180 among the angles written; the facts give
+  "angles 1 and 2 on line 1: 180°".
+- **Refused:** on parallel lines, or in any other form (`lines_straight`). A crossing with no room for the words is
+  refused with `lines_straight_room`; none occurs for deg 20-160.
+- **Second view: none.** lines@1 has none yet, and S7's Q3 also asks for one. A crossing's view is a separate decision
+  and is not built here.
+- **Checker:** `figureOf` of a cross is its `deg`, so a card posed on the bare crossing may close on it with the straight
+  angle drawn. The drawn numbers include 180. On c7-ch05-t01 s1 e1, adding `straight: true` to the answer board clears
+  its "states 180 over its answerBoard" line (pinned in the test).
+- **Shots:** `5-straight-light-360.png`, `5-straight-dark-360.png`.
+
 ## Shots (`shots/`, 360 px wide, light = Kaksha "dawn", dark = "night")
 `node docs/design/round7/rounds/d41/ST/shots.mjs` (after `npx vite build`). `shots/README.txt` lists what was read back.
 
@@ -96,17 +112,23 @@ the drawn values, and found it byte-identical.
 | … its radii view | `3-oval-view-radii-light-360.png` | `…-dark-360.png` |
 | span 3 to 9, "6 khaane" | `4-span-light-360.png` | `4-span-dark-360.png` |
 | span asked, "?" | `4-span-asked-light-360.png` | `4-span-asked-dark-360.png` |
+| crossing with its straight angle | `5-straight-light-360.png` | `5-straight-dark-360.png` |
 
 ## Proof
-- **`tests/r8-d41-templates.test.mjs`:** 16 tests, all passing. For each board they cover:
+- **`tests/r8-d41-templates.test.mjs`:** 19 tests, all passing. For each board they cover:
   - parameters in range, and refused out of range;
   - the drawing's parts, measured from the ops;
   - the second view;
   - the checker's figure rules on a real script that uses it: c4-maths-ch05-t01's pencil worked example, c6-maths-ch07-t01's
-    answer strip, c4-maths-ch01-t02's egg, and c4-maths-ch06-t01's crayon answer board. Each is edited in memory, and the
+    answer strip, c4-maths-ch01-t02's egg, c4-maths-ch06-t01's crayon answer board and c7-maths-ch05-t01's linear pair.
+    Each is edited in memory, and the
     errors it gains are compared with the errors it had before.
 - **Gates:** `npx tsc -b` 0; `npx vite build` 0; `node scripts/check-prompt-budget.mjs` PASS;
-  `node scripts/lesson-scripts/check.mjs --all` 0; `npm run test:all`: see the last line of this report.
+  `node scripts/lesson-scripts/check.mjs --all` 0.
+- **`npm run test:all` (at `3ef8552d`, items 1-4):** 842 suites, 8517 tests. 8498 pass, 3 fail, 14 are skipped. All three
+  failures (`gate-reads-no-docs`, `r8-d40-056a`, `r8-d40-056d`) are d40 tests that came with the base branch. They read
+  `docs/design/round7/rounds/d39/drives/*.json`, which is not in the checkout. They are not this branch's. Item 5 then
+  ran the new test file, the 4 test files that use lines@1, `tsc -b` and the full-script baseline.
 
 ## How a script author writes them
 `docs/design/round7/learning/LESSON-SCRIPTS-SPEC.md` "Boards" now lists the four (added in this branch). Examples:
@@ -118,6 +140,7 @@ the drawn values, and found it byte-identical.
   `{ "template": "shape@1", "params": { "shape": "oval", "centre": "centre", "name": "anda" } }`
 - **c4-ch06-t01's answer boards:** keep the marks' own numbers and put the count on the span:
   `"marks": [{ "value": 3, "label": "3" }, { "value": 9, "label": "9" }], "spans": [{ "from": 3, "to": 9 }]`
+- **c7-ch05-t01's linear pairs:** add `"straight": true` to a crossing's answer board where its reason says 180°.
 
 ## What is left, and for whom
 - **The scripts are not changed** (the order forbids it). The staged sessions or main apply the four uses above. Each

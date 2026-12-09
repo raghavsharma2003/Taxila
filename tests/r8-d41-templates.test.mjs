@@ -5,6 +5,7 @@
 //   2. wholes@1 `shadeAt`: which pieces of a whole are coloured, by place (the middle piece of three, c6-ch07-t01).
 //   3. shape@1 `oval` with no written radii (c4-ch01-t02's egg: the labels answered the card).
 //   4. number-line-scale@1 `spans`: the count of spaces written on the span between two ticks, not on the end mark (c4-ch06-t01).
+//   5. lines@1 cross `straight`: the straight angle on line 1, written 180° (main's item 5, S7's Q3, c7-ch05-t01).
 // Every drawing is true of its parameters; out-of-range parameters are refused; the checker's figure rules run on a script
 // that uses it.
 import { test } from "node:test";
@@ -15,7 +16,7 @@ import { resolveBoardRef, certifyBoardRef } from "../server/forge/explainer/boar
 import { altCall } from "../server/stagecraft/board-first.js";
 import { drawnCounts } from "../server/studio/qa/semantics.js";
 import { boardWords } from "../server/brain/board-words.js";
-import { LIMITS, braceGeometry } from "../shared/whiteboard.js";
+import { LIMITS, braceGeometry, opGeometry } from "../shared/whiteboard.js";
 import { BOARD_WORDS, ownWordsOf } from "../server/forge/explainer/templates.js";
 import { pictureTurn } from "../server/stagecraft/board-first.js";
 /** Her picture line over a held board's second view (the picture turn's own caption). */
@@ -322,4 +323,46 @@ test("span: the checker on a script that uses it — c4-ch06-t01's crayon answer
   assert.deepEqual(byDefault, []);
   const wrong = await errorsGained("c4-maths-ch06-t01", (s) => { ab(s).params.spans = [{ from: 3, to: 9, label: "9 khaane" }]; });
   assert.ok(wrong.some((e) => /params out of range/.test(e)), wrong.join("\n"));
+});
+
+// ───────────────────────────── 5. the straight angle on a crossing ─────────────────────────────
+
+test("straight: one arc from line 1's right ray round to its left ray, above it, written 180° clear of the arc and of every label", () => {
+  for (let deg = 20; deg <= 160; deg += 7) for (const straight of [true, "?"]) {
+    const x = ok({ template: "lines@1", kind: "cross", deg, ends: ["A", "B", "C", "D"], point: "O", angles: [{ at: 1, value: deg }, { at: 2, value: 180 - deg }, { at: 3, value: "?" }], straight });
+    const sc = x.script, arc = sc.ops.find((o) => o.id === "straight"), t = sc.ops.find((o) => o.id === "straightT"), l1 = sc.ops.find((o) => o.id === "l1");
+    const O = [(l1.from[0] + l1.to[0]) / 2, (l1.from[1] + l1.to[1]) / 2];
+    const ds = arc.points.map((p) => Math.hypot(p[0] - O[0], p[1] - O[1]));
+    assert.ok(Math.max(...ds) - Math.min(...ds) < 0.5, "a circular arc round the crossing");
+    assert.ok(Math.abs(arc.points[0][1] - O[1]) < 0.5 && arc.points[0][0] > O[0] && Math.abs(arc.points.at(-1)[1] - O[1]) < 0.5 && arc.points.at(-1)[0] < O[0], "from the right ray to the left ray");
+    assert.ok(arc.points.every((p) => p[1] <= O[1] + 0.5), "above line 1: angles 1 and 2");
+    assert.equal(t.text, straight === true ? "180°" : "?");
+    const tb = opGeometry(t).box;
+    assert.ok(!arc.points.some((p) => p[0] >= tb.x && p[0] <= tb.x + tb.w && p[1] >= tb.y && p[1] <= tb.y + tb.h), `${deg}: the words clear of the arc`);
+    assert.ok(tb.y >= 0, `${deg}: inside the board`);
+    // every angle label stays inside the arc (they are the parts the straight angle is made of)
+    for (const a of sc.ops.filter((o) => /^a\d$/.test(o.id))) assert.ok(Math.hypot(a.at[0] - O[0], a.at[1] - O[1]) < 108, `${deg}: ${a.text} inside the arc`);
+    assert.deepEqual(x.facts.counts.angles, straight === true ? [deg, 180 - deg, 180] : [deg, 180 - deg]);
+  }
+  // without it the crossing draws as before (the live and staged lines boards are pinned by the scripts' own tests)
+  assert.equal(ok({ template: "lines@1", kind: "cross", deg: 50, angles: [{ at: 1, value: 50 }] }).script.ops.some((o) => o.id === "straight"), false);
+});
+
+test("straight: refused on parallel lines and in any other form; no second view (a crossing has none yet)", () => {
+  for (const straight of [false, 180, "180", "yes", null]) refused({ template: "lines@1", kind: "cross", deg: 50, straight }, "lines_straight");
+  refused({ template: "lines@1", kind: "parallel", transversal: { deg: 60 }, straight: true }, "lines_straight");
+  const ref = { template: "lines@1", params: { kind: "cross", deg: 50, angles: [{ at: 1, value: 50 }, { at: 2, value: 130 }], straight: true } };
+  assert.equal(resolveBoardRef(ref).ok, true);
+  assert.equal(altCall(ref, {}), null);
+  assert.equal(C.viewOf(ref), null);
+  assert.equal(C.figureOf(ref), C.figureOf({ template: "lines@1", params: { kind: "cross", deg: 50, angles: [{ at: 1, value: 50 }, { at: 2, value: "?" }] } }), "the straight angle is no part of the posed figure");
+});
+
+test("straight: the checker on a script that uses it — c7-ch05-t01 s1 e1's reason states 180 over a board that now draws it", () => {
+  const s = scriptAt("c7-maths-ch05-t01"), e1 = (x) => x.skills[0].explain[0].ask;
+  assert.match(e1(s).why.hi, /180/);
+  const d = (x) => C.d35ReportLines(x).filter((l) => /s1\/e1\.why: states "180"/.test(l));
+  assert.equal(d(s).length, 1, "before: 180 is said over a crossing that does not write it");
+  e1(s).answerBoard.params.straight = true;
+  assert.deepEqual(d(s), []);
 });

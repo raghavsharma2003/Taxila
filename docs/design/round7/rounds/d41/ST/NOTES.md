@@ -54,3 +54,8 @@ identical.
   between radius moved from 225° to 150° (the shots showed it along the centre label's leader). Left: C6 (the checker
   expands without a language, so it reads "6 spaces" where a Hinglish turn draws "6 khaane": both are the template's words,
   the same as the legend rows), C7 (the pencil script still needs its own change; in REPORT). Shots retaken.
+- Full gate at 3ef8552d: tsc 0, vite build 0, prompt budget PASS, check --all 0, test:all 8498/8517 pass; 3 failing suites
+  all d40 base tests reading missing docs/.../d39/drives/*.json (gate-reads-no-docs, r8-d40-056a, r8-d40-056d).
+- Main's optional item 5 (message 06:02, S7 Q3): `lines@1` cross `straight: true | "?"`, the straight angle above line 1
+  written 180°; no second view (lines@1 has none); clears c7-ch05-t01 s1 e1's d35 "states 180" line. Tests 19 pass;
+  lines tests pass; baseline identical; shots added.
