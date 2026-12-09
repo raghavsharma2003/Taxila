@@ -46,3 +46,6 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   c4-ch04-t01 a7eb0c7fae59744e6; each also judges the author's walk-fault rows. Test failures seen by authors:
   r8-director27-043 and r8-learning-director32 pin c4-maths-ch03-t01's old state; r8-d40-056a misses a d39 drive fixture
   (not ours).
+- 2026-12-09: main ruled on Q1 / S4-R1 / S4-R2 (RULINGS M1 to M3). c4-maths-ch03-t02 and c4-maths-ch04-t01 joined
+  STANDARD_STAGED (all three modes 0 as members; `--all` 0; director30 and live-scripts tests pass). Their fixers get
+  asked worked steps (M2) as main's addition.

@@ -15,3 +15,17 @@ Where plain mode (director27, quick question on every beat once a step is asked)
 where point and card fit) pull apart, the author may keep one told step of 10 words or fewer before the first question
 and move the rest into the child's own step, as c4-ch03-t01's author did. Asked of main as Q1 (QUESTIONS.md); until
 main answers, this holds.
+
+## Main's rulings on Q1, S4-R1 and S4-R2 (main session, 2026-12-09)
+- **M1 (Q1).** A staged script that has passed `--standard` joins `STANDARD_STAGED` (`check.mjs`), as the three worked
+  staged scripts did (Learning 019 Part 2): per topic, in its own small commit on this branch, at the moment it passes
+  all three modes as a member, with a one-line comment "(round d41 S4, <date>: brought to the standard, read loop
+  <verdict>)". Not before (CI runs every staged script; an unready member turns it red). Main takes the union of the four
+  sessions' additions at merge. S4 adds members itself (one shared file: no agent edits `check.mjs`); the comment's
+  verdict is written "under way" at joining and set to the read loop's verdict at the end.
+- **M2 (S4-R2).** One told step of 10 words or fewer is a stopgap only: once a topic is a member, its worked examples
+  get asked steps as the live six have (Learning 017 A.4), and the topic is walked again. In S4 this goes to the topic's
+  fixer as main's addition on its first pass (so the second reader hears it), or to the author where the topic is a
+  member before its read.
+- **M3 (S4-R1).** Right: d41 brings scripts to the live standard, v2.4 fields included; not stopping at the checker.
+  Every new field is solved blind and read in the loop like the rest.
