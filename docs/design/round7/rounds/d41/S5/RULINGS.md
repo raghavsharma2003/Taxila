@@ -101,3 +101,12 @@ bare value, the short yes/no forms with and without haan/nahi, and the bare corr
 reasons and multi-number replies are the grader's: listed per topic in REPORT under "Replies the grader marks wrong"
 (card, reply, read), drives kept in the repo; they do not hold a topic back; readers fault only misses inside the
 script's part. No accept form that a wrong answer could also be said with. (Refines S5-5.)
+
+## M17 (main, 13:51 UTC): when the reply-form tail stops
+A topic closes when its last read finds no A or B outside reply forms AND a fresh reader sample of at least 100 in-scope
+reply forms finds at most 2 misses; those are fixed and listed, with no further read. Every accept form added in the tail
+is held against the wrong side (`tests/r8-script-cards-hear.test.mjs`, the G4 wall, run with the script; a reader asks of
+each new form whether a child with the WRONG answer could say exactly this; a form that fails is removed). REPORT gives the
+count of forms added in the tail and the last sample's numbers. Method-phrased and multi-number replies are not chased.
+S5 runs that test on its six scripts from a scratch copy whose STAGED list names them (the test itself unedited):
+`/tmp/claude-0/s/045955851473/scratchpad/d41/g4/g4.test.mjs`.
