@@ -173,3 +173,13 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   93a3f7708) 1 A (Hindi form "jagah"), 1 B (prompt's colons break optionsIn) → fixer6 (author id).
 - M20 done: ch02 relabel2 read (`a3c6a2144ae1ae334`, 5a99927ad) ready; ch05-t02 relabel2 read (`a9b8af8627355a005`,
   8c633ed1b) ready; blind re-solves agree. Final G4/W3 walls 24/24 for all four. REPORT section added.
+
+## Stopped 14:55 UTC (main: the owner asked everything to stop)
+- No agent is running; none was stopped mid-work. Working tree clean; branch pushed.
+- M20 relabel: DONE. c7-ch02-t01 (Meenu/Golu, Bablu/Pinki; 8f8b7e7ca, c6df5e916) and c7-ch05-t02 (pehli/doosri jodi,
+  pehli/doosri crossing; 61329a5df, 1dbe72ec7): scoped reads say ready (relabel2-*.md), blind re-solves agree.
+- G4 wall run: DONE. All four topics in a scratch STAGED: 24/24 tests pass (G4, W3 included). Recorded in REPORT.md
+  "The G4 wall" (96e264ca0). Seven modes: 0 everywhere except --d32 = the six M8-listed cards; --all 0.
+- Next step: none owed by S7. Main's merge: enter the six M8 cards (PICTURE_NONE) and add c7-ch03-t01, c7-ch05-t01,
+  c7-ch05-t02 to D32_READY + D32_PICTURES_READY; re-pin the list tests named in REPORT; add the four topics to
+  tests/r8-script-cards-hear.test.mjs STAGED (they pass). Then a judged run.
