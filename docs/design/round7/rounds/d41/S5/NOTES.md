@@ -257,3 +257,22 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch01-t01 | read of pass 9 | (agent) | | started |
 | c5-ch13-t01 | fixer pass 8 done | add0e5aa92990247f | 60752154c | e3 forms share the verb; c2 reask one yes/no; bells school/mandir ki ghanti (M20); G4 clean; modes ok |
 | c5-ch13-t01 | M17 fifth sample (+ pass 8 heard) | (agent) | | started |
+
+## Stopped 14:55 UTC (main: the owner asked everything to stop)
+No agent is started after this. The two running at the stop (ch01-t01 read of pass 9, aaccd8ed9cdb681a4; ch13-t01 fifth
+sample, afc5c4035862399c7) were told to commit their reports (UNFINISHED if partial) and end; their rows follow below.
+Gates so far: tsc 0, vite build 0, prompt budget PASS; test:all to run when idle (pre-existing d40 failures and the
+pinned-list tests are named in REPORT). REPORT.md is a draft from before M17-M21: it must be rewritten at the end.
+
+| topic | where it is | next step |
+|---|---|---|
+| c5-maths-ch01-t01 | pass 9 (39c7202ef): s2.c2 and s3's labels are names the boards write (M20); in lists STANDARD_STAGED, D33-35; D32 at merge (19 PICTURE_NONE) | read of pass 9 (report p9-c5-ch01-t01.md: see if finished); then blind re-solve of s2.c2, s3 worked steps, s3 own step, s3.c3; then REPORT |
+| c5-maths-ch03-t01 | pass 7 (504dbb3a8): s1 e3 pehla/doosra (M20), joints fixed; M17 sample b: 0 misses; all six lists | blind re-solve of s1 e3 only; CLOSED after it |
+| c5-maths-ch03-t02 | pass 9 (86c4e08e8): every angle a person's name the board writes (M20, after colours were found undrawn); in lists STANDARD_STAGED, D33-35; D32 at merge (4 PICTURE_NONE) | a read of pass 9 (all M20 cards; judge ~20 names in one lesson) + small sample; then blind re-solve of the relabelled cards |
+| c5-maths-ch05-t01 | CLOSED: pass 6 (6dff047d9); M17 sample b 2 misses fixed; no M20 cards; lists STANDARD_STAGED, D33-35; D32 at merge (3 PICTURE_NONE) | none (REPORT) |
+| c5-maths-ch13-t01 | pass 8 (60752154c): e3 forms share the verb, c2 reask one yes/no, bells "school/mandir ki ghanti" (M20); in lists STANDARD_STAGED, D33-35; D32 at merge (4 PICTURE_NONE) | fifth M17 sample (m17-sample-g.md: see if finished); ≤2 misses closes it; then blind re-solve of s1 c1, s1 c2, s1 e3, s3 e1 |
+| c5-maths-ch13-t02 | pass 7 (91e77ae4c): s3 rem0.then Gopal/Lata (M20), read: ready yes; M17 second sample 2 misses fixed; all six lists; Q6 cards waiting on main (M19) | blind re-solve of s3 rem0.then; Q6 when SK's validator change lands |
+
+Agents to resume with SendMessage (ids): authors/fixers ch01 a5ce2e32fd319f286, ch03-t01 a72f99bbb50a9acd5, ch03-t02
+a454f819f58a5e1b2, ch05 aeec24bdc3ab7b28c, ch13-t01 add0e5aa92990247f, ch13-t02 ac0d4ba39047f7e7e. Scratch G4 copy:
+/tmp/claude-0/s/045955851473/scratchpad/d41/g4/g4.test.mjs (line 293's assert is commented there; uncomment to use).
