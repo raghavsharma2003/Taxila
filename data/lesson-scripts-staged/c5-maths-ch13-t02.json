@@ -439,25 +439,26 @@
        "template": "equal-groups@1",
        "params": {
         "sizes": [
-         5,
-         4,
-         4
+         3,
+         3,
+         2,
+         2
         ],
-        "title": "13 kursiyan, 3 rows"
+        "title": "10 kursiyan, 4 rows"
        }
       },
       "pictureCaption": {
-       "hi": "Yahan ek doosra number hai: 13 kursiyan 3 rows mein, 5, 4 aur 4.",
-       "en": "Here is another number: 13 chairs in 3 rows, 5, 4 and 4."
+       "hi": "Yahan ek doosra number hai: 10 kursiyan 4 rows mein, 3, 3, 2 aur 2.",
+       "en": "Here is another number: 10 chairs in 4 rows, 3, 3, 2 and 2."
       },
       "whyShort": {
-       "hi": "3 rows mein 5-5 ke liye 15 chahiye",
-       "en": "3 rows of 5 need 15"
+       "hi": "15 chahiye, aur 14 mein 1 kam hai",
+       "en": "15 are needed, and 14 is 1 short"
       }
      },
      "simpler": {
-      "hi": "2 rows mein 7-7 kursiyan lagi, aur ek bhi nahi bachi. Jab koi kursi na bache, tab rows ki ginti aur ek row ki kursiyan, dono factor hote hain.",
-      "en": "7 chairs sit in each of 2 rows, and not one is left. When no chair is left, the number of rows and the chairs in a row are both factors."
+      "hi": "14 kursiyan 3 rows mein baanto toh rows barabar nahi banti, kuch kursiyan bach jaati hain. Socho, kitni aur kursiyan aayein toh teeno rows poori aur barabar ho jaayein.",
+      "en": "Share 14 chairs into 3 rows and the rows do not come out equal; some chairs are left. Think how many more chairs would make all three rows full and equal."
      }
     },
     {
@@ -583,12 +584,12 @@
       "en": "The board has a rectangle of chairs: look at the rows and the chairs in each row."
      },
      "point": {
-      "hi": "Yeh kursiyon ka rectangle hai: 2 rows, har row mein 5. Ab 13 kursiyan socho: 13 bada number hai. Unhe bhi aise rectangle mein lagane ki koshish karo.",
-      "en": "This is a rectangle of chairs: 2 rows with 5 in each. Now think of 13 chairs: 13 is the bigger number. Try to set them in a rectangle like this too."
+      "hi": "Yeh kursiyon ka rectangle hai: 2 rows, har row mein 5. Ab 13 kursiyan socho: 13 in kursiyon se zyada hai. Unhe bhi aise rectangle mein lagane ki koshish karo.",
+      "en": "This is a rectangle of chairs: 2 rows with 5 in each. Now think of 13 chairs: 13 is more than these chairs. Try to set them in a rectangle like this too."
      },
      "pointAlt": {
-      "hi": "Number bada hone se rectangle zyada nahi bante. 13 kursiyon ke liye bhi koi doosra rectangle dhoondhkar dekho.",
-      "en": "A bigger number does not mean more rectangles. Look for another rectangle for 13 chairs too."
+      "hi": "Har rectangle factors ki ek jodi deta hai. Toh jis number ke zyada rectangle bante hain, uski factor list lambi hoti hai.",
+      "en": "Each rectangle gives one pair of factors. So the number that makes more rectangles has the longer factor list."
      },
      "ask": {
       "prompt": {
@@ -645,8 +646,8 @@
       }
      },
      "simpler": {
-      "hi": "Bada number hone se zyada factors nahi milte. Dono numbers ki kursiyon ke jitne rectangle bante hain, unhe gino; jiske zyada rectangle, uske zyada factors.",
-      "en": "A bigger number does not give more factors. Count the rectangles each number of chairs can make; more rectangles means more factors."
+      "hi": "Factors ki ginti ek list ki lambai hai, number ka size nahi. Dono numbers ke liye har row-ginti aazmao, aur jitni chalti hain, unhe gino.",
+      "en": "The count of factors is the length of a list, not the size of the number. For both numbers try every row count, and count the ones that work."
      }
     }
    ],
@@ -689,18 +690,24 @@
        "en": "For each row count, think whether 16 saplings share out evenly or some are left. Where some are left is the answer."
       },
       "told": {
-       "hi": "3 rows mein 16 paudhe 6, 5 aur 5 hote hain, barabar nahi; isliye 3 nahi chalta.",
-       "en": "In 3 rows the 16 saplings come out 6, 5 and 5, not equal; so 3 does not work."
+       "hi": "3 rows mein 16 paudhe 6, 5 aur 5 hote hain, barabar nahi; 1, 2 aur 4 rows mein poore lagte hain.",
+       "en": "In 3 rows the 16 saplings come out 6, 5 and 5, not equal; in 1, 2 and 4 rows they fit fully."
       },
       "resultBoard": {
-       "template": "equal-groups@1",
+       "template": "compare@1",
        "params": {
-        "sizes": [
-         6,
-         5,
-         5
-        ],
-        "title": "16 paudhe, 3 rows"
+        "left": {
+         "title": "3 rows mein 16",
+         "items": [
+          "6, 5, 5"
+         ]
+        },
+        "right": {
+         "title": "poore lagte",
+         "items": [
+          "1, 2, 4 rows"
+         ]
+        }
        }
       },
       "ask": {
@@ -761,8 +768,27 @@
        "en": "With 5, 6 or 7 rows some saplings are left too. The 8-row rectangle is just 2 × 8 turned round, found already."
       },
       "told": {
-       "hi": "Aage ki row-gintiyon mein bhi paudhe bachte hain, ya rectangle ulta hokar dobara aata hai.",
-       "en": "Further row counts leave saplings too, or a rectangle comes again turned round."
+       "hi": "Baaki 5, 6 aur 7 rows mein bhi paudhe bachte hain, aur 8 rows toh 2 × 8 ka hi ulta hai.",
+       "en": "The other row counts, 5, 6 and 7, leave saplings too, and 8 rows is just 2 × 8 turned round."
+      },
+      "resultBoard": {
+       "template": "compare@1",
+       "params": {
+        "left": {
+         "title": "bachte hain",
+         "items": [
+          "5 rows",
+          "6 rows",
+          "7 rows"
+         ]
+        },
+        "right": {
+         "title": "ulta",
+         "items": [
+          "8 rows = 2 × 8"
+         ]
+        }
+       }
       }
      }
     ],
@@ -845,8 +871,8 @@
      "en": "the factors of 16 are 1, 2, 4, 8 and 16"
     },
     "why": {
-     "hi": "har baar koi paudha nahi bacha, isliye rows aur ek row ki ginti, dono 16 ko poora baantte hain",
-     "en": "no sapling was left any time, so the rows and the count in a row both divide 16 exactly"
+     "hi": "in paanchon mein se har ek se 16 poora bant jaata hai",
+     "en": "16 divides exactly by each of these five"
     },
     "board": {
      "template": "shade-grid@1",
@@ -952,8 +978,8 @@
       "en": "25 chairs fit as 1 × 25 and 5 × 5, but 29 only as 1 × 29"
      },
      "whyAlt": {
-      "hi": "29 ki 5 rows mein kuch kursiyan bach jaati hain, jabki 25 ki 5 rows poori hain",
-      "en": "5 rows of 29 leave some chairs, while 5 rows of 25 are full"
+      "hi": "29 ko 2 se 28 tak kisi bhi number se baanto, kuch bachta hai; 25 ko 5 poora baantta hai",
+      "en": "share 29 by any number from 2 to 28 and something is left; 5 shares 25 exactly"
      },
      "accept": [
       "nahi",
@@ -1138,17 +1164,15 @@
       "targets": "c5-maths-ch13-t02-m-one-and-self",
       "wrongIfMis": "5, 7",
       "board": {
-       "template": "shade-grid@1",
+       "template": "equal-groups@1",
        "params": {
-        "rows": 5,
-        "cols": 7,
-        "shade": 0,
-        "labels": false
+        "heap": 35,
+        "title": "35"
        }
       },
       "viewCaption": {
-       "hi": "Board par kursiyon ka ek rectangle hai.",
-       "en": "The board has a rectangle of chairs."
+       "hi": "Board par 35 kursiyan ek dher mein hain, abhi rows mein nahi.",
+       "en": "The board has 35 chairs in one heap, not yet in rows."
       },
       "pictureBoard": {
        "template": "equal-groups@1",
@@ -1163,8 +1187,8 @@
        "en": "Here is another number: 12 chairs, 2 rows of 6."
       },
       "simpler": {
-       "hi": "35 ko 1 se shuru karke har number se baantkar dekho. Jahan koi kursi na bache, uske rectangle ke dono number factor hain.",
-       "en": "Share 35 by each number, starting from 1. Where no chair is left over, both numbers of that rectangle are factors."
+       "hi": "35 ko 1 se shuru karke har number se baantkar dekho. Jahan koi kursi na bache, wahan row-ginti aur ek row ki ginti, dono factor hain.",
+       "en": "Share 35 by each number, starting from 1. Where no chair is left, the row count and the count in a row are both factors."
       },
       "answerBoard": {
        "template": "equal-groups@1",
@@ -1184,8 +1208,8 @@
      "targets": "c5-maths-ch13-t02-m-bigger-more-factors",
      "move": "12 counters make 1 × 12, 2 × 6, 3 × 4; 13 counters make only the single line 1 × 13 → count the shapes that worked, not the size of the number",
      "say": {
-      "hi": "Tareeke gino, yaani kitne alag rectangle bante hain. Factors number ke size se nahi, rectangles ki ginti se badhte hain.",
-      "en": "Count the ways, that is, how many different rectangles can be made. Factors grow with the count of rectangles, not with the size of the number."
+      "hi": "Factors number ke size se nahi, uski barabar rows ke tareekon se aate hain: jitne tareeke, utni factor-jodiyan.",
+      "en": "Factors come from the ways a number makes equal rows, not its size: as many ways, so many factor pairs."
      },
      "simpler": {
       "hi": "Tareeke gino, number ka size mat dekho. Jitne zyada tareeke, utne zyada factors.",
@@ -1193,8 +1217,8 @@
      },
      "then": {
       "prompt": {
-       "hi": "9 kursiyan aur 11 kursiyan: inmein se kaunsi sirf ek lambi row wale rectangle mein hi lagti hain, 9 ya 11?",
-       "en": "9 chairs and 11 chairs: which of them fit only as one long-row rectangle, 9 or 11?"
+       "hi": "9 kursiyan aur 11 kursiyan: inmein se kaunsi sirf ek lambi row mein hi lagti hain, 9 ya 11?",
+       "en": "9 chairs and 11 chairs: which of them fit only in one long row, 9 or 11?"
       },
       "hindi": {
        "hi": "9 aur 11 kursiyon mein se kaun si ginti sirf ek seedhi line mein hi baith paati hai, 9 ya 11?",
@@ -1210,8 +1234,8 @@
        "en": "9 chairs go two ways, 1 × 9 and 3 × 3; 11 only as 1 × 11"
       },
       "whyAlt": {
-       "hi": "11 ÷ 3 mein 2 bachte hain, par 9 ÷ 3 = 3 poora",
-       "en": "11 ÷ 3 leaves 2, but 9 ÷ 3 = 3 whole"
+       "hi": "11 kursiyan 2, 3, 4 ya 5 rows mein kabhi barabar nahi lagti; 9 ki 3 rows poori hain",
+       "en": "11 chairs never fit evenly in 2, 3, 4 or 5 rows; 9 makes 3 full rows"
       },
       "accept": [
        "11 kursiyan",
@@ -1222,17 +1246,15 @@
       "targets": "c5-maths-ch13-t02-m-bigger-more-factors",
       "wrongIfMis": "9",
       "board": {
-       "template": "shade-grid@1",
+       "template": "equal-groups@1",
        "params": {
-        "rows": 3,
-        "cols": 3,
-        "shade": 0,
-        "labels": false
+        "heap": 9,
+        "title": "9"
        }
       },
       "viewCaption": {
-       "hi": "Board par kursiyon ka ek chaukor rectangle hai.",
-       "en": "The board has a square rectangle of chairs."
+       "hi": "Board par 9 kursiyan ek dher mein hain, abhi rows mein nahi.",
+       "en": "The board has 9 chairs in one heap, not yet in rows."
       },
       "pictureBoard": {
        "template": "equal-groups@1",
@@ -1247,8 +1269,8 @@
        "en": "Here is another number: 8 chairs, 2 rows of 4."
       },
       "simpler": {
-       "hi": "Board ki kursiyan ek se zyada rows mein bhi lagti hain. Doosre number ko bhi alag-alag rows mein lagakar dekho, phir batao kaunsi sirf ek row mein lagti hain.",
-       "en": "The chairs on the board fit in more than one row too. Try the other number in different rows, then say which fit only in one row."
+       "hi": "Har number ki kursiyan alag-alag row-gintiyon mein lagakar socho. Jis number ki ek lambi row ke siwa har row-ginti mein kursiyan bachti hain, woh sirf ek lambi row mein lagta hai.",
+       "en": "Think of each number's chairs in different row counts. The number that leaves chairs over in every row count but one long row fits only in one long row."
       },
       "answerBoard": {
        "template": "equal-groups@1",
@@ -1264,8 +1286,8 @@
       }
      },
      "sayAlt": {
-      "hi": "12 kursiyan 1 × 12, 2 × 6 aur 3 × 4 mein lagti hain, par 17 kursiyan sirf ek lambi row mein. Bada number, kam tareeke.",
-      "en": "12 chairs fit as 1 × 12, 2 × 6 and 3 × 4, but 17 chairs only in one long row. Bigger number, fewer ways.",
+      "hi": "12 kursiyan 1 × 12, 2 × 6 aur 3 × 4, teen tarah lagti hain, par usse badi 17 sirf ek lambi row mein.",
+      "en": "12 chairs fit three ways, 1 × 12, 2 × 6 and 3 × 4, but the bigger 17 only in one long row.",
       "board": {
        "template": "shade-grid@1",
        "params": {
@@ -1306,8 +1328,8 @@
       "en": "Think of the multiplying pair: 2 × 6 = 12. Once one number is found, its partner is a factor too."
      },
      "simpler": {
-      "hi": "Rows ki ginti likhne ke baad ruko. Ab ek row ki kursiyan gino, woh doosra factor hai.",
-      "en": "After writing the number of rows, stop. Now count the chairs in one row: that is the second factor."
+      "hi": "Rows ki ginti ek factor hai. Number ko us ginti se baanto: jo aaye, woh doosra factor hai.",
+      "en": "The number of rows is one factor. Divide the number by that count: what comes out is the other factor."
      },
      "then": {
       "prompt": {
@@ -1335,7 +1357,9 @@
        "8 kursiyan",
        "eight",
        "aath",
-       "8 hai"
+       "8 hai",
+       "5 × 8",
+       "5 aur 8"
       ],
       "targets": "c5-maths-ch13-t02-m-miss-pairs",
       "wrongIfMis": "koi nahi",
@@ -1351,8 +1375,8 @@
        "en": "The board has all the chairs in one heap, not yet in rows."
       },
       "simpler": {
-       "hi": "40 kursiyan 5 barabar rows mein hain. Ek row mein jitni kursiyan hain, woh number bhi 40 ka factor hai.",
-       "en": "40 chairs are in 5 equal rows. The number of chairs in one row is also a factor of 40."
+       "hi": "Socho, 40 kursiyan 5 barabar rows mein lagao. Ek row mein jitni kursiyan aayengi, woh number bhi 40 ka factor hai.",
+       "en": "Think of setting 40 chairs in 5 equal rows. The number of chairs one row gets is also a factor of 40."
       },
       "answerBoard": {
        "template": "shade-grid@1",
@@ -1382,8 +1406,8 @@
     "hi": "Ab ek tez tareeka aata hai: factors ko jodiyon mein likhna, taaki koi bhi chhoote nahi.",
     "en": "Next comes a quicker way: writing factors in pairs, so that none is missed.",
     "simpler": {
-     "hi": "Barabar rows ki ginti aur ek row ki ginti, dono factor hoti hain. Ab inhe jodiyon mein likhna seekhenge.",
-     "en": "The number of equal rows and the count in a row are both factors. Next we learn to write them in pairs."
+     "hi": "Rows ki ginti aur ek row ki ginti, dono us number ke factor hote hain. Aage ek kram aata hai jisse koi factor nahi chhootta.",
+     "en": "The number of rows and the count in a row are both factors of the number. Next comes an order that misses no factor."
     }
    }
   },
@@ -1440,8 +1464,8 @@
       "en": "The board has chairs in equal rows; look at the rows times the chairs in a row."
      },
      "point": {
-      "hi": "Yeh 20 kursiyan 4 rows mein hain, har row mein 5. 20 ki har factor ki jodi ka guna 20 hai: 1 × 20, 2 × 10 aur 4 × 5. 3 nahi chalta, 20 ko 3 se baanto toh 2 bachte hain.",
-      "en": "These 20 chairs are in 4 rows of 5. Every factor pair of 20 has the product 20: 1 × 20, 2 × 10 and 4 × 5. 3 does not work: sharing 20 by 3 leaves 2."
+      "hi": "Yeh 20 kursiyan 4 rows mein hain, har row mein 5: 4 × 5 ek factor ki jodi hai, guna 20. 3 nahi chalta, 20 ko 3 se baanto toh 2 bachte hain.",
+      "en": "These 20 chairs are in 4 rows of 5: 4 × 5 is a factor pair, product 20. 3 does not work: sharing 20 by 3 leaves 2."
      },
      "pointAlt": {
       "hi": "Factor ki jodi woh do number hain jinka guna number deta hai. 20 ke liye 4 aur 5 aisi jodi hai, kyunki 4 × 5 = 20.",
@@ -1449,12 +1473,12 @@
      },
      "ask": {
       "prompt": {
-       "hi": "In jodiyon ke saare number gino. 20 ke kitne factors hain?",
-       "en": "Count all the numbers in these pairs. How many factors does 20 have?"
+       "hi": "20 ki saari jodiyan 1 × 20, 2 × 10 aur 4 × 5 hain. In jodiyon ke saare number gino: 20 ke kitne factors hain?",
+       "en": "All the pairs of 20 are 1 × 20, 2 × 10 and 4 × 5. Count all the numbers in these pairs: how many factors does 20 have?"
       },
       "hindi": {
-       "hi": "Teeno jodi ke number ek-ek karke gino; 20 ke kul kitne factor bante hain?",
-       "en": "Count the numbers of the three pairs one by one; how many factors does 20 have in all?"
+       "hi": "1 × 20, 2 × 10 aur 4 × 5 ke number ek-ek karke ginti karo; kul kitne alag number bante hain?",
+       "en": "Count the numbers of 1 × 20, 2 × 10 and 4 × 5 one by one; how many different numbers are there in all?"
       },
       "reask": {
        "hi": "1 × 20, 2 × 10 aur 4 × 5 ki jodiyon mein 20 ke kitne alag factors hain?",
@@ -1537,8 +1561,8 @@
       "en": "The pairs of 36 in order from 1: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 5 does not work, then 6 × 6. The next, 9 × 4, would repeat a pair, so stop here."
      },
      "pointAlt": {
-      "hi": "Jodi ka chhota number badhta hai aur bada ghatta hai: 1 ke saath 36, 2 ke saath 18, 4 ke saath 9. Jahan dono ek jaise ho jaayein, wahan khoj khatam.",
-      "en": "The small number of a pair grows as the big one shrinks: 36 with 1, 18 with 2, 9 with 4. Where the two become the same, the search ends."
+      "hi": "6 × 6 mein dono taraf ek hi number hai, toh woh ek hi factor hai. List mein har factor sirf ek baar aata hai.",
+      "en": "In 6 × 6 the same number is on both sides, so it is one factor. Each factor comes in the list only once."
      },
      "ask": {
       "prompt": {
@@ -1568,7 +1592,8 @@
        "ek",
        "1 baar",
        "one time",
-       "sirf ek baar"
+       "sirf ek baar",
+       "ek hi baar"
       ],
       "wrongIfMis": "do baar",
       "answerBoard": {
@@ -1722,11 +1747,11 @@
     ],
     "yourStep": {
      "prompt": {
-      "hi": "1, 2 aur 4 se 28 poora bantta hai. Har ek ka saathi bhi lekar, 28 ke saare factors chhote se bade kram mein kya hain?",
-      "en": "1, 2 and 4 share 28 exactly. Taking each one's partner too, what are all the factors of 28, from smallest to biggest?"
+      "hi": "1, 2 aur 4 se 28 poora bantta hai. Har ek ka saathi bhi lekar, 28 ke saare factors kya hain?",
+      "en": "1, 2 and 4 share 28 exactly. Taking each one's partner too, what are all the factors of 28?"
      },
      "hindi": {
-      "hi": "1, 2 aur 4 ko unke jodidaaron ke saath rakho; 28 ki poori factor list kya banegi?",
+      "hi": "1, 2 aur 4 ko unke saathiyon ke saath rakho; 28 ki poori factor list kya banegi?",
       "en": "Put 1, 2 and 4 with their partners; what will the whole factor list of 28 be?"
      },
      "reask": {
@@ -1865,18 +1890,19 @@
       "template": "equal-groups@1",
       "params": {
        "sizes": [
-        10,
-        10,
-        10,
         8,
+        8,
+        8,
+        7,
+        7,
         7
        ],
        "title": "1, 3, 9, 15, 45"
       }
      },
      "viewCaption": {
-      "hi": "Yahan kursiyan rows mein hain; aakhri do rows chhoti hain.",
-      "en": "Here the chairs are in rows; the last two rows are short."
+      "hi": "Yahan kursiyan rows mein hain, par rows barabar nahi.",
+      "en": "Here the chairs are in rows, but the rows are not equal."
      },
      "simpler": {
       "hi": "45 ki jodiyan banao: 1 × 45 aur 3 × 15. Ab 9 ka saathi dhoondho jo guna karke 45 banaye, woh list mein nahi hai.",
@@ -2077,26 +2103,26 @@
     {
      "targets": "c5-maths-ch13-t02-m-miss-pairs",
      "move": "factor rainbow for 24: arcs join 1-24, 2-12, 3-8, 4-6 → each factor found brings its partner → a number with no arc is not yet checked",
-     "board": {
-      "template": "shade-grid@1",
-      "params": {
-       "rows": 3,
-       "cols": 9,
-       "shade": 0,
-       "labels": false
-      }
-     },
-     "viewCaption": {
-      "hi": "Board par kursiyan barabar rows mein hain.",
-      "en": "The board has chairs in equal rows."
-     },
      "say": {
       "hi": "Har factor ka ek saathi hota hai: number ko us factor se baanto, jo aaye woh saathi hai.",
       "en": "Every factor has a partner: divide the number by that factor, and what comes out is the partner."
      },
      "sayAlt": {
       "hi": "27 kursiyan 3 rows mein hon toh har row mein 9 hain. Isliye 3 ke saath uska saathi 9 bhi 27 ka factor hai.",
-      "en": "27 chairs in 3 rows means 9 in each row. So along with 3, its partner 9 is also a factor of 27."
+      "en": "27 chairs in 3 rows means 9 in each row. So along with 3, its partner 9 is also a factor of 27.",
+      "board": {
+       "template": "shade-grid@1",
+       "params": {
+        "rows": 3,
+        "cols": 9,
+        "shade": 0,
+        "labels": false
+       }
+      },
+      "viewCaption": {
+       "hi": "Board par kursiyan barabar rows mein hain.",
+       "en": "The board has chairs in equal rows."
+      }
      },
      "simpler": {
       "hi": "Ek factor mile toh number ko usse baanto. Jo jawab aaye, wahi uska saathi hai.",
@@ -2287,8 +2313,8 @@
     "hi": "Ab 7 ki table ki chhalaangon se factor aur multiple ka rishta dekhenge.",
     "en": "Next, jumps along the table of 7 will show how a factor and a multiple are linked.",
     "simpler": {
-     "hi": "Ab 7-7 ki chhalaangon se factor aur multiple ka rishta samjhenge.",
-     "en": "Next, jumps of 7 will show how a factor and a multiple are linked."
+     "hi": "Kisi number ke saare factors uski jodiyon mein milte hain. Aage chhalaangon ki line par factor aur multiple ka farq aata hai.",
+     "en": "All of a number's factors are in its pairs. Next, a line of jumps shows the difference between a factor and a multiple."
     }
    }
   },
@@ -2555,8 +2581,8 @@
       "en": "The board has marks for equal jumps, and one number in between shown apart."
      },
      "point": {
-      "hi": "8 ki table mein 24 ke baad seedha 32 aata hai. 28 beech mein reh jaata hai: 28 ko 8 se baanto toh 4 bachta hai.",
-      "en": "In the table of 8, 32 comes straight after 24. 28 is left in between: sharing 28 by 8 leaves 4 over."
+      "hi": "8 ki table 24 se seedha 32 jaati hai. 28 beech mein hai: 28 ko 8 se baanto toh 4 bachta hai, isliye 8, 28 ka factor nahi.",
+      "en": "The table of 8 goes from 24 straight to 32. 28 is in between: sharing 28 by 8 leaves 4, so 8 is not a factor of 28."
      },
      "pointAlt": {
       "hi": "28 ko 8-8 ke hisson mein baanto: teen hisse 24 dete hain aur 4 reh jaate hain. Kuch reh jaaye toh 8, 28 ka factor nahi.",
@@ -2748,8 +2774,16 @@
        "en": "In the table of 9 we have reached 9 × 4 = 36. We are not at 63 yet, so carry the table on."
       },
       "told": {
-       "hi": "Ab yahi jaanch doosri table par karo, 63 ki taraf badhte hue.",
-       "en": "Now do the same check on the other table, going towards 63."
+       "hi": "9 ki table 9, 18, 27 se 36 tak aayi: 9 × 4 = 36, aur aage jaana hai.",
+       "en": "The table of 9 came through 9, 18, 27 to 36: 9 × 4 = 36, and there is further to go."
+      },
+      "resultBoard": {
+       "template": "number-line-scale@1",
+       "params": {
+        "from": 0,
+        "to": 36,
+        "step": 9
+       }
       }
      }
     ],
@@ -2902,27 +2936,6 @@
       "hi": "Board par ek table ke barabar nishaan hain.",
       "en": "The board has the equal marks of a table."
      },
-     "pictureBoard": {
-      "template": "compare@1",
-      "params": {
-       "left": {
-        "title": "10 ke factors",
-        "items": [
-         "1, 2, 5, 10"
-        ]
-       },
-       "right": {
-        "title": "10 ke multiples",
-        "items": [
-         "10, 20, 30"
-        ]
-       }
-      }
-     },
-     "pictureCaption": {
-      "hi": "Yahan ek doosra number hai: 10 ke factors aur 10 ke multiples.",
-      "en": "Here is another number: the factors of 10 and the multiples of 10."
-     },
      "simpler": {
       "hi": "Jo 18 se bade hain, unhe hata do. Jo bacha, usse 18 ko baantkar dekho.",
       "en": "Cross out the ones bigger than 18. Try sharing 18 by the one that is left."
@@ -2940,6 +2953,18 @@
         }
        ]
       }
+     },
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "groups": 3,
+       "each": 5,
+       "title": "15 ko 5-5 mein"
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan ek doosra number hai: 15 cheezein 5-5 ke 3 group mein baanti, kuch nahi bacha.",
+      "en": "Here is another number: 15 things shared into 3 groups of 5, nothing left."
      }
     },
     {
@@ -2989,28 +3014,6 @@
       "hi": "Board par ek pahade ke nishaan barabar doori par hain.",
       "en": "The board has the marks of a times table at equal gaps."
      },
-     "pictureBoard": {
-      "template": "compare@1",
-      "params": {
-       "left": {
-        "title": "12 ke factors",
-        "items": [
-         "1, 2, 3",
-         "4, 6, 12"
-        ]
-       },
-       "right": {
-        "title": "12 se bade",
-        "items": [
-         "koi nahi"
-        ]
-       }
-      }
-     },
-     "pictureCaption": {
-      "hi": "Yahan ek doosra number hai: 12 ke factors, aur unmein koi 12 se bada nahi.",
-      "en": "Here is another number: the factors of 12, none of them bigger than 12."
-     },
      "simpler": {
       "hi": "8 ki table 40 tak bolo. Kisi ki table mein aane wale number ko kya kehte hain, woh yaad karo.",
       "en": "Say the table of 8 up to 40. Remember what we call a number that comes in another number's table."
@@ -3028,6 +3031,18 @@
         }
        ]
       }
+     },
+     "pictureBoard": {
+      "template": "equal-groups@1",
+      "params": {
+       "groups": 5,
+       "each": 3,
+       "title": "3 × 5 = 15"
+      }
+     },
+     "pictureCaption": {
+      "hi": "Yahan ek doosra number hai: 3-3 ke 5 group, kul 15.",
+      "en": "Here is another number: 5 groups of 3, 15 in all."
      }
     },
     {
@@ -3147,8 +3162,8 @@
       "en": "The jump size is the factor, the landing spot the multiple. Jumps of 7 land on 14: 7 is the factor, 14 the multiple."
      },
      "sayAlt": {
-      "hi": "7 × 2 = 14 hai, toh 14 ko 7 poora baantta hai. Jo baantta hai woh factor, jo bada nikalta hai woh multiple.",
-      "en": "7 × 2 = 14, so 7 shares 14 exactly. The one that shares is the factor, the bigger one the multiple."
+      "hi": "7 × 2 = 14 hai, toh 14 ko 7 poora baantta hai. Jo baantta hai woh factor, aur jo us table mein aata hai woh multiple.",
+      "en": "7 × 2 = 14, so 7 shares 14 exactly. The one that shares is the factor, and the one in its table is the multiple."
      },
      "simpler": {
       "hi": "Kitna koodte ho, woh factor; kahan girte ho, woh multiple. Multiples number se shuru hokar badhte hain, factors usse aage nahi jaate.",
@@ -3205,17 +3220,6 @@
        "hi": "Board par left mein baat A hai, right mein baat B.",
        "en": "On the board statement A is on the left, statement B on the right."
       },
-      "pictureBoard": {
-       "template": "equal-groups@1",
-       "params": {
-        "heap": 34,
-        "title": "34"
-       }
-      },
-      "pictureCaption": {
-       "hi": "Yahan 34 cheezein ek hi dher mein hain, abhi baanti nahi.",
-       "en": "Here 34 things are in one heap, not yet shared out."
-      },
       "simpler": {
        "hi": "Jo number doosre ko poora baant de, wahi uska factor hai. Dekho 17 se 34 bantta hai ya 34 se 17.",
        "en": "The number that divides the other exactly is its factor. See whether 17 divides 34 or 34 divides 17."
@@ -3239,6 +3243,18 @@
          "side": "left"
         }
        }
+      },
+      "pictureBoard": {
+       "template": "equal-groups@1",
+       "params": {
+        "groups": 2,
+        "each": 6,
+        "title": "12 cheezein"
+       }
+      },
+      "pictureCaption": {
+       "hi": "Yahan ek doosra number hai: 12 cheezein, 6-6 ke 2 group.",
+       "en": "Here is another number: 12 things, 2 groups of 6."
       }
      }
     }
@@ -3252,7 +3268,7 @@
    "en": "A sweet-maker has 44 laddoos, and every box gets the same number, none left over. How many laddoos can one box hold: every answer?"
   },
   "hindi": {
-   "hi": "44 mithaiyaan dibbon mein aise bharni hain ki har dibbe mein barabar aayein aur kuch na bache. Har dibbe mein kitni ja sakti hain, saari gintiyan?",
+   "hi": "44 mithaiyaan dabbon mein aise bharni hain ki har dabbe mein barabar aayein aur kuch na bache. Har dabbe mein kitni ja sakti hain, saari gintiyan?",
    "en": "44 sweets are packed into boxes so each box gets the same and nothing is left. How many can go in each box: every count?"
   },
   "reask": {

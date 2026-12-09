@@ -1,0 +1,60 @@
+# Fixer: c5-maths-ch13-t02 (c5-ch13-t02), d41 S5
+
+I fixed every A and B in `reader-c5-ch13-t02.md`. I left none, and none was a misreading of the held screen. Each fix is heard in the
+final walk `…/a-c5-ch13-t02/w11/`, with the turns before and after it.
+
+| # | finding | fixed: what is now said or drawn | heard |
+|---|---|---|---|
+| A1 | s2 e1 card | "20 ki saari jodiyan 1 × 20, 2 × 10 aur 4 × 5 hain. In jodiyon ke saare number gino: 20 ke kitne factors hain?" The point keeps 4 × 5; the `hindi` form names the pairs. | all 4 walks, and after its help |
+| A2 | s1 rem1 then-board | Posed on a heap of 9; the 3×3 groups is now the answer board only. New simpler: "…Jis number ki ek lambi row ke siwa har row-ginti mein kursiyan bachti hain…" | stuck, offtopic |
+| A3 | s1 rem2 accept | Added "5 × 8" and "5 aur 8" (probe: correct). | — |
+| A4 | s1 rem2 then.simpler | "Socho, 40 kursiyan 5 barabar rows mein lagao…" | (not reached, Q6) |
+| B | s1 rem0 then-board | 5×7 grid → heap of 35. | stuck, offtopic, steering |
+| B | s2 c1 board | Rows 10,10,10,8,7 → 8,8,8,7,7,7: not five rows, not the key. A heap cannot hold 45. | steady 52 |
+| B | s2 rem0 say | The 3×9 now goes with `sayAlt`, which speaks 27 ÷ 3 = 9. The say is the method, over the card's heap. | steady, stuck |
+| B | told steps | Both steps 2 now have a resultBoard, so the told says its result. s1: "Baaki 5, 6 aur 7 rows…, 8 rows toh 2 × 8 ka hi ulta hai". s3: "9 ki table 9, 18, 27 se 36 tak aayi: 9 × 4 = 36…". s1 step 1's board is now a light compare so all the pages fit. | steady 16, 84 |
+| B | s1 e3 point | "13 in kursiyon se zyada hai". Saying "10" in the point is refused by the echo rule. | all |
+| B | s3 e3 point | "…4 bachta hai, isliye 8, 28 ka factor nahi." | steady 80 |
+| B | s1 worked close | why → "in paanchon mein se har ek se 16 poora bant jaata hai". Now said in all four closes. | steady 20 |
+| B | one-count reasons | s1 c2 whyAlt "29 ko 2 se 28 tak…"; s1 rem1 then.whyAlt "11 kursiyan 2, 3, 4 ya 5 rows mein kabhi barabar nahi…"; s1 e1 whyShort "15 chahiye, aur 14 mein 1 kam hai". | offtopic 6 |
+| B | s1 e1 help | The simpler ends on the card: "…kitni aur kursiyan aayein toh teeno rows poori aur barabar ho jaayein." | all |
+| B | s1 e3 ladder | Each help now has its own way in. Say: rows-ways → pairs. SayAlt: 12 in three ways vs 17 on its own 3×4 board. PointAlt: each rectangle is a pair. Simpler: the list's length, try every row count. The say cannot name 12 or 13 over the then-card's heap. | stuck, offtopic |
+| B | s2 e2 first help | pointAlt → "6 × 6 mein dono taraf ek hi number hai… har factor sirf ek baar". | steady, offtopic, steering |
+| B | bridges' simpler | Each says what is learnt, then what comes, in its own words. | stuck, steering |
+| B | s1 rem2 simpler | "Number ko us ginti se baanto: jo aaye, woh doosra factor hai" (no "gino 6"). | — |
+| B | pictures | s1 e1: 10 chairs in 4 rows (3,3,2,2). s3 c1: 15 shared into 3 groups of 5. s3 c2: 5 groups of 3. s3 rem0: 12 as 2 groups of 6. None writes factor or multiple, and none is the card's number, so the picture alone cannot answer. | — |
+
+**C fixed:**
+- "ek hi baar" accepted;
+- s2 yourStep no longer asks for an order;
+- jodidaar → saathi, dibba → dabba;
+- s3 rem0 sayAlt.
+
+**C left:**
+- table/pahada in the Hindi forms;
+- "likho" in help;
+- "Sonu sahi hai" reads as incorrect.
+
+**PICTURE_NONE for main:** none needed. The reader's candidate stays offered: "s2 e2: any drawn square pair (n × n) shows that n is listed once". Its 12 = 3 × 4 picture is kept.
+
+**Probes:** every changed card was probed with classifyFast. Keys and accept forms are correct, named wrong answers read as the mix-up, and no wrong reading grades right.
+
+**Keys** are unchanged and solved again: 1; 1,2,3,6; 10; 3; 1,2,4,8,16; 11; 8; 6; once; 5; 1,5,7,35; no; 7; 6; multiple; A.
+
+## Checks
+| mode | before | after |
+|---|---|---|
+| plain | 8 | 8 |
+| --d36 | 8 | 8 |
+| --standard, --d32, --d33, --d34, --d35 | 0 | 0 |
+
+- The 8 in plain and --d36 are all quick-question lines (S5-4).
+- `--all` exits 0.
+- **Walk:** matrix rc 0. The gated rows are the 6 rows of M4, all the walk's: steering 16/18 (four), offtopic 12 returnLed, steady 54 skillRemediation. The orderRemediation row has cleared. Pending rows went from 23 to 21.
+- **Tests:** 57 of 58 pass. The failure is `r8-learning-d32-lists` 18, which pins nine D32 topics; S5's list commits broke it, not this script.
+
+## Hear first
+- steady 14–20, 52–62, 80–86;
+- stuck 18–30;
+- offtopic 20–34;
+- steering 44–48.
