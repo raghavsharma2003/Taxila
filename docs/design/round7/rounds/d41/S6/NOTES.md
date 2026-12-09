@@ -67,3 +67,8 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - 11:20 UTC: merged origin/claude/r8-d41-tools (SK rules + ST's five boards, main's instruction; it contains the checker
   branch). ST's REPORT names no use for S6 topics; available: equal-groups@1 heap, wholes@1 shadeAt, shape@1 oval,
   number-line-scale@1 spans, lines@1 cross straight (180°). Authors of ch02-t02..t04 told of lines@1 straight.
+- Fixer ch02-t01 pass 1b (S3) done (a1c77432274d6cbb2): d2ef0edd. English names back, keys English + Hindi accepted;
+  glosses "Line segment, yaani rekhakhand" and "Ray, yaani kiran" only: the chapter one-word rule refuses "point, yaani
+  bindu" / "line, yaani rekha" even inside a gloss (for REPORT: a checker row for main, not a question that blocks).
+  --standard 0, four tests 58/58 (picture-turn passes again). Started second reader ch02-t01 = ad298f05b15bcdd36.
+  Running: fixer ch07-t05, reread ch07-t04, reread ch02-t01.
