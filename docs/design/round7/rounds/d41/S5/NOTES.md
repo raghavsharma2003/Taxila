@@ -91,3 +91,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 - 11:35 UTC, M9: four more modes. First runs (structure errors, --standard + mode): ch01-t01 d32 43 / d33 0 / d34 1 / d35 11;
   ch03-t01 24/1/4/8; ch05-t01 21/0/2/3; ch03-t02 39/0/5/3; ch13-t01 (author mid-work) ~190; ch13-t02 (untouched) 71/67/69/93.
   Outputs in S5/m9/. Plan: each topic's next fixer pass takes its M9 rows with the reader's, so one read covers both.
+| c5-ch01-t01 | fourth reader done | a4ee86fa2bf60d21b | 2b8dc771 | third read's rows cured; 1 new A (s2.e3 "4 ke baad" graded right); ready: no |
+| c5-ch01-t01 | fixer pass 4 | a5ce2e32fd319f286 | | started: A1 + 2 C + M9 modes (d32 43, d34 1, d35 11) |
