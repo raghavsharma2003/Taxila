@@ -229,7 +229,7 @@ function workItems(raw) {
 }
 /**
  * 058: the working a reply says. → { nums: number[] (every number, in order), roles: Map<index into nums, "operand" | "result"> (only the
- * numbers the word orders place), sums: { a, op, b, c }[] (c null when no result is said), unary: { op, b, c, bare }[] (a method with no
+ * numbers the word orders place), sums: { a, op, b, c, ci }[] (c null when no result is said; ci its index in nums), unary: { op, b, c, ci, bare }[] (a method with no
  * operand of its own; b the multiplier / the number added, c its result), open: boolean (an operation said without both operands) }, or
  * null when a number cannot be read. PURE.
  */
@@ -257,8 +257,8 @@ export function readWorking(raw) {
     if (x.k === "mult") {
       // "12 ka dugna 6": a sum, A × the multiplier; "dugna karke 28": a method with no operand
       const c = resultAfter(o, true);
-      if (xs[o - 1]?.k === "join" && xs[o - 1].j === "ka" && isN(o - 2)) { role(o - 2, "operand"); if (c >= 0) role(c, "result"); sums.push({ a: xs[o - 2].v, op: "×", b: x.m, c: c >= 0 ? xs[c].v : null }); }
-      else { open = true; if (c >= 0) role(c, "result"); unary.push({ op: "×", b: x.m, c: c >= 0 ? xs[c].v : null, bare: false }); }
+      if (xs[o - 1]?.k === "join" && xs[o - 1].j === "ka" && isN(o - 2)) { role(o - 2, "operand"); if (c >= 0) role(c, "result"); sums.push({ a: xs[o - 2].v, op: "×", b: x.m, c: c >= 0 ? xs[c].v : null, ci: c >= 0 ? at.get(c) : null }); }
+      else { open = true; if (c >= 0) role(c, "result"); unary.push({ op: "×", b: x.m, c: c >= 0 ? xs[c].v : null, ci: c >= 0 ? at.get(c) : null, bare: false }); }
       continue;
     }
     // the operand(s) before it: "B se op", "B ko op", or "A <ko|mein|mein se|aur|ka> B (se) op"
@@ -269,7 +269,7 @@ export function readWorking(raw) {
       // a sum in the Hinglish order: both operands before the operation, the number after it is its result
       const c = x.k === "fop" ? (isN(o + 1) ? o + 1 : -1) : resultAfter(o, true);
       role(L - 2, "operand"); role(L, "operand"); if (c >= 0) role(c, "result");
-      sums.push({ a: xs[L - 2].v, op: x.o, b: xs[L].v, c: c >= 0 ? xs[c].v : null });
+      sums.push({ a: xs[L - 2].v, op: x.o, b: xs[L].v, c: c >= 0 ? xs[c].v : null, ci: c >= 0 ? at.get(c) : null });
       continue;
     }
     if (x.k === "fop") {
@@ -278,7 +278,7 @@ export function readWorking(raw) {
       const c = isN(o + 1) ? o + 1 : -1;
       if (isN(o - 1)) role(o - 1, "operand");
       if (c >= 0) role(c, "result");
-      unary.push({ op: x.o, b: isN(o - 1) ? xs[o - 1].v : null, c: c >= 0 ? xs[c].v : null, bare: false });
+      unary.push({ op: x.o, b: isN(o - 1) ? xs[o - 1].v : null, c: c >= 0 ? xs[c].v : null, ci: c >= 0 ? at.get(c) : null, bare: false });
       continue;
     }
     if (isN(L) && se) {
@@ -286,12 +286,12 @@ export function readWorking(raw) {
       open = true;
       const c = resultAfter(o, true);
       role(L, "operand"); if (c >= 0) role(c, "result");
-      unary.push({ op: x.o, b: xs[L].v, c: c >= 0 ? xs[c].v : null, bare: false });
+      unary.push({ op: x.o, b: xs[L].v, c: c >= 0 ? xs[c].v : null, ci: c >= 0 ? at.get(c) : null, bare: false });
       continue;
     }
     if (isN(o - 1) && isN(o + 1)) {
       // "6 times 4", "11 into 4, 44": both operands about it (today's reading); "chaar guna 44" said alone may also be a method: four-fold, 44
-      if (x.o === "×" && !isN(o - 2) && !(xs[o - 2]?.k === "join") && o + 1 === xs.length - 1 - (xs.at(-1)?.k === "p" ? 1 : 0)) unary.push({ op: "×", b: xs[o - 1].v, c: xs[o + 1].v, bare: true });
+      if (x.o === "×" && !isN(o - 2) && !(xs[o - 2]?.k === "join") && o + 1 === xs.length - 1 - (xs.at(-1)?.k === "p" ? 1 : 0)) unary.push({ op: "×", b: xs[o - 1].v, c: xs[o + 1].v, ci: at.get(o + 1), bare: true });
       continue;
     }
     // an operation short of an operand: "4 guna karke 44", "guna karke 44", "minus 180"
@@ -299,7 +299,7 @@ export function readWorking(raw) {
     const c = resultAfter(o, false);
     if (isN(o - 1)) role(o - 1, "operand");
     if (c >= 0) role(c, "result");
-    if (c >= 0) unary.push({ op: x.o, b: isN(o - 1) ? xs[o - 1].v : null, c: xs[c].v, bare: false });
+    if (c >= 0) unary.push({ op: x.o, b: isN(o - 1) ? xs[o - 1].v : null, c: xs[c].v, ci: at.get(c), bare: false });
   }
   // A1: a number that follows a result word is a stated result
   xs.forEach((x, i) => { if (x.k === "n" && !roles.has(at.get(i)) && xs[i - 1]?.k === "res") roles.set(at.get(i), "result"); });

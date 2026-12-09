@@ -168,6 +168,36 @@ export function correctedTail(text) {
 
 // 050 workingTrue lives in server/grading/script-answer.js beside the reader of working (058 A2); exported here as before
 export { workingTrue };
+/**
+ * 058 B2 / B3: a reply that shows its method and ENDS on the key's value `kv`. "correct" when every sum it states is checked true by
+ * code and the operation that gives its last number is such a sum (B2: "11 ko 4 se guna karke 44"), or is a method with no operand of
+ * its own whose operation, applied to a number the card's prompt states, gives the key (B3: "4 se guna karke 44" at "bhuja 11 cm",
+ * "aadha karke 6" at "12 laddoo ka aadha"). "no_evidence" otherwise: she is asked again, never told she is wrong while her last number is
+ * the key, and the reply is not handed to a model (a model credits false working that ends on the key: "12 ka dugna 6"). PURE.
+ */
+export function methodRead(target, text, kv) {
+  const w = readWorking(text);
+  if (!w || !w.nums.length || Math.abs(w.nums.at(-1) - kv) >= 1e-9) return "no_evidence";
+  // (a choice, a denial, a question, a negative number, a unit the key does not have: never credited here)
+  if (/(?:^|[^\p{L}])(?:ya|yaa|or|nahi|nahin|nhi|not|no|galat|wrong)(?![\p{L}])|या|नहीं/iu.test(text) || QUESTION_BACK.test(untag(text))) return "no_evidence";
+  if (w.nums.some((v) => v < 0) && kv >= 0) return "no_evidence";
+  const ku = unitsAfterNumbers(String(target?.key ?? ""))[0] ?? null, said = unitsAfterNumbers(text);
+  if (said.length && (!ku || said.some((u) => u !== ku))) return "no_evidence";
+  const sums = w.sums.filter((x) => x.c != null);
+  if (sums.some((x) => Math.abs(applyOp(x.a, x.op, x.b) - x.c) >= 1e-9)) return "no_evidence";
+  const prompt = `${target?.item?.prompt_hi ?? ""} ${target?.item?.prompt_en ?? ""}`;
+  const pn = [];
+  for (const m of prompt.matchAll(/(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?/g)) { pn.push(Number(m[1])); if (m[2]) { pn.push(Number(m[2])); if (+m[2]) pn.push(m[1] / m[2]); } }
+  const fromPrompt = (u) => u.b != null && pn.some((p) => Math.abs(applyOp(p, u.op, u.b) - u.c) < 1e-9);
+  const methods = w.unary.filter((u) => u.c != null && !u.bare);
+  const last = w.nums.length - 1;
+  const fin = sums.find((x) => x.ci === last) ?? w.unary.find((u) => u.c != null && u.ci === last);
+  if (!fin) return "no_evidence";
+  // every method said on the way must check too
+  if (methods.some((u) => u !== fin && !fromPrompt(u))) return "no_evidence";
+  if (sums.includes(fin)) return "correct";
+  return fromPrompt(fin) ? "correct" : "no_evidence";
+}
 /** A normal form made only of yes / no ("haan", "nahi"). */
 const yesNoOnly = (c) => c.seq.length > 0 && c.seq.every((x) => x.t === "haan" || x.t === "nahi");
 /** 058 A4: a reply said as a question ("kya yeh sahi hai", "sahi hai kya", "…?"). */
@@ -1023,6 +1053,14 @@ export function classifyFast({ target, childText, asrConfidence, typed, chipId, 
         if (lone != null && !risky && F.some((cs) => numberOf(cs[0]) != null) && !formNums.has(lone)) return done("incorrect", "script_key");
         return toModel("word_key");
       }
+      // 058 B4 (K2's line marked "chaar guna 44" and "dugna karke 28" wrong at keys 44 cm and 28 cm): a reply that carries an operation
+      // word or two or more numbers and ENDS on the key's number is not decided here — B2 / B3 (methodRead) read it: correct where its
+      // method checks, else no evidence. A last number other than the key, one bare number, or a "ya" / risk word keeps today's read
+      const kvS = plainNumberKey(target.key);
+      if (kvS != null && numberOf(keyC) != null && !risky && (R.ops || R.nums.length >= 2) && R.nums.at(-1) === numberOf(keyC)) {
+        const m = methodRead(target, text, kvS);
+        return done(m, m === "correct" ? "script_method" : "script_method_unchecked");
+      }
       return done("incorrect", "script_key");
     }
   }
@@ -1068,10 +1106,15 @@ export function classifyFast({ target, childText, asrConfidence, typed, chipId, 
     // stand: `workingFalse`, applied in settleModelLabel)
     if (hit && (!back || back === "question") && workingTrue(text) === false) return { result: null, flags, text, scriptUnsure: "working_untrue", workingFalse: true };
     // 058 A1: a result said after a method with no operand of its own ("4 se guna karke 44") is not checked by the sum: never credited here
-    if (hit && (!back || back === "question") && readWorking(text)?.open) return done("no_evidence", "number_working_unchecked");
+    // (058 B3: such a method is read by methodRead — correct where it applies to a number of the card's prompt to give the key)
+    if (hit && (!back || back === "question") && readWorking(text)?.open) { const m = methodRead(target, text, kv); return done(m, m === "correct" ? "number_method" : "number_working_unchecked"); }
     if (hit && (!back || back === "question")) return done("correct", "number_working");
     if (hit) return done("no_evidence", "number_taken_back");
-    if (last != null) return { result: null, flags, text, numericMismatch: true };
+    // 058 B1 (this line set numericMismatch without comparing the last stated number to the key): set only when the last stated number
+    // differs from the key, or a "ya" / risk word is said (as before); a reply ending on the key goes to methodRead, never to "incorrect"
+    const riskyW = canon(text).words.some((x) => RISK.has(x));
+    if (last != null && (Math.abs(last - kv) >= 1e-9 || riskyW)) return { result: null, flags, text, numericMismatch: true };
+    if (last != null) { const m = methodRead(target, text, kv); return done(m, m === "correct" ? "number_method" : "number_working_unchecked"); }
   }
   if (kv != null && !denies && /[\p{N}\p{L}]/u.test(text)) {
     const ph = numberPhrases(text);
@@ -1085,6 +1128,9 @@ export function classifyFast({ target, childText, asrConfidence, typed, chipId, 
         const rh = !["why", "teachback"].includes(target.item?.kind) ? reasonHead(text) : null;
         const hv = rh ? numberPhrases(rh.head) : null;
         if (rh && hv?.length === 1 && Math.abs(hv[0] - kv) < 1e-9 && tailAgrees(target.key, rh.head) && !reasonTakesBack(rh.rest, rh.head, [kv], new Set(), [...(numberPhrases(target.item?.prompt_en ?? "") ?? []), ...(numberPhrases(target.item?.prompt_hi ?? "") ?? [])])) return done("correct", "number_reason_head");
+        // (058 B2: two or more numbers ending on the key whose working code checks true — "3 ka dugna 6", "15 ko 3 se bhaag karke 5" — are
+        // the key, by methodRead; anything else stays a re-ask)
+        if (Math.abs(ph.at(-1) - kv) < 1e-9 && methodRead(target, text, kv) === "correct") return done("correct", "number_method");
         return done("no_evidence", "number_hedge");
       }
       if (vals.length >= 2) { const last = ph.at(-1); return Math.abs(last - kv) >= 1e-9 ? { result: null, flags, text, numericMismatch: true } : sameThing ? done("correct", "number_selfcorrect") : { result: null, flags, text, nounMismatch: true }; }

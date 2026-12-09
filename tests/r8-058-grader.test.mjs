@@ -103,7 +103,7 @@ test("058 A4: a question read back at a yes / no card is no evidence, never corr
 });
 
 // ───────────── Part B: a right answer with its working is not told wrong ─────────────
-test("058 B pins: method replies that end on the key are not incorrect, in code or after a model's `correct`", { todo: "Part B" }, () => {
+test("058 B pins: method replies that end on the key are not incorrect, in code or after a model's `correct`", () => {
   for (const [c, s] of [["c3_44", "chaar guna 44"], ["c3_44", "4 se guna karke 44"], ["c2_28", "dugna karke 28"], ["e1_6", "aadha karke 6"], ["c2_11", "1 ghatake 11"],
     ["c3_44", "11 ko 4 se guna kiya toh 44 cm"], ["c3_44", "11 ka chaar guna 44"], ["c1_4", "1 ko 4 se guna karke 4"], ["w_9", "3 se guna karke 9"]]) {
     assert.notEqual(code(T[c](), s), "incorrect", s);
@@ -111,7 +111,7 @@ test("058 B pins: method replies that end on the key are not incorrect, in code 
   }
 });
 
-test("058 B2 / B3: checked working, or a method applied to a number of the card's prompt, is correct in code; anything else is asked again", { todo: "Part B" }, () => {
+test("058 B2 / B3: checked working, or a method applied to a number of the card's prompt, is correct in code; anything else is asked again", () => {
   // B2: the working is checked true and its result is the key
   for (const [c, s] of [["c3_44", "11 ko 4 se guna karke 44"], ["c3_44", "11 ko 4 se guna kiya toh 44 cm"], ["c1_4", "1 ko 4 se guna karke 4"]]) assert.equal(code(T[c](), s), "correct", s);
   // B3: no operand named; the operation on a number the prompt states gives the key
