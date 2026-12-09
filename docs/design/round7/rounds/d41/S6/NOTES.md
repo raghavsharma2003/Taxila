@@ -146,3 +146,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - r5 read ch07-t04 done (adb20a1d20d484260): 8cc57d2a, fca5add9. 1 A (s2 own-step hindi invites "25/30", refused). Decision:
   25/30 is an equal form of the key → back into accept, form ends on "5/6 ya 4/5". Sixth pass sent; a short read follows;
   blind: the s2 own step's accept changed only by an equal form (no re-solve needed for an added equivalent).
+- r4 read ch07-t05 done (ac2ff6fabc86e5444): 86f7ee48. 0 A, 2 B (13/6 and 14/6 not tied on the right-answer path; e2 told
+  reason lost the wholes). Fourth pass sent (a27e412fa337e3f69). Running: fixer ch02-t02, fixer ch07-t04 p6, fixer t05 p4.
+  Next free slot: ch02-t01 M9 pass (a1c77432274d6cbb2).
