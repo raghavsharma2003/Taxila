@@ -181,3 +181,28 @@ Checks:
 - `--all`: 0.
 - The four tests: 58 pass, 0 fail.
 - Walk `w9`: the only gated rows are steering 16 (M2).
+
+## Seventh pass (read `reports/r6-c6-ch07-t04.md`: B1, C1)
+- **B1, s2 workedExample.yourStep.simpler** → "Neeche dono taraf 30 hai, toh hisse ek size ke hain, aur jiske upar ke hisse zyada, wahi bhinn badi hai. Ab dono bhinn ke naam se batao ki badi kaun si hai."
+  - It ends on the card's ask: a fraction, by its name.
+  - It cannot name "5/6 ya 4/5" itself, because the checker refuses a simpler that states its key ("states its key 5/6"; tried).
+  - The walk then says the reask, which carries the two names ("…5/6 aur 4/5 mein kaunsa bada hai?").
+  - accept is not widened.
+- **The second help at the own step** is the worked example's `simpler` (R4's `ownStepWorkedHelp`). It said "Pehle dono ko ek jaise hisson mein likhna hai", which is false once they are written. It is now true on both paths (R4's exception): "5/6 aur 4/5 alag hisson mein the: chhathe aur paanchwe. Dono ko ek jaise hisson mein likh kar hi unki tulna hoti hai, aur tab badi bhinn ka upar wala number bada hota hai."
+- **C1, yourStep.why** → "…yeh 30 ke 25 hisse hi pehli bhinn hain" ("tees-hisse" is gone).
+
+Drives (`S6/fixer-c6-ch07-t04/drive/out7b`). Each starts at the s2 own step with "pata nahi", so the simpler is said first, then the child's answer:
+
+| Answer | Graded | What she hears |
+|---|---|---|
+| "25" | incorrect | the true line above ("…alag hisson mein the… tab badi bhinn ka upar wala number bada hota hai"), then the walk's "Ab tum batao" |
+| "25 bada hai" | incorrect | the same |
+| "5/6" | correct | the close with its reason |
+| "4/5" | incorrect | the same true line |
+
+Checks:
+- plain, `--standard`, `--d36`, `--d33`, `--d34`, `--d35`: 0.
+- `--d32`: 4 (PICTURE list).
+- `--all`: 0.
+- The four tests: 58 pass, 0 fail.
+- Walk `w10`: the only gated rows are steering 16 (M2).
