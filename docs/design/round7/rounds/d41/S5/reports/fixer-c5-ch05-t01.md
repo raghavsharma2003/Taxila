@@ -150,3 +150,9 @@ Structure errors per mode, before → after (the 8 quick-question lines are not 
   - Probe: "km hoga", "km hai" and "kilometre mein hoga" grade correct; "cm" and "metre" go to the model.
   - Modes: --d32 has 3 (PICTURE_NONE), every other mode 0.
   - Walk: check rc=0, gated predicates 0.
+
+## Sixth pass (M17 sample b, 0f0add5d)
+s3 c2 (key Yes): "sahi hai" and "haan, sahi hai" added to accept.
+- **Probe:** both, and "haan sahi hai", grade correct. "nahi" grades misconception; "sahi nahi hai" and "galat hai" go to the model.
+- **Knock-on:** the Hindi form's "Kya uski baat sahi hai?" now named an accepted form (Learning 019 A.1). It is now "Kya uski baat maan lein?" (en matched); "haan, maan lein" grades correct.
+- **Checks:** G4 copy (rightBad assert on): 24 pass, no row of this script. Modes as before (--d32: 3 PICTURE_NONE). Walk check rc=0.
