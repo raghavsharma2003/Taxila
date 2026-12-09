@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { remediationCardValueHits, wrongIsNextKeyHits, answerLabelHits, remediationBarsUnsaidHits, remediationWordNumberHits, captionViewOf,
-  d30Errors, d41Errors, d41Hits, d41ReportLines, D41_SEEN, numbersSaid, numberWordsSaid, fractionsNamed, keyValueOf, walkCards, routedCards, askingNumberHits } from "../scripts/lesson-scripts/check.mjs";
+  d30Errors, d41Errors, d41Hits, d41ReportLines, D41_SEEN, numbersSaid, numberWordsSaid, fractionsNamed, keyValueOf, walkCards, routedCards, askingNumberHits, deadCaptionLines } from "../scripts/lesson-scripts/check.mjs";
 import { scriptBoardSpoken, scriptLineSays, altCall } from "../server/stagecraft/board-first.js";
 
 const LIVE = ["c4-maths-ch05-t01", "c5-maths-ch02-t01", "c5-maths-ch02-t02", "c5-maths-ch02-t03", "c6-maths-ch06-t01", "c6-maths-ch07-t01"];
@@ -116,17 +116,26 @@ test("d41 rule 4: c6-ch07-t03 s1 rem[0]'s say as the reader heard it passes SC2 
   assert.equal(scriptLineSays("9 hi", ["9/12"]), false);
 });
 
-// ---- rule 5
-test("d41 rule 5: a caption is held against the walk's view — c6-ch07-t01 s1 e2's titled strips draw no split, altCall gives circles", () => {
+// ---- rule 5 (main's ruling on SK Q1: the view the walk would hold — altCall's, as pictureTurn lays it out at some band)
+test("d41 rule 5: c6-ch07-t01 s1 e2's titled strips — altCall draws circles, pictureTurn lays out no split at any band: its caption is dead text", () => {
   const s = script("c6-maths-ch07-t01"), b = s.skills[0].explain[1];
-  assert.equal(b.board.template, "wholes@1");
-  assert.equal(b.board.params.as, "bar");
-  const v = captionViewOf(b.board);
-  assert.deepEqual([v.kind, v.by, altCall(b.board)?.view], ["circle", "altCall", "wholes"]);
-  b.viewCaption = { hi: "Board par dono pattiyan gol ban gayi hain: A ke teen barabar hisse, B ka ek bada aur do chhote.", en: "On the board the two strips are circles now." };
-  assert.deepEqual(d30Errors(s).filter((e) => /skills\[0\]\.explain\[1\]\.viewCaption/.test(e)), [], "a circles caption is true of the walk's view");
+  assert.deepEqual([b.board.template, b.board.params.as, altCall(b.board)?.view], ["wholes@1", "bar", "wholes"]);
+  assert.equal(captionViewOf(b.board), null, "no band lays the circles out beside the strips");
+  assert.ok(deadCaptionLines(s).includes("D41 dead text: skills[0].explain[1].viewCaption (the walk lays out no second view for its wholes@1 board at any band, so it is never said)"));
+  // (018 A.1 stands as written, tests/r8-learning-director29: a kind the held strips are not is still refused there)
   b.viewCaption = { hi: "Board par dono pattiyan ek number line par aa gayi hain.", en: "On the board the strips are on a number line." };
-  assert.ok(d30Errors(s).some((e) => /skills\[0\]\.explain\[1\]\.viewCaption: names a line, but the view drawn is a circle \(wholes\)/.test(e)));
+  assert.ok(d30Errors(s).some((e) => /skills\[0\]\.explain\[1\]\.viewCaption: names a line, but the view drawn is none over a strip board/.test(e)));
+});
+test("d41 rule 5: where the walk lays a view out, the caption is held against that view; a board altCall draws nothing for is no dead text", () => {
+  const s = script("c5-maths-ch02-t02"), we = s.skills[0].workedExample;
+  assert.equal(captionViewOf(we.board).kind, "circle");
+  we.viewCaption = { hi: "Yahan dono chocolate ki jagah 0 se 1 ki number line hai.", en: "Here the chocolates are a number line." };
+  assert.ok(d30Errors(s).some((e) => /skills\[0\]\.workedExample\.viewCaption: names a line, but the view drawn is a circle \(wholes\)/.test(e)));
+  // (c6-ch06-t01's area grids and compare tables have no second view: their captions are said over the board alone, say.js noSecond)
+  const c6 = script("c6-maths-ch06-t01");
+  assert.deepEqual(deadCaptionLines(c6), ["D41 dead text: skills[2].explain[2].viewCaption (the walk lays out no second view for its measured@1 board at any band, so it is never said)"]);
+  // (the seven dead captions of the nine live and worked scripts, listed in REPORT.md)
+  assert.equal([...LIVE, ...WORKED].flatMap((t) => deadCaptionLines(script(t))).length, 7);
 });
 
 // ---- rule 6
@@ -149,7 +158,7 @@ test("d41 gate: every D41_SEEN row fires today and is skipped; the nine live and
     assert.ok([...LIVE, ...WORKED].includes(x.topicId), x.topicId);
     assert.ok(d41Hits(script(x.topicId)).some((h) => h.rule === x.rule && h.at === x.at), `${x.topicId} ${x.at}`);
   }
-  assert.ok(d41ReportLines(script("c5-maths-ch02-t03")).every((l) => /^N41 .*\[D41_SEEN: .*\] \(round d41 rule \d\)$/.test(l)));
+  assert.ok(d41ReportLines(script("c5-maths-ch02-t03")).every((l) => /^N41 .*\[D41_SEEN: .*\] \(round d41 rule \d\)$|^D41 dead text: /.test(l)));
 });
 test("d41 gate: a listed row's hit returns when its row leaves the list; a listed row cured is an error", () => {
   const s = script("c5-maths-ch02-t01");

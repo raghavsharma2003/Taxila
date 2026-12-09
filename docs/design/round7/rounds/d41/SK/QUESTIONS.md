@@ -29,3 +29,37 @@ board with `as: "bar"`. Every other board keeps 018 A.1's reading. Both the test
   held board alone, or to lay the view out. Or
 - (b) `altCall`'s reading everywhere (rule 5 general). The director29 test's second half changes, which is main's call because it
   holds a judged reading.
+
+**Answered by main (2026-12-09): (a), sharpened.** The checker reads the view the walk would hold: what `altCall` draws and
+`pictureTurn` lays out at some band, through the walk's own functions. Where no view is laid out at any band, no caption is heard, so
+the checker neither requires nor refuses one there and lists it as an info line "dead text: <field>". Where a view is laid out, the
+caption must be true of that view. `tests/r8-learning-director29.test.mjs` 018 A.1 stands as written. Rule 5 is to widen from the one
+literal case to every board.
+
+**Built (commit after c4a2e72c).**
+- `captionViewOf` calls `pictureTurn` at bands B3, B1, B2, B4 and B5, each in two languages. On the 34 scripts no board's view
+  changes with band or language (1882 boards measured), so it gives what `viewOf` gave.
+- The altCall-only path is gone. `deadCaptionLines` lists a caption whose board `altCall` draws a view for but `pictureTurn` lays out
+  at no band. It prints with `--d41`.
+- A board `altCall` draws nothing for (a compare table, a shape) is not dead: say.js `noSecond` (d31) says its caption over the board
+  alone.
+- Dead text today, 7 captions, all on live or worked scripts:
+  - c5-ch02-t03 s3 e2;
+  - c6-ch06-t01 s3 e3;
+  - c6-ch07-t01 s1 e2, s1 c1, s1 rem[0];
+  - c4-ch01-t02 s3 e2;
+  - c6-ch07-t03 s2 e2.
+- No verdict changed on any script: the checker's output with and without the change is the same in every mode.
+
+## Q2. A ruling and a test: is a dead caption still refused when it names a kind its board is not? (2026-12-09, from Q1)
+Main's ruling says the checker "neither requires nor refuses" a caption over a board with no view laid out. Main also says 018 A.1
+stands as written. That test's second half requires exactly such a refusal: c6-ch06-t01 s3 e3, a dead caption naming a line over the
+measured@1 rectangle, must fail with "names a line, but the view drawn is none". Both cannot hold.
+
+What I did: I kept the test and kept `d30Errors`' refusal of a dead caption that names a kind the held board is not. A dead caption
+that names no wrong kind passes, as before, and is listed as dead text. The same holds for 018 A.3's "the answer board has no second
+view; write none", which still refuses an `answerViewCaption` over a board without a view.
+
+What I would do if main confirms "neither": drop A.1's kind check and A.3's "write none" where the board is dead, list both as dead
+text, and change the second half of the director29 test (and any A.3 test) to expect the D41 line. That is main's to approve, because
+it changes a test that holds a judged reading.

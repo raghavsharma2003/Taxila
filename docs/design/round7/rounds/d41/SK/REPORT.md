@@ -18,7 +18,7 @@ that is an error ("take it off the list"). I changed no script.
 | 2 | `wrongIsNextKeyHits` (with `walkCards`, `keyValueOf`, `unitIn`) | A card's named wrong answers (`wrongIfMis`, `wrongAnswers[].answer` and accept forms) are never the key or an accept form of the next card the walk poses. | d41Errors + D41_SEEN | The own step of c6-ch07-t01 s2 with "7 dost" (444ccd26) fails against c1's "7 hisse". With "8 dost", as today, it passes. |
 | 3 | `answerLabelHits` | An answer board's `wholes[].title` or `bars[].label` fraction n/d sits on a whole or bar of d parts, or some whole or bar of the board has d parts. | d41Errors + D41_SEEN | c5-t03 s3 rem[1].then titled "2/7 = 4/14" over 7 parts (ee70e8f7) fails. "2/7" passes, and so does "1/4 = 2/8" beside an 8-part whole. |
 | 4 | `remediationBarsUnsaidHits`, sharing `scriptLineSays` (board-first.js) | A remediation's `say` (and a `sayAlt` with its own board) over fraction-bars@1, wholes@1 or fraction-parts@1 names every bar or whole drawn: its coloured parts of its parts, as the fraction or as the two counts, or its uncoloured count. | d41Errors + D41_SEEN | c6-ch07-t03 s1 rem[0]'s say at 34d1d7af passes `scriptBoardSpoken` (the gap) and fails here. Today's say passes. |
-| 5 | `captionViewOf`, read by `d30Errors` A.1 | A caption is held against the view `pictureTurn` lays out. Where it lays out none and the board is `wholes@1` drawn as bars (the order's case), it is held against the walk's own `altCall` view, which is the view say.js `viewCaptionOf` judges an authored caption by. Narrowed to that case because `tests/r8-learning-director29.test.mjs` (018 A.1) holds the opposite reading for c6-ch06-t01 s3 e3: QUESTIONS.md Q1, sent to main. | none needed: it can only accept a caption the old reading refused | c6-ch07-t01 s1 e2 (wholes@1 as:bar, titled strips): a circles caption passes, and a "line" caption still fails. |
+| 5 | `captionViewOf` (calls `pictureTurn`), `deadCaptionLines`, read by `d30Errors` A.1 | Main's ruling on Q1: a caption is held against the view the walk would hold, which is what `altCall` draws and `pictureTurn` lays out at some band, read through the walk's own functions. A caption over a board whose altCall view `pictureTurn` lays out at no band is never heard. It is listed as `D41 dead text: <field>` (`--d41`) and is not an error. A board `altCall` draws nothing for is not dead (say.js `noSecond`). | info lines; A.1's existing refusal of a wrong kind over a dead board stays until main answers Q2 | c6-ch07-t01 s1 e2 (wholes@1 as:bar): altCall draws circles, `pictureTurn` lays out none, so its caption is dead text and a "line" caption there is still refused. c5-t02's worked board is laid out (circles), so a line caption fails against it. c6-ch06-t01 has exactly one dead caption, and the nine live and worked scripts have 7 between them. |
 | 6 | `remediationWordNumberHits` (with `numbersSaid`, `numberWordsSaid`) | A remediation's `simpler` says no number word outside its givens (its say, as v22Errors reads them). The digits stay v22Errors'. | d41Errors + D41_SEEN | c5-t01 s1 rem[0].simpler, the live source row, reads as 2 and 3. Without those numbers it passes, and a given's ordinal counts as given. |
 | 7 | `askingNumberHits` (with `boardWrites`) | R10: the turn that asks says the numbers it needs. See the next section for what it reads. | d41Errors (no row listed) | c6-ch06-t01 at 4912d742: the triangle's sides are on the board only, so it fails. Today's card passes. All four R10 askings at 4912d742 fire (triangle, rectangle, khet, kyari). |
 
@@ -66,7 +66,7 @@ Live and worked scripts: each row below is in `D41_SEEN` and was left unchanged,
 | 6 | c5-maths-ch02-t01 (live) | s2 rem[2].simpler | "do number mein bolo … do jagah … do alag number": 2, and the say has none. |
 | 6 | c6-maths-ch06-t01 (live) | s3 rem[0].simpler | "chaar bhujaon ko do jodiyon mein": 4 (and 2 in the en), and the say has none. |
 
-Rule 7 fires on no live or worked script, and rule 5 on none.
+Rule 7 fires on no live or worked script. Rule 5 is an information line: the 7 dead captions above, in the limits section.
 
 Batch scripts (for S4 to S7 at the merge; I changed none of them):
 
@@ -87,12 +87,14 @@ Checker before and after:
   - scales (number-line-scale@1, fraction-line@1, number-line-hop@1) and place-value@1;
   - cards whose prompt asks how a numeral is read, written or named;
   - asked steps (R10 names none).
-- **Rule 5 is narrowed, and a question is open (QUESTIONS.md Q1).** Read generally ("altCall wherever pictureTurn lays out
-  nothing"), rule 5 breaks `tests/r8-learning-director29.test.mjs` 018 A.1. That test holds main's reading that a caption over a board
-  with no view is true of the held board alone (c6-ch06-t01 s3 e3, where altCall gives an unrolled line). I did not change the test.
-  Rule 5 reads altCall only for `wholes@1` drawn as bars, the order's case. A.3 still reads `viewOf` (pictureTurn) to decide whether
-  an answer board needs an `answerViewCaption`. Switching A.3 too would require captions on 30 answer boards (of the 48 boards where
-  the two readings differ) that the walk never draws a view for: `pictureTurn` refuses the split at every band.
+- **Rule 5 follows main's ruling (Q1). Q2 is open.** On the 34 scripts no board's second view depends on band or language (1882
+  boards), so "laid out at some band" gives what `viewOf` gave, and no verdict changed. The fixer's c6-ch07-t01 circles caption is
+  dead text, not true. There are 7 dead captions:
+  - live: c5-ch02-t03 s3 e2; c6-ch06-t01 s3 e3; c6-ch07-t01 s1 e2, s1 c1, s1 rem[0];
+  - worked: c4-ch01-t02 s3 e2; c6-ch07-t03 s2 e2.
+
+  The ruling says "neither refuse", but `tests/r8-learning-director29.test.mjs` 018 A.1 (which main says stands) refuses a dead
+  caption naming a wrong kind, so I kept that refusal and asked (Q2).
 - **For the walk order:** on such a board (c6-ch07-t01 s1 e2's titled strips), a picture request draws the held board alone, and say.js says no authored caption, because `altLine` is null and `noSecond` is false while `altCall` gives a view. The caption the checker now accepts is therefore never heard there. That is the walk's row, not the script's.
 - **Rule 2 reads numbers and fractions only.** A two-way card's word options ("kam"/"zyada", "haan"/"nahi", "dono barabar", "obtuse") are often the next card's key in the worked c4-ch01-t02 and in the batch. Naming them gives no value away, so the rule does not read them. An asked step's `wrongIfMis` is never read by the walk and its `whyAlt` never said (to-brain 052 B3, the checker's own F line), so an asked step names no option.
 - **Rule 1 small numbers.** The own then-card's key is read only when it is a fraction or a number above 10, the same reading as `remediationKeyErrors`. A whole number of 10 or less in a teaching line ("3 se 4, aur 4 se 5" before a key of "4 cm") is too common to read.

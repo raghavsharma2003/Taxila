@@ -1473,19 +1473,27 @@ export function viewOf(ref, at = "x") {
   return v ? { template: v.template, view: v.view, kind: boardKind(v.call) } : null;
 }
 /** d41 rule 5 (fixer-c6-ch07-t01.md: "the checker's second view of `wholes@1 as:bar` is none, while `altCall` draws circles"; fixer-c6-ch07-
- *  t03.md): the view a board's caption is held against — one reading, the walk's. pictureTurn's view where it lays one out; where it lays
- *  out none (splitBoard refuses the page: c6-ch07-t01 s1 e2's titled strips, at every band), the view the walk's own `altCall` gives, which
- *  say.js viewCaptionOf holds an authored caption against (`viewKindOf(altCall(board))`). → { template, view, kind, by } or null */
-// (narrowed to the order's case, a wholes@1 board drawn as bars: tests/r8-learning-director29.test.mjs holds 018 A.1's judged reading that a
-// caption over a board with no view laid out is true of the held board alone — c6-ch06-t01 s3 e3's unrolled line, which altCall also
-// gives. The general reading is main's to rule: docs/design/round7/rounds/d41/SK/QUESTIONS.md Q1)
+ *  t03.md), as main ruled it (SK QUESTIONS.md Q1, 2026-12-09): one reading, the walk's — the second view is what `altCall` draws AND
+ *  `pictureTurn` lays out (pictureTurn builds its view from altCall; the checker calls pictureTurn itself, never a copy), at any band
+ *  or language. Where altCall draws one and pictureTurn lays it out at no band (splitBoard refuses the page: c6-ch07-t01 s1 e2's titled strips, c6-ch06-t01 s3 e3's
+ *  rectangle), no caption is ever heard: the walk redraws the held board alone and say.js says no authored caption. Such a caption is dead
+ *  text — a D41 info line (deadCaptionLines), never an error of this rule. Measured on the 34 scripts: no board's view changes with band
+ *  or language. → { template, view, kind } or null */
+const VIEW_BANDS = ["B3", "B1", "B2", "B4", "B5"];
 export function captionViewOf(ref, at = "x") {
-  const v = viewOf(ref, at);
-  if (v) return { ...v, by: "pictureTurn" };
-  if (!(ref?.template === "wholes@1" && ref?.params?.as === "bar")) return null;
-  const a = altCall(ref);
-  return a?.template ? { template: a.template, view: a.view ?? null, kind: boardKind({ template: a.template, params: a }), by: "altCall" } : null;
+  for (const band of VIEW_BANDS) for (const lang of [null, "english"]) {
+    const ask = { intent: { intentId: `l018:${at}`, lessonId: "l018", kind: "whiteboard", style: { band, lang }, boardRef: ref,
+      scriptBeat: { kind: "check", ownBoard: true, answers: [] }, held: { board: ref, unit: at }, request: { kind: "show" } }, line: { text: "" }, mode: "fresh" };
+    const v = pictureTurn(ask, {})?.view;
+    if (v) return { template: v.template, view: v.view, kind: boardKind(v.call) };
+  }
+  return null;
 }
+/** Captions no child hears (rule 5): a viewCaption or answerViewCaption over a board whose second view (altCall) the walk lays out at no
+ *  band. Info lines. */
+// (a board altCall draws no view for at all — a compare table, a shape — is redrawn alone and its caption IS its picture line: say.js's
+// `noSecond`, d31. Dead is only the board altCall draws a view for and pictureTurn lays none out: say.js then says no authored caption)
+export const deadCaptionLines = (s) => captionViews(s).filter((b) => b.caption && !b.capView && (() => { try { return !!altCall(b.ref); } catch { return false; } })()).map((b) => `D41 dead text: ${b.at.replace(/\.(answer)?[bB]oard$/, "")}.${b.cap} (the walk lays out no second view for its ${b.ref.template} board at any band, so it is never said)`);
 /** The kinds a caption names that are neither the drawn view's nor the held board's. */
 export function wrongKinds(text, viewKind, heldKind) {
   return Object.keys(VIEW_KIND_WORDS).filter((k) => VIEW_KIND_WORDS[k].test(String(text ?? "")) && k !== viewKind && k !== heldKind);
@@ -1538,8 +1546,10 @@ export function d30Errors(s) {
   for (const b of captionViews(s)) {
     if (!b.caption) continue;
     for (const l of ["hi", "en"]) {
-      // (d41 rule 5: the view the caption is held against, captionViewOf — pictureTurn's, else the walk's altCall)
-      const v = b.capView ?? b.view;
+      // (d41 rule 5: the view the caption is held against, captionViewOf — the one the walk lays out at any band. Over a board with none
+      // the caption is dead text (deadCaptionLines); 018 A.1's refusal of a kind the held board is not stays until main rules on
+      // tests/r8-learning-director29.test.mjs, SK QUESTIONS.md Q1)
+      const v = b.capView;
       const bad = wrongKinds(b.caption[l], v?.kind ?? null, b.held);
       if (bad.length) e.push(`${b.at.replace(/\.(answer)?[bB]oard$/, "")}.${b.cap}${l === "en" ? " (en)" : ""}: names a ${bad.join(" and a ")}, but the view drawn is ${v ? `a ${v.kind} (${v.view})` : "none"} over a ${b.held} board (Learning 018 A.1)`);
     }
@@ -3351,7 +3361,7 @@ export function d41Errors(s) {
   return e;
 }
 /** The listed rows, for --d41: N41 lines. */
-export const d41ReportLines = (s) => d41Hits(s).filter((h) => d41Listed(s, h)).map((h) => `N41 ${h.msg.replace(/ \(round d41 rule \d\)$/, "")} [D41_SEEN: ${d41Listed(s, h).seen}] (round d41 rule ${h.rule})`);
+export const d41ReportLines = (s) => [...deadCaptionLines(s)].concat(d41Hits(s).filter((h) => d41Listed(s, h)).map((h) => `N41 ${h.msg.replace(/ \(round d41 rule \d\)$/, "")} [D41_SEEN: ${d41Listed(s, h).seen}] (round d41 rule ${h.rule})`));
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2);
