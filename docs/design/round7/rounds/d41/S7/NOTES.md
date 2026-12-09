@@ -105,3 +105,5 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
   (author id). Running: ch05-t02 reread, ch02 fixer2, ch05-t01 fixer3. Queue: ch03 fixer3.
 - ch05-t02 second read (`a2f61526467502428`, 998eec252): 1 A, 10 B → fixer2 (author id, started) then third read.
   Running: ch02 fixer2, ch05-t01 fixer3, ch05-t02 fixer2. Queue: ch03 fixer3.
+- ch05-t01 fixer3 done (b8f09d6d0, 179872a7b): third read A1, B1, B2 + C fixed. Fourth read queued. ch03 fixer3
+  started (author id). Running: ch02 fixer2, ch05-t02 fixer2, ch03 fixer3. Queue: ch05-t01 fourth read.
