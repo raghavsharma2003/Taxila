@@ -193,3 +193,17 @@ Keys unchanged; re-solved: s1 rem0 then (nahi: past A and B the drawing has no e
 Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18 (the PICTURE list); `--all` 0. Walk:
 matrix 0, check 1, only the three M2 rows (steering 14, steering 16, stuck 52). Tests: 57 pass, 1 fail, not this script's:
 `r8-learning-d32-lists` "hold the same nine topics" (since 5b343d0f).
+
+## Seventh pass (r7 8c403dc5: B1, B2, C; orchestrator: change what the s1 rem0 follow-up asks)
+| # | fixed | changed fields by card id (old → new); drive (`fixer-c6-ch02-t01/p7/drv`) |
+|---|---|---|
+| B1 | yes (new question, new key) | s1/remediation[0].then now asks what the arrowed AB is. `prompt` → "AB 6 cm ka line segment tha. A aur B ke aage dono taraf arrows lag gaye. Ab yeh line segment hai ya line?"; `reask` → "Dono taraf arrows lagne ke baad 6 cm wala AB line segment hai ya line?"; `hindi` → "6 cm wale AB ke aage teer bana diye, ek A ke paar aur ek B ke paar; ab use line segment kahoge ya line?"; `key` "nahi" → "line"; `accept` → a line, line hai, ab line hai, ab woh line hai, now it is a line, rekha; `wrongIfMis` "haan" → "line segment" (its reason is the `whyAlt`, as Learning 023 rule 2 requires; a separate `wrongAnswers` entry for it is refused); `why` → "pehle AB dots par rukta tha; ab dono taraf arrows hain, toh woh line hai, kyunki uska koi endpoint nahi" (ends on the reason); `simpler` → "…Ab dono taraf arrows hain; socho, jo kahin na ruke use kya kehte hain." The remediation's `say` no longer names the key word ("Arrows ka matlab hai ki woh kaagaz ke aage bhi chalti hai. …"). Drives thenline ("line" right), thenseg ("line segment" a miss, the help, then "line"), thenpn ("pata nahi" ×2), thenhi (Hindi form, "line segment" ×2, then "line") |
+| B2 | yes | s1/remediation[0].then `whyAlt` (the ruler again) → "Arrows ka matlab hai ki woh A aur B par ab nahi rukta; jo kahin na ruke, uske do endpoints hote hi nahi." (hears "line segment": what stops nowhere has no two endpoints) |
+| C | yes, in the checker's terms | s1/c2 `wrongAnswers[0].why` → "Dono taraf arrows hote toh woh kahin na rukti; yahan arrow ek hi taraf hai, doosri taraf dot." The offered "Line hoti toh…" names "line" and not "ray" and is refused (Learning 023 rule 2: a named wrong answer's reason names no single option). Drive c2line |
+
+Re-solved: s1 rem0 then: arrows past A and B on both sides → no endpoint → a line (key "line"); "line segment" is the
+misconception's answer. The board ("pehle: dots A, B, 6 cm | ab: dono taraf arrows") is unchanged and true of the card.
+
+Checks: plain and --d36 the 8 M1 rows; --standard, --d33, --d34, --d35 0; --d32 18 (the PICTURE list); `--all` 0. Walk:
+matrix 0, check 1, only the three M2 rows. Tests: 57 pass, 1 fail, not this script's (`r8-learning-d32-lists`, since 5b343d0f).
+For the blind solve: the changed card is s1/remediation[0].then (new question and key).
