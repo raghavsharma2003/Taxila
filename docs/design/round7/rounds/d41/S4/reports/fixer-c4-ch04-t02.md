@@ -25,3 +25,22 @@ Keys re-solved: s3 asked step 100, own step 2, answer 4800 (line 4000-5000); s2 
 Checks: plain, --standard, --d36/--d32/--d33/--d34/--d35 --standard: 0 errors; `--all` 0. `dry.sh`: matrix 0, check 0, gated 0 (pending: pointNoFit 9, thenHelpOtherBoard 4, ownStepWorkedHelp 1, returnColdAfterVerdict 1). Tests r8-script-cards-hear, r8-learning-d32-lists, r8-picture-turn, r7-board-ref: 58 pass, 0 fail. No M8a rows.
 
 Second reader, hear first: steady 74-82 (s3 worked on the drawn line); drive m3 44-50 (s3 remediation and follow-up); offtopic 64-70 (s2 remediation); drive m5 38-42 (1800); steady 52 and 64 (B1, B3 boards); drive acc.
+
+## Second pass (on reread-c4-ch04-t02.md)
+
+Walk `/tmp/claude-0/s/270297527662/scratchpad/d41/f-c4-ch04-t02/walk3/`; inventory drives `…/f-c4-ch04-t02/inv/` (one file per card, `eval.py`).
+
+| # | fixed | heard |
+|---|---|---|
+| A1 | s1 c3 takes "4310 bada hai", "4287 chhota hai" and the "nahi, …" forms. | inv s1c3 |
+| B5 | By inventory, on all 15 option and yes/no cards (s1 e1-e3, asked step, own step, c1-c3, both follow-ups; s3 e2, c1, c2, follow-up; teach-back): right-side replies (short, long, with "haan"/"nahi", the bare correction, the Hindi form's and reask's words) in `accept`; the wrong side named as `wrongIfMis` forms, none holding a right reply's content words; bare numbers the board writes left out (W9). One drive per card sent every form, plain and after the Hindi form: 590 lessons, every right form correct, every wrong form a verdict and its reason (the card's remediation, or its `whyAltAsHelp` reason). The asked step names three forms: more were unheard there. | inv s1c3, s3c2, tb … |
+| B1 | 4600 left only in step 2's `result`; `told`: "…4300 teesra nishaan hai, aur 4800 aathvaan."; own-step `why` names 4600 as a mark passed ("…4300 ko 4600 aur 4800 paar karke poori 7…": W4 needs it under that answer board). | steady 76 |
+| B2 | Own-step picture: the 4800-5000 stretch braced "?" under the line. | rr ys3p |
+| B3 | s2 remediation `say` and `simpler`: "chhote se bade ke kram mein 5170 pehle aata hai". | rr rm2 |
+| B4 | Own-step Hindi form "…6482 aur 6428 mein bada score kiska hai, Sohan ya Pooja?"; c2 form keeps "kiske paas"; Gopi form keeps "Sana ya Gopi"; teach-back form says "kitaabon ki ginti", not "dher". Accept lists take each form's words (inventory above). | inv y1, r1, tb |
+
+C fixed: C1 (the s3 remediation's line is 0-1000, middle 500), C2 ("Baayein"), C3 (one "shuru ke paas", "theek beech"), C4 (c2 `why` says the order and why 2980 is last), C5 (own-step `simpler` back to the tens). Left: s1 e1's "dibba/motiyaan" (a plainer form shares over half the card's words).
+
+Checks: seven modes 0 errors, `--all` 0, `dry.sh` gated 0 (pending as before), tests 58 pass.
+
+Second reader, hear first: inv drives for s1 c3 and s3 c2; steady 76-82; rr rm2 and ys3p.
