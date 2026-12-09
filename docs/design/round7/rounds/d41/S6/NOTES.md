@@ -262,3 +262,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Cold reader ch05-t01 done (aeaa9a21aa6d78c16): 2ec6d043, c14e00a6. 2 A (s1 c3 answer board draws 2×4 under "8÷8"; s2
   step 2 reask/simpler flip the question's polarity), 13 B. Fixer sent (a81428a1e667976db). Running: authors ch02-t03,
   ch08-t01; fixer ch05-t01.
+- Author ch02-t03 done (a5760dca5eb7a63b2): baecee0d. All seven modes 0 (plain/d36 8 M1 rows); walk gate 27→0; no PICTURE
+  list; by-eye card s2 c2 (one angle@1 35°). Questions: s1 c3's remediation names its key; s2 worked example now a clock.
+  Started cold reader ch02-t03 (id next line). Running: author ch08-t01, fixer ch05-t01, reader ch02-t03.
