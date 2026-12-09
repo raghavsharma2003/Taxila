@@ -85,3 +85,7 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
 - G4 wall on a staged topic (M18): `tests/r8-script-cards-hear.test.mjs` reads only the topics on its `STAGED` list (line
   132). Never edit it: copy the checkout's `tests/`, `scripts/`, `server/`, `shared/`, `data/` to your scratch, add your
   topic to the copy's list, run it there, and report its result.
+- GENERATE the inventory, do not hand-list it: a small script crosses openers (none / haan / nahi), subjects (none /
+  yeh / koi / the card's noun) and the card's predicate in every tense and compound a child uses (rahega / reh jaayega /
+  raha; bachega / bach jaayega; kahenge / kehte hain; hai / hoga; banengi / ban jaayengi). Hand-listed inventories
+  missed 31 of 171 right forms on c4-ch03-t01's ninth read.
