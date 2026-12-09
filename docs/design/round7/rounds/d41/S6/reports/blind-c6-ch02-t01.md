@@ -39,3 +39,7 @@ Flags and decisions:
 Fresh solver (a47ae42c58c108899), q.json only: 23/23 agree; 3/3 worked ok; no ambiguous flags (s1/rem1 now has one
 fair answer). Four "givesAway" flags on follow-up cards and one explain check (s1/rem1, s1/rem2, s2/rem2, s2/e2): each is
 asked right after the remediation or point that teaches it, a near case by design; kept.
+
+## Re-solve 5 after the seventh pass (script at 356031ec)
+Fresh solver (a0a979ada7dda50ab), q.json only: 23/23 agree (the redesigned s1/rem1 "line segment or line?" → line, the key);
+3/3 worked ok; no flags (notes only: s2/c3 "what part" answered as the segment, accepted; s3/we's listed addends, R10).
