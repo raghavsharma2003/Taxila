@@ -33,3 +33,17 @@ that state 180 over a board that does not draw it. Left for ST's templates.
 - Also from this author, for SK: the same plain-vs-`--standard` clash on `quick` as Q2 (it suggests adding the staged
   topic to `STANDARD_STAGED`); and `compare@1` cannot draw a worked value, so "1.4 m" is said over a board that does not
   show it. `tests/r8-d40-056a.test.mjs` fails at the base too (a d39 drive file it reads is missing).
+
+## Q5. Membership of STANDARD_STAGED brings the pilots' picture rules (sent 2026-12-09)
+Measured (temporary local edit of the list, reverted): as members, c7-ch03-t01 has 31 S and c7-ch05-t01 34 S, mostly
+"its board has no second view: author a pictureBoard" on compare@1, number-line-zoom@1 and lines@1 (lines@1 has no
+second view at all: Q3), plus Hindi forms over 50% of the card's words. Both pass plain, `--standard` and `--d36` without
+joining, having dropped the asked steps (the M2 clash). c7-ch02-t01 keeps asked steps, so needs membership for plain;
+as a member it has 11 S, all Hindi overlap, which its author is fixing; it joins at the end under M2.
+What I would do: c7-ch03-t01 and c7-ch05-t01 stay out of STANDARD_STAGED (RULES asks the three modes, which they
+pass), and still meet the Hindi-overlap rule. Tell me if you want them in (it means a second view on every card,
+and for lines@1 waits on ST).
+Also for the walk order (M1, c7-ch02-t01): steering 16 orderParts + partOnce, 18 orderDisplaced. After a second
+picture request with nothing left to draw ("Iski aur koi tasveer mere paas nahi hai. Theek hai, ab agli baat dekhte
+hain."), the walk poses e2's card without e2's point; help.js says it goes on "as the check-in would have". The base
+script did not reach this path.
