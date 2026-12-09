@@ -2,7 +2,7 @@
 
 I heard the third pass, e3a3b8384 (8 fields). Scratch: `/tmp/claude-0/s/312180774066/scratchpad/s7/r4-c7-ch02-t01/`.
 - Walk: matrix rc 0; the only gated rows are steering 16 and 18 (M4).
-- Drives: `drv/` (the third reader's s3 drives, re-run) and `drv2/` (new: a picture asked at the s3 remediation's check-in). Their gated rows are the third reader's, on fields this pass did not change.
+- Drives: `drv/` (the third reader's s3 drives, re-run); `drv2/` (new: a picture at the s3 remediation). Their gated rows are the third reader's, on unchanged fields.
 - Checks: member copy 0 in all seven modes; real `--standard` 0; `--all` 0.
 
 ## A
