@@ -119,3 +119,15 @@ fd6ebee3, plus this report.
 - **Checks (S lines):** plain 9 and --d36 9 (quick lines); --standard 0; --d32 4 (PICTURE_NONE); --d33, --d34 and --d35 0. `--all` exits 0.
 - **Walk gate:** steering 16 and stuck 52 only (M4).
 - **Commit:** c774cbb6.
+- **M16** (cards touched this pass): the accept lists now hold the invited forms.
+  - s1 e3: "paper corner jaise hain", "haan, paper corner jaise hain", "haan, right angle hain".
+  - s3 c1: "haan, ek hi type (ke hain)".
+  - s2 e3 and c1: "obtuse nahi (hai)", "nahi hai", "nahi, obtuse nahi hai".
+  - s1 e2: "paper corner se chhoti", "usse chhoti hai".
+  - s1 c1: "paper corner se bada", "usse bada".
+  - s3 rem1.then: "barabar hain", "haan barabar".
+  - Two Hindi forms are reworded ("…jaise hi hain", "khulaav barabar hai ya alag-alag"), because Learning 019 A.1 refuses a form that names an accepted answer the prompt does not state.
+  - Probe: no right form grades wrong, and no wrong form grades right. The modes and the gate are as above. Commit 8e1f10db.
+- **Replies the grader marks wrong (the grader's, M16):** these fall to the model grader.
+  - "paper corner jaise hi hain" at s1 e3;
+  - method-phrased replies, e.g. "nahi, kyunki panne seedhi line mein hain" and "seedhi line obtuse nahi hoti" (s2 c1), "nahi, woh aadha chakkar hai" (s2 e3), "haan kyunki khulaav same hai" and "dono acute hi rahenge" (s3 c1), "B, kyunki wahan bhuja kinaare par hai" (s1 rem0.then).
