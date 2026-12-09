@@ -86,3 +86,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | author | add0e5aa92990247f | | started |
 | c5-ch01-t01 | fixer pass 3 done | a5ce2e32fd319f286 | 205217a0, add3c11b | third read's 3 A fixed; grader probes listed; gate 0 → fourth read (on 205217a0) waits for a slot |
 | c5-ch03-t01 | second reader | (id below) | | started (also rule 7 at s2/e2 as an A) |
+| c5-ch05-t01 | fixer pass 2 done | aeec24bdc3ab7b28c | 08d5471c | reread A1, B1-B7 fixed; walk gate 0; drives: skillRemediation fires on named wrong answers (grader reads them as misconception, card targets a remediation; no misconception id → no remediation) → third reader to judge script vs predicate; s3 e2 for PICTURE_NONE |
+| c5-ch01-t01 | fourth reader | (id below) | | started on 205217a0 |
