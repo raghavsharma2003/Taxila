@@ -61,3 +61,7 @@ Every agent's task line names: its brief, the script, the short topic, "staged".
 - At a yes/no key, a reply that matches no accept form is marked WRONG by code (not by the model): every yes/no card's
   accept list takes the short right-side forms a child says ("haan, theek hai", "haan, maan sakte hain") and the forms
   its Hindi form invites. Drive each right answer as a child would say it.
+- Accept lists by inventory, not one form at a time: for every option and yes/no card, list the right-side replies a
+  class-4 child would say (short and long, with and without "haan"/"nahi", a bare correction like "8614 hai", "paanch
+  sau", "A mein") and every form its Hindi form and reask invite; then ONE drive per card sends all of them, plain and
+  after the Hindi form. Reads 6 and 7 of three topics found the same gap form by form.
