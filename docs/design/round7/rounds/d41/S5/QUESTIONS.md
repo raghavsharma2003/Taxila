@@ -50,3 +50,12 @@ Rows: `check.mjs --standard --d35 c5-maths-ch01-t01` → 2 lines, `workedExample
 57c7d7fb). Everything else in the seven modes passes but rule 7 of --d32 (20 cards listed for PICTURE_NONE under M9/M8).
 What I would do: have `statedValues` read Indian grouping (so 1,07,040 is one value), and allow a place-value answer
 board at an own step; until then list the 2 lines in REPORT. Or tell me which field cures it.
+
+## Q6 (2026-12-09): a check's wrongIfMis may not start with the key's first number, but on list keys every honest wrong list does
+What: c5-maths-ch13-t02 (factors by rows of chairs). A checker rule refuses a check's `wrongIfMis` that starts with the
+key's first number. On a card whose key is a list of factors ("1, 3, 9, 27"), every honest wrong list a child gives
+starts with 1 ("1, 3, 27", the list without 9). So the named mix-up is kept as the author could write it, and a child's
+own "1, 3, 27" grades incorrect, not as the misconception, and gets no remediation.
+Rows: the author's report `S5/reports/author-c5-ch13-t02.md`, Questions 1 (commits 39c64465, 3b77a382).
+What I would do: exempt list keys from that rule (a list's wrong form is judged by the whole list, not its first number),
+or tell me the field that names a wrong list. Meanwhile the topic's reads go on; the row is listed in REPORT.
