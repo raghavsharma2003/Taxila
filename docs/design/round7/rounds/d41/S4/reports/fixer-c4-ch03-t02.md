@@ -279,3 +279,41 @@ No wrong form holds every content word of a right one. Each card still has three
 - "pehla" at s1 c2 is not offered, and is read as no evidence.
 - At the s2 asked step, "aadha nahi, dugna" holds the key word, so it cannot be named under M16. An asked step's miss is told; the walk does not read the form.
 - The M13 predicates (skillRemediation, whyAltNoMiss) and the "lautte hain" after Hindi, as the reader lists them.
+
+## Closing pass (M17)
+
+**Removed (A1):** "B nahi, A" and "A, B nahi" from s1 c1's accept. "B, A nahi" (wrong) is no longer read correct: it goes to the model, with no false credit. The two removed forms are now the grader's (table below).
+
+**Added, named wrong (B1):**
+- s1 c1 B: "B mein hi", "haan B", "B mein har baar 4 judta hai".
+- s1 c2 chautha: "chautha kadam alag hai", "chautha (kadam) mel nahi khata".
+- s1 c2 doosra: "doosra kadam alag hai", "doosra (kadam) mel nahi khata".
+- Both yes/no cards: "haan, aisa hi hai".
+
+Each named form is a spelling of an existing named answer, so the cap holds. None holds every content word of a right form.
+
+**Not named (unsafe):**
+- "B, A nahi" and "A nahi, B" use the same words as the right replies "A, B nahi" and "B nahi, A".
+- "teesra nahi, chautha" and "17 nahi, 18" hold the right forms "teesra" and "17".
+
+Each gets a bare reask: no verdict, but no false credit (S4-R10).
+
+**Accept forms added over passes 7 to 9:** 101 (none removed before this pass; 2 removed now).
+
+**G4 wall (M18):** run on a scratch copy with c4-maths-ch03-t02 added to `STAGED`, and its count assert set to 4 (scratch only). 24/24 pass: 286 cards, 5914 right forms (5906 correct, 4 to the model), 10628 wrong forms, none read correct.
+
+**Drives:** the ninth reader's drives on s1 c1, s1 c2, the then-card and s3 c3, plus the nine frames, each plain and after Hindi: 314 runs, 172 right and 142 wrong. Every right form inside M16 is taken, and every named frame hears a verdict. The exceptions: "pehla" (not offered); "B, A nahi", "A nahi, B" and "teesra nahi, chautha" (unsafe, above); "A, kyunki…" and "teesra, kyunki…" (grader).
+
+**The ninth read's sample (M17):** 361 right forms, 0 missed. 1 G4 breach ("B, A nahi" read correct), cured here.
+
+**Checks:**
+- **Seven modes:** six exit 0; `--d32` gives only the two M8a rows.
+- **`--all`:** 0.
+- **`dry.sh`:** only steering 16 (M4).
+- **The four tests:** 58 pass.
+
+### Replies the grader marks wrong (added this pass)
+| Card | Reply | Read |
+|---|---|---|
+| s1 c1 | B nahi, A | no_evidence (model) |
+| s1 c1 | A, B nahi | no_evidence (model) |
