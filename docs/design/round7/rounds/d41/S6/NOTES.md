@@ -28,3 +28,7 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - Started authors (opus, medium): c6-ch07-t04 = agent a732bbd51b550fe89; c6-ch07-t05 = a27e412fa337e3f69;
   c6-ch02-t01 = a1c77432274d6cbb2. Each makes its topic's before-walk in scratch `S6/before/<short>/` first.
   Queue: c6-ch02-t02, c6-ch02-t03, c6-ch02-t04, c6-ch05-t01, c6-ch08-t01 (authors), then readers as authors finish.
+- c6-ch02-t01 author done (a1c77432274d6cbb2): commits e17e5219 (script), fbede6e0 (report). --standard 55→0; plain 8 and
+  --d36 8 left (quick question per beat: Q1); walk gate 28→1 gated row (steering 14 noPictureThenBoard: Q2). Chapter-2
+  names: bindu, rekhakhand, rekha, kiran, endpoint. Q1 and Q2 written in QUESTIONS.md (c4333311) and sent to main.
+- Started cold reader c6-ch02-t01 (opus, high) = a00b04e1af1da7a70. Running: authors t04, t05; reader ch02-t01.
