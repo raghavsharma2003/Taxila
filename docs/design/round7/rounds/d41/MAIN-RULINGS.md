@@ -51,3 +51,11 @@
   (c4-maths-ch04-t01 steering 18 `orderDisplaced` after steering 16) goes under M4 with it, marked as a knock-on, if
   the second reader finds no script cure. S4-R5 stands: `markGroundErrors` holds the judged rule that a compare answer
   board does not mark.add its key; reader findings asking for one are listed, not cured.
+- **M9 (S6 Q3; to all four batch sessions).** S6 is right and RULES and M1 were incomplete: the live six and the three
+  worked staged scripts are also members of `D32_READY`, `D32_PICTURES_READY`, `D33_READY`, `D34_READY` and
+  `D35_READY` (Learning 020 to 023), so "the live standard" includes them. A topic is ready when it passes plain,
+  `--standard`, `--d36` AND `--d32`, `--d33`, `--d34`, `--d35` as a member, and at ready it joins `STANDARD_STAGED`,
+  `D32_READY`, `D33_READY`, `D34_READY` and `D35_READY` in its one commit. `D32_PICTURES_READY` it joins itself only if
+  it needs no `PICTURE_NONE` entry; otherwise main enters the entries and the topic at the merge (M8). A topic already
+  called ready under the old reading (c6-maths-ch07-t04) is NOT ready: one more fixer pass on the d32 to d35 rows, read
+  like any other, the changed cards solved blind again. New authors get all seven modes in their checks from the start.
