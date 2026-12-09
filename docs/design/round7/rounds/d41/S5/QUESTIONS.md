@@ -1,6 +1,6 @@
 # Session S5: questions for main
 
-## Q1 (2026-12-09): may a staged script brought to the standard join STANDARD_STAGED in check.mjs?
+## Q1 (2026-12-09, ANSWERED by main 06:00 UTC: yes, see RULINGS M1): may a staged script brought to the standard join STANDARD_STAGED in check.mjs?
 What: RULES asks plain, --standard and --d36 all at 0. A script with steps[].ask or a teachback but outside
 `STANDARD_STAGED` (check.mjs:1602) gets director27's rule in plain mode ("every explain beat has a quick question",
 check.mjs:1176, lifted by `isD29`), while --standard (which pushes the topic into STANDARD_STAGED for the run) holds the

@@ -28,3 +28,14 @@ A script brought to the standard is checked in plain mode as the three worked on
 main answers, an agent reads plain mode as passing when its only errors are the `isD29` ones that membership lifts
 ("every explain beat has a quick question"), and says so in its report; it never adds quicks --standard refuses. S5 alone
 edits `STANDARD_STAGED`, if main says so.
+
+## M1. Main's ruling on Q1 (2026-12-09 06:00 UTC): STANDARD_STAGED membership (settles S5-4, confirms S5-3)
+Yes: a staged script that has passed --standard joins `STANDARD_STAGED` (check.mjs:1602), as the three worked staged
+scripts did (Learning 019 Part 2). Per topic, in its own small commit on this branch, at the moment that topic passes
+all three modes as a member (plain then reads it as --standard does), with a one-line comment beside the list
+"(round d41 S5, <date>: brought to the standard, read loop <verdict>)". Not before: CI runs every staged script, and an
+unready member turns it red. At merge main takes the union of the four sessions' additions. S5-4's interim reading
+holds until then. Once a topic is a member, its worked examples get asked steps where the live standard does (Learning
+017 A.4), as the live six do. The v2.4 fields (teachback, wrap and what they switch on) are added where a script lacks
+them (S5-3): the gate cannot reach 0 without them.
+S5 adds each topic at the end of its read loop (the comment names the verdict); S5 alone edits the list.
