@@ -59,3 +59,13 @@ own "1, 3, 27" grades incorrect, not as the misconception, and gets no remediati
 Rows: the author's report `S5/reports/author-c5-ch13-t02.md`, Questions 1 (commits 39c64465, 3b77a382).
 What I would do: exempt list keys from that rule (a list's wrong form is judged by the whole list, not its first number),
 or tell me the field that names a wrong list. Meanwhile the topic's reads go on; the row is listed in REPORT.
+
+## Q7 (2026-12-09): number-word spellings the reader's table lacks
+What: M17 samples on c5-maths-ch13-t01 keep finding right answers graded incorrect because the spoken-number reader
+(`server/grading/spoken-number.js` READER_TABLES) lacks common speech-to-text spellings: athara/athaara/atharaa/athrah
+(18), chobis/chobees (24), chattis/chhatis (36), beyalis/byaalis (42), artaalees/artalees (48), chhiyasat/chhiyaasat/
+chiyasath (66), beesh (20), tetis (33), pandra (15). Sample d: 7 such misses, sample e: 12 (`S5/reports/m17-sample-d.md`,
+`m17-sample-e.md`). The Devanagari forms grade right; only the Roman spellings miss.
+What S5 does meanwhile: each script accepts the common spellings on every card keyed on that number (ch13-t01 pass 7,
+ch13-t02 pass 6). What I would ask: that the reader's table take them (order to-brain 058 with the grader), and that M17
+samples count a spelling the table lacks as the grader's, not a script miss.

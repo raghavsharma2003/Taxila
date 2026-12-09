@@ -225,3 +225,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | fixer pass 6 done | ac0d4ba39047f7e7e | f7571c359 | "tetis", "pandra" accepted; G4 clean; CLOSED (M17: 2 misses fixed and listed) |
 | c5-ch13-t01 | fixer pass 6 done | add0e5aa92990247f | 31e8430a1 | 9 forms + 7 spellings accepted; 2 Hindi forms share the prompt's verb; G4 clean; modes ok |
 | c5-ch13-t01 | M17 third sample | (agent) | | started |
+| c5-ch13-t01 | M17 third sample | ad79867b6a4851f3e | be467daf8, ef26f9f29, a7943be93 | 20 misses (8 reply forms incl. Hindi form's "ek din"; 12 spellings); M18: "2 factor hai", "21 tareekh" to remove → pass 7; Q7 to main (spellings) |
+| c5-ch13-t01 | fixer pass 7 | add0e5aa92990247f | | started |
