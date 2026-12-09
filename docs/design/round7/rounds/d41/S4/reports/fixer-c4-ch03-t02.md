@@ -81,3 +81,30 @@ After e1's picture, "ek aur picture dikhao" gets the noPicture form, and the wal
 **Rows a second reader should hear first:**
 1. The s1 worked turn after e2's "17" (new numbers).
 2. The s3 worked turn after e2's "19", and its close.
+
+## Third pass (after `reports/third-c4-ch03-t02.md`)
+
+Script at b40fb662b. Matrix walk: `/tmp/claude-0/s/270297527662/scratchpad/d41/f-c4-ch03-t02/w3/`. The third reader's drives (`drive.json`, `drive2.json`) were re-run on it: `.../f-c4-ch03-t02/d/`.
+
+| # | Fixed or left | What changed (old → new), and where it is now heard |
+|---|---|---|
+| A1 | fixed | s3 `problemAlt` "…Socho, mahine ka aakhri Tuesday kab aayega." → "Board par pehla Tuesday, 2 tareekh, aur mahine ke 31 din likhe hain; Wednesday, Thursday se hote hue agla Tuesday dhoondhna hai." It now leads to the 9th. Heard: drive `s3-pn-pic` ("pata nahi", then "drawing karke samjhao") → "9" → right → own step. |
+| B1 | fixed (R7) | s1 worked 9, 13, 17, 21 (+4) → **6, 14, 22, 30 (+8)**. No s1 card has a step of 8 or shares a run with this (s1's steps are 3, 4, 5, 6, 7). Step key 4 → **8**, own step 25 → **38**. Every number field was re-solved: problem, help, givens, find, step do/result/why/told/simpler/reask/accept/right, own step prompt/reask/hindi/simpler/why/whyAlt/accept/answerBoard, answer, why. 8 is not said in the turn: the verdict before speaks of 5 and 17. The held board is "6, 14, 22, 30 \| Agla number ?". Heard: steady, drive `s1-five` (told step after "samajh nahi aaya"), drive `s1-pn-pic`. |
+| B2 | fixed | s1 `problemAlt` now points at the steps: "Board par pattern 6, 14, 22, 30 likha hai; dekhna hai ki har do numbers ke beech kitna badha." Heard: drive `s1-pn-pic` → "8" → right. |
+
+**C fixed:**
+- The s1 close no longer says the number twice. It is now "agla number 38 hai, kyunki 30 mein bhi wahi 8 judta hai", which also drops the "har kadam N ka hai" frame that c1's reason uses.
+- The s3 step `simpler` drops "agle din nahi".
+
+**C left:** the asked step's `wrongIfMis` "3" is not read by the walk (an asked step's miss is told). This is for the walk order.
+
+**Keys re-solved:** 14 − 6 = 22 − 14 = 30 − 22 = 8; 30 + 8 = 38; 2 + 7 = 9. Everything else is unchanged. The blind solve should take the s1 worked example again.
+
+**Checks:**
+- **Checker:** 0 in plain, `--standard` and `--d36`, with the merged d41 rules; `--all` 0.
+- **`dry.sh`:** matrix rc 0. The only gated hits are steering 16 (`noPictureThenBoard`, `pictureDrawn`), the walk's under M4. Pending: 13.
+- **The four tests of the brief:** 58 pass, 0 fail.
+
+**Rows a second reader should hear first:**
+1. steady s1 worked turn → c1.
+2. Drives `s1-pn-pic` and `s3-pn-pic`.
