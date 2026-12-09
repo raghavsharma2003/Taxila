@@ -198,3 +198,16 @@ Agents to resume with context (SendMessage): fixer/author of c4-ch03-t01 a1cad44
 ac5bca274518119b3; of c4-ch04-t02 a5d76c4af88c26ca7; of c4-ch07-t01 a205fba4a7e35d58d; of c4-ch09-t01
 a78992e94c7779d5d; of c4-ch03-t02 ae69e67a170441865 (no work left). Readers are always fresh agents.
 Questions all answered by main (M1 to M18); none open. REPORT.md not yet written (it waits for the end of the round).
+
+**Late finding at the stop (fixer c4-ch03-t01, 185f398f1), for main and for whoever resumes:** generated accept lists
+can overflow the prompt budget, and the walk then SKIPS the card silently: with its first generated lists, c4-ch03-t01
+opened at s1 e2 with no hook and no e1. Neither the checker nor the gate catches it. The fixer capped each card's accept
+list at 1200 characters (about half the measured limit), left out forms the fast classifier already reads right, and
+removed 87 ungrammatical forms; about 170 right forms that did not fit are left to the grader (M16). 185f398f1 passes
+the seven modes (but the three M8a rows) and `--all`; dry.sh, the four tests and the G4 wall were NOT run on it.
+- **Next step for c4-ch03-t01:** dry.sh, the four tests, the G4 wall and the fixer's generated drives on 185f398f1; the
+  count of forms over passes 6 to 9; then a tenth (closing) read.
+- **Risk to check before anything else on resume:** c4-ch07-t01 (228 accept forms), c4-ch09-t01 (generated lists) and
+  c4-ch04-t01 / c4-ch04-t02 (long lists): walk each and confirm every card is said (no card skipped, the hook and first
+  card present); cap lists the same way where needed.
+- **Question for main on resume:** should the checker catch an accept list that overflows the prompt budget?
