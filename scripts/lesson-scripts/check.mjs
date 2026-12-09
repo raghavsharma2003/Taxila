@@ -362,6 +362,33 @@ export function figureOf(board) {
     default: { const { hideResult, ...rest } = p; return `${board.template}${JSON.stringify(rest)}`; }
   }
 }
+/** MAIN-RULINGS M12 (round d41, S4 Q4: c4-maths-ch03-t02 s3 c1, posing "Theek neeche ?", answer "Theek neeche 15 tareekh"): Learning
+ *  022/023 rule 1 ask a card posed over a "?" board for the answer board that fills the slot, and director10 cause #2 compared every
+ *  compare@1 item, so the filled board read as another figure. In the same-figure reading, a compare@1 answer board is its posing board's
+ *  figure where every item is equal except asked slots: a posing item that is "?" or ends in "?", filled on the answer board by the same
+ *  item with its "?" replaced by a value. Nothing wider: the same titles, the same number of items in each column, every other item and
+ *  parameter equal (a ring, `mark`, aside). The walk does not read figureOf or this (checker only: director10 cause #2). */
+export function filledSlotFigure(answer, posing) {
+  if (answer?.template !== "compare@1" || posing?.template !== "compare@1") return false;
+  const { mark: m1, left: aL, right: aR, ...aRest } = answer.params ?? {}, { mark: m2, left: pL, right: pR, ...pRest } = posing.params ?? {};
+  if (JSON.stringify(aRest) !== JSON.stringify(pRest)) return false;
+  let filled = 0;
+  for (const [a, p] of [[aL, pL], [aR, pR]]) {
+    if (!a || !p) { if (a || p) return false; continue; }
+    const { items: ai = [], ...aCol } = a, { items: pi = [], ...pCol } = p;
+    if (JSON.stringify(aCol) !== JSON.stringify(pCol) || ai.length !== pi.length) return false;
+    for (let i = 0; i < pi.length; i++) {
+      const x = String(pi[i] ?? ""), y = String(ai[i] ?? "");
+      if (x === y) continue;
+      const slot = /^(.*?)\s*\?\s*$/.exec(x);
+      if (!slot) return false;
+      const pre = slot[1];
+      if (!y.startsWith(pre) || /\?/.test(y) || !y.slice(pre.length).trim()) return false;
+      filled++;
+    }
+  }
+  return filled > 0;
+}
 /** state.js scriptWhyOf drops a why longer than this. */
 export const WHY_MAX_WORDS = 22;
 const EN_WORDS = /\b(each|is|are|piece|pieces|gap|gaps|the|and|of|part|parts|so|left|more|less)\b/i;
@@ -832,7 +859,11 @@ export function v22Errors(s) {
       // to count; its answerBoard adds that line. Allowed where the answer's lines begin with the posing board's and the key is a count.)
       const countPosed = /^\d+$/.test(String(c.key ?? "").trim()) && /^line\[/.test(String(a)) && /^line\[/.test(String(b ?? ""))
         && String(a).replace(/\]$/, ",").startsWith(String(b).replace(/\]$/, ",")) && a !== b;
-      if (a !== b && !appended && !countPosed) e.push(at(`${where}: its answerBoard poses ${a}, the board on screen while it is asked draws ${b ?? "nothing"}: give it its own unmarked board`));
+      // (MAIN-RULINGS M11, round d41, S5 Q5: an own step that writes a numeral from its words, posed on a compare@1 word list, answers on
+      // the numeral laid in its places — a place-value@1 board whose value is exactly the step's key. That pair only, that value only)
+      const placeAnswer = where === "workedExample.yourStep" && board?.template === "compare@1" && c.answerBoard?.template === "place-value@1"
+        && c.answerBoard.params?.mark === undefined && keyValueOf(c.key) != null && String(Number(c.answerBoard.params?.value)) === keyValueOf(c.key);
+      if (a !== b && !appended && !countPosed && !placeAnswer && !filledSlotFigure(c.answerBoard, board)) e.push(at(`${where}: its answerBoard poses ${a}, the board on screen while it is asked draws ${b ?? "nothing"}: give it its own unmarked board`));
     }
     // director11 D1/D2 (dc-r7-script-walk-v6-3): the board a card closes over (its answerBoard, else its own board) draws
     // the figure its why names, in the answer state it judges. whyFigureErrors compares them.
@@ -2601,6 +2632,10 @@ export const D35_READY = ["c4-maths-ch05-t01", "c4-maths-ch01-t02", "c5-maths-ch
 export const isD35 = (s) => D35_READY.includes(s?.topicId);
 export const D35_FIRST_MAX = 60, D35_WRONG_MAX = 3, D35_FRAME_RUN = 6;
 // ---- rule 1: what a board draws
+/** A grouped number read as one number, the Indian way and the western way: "1,07,040" → "107040", "12,34,567" → "1234567", "4,815" →
+ *  "4815"; a list keeps its commas ("3, 4 aur 5"). The checker's reading since spokenKeyErrors and earlierKeyErrors (`(\d),(?=\d{2,3}\b)`),
+ *  named once (S5 Q5, c5-maths-ch01-t01 s1's own step: --d35 read "1,07,040" the western way, as "1" and "07,040"). */
+export const ungroupDigits = (t) => String(t ?? "").replace(/(\d),(?=\d{2,3}\b)/g, "$1");
 const D35_NUM = /(?<![\d/.])(\d+(?:\.\d+)?)(?![\d/]|\.\d)/g;
 const D35_FRAC = /(?<![\d/.])(\d+)\s*\/\s*(\d+)(?![\d/])/g;
 const D35_MARK = /(?<![\p{L}\p{N}'’])([A-Z])(?![\p{L}\p{N}'’])/gu;
@@ -2613,7 +2648,7 @@ export function drawnValues(b) {
   if (!b?.template) return { nums, fracs, marks, things };
   if (b.params?.tester) things.add("tester");
   const text = (t) => {
-    const x = String(t ?? "").replace(/,(?=\d{3}\b)/g, "");
+    const x = ungroupDigits(t);
     for (const m of x.matchAll(D35_FRAC)) { fracs.add(`${Number(m[1])}/${Number(m[2])}`); nums.add(numKey(m[1])); nums.add(numKey(m[2])); }
     // (d35: a mixed number "1 3/4" — a fraction-line@1 mark label "7/4 = 1 3/4" — draws itself, its parts "1" and "3/4" (read above and
     // below) and the fraction it is, "7/4")
@@ -2679,7 +2714,7 @@ export function drawnValues(b) {
 const D35_WORKING = /(?:\(\s*)*\d+(?:\.\d+)?(?:\s*\))*(?:\s*[+\-−×÷*]\s*(?:\(\s*)*\d+(?:\.\d+)?(?:\s*\))*)+\s*(?==)/g;
 /** The values a sentence states: [{ kind: "number" | "fraction" | "mark" | "thing", v, said }]. Digits only ("teen" is not read). */
 export function statedValues(t) {
-  const x = String(t ?? "").replace(/\{[a-zA-Z]+\}/g, " ").replace(/,(?=\d{3}\b)/g, ""), out = [], taken = [];
+  const x = ungroupDigits(String(t ?? "").replace(/\{[a-zA-Z]+\}/g, " ")), out = [], taken = [];
   for (const m of x.matchAll(D35_FRAC)) { out.push({ kind: "fraction", v: `${Number(m[1])}/${Number(m[2])}`, said: m[0] }); taken.push([m.index, m.index + m[0].length]); }
   for (const m of x.matchAll(D35_WORKING)) if (!/\d\s*\/\s*\d/.test(m[0])) taken.push([m.index, m.index + m[0].length]);
   const free = (i) => !taken.some(([a, z]) => i >= a && i < z);
@@ -3064,7 +3099,7 @@ const ORDINAL_STEMS = { doosr: 2, teesr: 3, chauth: 4, paanchv: 5, chhath: 6, ch
  *  ("naunva gap" gives 9: what a given has said, rule 6 reads on its givens' side). With `ek`, "ek"/"one" before a thing counted is 1 too
  *  ("ek hissa rangeen"), and "aadha"/"aadhi"/"half" is 1/2 (d41 rule 4 reads a drawing's counts: "aadhi rangeen patti"). */
 export function numbersSaid(t, { ek = false, ordinals = false } = {}) {
-  const x = String(t ?? "").replace(/,(?=\d{2,3}\b)/g, "");
+  const x = ungroupDigits(t);
   const out = new Set(x.match(/\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/g)?.map((n) => n.replace(/\s+/g, "")) ?? []);
   for (const n of [...out]) if (n.includes("/")) n.split("/").forEach((k) => out.add(k));
   const w = x.toLowerCase().split(/[^\p{L}-]+/u).filter(Boolean).flatMap((y) => (y === "do-do" ? ["do", "do"] : y.split("-")));
@@ -3082,7 +3117,7 @@ const d41Fracs = (t) => [...String(t ?? "").matchAll(D35_FRAC)].map((m) => `${Nu
 /** A key's value as a script compares it, when the form is one number or fraction with at most one word after it: "7 dost" → "7",
  *  "₹1,200" → "1200", "1/4 km" → "1/4", "saat" → "7", "aath dost" → "8"; any other form ("2 se guna", "paanch bata teen", "kam") → null. */
 export function keyValueOf(v) {
-  const t = wordsAsDigits(String(v ?? "").trim().toLowerCase()).replace(/^(₹|rs\.?\s*)/, "").replace(/(\d),(?=\d{2,3}\b)/g, "$1").replace(/[.!?]+$/, "").trim();
+  const t = ungroupDigits(wordsAsDigits(String(v ?? "").trim().toLowerCase()).replace(/^(₹|rs\.?\s*)/, "")).replace(/[.!?]+$/, "").trim();
   const m = t.match(/^(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?(?:\s*(°|%|[\p{L}]+))?$/u);
   // (a fraction said in words is no whole number: "5 tihaai", "3 chauthaai")
   if (!m || /^(?:tiha+i|chautha+i|bata|by|upon|halves|thirds|quarters|\p{L}+ths)$/iu.test(m[3] ?? "")) return null;
@@ -3258,7 +3293,7 @@ export function remediationBarsUnsaidHits(s) {
  *  words read as numbers (numbersSaid: "do" before a thing counted, "teen", "aath", "two"…); a given's ordinal ("naunva gap") names its
  *  number. The digits stay v22Errors' (this rule adds only the numbers said as words). → [{ at, lang, numbers }] */
 export function remediationWordNumberHits(s) {
-  const out = [], nums = (t) => new Set((String(t ?? "").replace(/,(?=\d{2,3}\b)/g, "").match(/\d+(?:[./]\d+)?/g) ?? []));
+  const out = [], nums = (t) => new Set((ungroupDigits(t).match(/\d+(?:[./]\d+)?/g) ?? []));
   for (const k of s?.skills ?? []) (k.remediation ?? []).forEach((r, i) => {
     const givens = d41Said(r.say), had = new Set([...nums(givens), ...numbersSaid(givens, { ordinals: true })]);
     for (const lang of ["hi", "en"]) {
@@ -3301,7 +3336,7 @@ export function boardWrites(b) {
   const named = new Set(texts.map((t) => /^(\p{L}+)\s+\d$/u.exec(t.trim())?.[1]).filter(Boolean).filter((w, i, a) => a.indexOf(w) !== i));
   for (const t of texts) {
     if (/\?/.test(t) || named.has(/^(\p{L}+)\s+\d$/u.exec(t.trim())?.[1])) continue;
-    for (const m of t.replace(/,(?=\d{3}\b)/g, "").matchAll(/(?<![\d/.])(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?(?![\d/])/g)) out.add(m[2] ? `${m[1]}/${m[2]}` : String(Number(m[1])));
+    for (const m of ungroupDigits(t).matchAll(/(?<![\d/.])(\d+(?:\.\d+)?)(?:\s*\/\s*(\d+))?(?![\d/])/g)) out.add(m[2] ? `${m[1]}/${m[2]}` : String(Number(m[1])));
   }
   return [...out].filter((n) => n !== "0" && n !== "1");
 }
