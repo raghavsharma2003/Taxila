@@ -140,3 +140,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t01 | cold reader | ae6fdd348a247da8f | | started |
 | c5-ch03-t02 | cold reader done | aba3145de129b6c92 | de0a4f6c | A: s2 worked clock untrue; rem1.then asks obtuse before taught; grader right-as-wrong/wrong-as-right; M9 d32 39, d34 5, d35 3; many B. Agrees steering 16 walk's, 4 PICTURE_NONE. ready: no |
 | c5-ch03-t02 | fixer pass 1 | a454f819f58a5e1b2 | | started |
+| c5-ch03-t01 | fifth reader done | a004392fcf0429a70 | b1df9a92, e3a5b892 | READY: YES (no A/B) |
+| c5-ch03-t01 | blind solver | (agent) | | started: 22 + teach-back, 3 worked |
