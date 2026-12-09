@@ -66,3 +66,12 @@ These are the walk's (R4 / M4 kind): listed "For the walk order", never bent aro
 (probe each card with classifyFast: key, accept forms, named wrong answers, the comma and international forms, the
 method's own answer); (2) a named wrong answer never equals a right answer by value; (3) an asking does not invite a
 number before the answer it grades ("commas lagakar batao, … kaunsa?" asks two things: ask one).
+
+## M9 (main, 2026-12-09 11:33 UTC, found by S6): seven modes, five lists
+The live six and the three worked staged scripts are also members of D32_READY, D32_PICTURES_READY, D33_READY,
+D34_READY and D35_READY (Learning 020 to 023). A topic is ready when it passes plain, --standard, --d36 AND --d32, --d33,
+--d34, --d35 as a member (S5 runs them as `check.mjs --standard --d3N <topic>`). At ready it joins STANDARD_STAGED,
+D32_READY, D33_READY, D34_READY and D35_READY in its one commit (S5's). It joins D32_PICTURES_READY itself only if it
+needs no PICTURE_NONE entry; otherwise its report lists the cards (one line each: what every honest drawing would show)
+and main enters them and the topic at the merge (M8). The first runs (11:35 UTC) are in `S5/m9/<topic>--d3N.txt`.
+Models (main, 11:34): authoring, fixing and reading stay on the larger model; mechanical steps may run on the smaller.

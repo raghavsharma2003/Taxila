@@ -1,0 +1,50 @@
+c5-maths-ch03-t01: FAIL  structure 8, boards 0, runtime 0; W6 left to turn time on 26
+  S c5-maths-ch03-t01-s1/workedExample.yourStep.why: states "2" over the yourStep.answerBoard (fraction-parts@1), which does not draw it: say it over a board that shows it (a resultBoard / answerBoard), or say what the board draws: "aadha chakkar 4 mein se 2 hisse hai aur quarter turn 1 hissa aur, toh Kavya 3/4 chakkar ghoomi" (Learning 023 rule 1)
+  S c5-maths-ch03-t01-s2/workedExample.steps[0].ask.right: states "6", "12" over the workedExample.board (compare@1), which does not draw them: say it over a board that shows it (a resultBoard / answerBoard), or say what the board draws: "Haan, 6 par, kyunki aadha chakkar sui ko 12 ke theek saamne le jaata hai." (Learning 023 rule 1)
+  S c5-maths-ch03-t01-s2/workedExample.steps[0].told: states "12", "6" over the workedExample.board (compare@1), which does not draw them: say it over a board that shows it (a resultBoard / answerBoard), or say what the board draws: "Aadha chakkar sui ko 12 ke theek saamne le jaata hai, aur 12 ke saamne 6 hai. Isliye sui 6 par hai." (Learning 023 rule 1)
+  S c5-maths-ch03-t01-s2/workedExample.answer: states "3", "12" over the yourStep.answerBoard (fraction-parts@1), which does not draw them: say it over a board that shows it (a resultBoard / answerBoard), or say what the board draws: "sui 3 par rukti hai, jo 12 se seedha ek quarter turn clockwise jaisa hai" (Learning 023 rule 1)
+  S c5-maths-ch03-t01-s2/workedExample.yourStep.why: states "6", "3" over the yourStep.answerBoard (fraction-parts@1), which does not draw them: say it over a board that shows it (a resultBoard / answerBoard), or say what the board draws: "aadha chakkar sui ko 6 tak le gaya, aur ek quarter anticlockwise use 3 par laata hai, kul 1/4 chakkar clockwise" (Learning 023 rule 1)
+  S c5-maths-ch03-t01-s3/workedExample.answer: states "12", "9" over the yourStep.answerBoard (fraction-parts@1), which does not draw them: say it over a board that shows it (a resultBoard / answerBoard), or say what the board draws: "12 se 9 tak clockwise sui ne 3/4 chakkar, yaani teen-chauthai turn liya" (Learning 023 rule 1)
+  S c5-maths-ch03-t01-s3/workedExample.yourStep.why: states "12", "9" over the yourStep.answerBoard (fraction-parts@1), which does not draw them: say it over a board that shows it (a resultBoard / answerBoard), or say what the board draws: "poore chakkar ke 4 quarter mein se sui 12 se 9 tak 3 quarter ghoomi" (Learning 023 rule 1)
+  S c5-maths-ch03-t01-s2/e2: its fraction-parts@1 board writes 4, which its answer uses, and the turn that asks never says it: every asking says the numbers its answer needs (RULINGS R10) (round d41 rule 7)
+  F hook s1 slot0 (music): hook 17 + first point 25 + card 12 = 54/75
+  F hook s1 slot1 (cricket): hook 13 + first point 25 + card 12 = 50/75
+  F hook s1 slot2 (vehicles): hook 16 + first point 25 + card 12 = 53/75
+  F hook s2 slot0 (cooking): hook 16 + first point 35 + card 17 = 68/75
+  F hook s2 slot1 (music): hook 17 + first point 35 + card 17 = 69/75
+  F hook s3 slot0 (cricket): hook 16 + first point 36 + card 19 = 71/75
+  F hook s3 slot1 (cooking): hook 20 + first point 36 + card 19 = 75/75
+  F point s1 e2: 26 + card 20 = 46/61
+  F point s1 e3: 23 + card 32 = 55/61
+  F point s2 e2: 40 + card 16 = 56/61
+  F point s2 e3: 26 + card 18 = 44/61
+  F point s3 e2: 45 + card 13 = 58/61
+  F remediation s1[0]: say 28 + card 19 = 47/49; sayAlt + card 47
+  F remediation s1[1]: say 25 + card 22 = 47/49; sayAlt + card 49
+  F remediation s2[0]: say 29 + card 18 = 47/49; sayAlt + card 43
+  F remediation s3[0]: say 28 + card 19 = 47/49; sayAlt + card 45
+  F remediation s3[1]: say 31 + card 17 = 48/49; sayAlt + card 49
+  F worked s1: problem 30 + first question 10 (steps[0]) = 40/53
+  F worked s2: problem 29 + first question 10 (steps[0]) = 39/53
+  F worked s3: problem 18 + first question 10 (steps[0]) = 28/53
+  F captions: 26 read against their view (19 with a second view, 7 held board only)
+  F answerViewCaption: 8 of 8 answer boards with a second view
+  F answer board with no second view (no answerViewCaption): skills[1].c2 (compare@1)
+  F answer board with no second view (no answerViewCaption): skills[2].remediation[0].then (compare@1)
+  F answer board with no second view (no answerViewCaption): skills[2].remediation[1].then (compare@1)
+  F6 c5-maths-ch03-t01-s2: "# number aage hain # quarter" in 2 reasons: e2.why, remediation[0].then.why
+  F6 c5-maths-ch03-t01-s2: "hain aur quarter turn # number" in 2 reasons: remediation[0].then.whyAlt, c1.whyAlt
+  T c5-maths-ch03-t01-s1/e1: first teaching turn hook 17 + point 25 + card 12 = 54 (limit 60)
+  D c5-maths-ch03-t01-s1/remediation[1].then.why: states "12", "3" over its answerBoard (fraction-parts@1), which does not draw them: "dono suiyan 12 se 3 tak gayi hain, toh dono ka ghoomna ek hi 1/4 chakkar hai"
+  D c5-maths-ch03-t01-s2/e1.why: states "7", "8" over its answerBoard (compare@1), which does not draw them: "sui 6 se 7 aur 8 hote hue 9 tak gayi, ghadi ki suiyon wali taraf, isliye clockwise"
+  D c5-maths-ch03-t01-s2/e2.why: states "2", "3", "5" over its answerBoard (fraction-parts@1), which does not draw them: "2 se clockwise 3, 4, 5 teen number aage hain, ek quarter turn"
+  D c5-maths-ch03-t01-s2/e3.why: states "3" over its answerBoard (fraction-parts@1), which does not draw it: "3 bhare hisse ek taraf, 1 khaali hissa doosri taraf: dono milkar poora gol, toh dono ek hi jagah pahunchte hain"
+  D c5-maths-ch03-t01-s2/c1.why: states "3", "2" over its answerBoard (fraction-parts@1), which does not draw them: "4 se anticlockwise 3, 2, 1 teen number peeche hain, ek quarter turn"
+  D c5-maths-ch03-t01-s2/c2.why: states "2", "12" over its answerBoard (compare@1), which does not draw them: "sui 2 se 1, phir 12 par gayi: yeh ghadi ki suiyon ki ulti taraf hai, isliye anticlockwise"
+  D c5-maths-ch03-t01-s2/remediation[0].then.why: states "5", "6", "7", "8" over its answerBoard (fraction-parts@1), which does not draw them: "5 se clockwise 6, 7, 8 teen number aage hain, ek quarter turn"
+  D c5-maths-ch03-t01-s3/e1.why: states "6", "12" over its answerBoard (fraction-parts@1), which does not draw them: "6 se 12 tak clockwise do quarter hain, yaani aadha chakkar"
+  D c5-maths-ch03-t01-s3/e2.why: states "12", "3", "6" over its answerBoard (fraction-parts@1), which does not draw them: "12 se 3 ek right angle hai aur 3 se 6 doosra, yaani 2 right angle, 2/4 chakkar"
+  D c5-maths-ch03-t01-s3/c1.why: states "5", "8", "11", "2" over its answerBoard (fraction-parts@1), which does not draw them: "clockwise 5 se 8, 8 se 11, 11 se 2: teen quarter, 3 right angle; teen number wala chhota raasta anticlockwise hai"
+  D c5-maths-ch03-t01-s3/c2.why: states "10", "9", "8", "7" over its answerBoard (fraction-parts@1), which does not draw them: "ek right angle, yaani 1/4 chakkar, anticlockwise mein sui teen number peeche jaati hai: 10 se 9, 8, 7"
+  D c5-maths-ch03-t01-s3/remediation[0].then.why: states "12", "6", "4" over its answerBoard (compare@1), which does not draw them: "ghadi mein 12 number, aadha chakkar unka aadha: sui 10 se clockwise chalti hai aur 6 number aage 4 par aati hai"
+  D c5-maths-ch03-t01-s3/remediation[1].then.why: states "12", "8", "7" over its answerBoard (compare@1), which does not draw them: "9 se clockwise ek right angle 12 par le jaata; 6 tak sui 8, 7, 6 peeche gayi, toh anticlockwise"
