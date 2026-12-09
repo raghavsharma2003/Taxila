@@ -223,3 +223,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t02 | blind + lists | aaab7f33f58ff2351 | (commit above) | 28/28, 3/3; s3/rem2 flag kept (remediation's own job); joined STANDARD_STAGED, D33-35; D32 at merge (4 PICTURE_NONE) |
 | c5-ch13-t01, c5-ch13-t02 | M17 second sample | a9ca8d24d28e00fb6 | fa17e9a07 | t01: 9 reply-form + 7 spelling misses → pass 6, then a third sample; t02: 2 spelling misses → pass 6, CLOSED after it |
 | c5-ch13-t02 | fixer pass 6 done | ac0d4ba39047f7e7e | f7571c359 | "tetis", "pandra" accepted; G4 clean; CLOSED (M17: 2 misses fixed and listed) |
+| c5-ch13-t01 | fixer pass 6 done | add0e5aa92990247f | 31e8430a1 | 9 forms + 7 spellings accepted; 2 Hindi forms share the prompt's verb; G4 clean; modes ok |
+| c5-ch13-t01 | M17 third sample | (agent) | | started |
