@@ -247,3 +247,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t01, c5-ch13-t02 | M20 read + small samples | (agent) | | started |
 | c5-ch01-t01 | fixer pass 9 done | a5ce2e32fd319f286 | 39c7202ef, 324084ea3 | names written on boards (Sonu/Neha ki copy; Rajdhani/Duronto/Shatabdi; Ramu/Shyam/Gopal ka); G4 clean; modes ok → read of pass 9 queued |
 | c5-ch13-t01 | M17 fourth sample (+ pass 7 heard) | (agent) | | started |
+| c5-ch03-t02 | M20 read | ae39c3e10bdeac799 | 19a02086b | A1 colours named, not drawn (angle@1 one ink); 4 B; sample 168, 1 miss (grader's "ek") → pass 9: names the board writes |
+| c5-ch03-t02 | fixer pass 9 | a454f819f58a5e1b2 | | started |
