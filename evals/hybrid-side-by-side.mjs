@@ -67,7 +67,7 @@ import { entryFor } from "../server/play/levels.js";
 import { askTruth, VISUAL_NOT_YET, VISUAL_DRAWING } from "../server/director/shapes.js";
 import { seedLearner } from "./knows-her/seed.mjs";
 import { draftsFor, scriptSentenceKeys, authoredSentencesOf, authoredLost } from "./hybrid-side-by-side/adversarial.mjs";
-import { drivesFor, drivenName } from "./hybrid-side-by-side/drives.mjs";
+import { drivesFor, drivenName, DRIVE_SEEKS } from "./hybrid-side-by-side/drives.mjs";
 
 const { planTurn } = __test;
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
@@ -222,6 +222,8 @@ async function classOf(state, kit, text, classLevel) {
  *  closing question while the walk seeks) */
 const DRIVE_MAX = 300;
 function driver({ seek, skip = 0, then = [], tail = 0, seed = null, closing = null }) {
+  // (d40 RULING R12 B4: one list of the seeks, drives.mjs DRIVE_SEEKS, for the drive files and for --drive)
+  if (!DRIVE_SEEKS.includes(seek)) throw new Error(`--drive: seek ${JSON.stringify(seek)} is not one of ${DRIVE_SEEKS.join(", ")}`);
   let sk = Number(skip), at = -1;
   // (d40 G1: where the `then` lines began — the child's row, the live item and asked step — and how many of them were said, for the report
   // that says whether a drive still reaches what its name says)

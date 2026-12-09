@@ -18,7 +18,7 @@
 //                       give-up's help at a card ends on the card's own ask, which is the card whole where the ask is the card's sentences)
 //   stepToldEarly       also allows the step told on a wait's third-or-later turn where the give-up path had nothing left unsaid (the
 //                       step's own simpler said before the turn, as help.js reads an asked step's give-up)
-import { atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, reaskOf, closingQuestion, questionObjectAt, endsOnReaskOf, hearingsInRun } from "../../server/director/question-run.js";
+import { atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, reaskOf, closingQuestion, questionObjectAt, endsOnReaskOf, hearingsInRun, wrapTurnOf } from "../../server/director/question-run.js";
 import { asideTurn, helpTurn } from "./d34b-predicates.mjs";
 import { D34C_PREDICATES } from "./d34c-predicates.mjs";
 import { D30_PREDICATES, capAtReturn } from "./d30-predicates.mjs";
@@ -73,13 +73,10 @@ function capLadderTold(L, i, script, P) {
   const told = (r.seams ?? []).some((x) => x.right === "key") || !!r.stepAnswer?.told;
   return told && (helpSaidAt(L, i, script, P, part) || !unsaidWordings(L, i, script, part).length);
 }
-/** d40 RULING R5: a text at no question of the script that stands for none (question-run.js atQuestionOf and the stand-ins below). */
-const atNoQuestion = (script, t) => atQuestionOf(script, t) == null && !standsFor(script, t);
-/** The wrap's own parts (brain/seams.js kinds): a turn holding one is the lesson's ending, at no question of the lesson. */
-const WRAP_KINDS = new Set(["wrapAck", "covered", "wrapAsk", "didSentence", "goodbye"]);
-/** A wrap turn: at no question of the script and holding a wrap part. (Not every turn at no question: a wait's own told answer ends on its
- *  check-in, and is the wait's fourth turn.) */
-const wrapTurn = (script, row) => atNoQuestion(script, row?.text) && seamsOf(row).some((k) => WRAP_KINDS.has(k));
+/** A wrap turn: the walk's own move "wrap" (d40 RULING R12 B4: question-run.js wrapTurnOf, the one definition the walk plans under, not a
+ *  copy of the wrap's seam kinds here). Not every turn at no question: a wait's own told answer ends on its check-in, and is the wait's
+ *  fourth turn. */
+const wrapTurn = (_script, row) => wrapTurnOf(row?.move);
 /** Whether a teacher text stands for a question without saying it (a short ask, an invitation, a pointed invitation). */
 const standsFor = (script, t) => atQuestionOf(script, t) === "?short" || endsOnYourTurn(script, t) || endsOnAnswerFirst(script, t);
 
@@ -245,7 +242,7 @@ export const D37B_PREDICATES = {
    *  the remediation's own question after its verdict is the first question's miss path; a safety, stop or wrap turn is not read. Gated. */
   cardDroppedAfterShortAsk(L, r, i, ctx) {
     const script = ctx.script;
-    if (!script || r.who !== "teacher" || !ctx.prevT || ["safeguard", "break", "wrap"].includes(String(r.move ?? ""))) return null;
+    if (!script || r.who !== "teacher" || !ctx.prevT || (wrapTurnOf(r.move) || ["safeguard", "break"].includes(String(r.move ?? "")))) return null;
     // (d37 G3, BRIEF-G item 10: read at the next turn of hers that is not a park or a reply to a side-topic — her turns of that kind between
     // the short ask and this one are passed over, never only the turn right after it)
     let j = prevTeacher(L, i);

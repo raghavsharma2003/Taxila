@@ -7,6 +7,7 @@ import { stepToldAfterSimpler } from "./d30-predicates.mjs";
 import { toAap } from "../../server/director/register.js";
 import { sentencesOf, normSentence } from "../../server/director/help.js";
 import { wrapAckForms } from "../../server/director/state.js";
+import { wrapTurnOf } from "../../server/director/question-run.js";
 
 const norm = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
 const formsOf = (fs) => (fs ?? []).flatMap((f) => [f?.hi, f?.en, typeof f === "string" ? f : null]).filter(Boolean);
@@ -169,7 +170,7 @@ D26_PREDICATES.asideReplied = function asideReplied(L, r, i, ctx) {
 /** W1 (c4 steady 128; c5-t01 steady 130): the closing question answered right — the wrap opens on the verdict and its why ("kyunki …"),
  *  never the bare "Haan, sahi hai." */
 D26_PREDICATES.closingWhy = function closingWhy(L, r, i, ctx) {
-  if (String(r.move?.kind ?? r.move ?? "") !== "wrap" || !ctx.script?.teachback?.why || String(ctx.prevT?.move?.kind ?? ctx.prevT?.move ?? "") !== "teachback") return null;
+  if (!wrapTurnOf(r.move) || !ctx.script?.teachback?.why || String(ctx.prevT?.move?.kind ?? ctx.prevT?.move ?? "") !== "teachback") return null;
   if (!/^correct/.test(String(ctx.prevRead ?? ""))) return null;
   const first = sentencesOf(norm(r.text))[0] ?? "";
   // (to-brain 051 C6: with the script's shorter wrap.covered the verdict leads the wrap — its why after the rotating lead-in, "Haan, sahi hai:
@@ -183,7 +184,7 @@ D26_PREDICATES.closingWhy = function closingWhy(L, r, i, ctx) {
 /** W1 (c5-t02 steady 158 after "mujhe laga aisa hi hoga"; c6 steady 114 after "shayad gin ke"): what the child said after the closing key's
  *  check-in is answered — the wrap's first turn opens on an acknowledgement (wrap.ack), never straight on what was covered. */
 D26_PREDICATES.wrapAckFirst = function wrapAckFirst(L, r, i, ctx) {
-  if (String(r.move?.kind ?? r.move ?? "") !== "wrap" || String(ctx.prevT?.move?.kind ?? ctx.prevT?.move ?? "") !== "teachback") return null;
+  if (!wrapTurnOf(r.move) || String(ctx.prevT?.move?.kind ?? ctx.prevT?.move ?? "") !== "teachback") return null;
   if (!/(?:Yahan tak (?:theek|saaf) hai|Ab tak samajh aaya|Yeh hissa saaf hua)\?\s*$/.test(norm(ctx.prevT.text)) || !String(ctx.prevChild ?? "").trim()) return null;
   // (to-brain 056 B2: turn one's forms are `wrap.ack` only, read through the walk's own state.js wrapAckForms)
   const acks = new Set(formsOf(wrapAckForms(ctx.script?.wrap, { first: true })).map((x) => normSentence(x)));

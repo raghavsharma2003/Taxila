@@ -169,7 +169,7 @@ import { readMethod, keepMethod, METHOD_NOTE } from "../conversation/methods.js"
 import { freeSubjectOf, genericSubject } from "./requests.js";
 import { claimsToUnderstand } from "./read.js";
 import { parkEntry, pushLater, recentParked, dueParked, serveLater } from "../conversation/policy.js";
-import { yourTurnPass, atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, endsOnReaskOf, HEAR_Q, yourTurnForms, closingTurnOf } from "./question-run.js";
+import { yourTurnPass, atQuestionOf, endsOnYourTurn, endsOnAnswerFirst, endsOnReaskOf, HEAR_Q, yourTurnForms, closingTurnOf, WRAP_MOVE } from "./question-run.js";
 import { isSadAside } from "../brain/asideReplies.js";
 // (RULING-G item 2: a check-in her turn ended on is one of brain/say.js's own forms; the cycle loads both ways, read inside functions only)
 import { BEAT_ASK, WORKED_ASK } from "../brain/say.js";
@@ -2667,7 +2667,7 @@ function decideAs(s, input, item, _v) {
 function practiceDone(s, prefix) {
   const ps = s.practiceSet;
   s.phase = "done"; s.activeItemId = undefined; s.pendingWhy = undefined; s.hintLevel = 0;
-  return plan("wrap", join(prefix, SH.practiceSummary()), {
+  return plan(WRAP_MOVE, join(prefix, SH.practiceSummary()), {
     content: [`practice set: ${ps.posed.length} questions; right first time: ${ps.firstTry}`], practiceDone: true,
   });
 }
@@ -3018,7 +3018,7 @@ function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afte
       const ack2 = wrapAckAfter(pool2, pick2, second.ackSaid);
       const ackS = second.ack ?? ack2;
       const lines2 = [ackS, bye].filter((x) => x && String(x).trim()).map(endLine);
-      return plan("wrap", SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: lines2, authoredEnd: "wrap", wrapPart: 2, ...(ackS ? { wrapAck: endLine(ackS) } : {}),
+      return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: lines2, authoredEnd: "wrap", wrapPart: 2, ...(ackS ? { wrapAck: endLine(ackS) } : {}),
         ...(second.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback:answer", kind: "teachback", board: second.board, mode: "fresh" } } : {}) });
     }
     if (l2On() && !stopping && covered && String(covered).trim()) {
@@ -3029,17 +3029,17 @@ function toWrap(s, { prefix, stopping = false, kit = null, keyFirst = null, afte
       const wrapAsk = lessonPick(s, asks, "wrapAsk") ?? saidIn(WRAP_ASK_FALLBACK, lang);
       // (dc-r8-director26 W1: what the child said after the closing key's check-in is answered by the acknowledgement first — c5-t02 steady
       // 157 "mujhe laga aisa hi hoga", c6 steady 113 "shayad gin ke" were dropped)
-      return plan("wrap", SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: [...(ack ? [endLine(ack)] : []), endLine(covered)], authoredEnd: "wrapCovered", wrapPart: 1, wrapAsk: String(wrapAsk).trim(),
+      return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { rendered: [...(ack ? [endLine(ack)] : []), endLine(covered)], authoredEnd: "wrapCovered", wrapPart: 1, wrapAsk: String(wrapAsk).trim(),
         ...(ack ? { wrapAck: endLine(ack) } : {}),
         ...(keyFirst?.line ? { endKey: keyFirst.line } : {}),
         ...(keyFirst?.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback:answer", kind: "teachback", board: keyFirst.board, mode: "fresh" } } : {}) });
     }
     const lines = [ack, covered, bye].filter((x) => x && String(x).trim()).map(endLine);
-    return plan("wrap", SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { ...(stopping ? { stopping: true } : {}), rendered: lines, authoredEnd: "wrap",
+    return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), { ...(stopping ? { stopping: true } : {}), rendered: lines, authoredEnd: "wrap",
       ...(keyFirst?.line ? { endKey: keyFirst.line } : {}),
       ...(keyFirst?.board ? { scriptBeat: { scriptId: scriptIdOf(kit), skillId: "end", beatId: "teachback:answer", kind: "teachback", board: keyFirst.board, mode: "fresh" } } : {}) });
   }
-  return plan("wrap", SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), stopping ? { stopping: true } : {});
+  return plan(WRAP_MOVE, SH.wrap({ prefix, nextTitle: s.ctx.nextTitle, stopping }), stopping ? { stopping: true } : {});
 }
 
 const ORDINAL = [/^(?:1|ek|one|pehla|pehli|pahla|first)[\s.!?]*$/i, /^(?:2|do|two|doosra|doosri|dusra|dusri|second)[\s.!?]*$/i, /^(?:3|teen|three|teesra|teesri|tisra|third)[\s.!?]*$/i];

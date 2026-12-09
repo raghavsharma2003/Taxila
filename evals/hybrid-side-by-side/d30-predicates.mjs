@@ -34,7 +34,7 @@ export function partStartOf(r, p) {
   }
 }
 
-import { endsOnYourTurn, atQuestionOf } from "../../server/director/question-run.js";
+import { endsOnYourTurn, atQuestionOf, wrapTurnOf } from "../../server/director/question-run.js";
 import { otherFigureOf, sharesThing } from "../../server/brain/seams.js";
 import { ownHelpLast } from "./d31-predicates.mjs";
 import { newPointBeforeCheckin, lastReplyAt, REPLY_SEAMS } from "./d37a-predicates.mjs";
@@ -245,7 +245,7 @@ export const D30_PREDICATES = {
    *  the walk's own state.js wrapAckForms (`wrap.ack`, and `wrap.ackLiked` / `wrap.ackHard` by her reply), and a form said without its
    *  opening "Hmm" is the same form: state.js sameAck) */
   wrapAckTwice(L, r, i, ctx) {
-    if (r.who !== "teacher" || String(r.move ?? "") !== "wrap") return null;
+    if (r.who !== "teacher" || !wrapTurnOf(r.move)) return null;
     const w = ctx?.script?.wrap;
     const forms = [...wrapAckForms(w, { first: true }), ...wrapAckForms(w, { said: ctx?.prevChild ?? "" })].flatMap((f) => [f?.hi ?? f, f?.en])
       .filter((x) => typeof x === "string" && x.trim()).flatMap((x) => [low(x), low(x).replace(/^hmm+\b[\s,.]*/, "")]).filter(Boolean);
