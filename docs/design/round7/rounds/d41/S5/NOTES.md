@@ -215,3 +215,4 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | fixer pass 5 | ac0d4ba39047f7e7e | | started: 3 missed forms → then fresh sample |
 | c5-ch13-t02 | fixer pass 5 done | ac0d4ba39047f7e7e | ed4b475e | 3 missed forms accepted; G4 clean |
 | c5-ch13-t01, c5-ch13-t02 | M17 second sample | (agent) | | started |
+| c5-ch05-t01 | fixer pass 6 done | aeec24bdc3ab7b28c | 8c503d40, 6dff047d | s3 c2 accepts "sahi hai", "haan, sahi hai"; its Hindi form asks "Kya yeh theek hai, haan ya nahi?"; G4 clean; CLOSED (M17) |
