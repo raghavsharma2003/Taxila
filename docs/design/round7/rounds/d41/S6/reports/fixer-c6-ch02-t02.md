@@ -57,3 +57,39 @@ This pass works from the reader's report (87cfc29c, at e8a09a1b). The walk is in
 - **Stuck 18-20 and 32:** the captions and "vertex ka letter".
 - **Steering 14-16:** the M4 rows.
 - **s3 rem1:** not walked by any child; read it in the script.
+
+# Second pass (reread-c6-ch02-t02, eb3c455f: 2 A, 4 B)
+
+The walk is `/tmp/claude-0/s/046805458998/scratchpad/S6/fixer-c6-ch02-t02/walk3/`; the source is in `edit.py`, in the "fixer pass 2" block.
+
+| finding | done |
+|---|---|
+| A1 the teach-back board shows the key | **Fixed.** The posing board is now `fraction-parts@1` {parts 4, shade 0, circle}, with the viewCaption "Board par ek gola chaar barabar hisson mein bata hai: har hissa ek quarter turn." It comes up at the question (steady 84, `held` page from char 161). The 270° pair stays as the answerBoard (steady 86). |
+| A2 the added reasons say the arcs differ | **Fixed.** `s3.c2.wrongAnswers[0]` (K) → "Socho K par arc chhota bhi ho, toh bhi K ki arms L ki arms par hi padti hain; K, L se zyada khula nahi hai." This answers her own claim that K is bigger. The `e3` "M" entry is removed (see B1). |
+| B1 bare forms of the card's own wrong answer | **Fixed.** `wrongIfMis` is now a list: e3 ["angle M", "M", "M ki", "M bada", "M bada hai"] and c2 ["angle L", "L", "L ki", "L bada", "L bada hai"]. In `classifyFast` every form gives misconception `m-arc-size`, the `targets` of s3 rem1, so each routes to rem1. K gives wrongNamed 1 and its own reason. |
+| B2 c3's "3 baje" | **Fixed.** "Angle S aadhe chakkar ka aadha khula hai…", with the prompt, reask, hindi and why rewritten to match (steady 82-84). No 3 is left that could lead to "3". "2" is graded incorrect and gets help. |
+| B3 teach-back hindi names "pehla/doosra" | **Fixed.** It now reads "W ki bhujayein 2 cm aur Z ki 10 cm; … Inmein bada kaun, W, Z, ya barabar?" W, Z, "W bada" and "Z bada" are all named answers, and barabar is the key. |
+| B4 W's reason misses her mistake | **Fixed.** It now reads "Z ko phir se gino: poore chakkar ke 4 quarter turn mein se sirf ek kam, yaani 3, utne hi jitne W ke." Z's reason names both long arms and 4 − 1. |
+
+**C findings.**
+- C1 fixed: s1 c1 now has `wrongAnswers` N, and "N" and "point N" are named.
+- C4 fixed: the hook's wicket-keeper now stands at O, the vertex the board names (steady 2).
+- C5 fixed: "zara bhi nahi"; the teach-back simpler says "'poore chakkar se ek quarter turn kam'".
+- C3 left: the checker refuses a question in a step's simpler ("a statement, never a question").
+- C2 left.
+
+**Re-solved by hand:** c3 is 1 (half of a half turn); the teach-back is barabar (Z is 4 − 1 = 3, W is 3).
+
+**Checks.**
+- All seven modes are 0; plain and `--d36` show only the 8 M1 rows. `--all` is 0.
+- Tests: 58 of 58 pass.
+- Walk gate: only steering 16, orderStays and partOnce (M4); 12 pending.
+
+**Changed fields by card id:**
+- s1 hook slot1
+- s1 c1: wrongAnswers (new)
+- s3 e3: wrongIfMis (list), wrongAnswers removed
+- s3 c2: wrongIfMis (list), wrongAnswers[0].why
+- s3 c3: prompt, reask, hindi, why
+- s3 rem1: simpler
+- teachback: board, viewCaption, hindi, simpler, wrongAnswers (new)
