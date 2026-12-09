@@ -242,3 +242,21 @@ On the rem[0].then drives, the wrong forms are heard only when each is named exa
 - Checker: six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
 - dry.sh: red only at steering 16 and 18.
 - The four tests: 58 pass.
+
+## Seventh pass, part 2: every card the child answers
+
+I drove all 26 remaining answerable cards: 18 explain cards, checks and own steps, the 3 asked steps, 4 remediation follow-up cards and the teach-back. (The five yes/no and option cards were covered in part 1.) For each card I took an inventory of right forms: the bare value, "N hai", "N hoga", "N banega", "jawab N hai", and the words and unit forms ("saat hazaar", "6043 pencil", "4608 kitaabein"). I added its named wrong answers and a likely slip. Each form was sent plain and after the Hindi form: 394 drives (`f-c4-ch04-t01/inv2/`, scored by `score.mjs`).
+
+**Result:** 390 of 394 are heard as they should be. Every right form is taken, and every wrong form hears a verdict and its reason.
+
+**The four that fail, and why I left them:** s2's asked worked step ("Kisi ank ki value nikalne ke liye uske baare mein kya dekhoge?") hears "ank" and "number" as no answer and asks again (plain and after the Hindi form).
+- Both words are in the question itself, and the walk reads them as an echo, not a wrong pick.
+- Naming them as the step's wrong answer changes nothing: the walk does not read a named wrong answer at an asked step (the checker's F line says so too).
+- So I made no change. Any other wrong pick there ("ank ki ginti", "bada ank") still gets the step-miss verdict and the told step.
+
+**Other checks:**
+- No Hindi form ends on its card's own question or re-ask word for word; all 31 cards were checked by script.
+- No step confirmation repeats its reason.
+- The script is unchanged from e45cf0857: no form needed adding.
+
+**Checks:** six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0; dry.sh is red only at steering 16 and 18; the four tests: 58 pass.
