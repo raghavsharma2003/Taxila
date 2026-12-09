@@ -306,9 +306,14 @@ export function helpJoint(script, kind, { lang = "hinglish", lessonKey = null, n
   const endsBad = (i) => !!avoid && endsOnWords(notOpening, openerOf(texts[i]));
   const st = startOf(lessonKey, kind);
   let k = rotationPick(texts.length, st, n, done, (i) => !!avoid && (openerOf(texts[i]) === avoid || endsBad(i)));
-  // (never twice running: where the only form left in the cycle opens on those words, the next form in the rotation's order that does not —
-  // out of turn, as goOnPlain takes a plain form; none, the rotated form)
-  if (endsBad(k)) k = [...Array(texts.length).keys()].map((d) => (st + n + d) % texts.length).find((i) => !endsBad(i) && openerOf(texts[i]) !== avoid) ?? [...Array(texts.length).keys()].find((i) => !endsBad(i)) ?? k;
+  // (never twice running: where the only form left in the cycle opens on those words, a form out of turn, as goOnPlain takes a plain form —
+  // d40 RULING R18 B2, review-2 B2: the one said LEAST recently that does not open on them, never the one said at the last telling (the
+  // reviewer's rot: c4-ch05-t01 afterKeyGoOn after helpSpent three times said forms 2, 3, 3); none, the rotated form)
+  const byAge = avoid ? rotationByAge(texts.length, st, n, done) : null;
+  const last = n > 0 ? byAge?.at(-1) : undefined;
+  if (avoid && (endsBad(k) || k === last)) {
+    k = byAge.find((i) => i !== last && !endsBad(i) && openerOf(texts[i]) !== avoid) ?? byAge.find((i) => i !== last && !endsBad(i)) ?? k;
+  }
   const t = String(texts[k]).trim();
   return { kind, text: t.charAt(0).toUpperCase() + t.slice(1), by, ix: k, len: texts.length };
 }
@@ -317,12 +322,28 @@ export function helpJoint(script, kind, { lang = "hinglish", lessonKey = null, n
  *  cycle, o: the form indexes said in it, as rotationDone keeps them; a count with no record is read as the plain rotation), the first that
  *  is not `bad`, else the first. With nothing taken out of turn and nothing bad, exactly the plain rotation's form. */
 export function rotationPick(len, start, n, done = null, bad = () => false) {
+  const { order, used } = rotationUsed(len, start, n, done);
+  const free = order.filter((ix) => !used.includes(ix));
+  return free.find((ix) => !bad(ix)) ?? free[0] ?? order[n % len];
+}
+/** The rotation's order and the forms said in this cycle, in the order said (`done`'s record; a count with no record read as the plain
+ *  rotation's first forms). */
+function rotationUsed(len, start, n, done = null) {
   const order = [...Array(len).keys()].map((d) => (Number(start) + d) % len);
   const c = n % len, cyc = Math.floor(n / len);
   const used = done && done.c === cyc && Array.isArray(done.o) ? done.o.filter((x) => order.includes(x)) : [];
   for (const ix of order) { if (used.length >= c) break; if (!used.includes(ix)) used.push(ix); }
-  const free = order.filter((ix) => !used.includes(ix));
-  return free.find((ix) => !bad(ix)) ?? free[0] ?? order[c];
+  return { order, used };
+}
+/** d40 RULING R18 B2: every form, the least recently said first — those not said in this cycle (said in the cycle before, in the rotation's
+ *  order), then this cycle's in the order said; the last is the form said at the last telling. */
+export function rotationByAge(len, start, n, done = null) {
+  const { order, used } = rotationUsed(len, start, n, done);
+  if (used.length) return [...order.filter((ix) => !used.includes(ix)), ...used];
+  // (at a cycle's first form nothing is said in it: the cycle before's record, where it is kept, in the order said; else the rotation's)
+  const cyc = Math.floor(n / len);
+  const before = done && done.c === cyc - 1 && Array.isArray(done.o) ? done.o.filter((x) => order.includes(x)) : [];
+  return before.length ? [...order.filter((ix) => !before.includes(ix)), ...before] : order;
 }
 /** The cycle record after form `ix` was said at count `n` (rotationPick's `done`). */
 export function rotationDone(len, n, done, ix) {

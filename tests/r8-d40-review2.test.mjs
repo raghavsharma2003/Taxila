@@ -14,6 +14,8 @@
 //       after the word, at any distance); clauses split at a comma (and a sentence's end), "par", "lekin", "aur", "magar", never at a question
 //       mark; a bare "nahi" clause straight after the word's clause denies it. The one reader, state.js negatedWord, read by wrapReplyKind and
 //       through it by ackFits (R8's path, corrected).
+//   R18 B2 (review-2 B2): when helpJoint must leave the rotation (the only forms left open on the closing words of the sentence before), it
+//       takes the form said LEAST recently that does not, never the one said at the last telling (help.js helpJoint, rotationUsed).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -22,6 +24,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { lessonFlags, PENDING } from "../evals/hybrid-side-by-side/dry-predicates.mjs";
 import { namedOfRow } from "../evals/hybrid-side-by-side/help-predicates.mjs";
+import { helpJoint, rotationDone, openerOf, endsOnWords } from "../server/director/help.js";
 import { wrapTurnOf } from "../server/director/question-run.js";
 import { wrapReplyKind, ackFits, negatedWord } from "../server/director/state.js";
 
@@ -214,4 +217,25 @@ test("R13: driven, every gated predicate reads 0, and each goodbye opens on a fo
     assert.ok(opens(t, want), `${x.name} (${kind ?? "no kind"}): ${norm(t.text)}`);
     if (!kind) assert.ok(!opens(t, w.ackLiked) && !opens(t, w.ackHard), `${x.name}: ${norm(t.text)}`);
   }
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------------
+// R18 B2 (review-2 B2): the reviewer's rot case — c4-maths-ch05-t01, afterKeyGoOn said three (and four) times, a helpSpent ending on "koi baat
+// nahi" before some of them: before, forms 2, 3, 3 (lessonKey "a") — the form said last said again.
+test("R18 B2: helpJoint out of turn takes the least recently said form that fits, never the last one said (the reviewer's rot.mjs cases)", () => {
+  const S = scriptOf("c4-maths-ch05-t01");
+  const bad = "Main ise aur aasaan nahi bol paa rahi, koi baat nahi.";
+  let cases = 0;
+  for (const lessonKey of ["a", "b", "c", "d", "e", "f", "pw", "steady-c4"]) {
+    for (const pat of [[0, 0, 1], [0, 1, 1], [1, 0, 1], [1, 1, 1], [0, 0, 0, 1], [1, 1, 1, 1], [0, 1, 1, 1, 1, 1]]) {
+      let done = null, last = null;
+      pat.forEach((b, n) => {
+        const j = helpJoint(S, "afterKeyGoOn", { lessonKey, n, notOpening: b ? bad : null, done });
+        assert.notEqual(j.ix, last, `${lessonKey} ${JSON.stringify(pat)} at ${n}: form ${j.ix} said twice running`);
+        if (b) assert.ok(!endsOnWords(bad, openerOf(j.text)), `${lessonKey} ${n}: "${j.text}" opens on the words the sentence before ends on`);
+        last = j.ix; done = rotationDone(j.len, n, done, j.ix); cases++;
+      });
+    }
+  }
+  assert.ok(cases > 50);
 });
