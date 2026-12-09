@@ -37,3 +37,6 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: branch made and pushed; `npm ci` ok; briefs read; baseline above.
 - 2026-12-09: authors started (opus, medium): c4-ch03-t01 agent a1cad44da3889eb71; c4-ch03-t02 agent ae69e67a170441865;
   c4-ch04-t01 agent ac5bca274518119b3. Standing orders for every agent: `AGENTS.md` here.
+- 2026-12-09: author c4-ch03-t01 (a1cad44da3889eb71) first pass done, 888701475: checker 0/0/0 in all three modes, but the
+  walk gate 21 gated lines (v2.3: no teachback, so no v2.4 fields). Ruling S4-R1 (v2.4 fields are the author's stage):
+  the same agent sent back for a second pass. Q1 (told step vs asked step) to main; S4-R2 holds meanwhile.
