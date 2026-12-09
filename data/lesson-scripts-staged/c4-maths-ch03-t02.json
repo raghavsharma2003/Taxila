@@ -946,7 +946,7 @@
        "left": {
         "title": "Pattern",
         "items": [
-         "3, 8, 13, 18"
+         "21, 26, 31, 36"
         ]
        },
        "right": {
@@ -958,15 +958,29 @@
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: Pattern 3, 8, 13, 18, aur uske saare Kadam.",
-      "en": "Another example: the pattern 3, 8, 13, 18, and all its steps."
-     }
+      "hi": "Ek aur misaal: Pattern 21, 26, 31, 36, aur uske saare Kadam.",
+      "en": "Another example: the pattern 21, 26, 31, 36, and all its steps."
+     },
+     "wrongAnswers": [
+      {
+       "answer": "B",
+       "accept": [
+        "sirf B",
+        "pattern B",
+        "B wala"
+       ],
+       "why": {
+        "hi": "B mein 9 se 14 tak 5 juda, par 14 se 20 tak 6; uske kadam barabar nahi.",
+        "en": "In B, 9 to 14 adds 5 but 14 to 20 adds 6; its steps are not equal."
+       }
+      }
+     ]
     },
     {
      "id": "c2",
      "prompt": {
-      "hi": "Pattern 4, 10, 16, 23, 29 mein har kadam check karo. Kaunsa kadam baaki se alag hai: pehla, doosra, teesra, chautha, ya koi nahi?",
-      "en": "Check every step in the pattern 4, 10, 16, 23, 29. Which step is different from the others: the first, second, third, fourth, or none?"
+      "hi": "Pattern 4, 10, 16, 23, 29 mein har kadam check karo. Kaunsa kadam baaki se alag hai: doosra, teesra, chautha, ya koi nahi?",
+      "en": "Check every step of the pattern 4, 10, 16, 23, 29. Which step is unlike the rest: the second, third, fourth, or none?"
      },
      "key": "teesra",
      "accept": [
@@ -979,10 +993,16 @@
       "teesri jagah",
       "16 aur 23 ke beech",
       "16 se 23 wala",
-      "16 se 23 tak"
+      "16 se 23 tak",
+      "teesra wala",
+      "teesri wali"
      ],
      "targets": "c4-maths-ch03-t02-m-first-step-only",
-     "wrongIfMis": "koi nahi",
+     "wrongIfMis": [
+      "koi nahi",
+      "ek bhi nahi",
+      "koi bhi nahi"
+     ],
      "board": {
       "template": "compare@1",
       "params": {
@@ -995,8 +1015,8 @@
        "right": {
         "title": "Kadam",
         "items": [
-         "pehla, doosra",
-         "teesra, chautha"
+         "doosra, teesra",
+         "chautha"
         ]
        }
       }
@@ -1021,8 +1041,8 @@
        "right": {
         "title": "Kadam",
         "items": [
-         "pehla, doosra",
-         "teesra, chautha"
+         "doosra, teesra",
+         "chautha"
         ]
        }
       }
@@ -1032,8 +1052,8 @@
       "en": "In 4, 10, 16, 23, 29, which step is different from all the other steps?"
      },
      "hindi": {
-      "hi": "4, 10, 16, 23, 29 likhe hain. Ginti badhne ka kaunsa kadam doosron se mel nahi khata: pehla, doosra, teesra, chautha, ya ek bhi nahi?",
-      "en": "4, 10, 16, 23, 29 are written. Which step of the growth doesn't match the others: the first, second, third, fourth, or not one?"
+      "hi": "Pattern 4, 10, 16, 23, 29 likha hai. Ginti badhne ka kaunsa kadam doosron se mel nahi khata: doosra, teesra, chautha, ya ek bhi nahi?",
+      "en": "The pattern 4, 10, 16, 23, 29 is written. Which step of the growth doesn't match the others: the second, third, fourth, or not one?"
      },
      "did": {
       "hi": "paanch numberon ke kadam mein alag kadam pakda",
@@ -1071,7 +1091,33 @@
      "pictureCaption": {
       "hi": "Ek aur misaal: Pattern 1, 5, 10, 14, aur uske Kadam ek-ek karke.",
       "en": "Another example: the pattern 1, 5, 10, 14, and its steps one by one."
-     }
+     },
+     "wrongAnswers": [
+      {
+       "answer": "doosra",
+       "accept": [
+        "second",
+        "doosra kadam",
+        "10 se 16"
+       ],
+       "why": {
+        "hi": "10 se 16 tak bhi 6 hi juda; yeh kadam pehle wale jaisa hai.",
+        "en": "10 to 16 adds 6 as well; this step is like the first."
+       }
+      },
+      {
+       "answer": "chautha",
+       "accept": [
+        "fourth",
+        "chautha kadam",
+        "23 se 29"
+       ],
+       "why": {
+        "hi": "23 se 29 tak 6 juda; yeh aakhri kadam bhi pehle do jaisa hai.",
+        "en": "23 to 29 adds 6; this last step is like the first two as well."
+       }
+      }
+     ]
     }
    ],
    "ladder": [
@@ -1180,27 +1226,6 @@
       "viewCaption": {
        "hi": "Board par ek pattern hai, aur uske saamne ek niyam likha hai jise parakhna hai.",
        "en": "The board shows a pattern, with a rule beside it that is to be tested."
-      },
-      "pictureBoard": {
-       "template": "compare@1",
-       "params": {
-        "left": {
-         "title": "Pattern",
-         "items": [
-          "31, 35, 39, 43"
-         ]
-        },
-        "right": {
-         "title": "Kadam",
-         "items": [
-          "+4, +4, +4"
-         ]
-        }
-       }
-      },
-      "pictureCaption": {
-       "hi": "Ek aur misaal: Pattern 31, 35, 39, 43, aur uske saare Kadam.",
-       "en": "Another example: the pattern 31, 35, 39, 43, and all its steps."
       }
      },
      "sayAlt": {
@@ -1656,7 +1681,7 @@
          "left": {
           "title": "Number",
           "items": [
-           "48, 12, 3"
+           "144, 36, 9"
           ]
          },
          "right": {
@@ -1668,8 +1693,8 @@
         }
        },
        "pictureCaption": {
-        "hi": "Ek aur misaal: 48, 12, 3; yahan har Number pichhle ka chautha hissa hai.",
-        "en": "Another example: 48, 12, 3; here each number is a quarter of the one before."
+        "hi": "Ek aur misaal: 144, 36, 9; yahan har Number pichhle ka chautha hissa hai.",
+        "en": "Another example: 144, 36, 9; here each number is a quarter of the one before."
        }
       },
       "resultBoard": {
@@ -1769,7 +1794,7 @@
        "left": {
         "title": "Number",
         "items": [
-         "32, 8, 2"
+         "160, 40, 10"
         ]
        },
        "right": {
@@ -1781,8 +1806,8 @@
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: 32, 8, 2; yahan har Number pichhle ka chautha hissa hai.",
-      "en": "Another example: 32, 8, 2; here each number is a quarter of the one before."
+      "hi": "Ek aur misaal: 160, 40, 10; yahan har Number pichhle ka chautha hissa hai.",
+      "en": "Another example: 160, 40, 10; here each number is a quarter of the one before."
      }
     },
     "answer": {
@@ -1884,8 +1909,8 @@
       "en": "Which number comes after the countdown 50, 44, 38, 32?"
      },
      "hindi": {
-      "hi": "Udaan se pehle ulti ginti 50, 44, 38, 32 tak aayi. Ab kaunsi ginti bolenge?",
-      "en": "Before take-off the countdown reached 50, 44, 38, 32. Which number is called now?"
+      "hi": "Udaan se pehle ulti ginti 50, 44, 38, 32 tak pahunchi. Ab kaunsi ginti bolenge?",
+      "en": "Before take-off the countdown has got to 50, 44, 38, 32. Which number is called now?"
      },
      "did": {
       "hi": "rocket ki ulti ginti ka agla number nikala",
@@ -2014,21 +2039,21 @@
        "left": {
         "title": "Number",
         "items": [
-         "2, 6, 18"
+         "4, 12, 36"
         ]
        },
        "right": {
         "title": "Teen guna",
         "items": [
-         "2 ka teen guna 6",
-         "6 ka teen guna 18"
+         "4 ka teen guna 12",
+         "12 ka teen guna 36"
         ]
        }
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: 2, 6, 18; yahan har Number pichhle ka Teen guna hai.",
-      "en": "Another example: 2, 6, 18; here each number is three times the one before."
+      "hi": "Ek aur misaal: 4, 12, 36; yahan har Number pichhle ka Teen guna hai.",
+      "en": "Another example: 4, 12, 36; here each number is three times the one before."
      }
     },
     {
@@ -2120,7 +2145,7 @@
        "left": {
         "title": "Pattern",
         "items": [
-         "1, 3, 7, 13"
+         "31, 33, 37, 43"
         ]
        },
        "right": {
@@ -2132,8 +2157,8 @@
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: Pattern 1, 3, 7, 13; yahan har Kadam pichhle se 2 bada hai.",
-      "en": "Another example: the pattern 1, 3, 7, 13; here each step is 2 bigger than the one before."
+      "hi": "Ek aur misaal: Pattern 31, 33, 37, 43; yahan har Kadam pichhle se 2 bada hai.",
+      "en": "Another example: the pattern 31, 33, 37, 43; here each step is 2 bigger than the one before."
      }
     }
    ],
@@ -2234,8 +2259,8 @@
        "en": "Which number comes after 70, 63, 56, 49?"
       },
       "hindi": {
-       "hi": "Ulti ginti 70, 63, 56, 49 tak aayi. Ab kaunsi ginti aayegi?",
-       "en": "The countdown came to 70, 63, 56, 49. Which number comes now?"
+       "hi": "Ulti ginti 70, 63, 56, 49 tak pahunchi. Ab kaunsi ginti aayegi?",
+       "en": "The countdown has got to 70, 63, 56, 49. Which number comes now?"
       },
       "whyShort": {
        "hi": "49 − 7 = 42",
@@ -2372,7 +2397,7 @@
         "left": {
          "title": "Pattern",
          "items": [
-          "2, 4, 8, 14"
+          "21, 23, 27, 33"
          ]
         },
         "right": {
@@ -2384,8 +2409,8 @@
        }
       },
       "pictureCaption": {
-       "hi": "Ek aur misaal: Pattern 2, 4, 8, 14; yahan har Kadam pichhle se 2 bada hai.",
-       "en": "Another example: the pattern 2, 4, 8, 14; here each step is 2 bigger than the one before."
+       "hi": "Ek aur misaal: Pattern 21, 23, 27, 33; yahan har Kadam pichhle se 2 bada hai.",
+       "en": "Another example: the pattern 21, 23, 27, 33; here each step is 2 bigger than the one before."
       }
      },
      "sayAlt": {
@@ -2840,11 +2865,11 @@
        "left": {
         "title": "Sunday",
         "items": [
-         "3, 17, 31"
+         "4, 18"
         ]
        },
        "right": {
-        "title": "Har baar",
+        "title": "Beech mein",
         "items": [
          "14 din"
         ]
@@ -2852,8 +2877,8 @@
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: Sunday 3, 17 aur 31 tareekh; Har baar 14 din baad agla.",
-      "en": "Another example: Sundays the 3rd, 17th and 31st; 14 days apart each time."
+      "hi": "Ek aur misaal: Sunday 4 aur 18 tareekh; dono ke Beech mein 14 din, yaani do hafte.",
+      "en": "Another example: Sundays the 4th and the 18th; 14 days between them, that is two weeks."
      }
     },
     "answer": {
@@ -2961,20 +2986,20 @@
        "left": {
         "title": "Monday",
         "items": [
-         "3 tareekh"
+         "10 tareekh"
         ]
        },
        "right": {
         "title": "Do khaane neeche",
         "items": [
-         "17 tareekh"
+         "24 tareekh"
         ]
        }
       }
      },
      "pictureCaption": {
-      "hi": "Ek aur misaal: Monday 3 tareekh se Do khaane neeche 17 tareekh hai.",
-      "en": "Another example: two boxes below Monday the 3rd is the 17th."
+      "hi": "Ek aur misaal: Monday 10 tareekh se Do khaane neeche 24 tareekh hai.",
+      "en": "Another example: two boxes below Monday the 10th is the 24th."
      }
     },
     {
@@ -3144,27 +3169,6 @@
      "viewCaption": {
       "hi": "Board par pattern 6, 12, 24 hai, aur uske saamne niyam 'har baar 6 jodo' likha hai.",
       "en": "The board shows the pattern 6, 12, 24, with the rule 'add 6 each time' beside it."
-     },
-     "pictureBoard": {
-      "template": "compare@1",
-      "params": {
-       "left": {
-        "title": "Pattern",
-        "items": [
-         "5, 10, 15"
-        ]
-       },
-       "right": {
-        "title": "Kadam",
-        "items": [
-         "+5, +5"
-        ]
-       }
-      }
-     },
-     "pictureCaption": {
-      "hi": "Ek aur misaal: Pattern 5, 10, 15, aur uske Kadam.",
-      "en": "Another example: the pattern 5, 10, 15, and its steps."
      }
     }
    ],
@@ -3265,22 +3269,22 @@
        "template": "compare@1",
        "params": {
         "left": {
-         "title": "Tuesday",
+         "title": "Sunday",
          "items": [
-          "5 tareekh"
+          "4 tareekh"
          ]
         },
         "right": {
          "title": "Do khaane neeche",
          "items": [
-          "19 tareekh"
+          "18 tareekh"
          ]
         }
        }
       },
       "pictureCaption": {
-       "hi": "Ek aur misaal: Tuesday 5 tareekh se Do khaane neeche 19 tareekh hai.",
-       "en": "Another example: two boxes below Tuesday the 5th is the 19th."
+       "hi": "Ek aur misaal: Sunday 4 tareekh se Do khaane neeche 18 tareekh hai.",
+       "en": "Another example: two boxes below Sunday the 4th is the 18th."
       }
      },
      "sayAlt": {
@@ -3383,7 +3387,7 @@
         "left": {
          "title": "Number",
          "items": [
-          "2, 6, 18, 54"
+          "4, 12, 36, 108"
          ]
         },
         "right": {
@@ -3395,8 +3399,8 @@
        }
       },
       "pictureCaption": {
-       "hi": "Ek aur misaal: 2, 6, 18, 54; yahan har Number pichhle ka Teen guna hai.",
-       "en": "Another example: 2, 6, 18, 54; here each number is three times the one before."
+       "hi": "Ek aur misaal: 4, 12, 36, 108; yahan har Number pichhle ka Teen guna hai.",
+       "en": "Another example: 4, 12, 36, 108; here each number is three times the one before."
       }
      },
      "sayAlt": {
