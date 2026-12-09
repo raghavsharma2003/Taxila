@@ -13,7 +13,7 @@ Diff fe505340e..6ef642023. Scratch `/tmp/claude-0/s/270297527662/scratchpad/d41/
   - s3 e2: "nahi ho sakta" (42, hr 44).
   - s2 c1: "galat hai" (32), "theek nahi hai" (hr 34).
   - s3 e1: "sab jodi mein hain" (40), "nahi raha" (hr 42).
-  - s1 e2: "9 odd hai" (6). This gap is older than the fixer's change.
+  - s1 e2: "9 odd hai" (6), an older gap.
 - **A3. Wrong picks get no verdict.**
   - The three yourSteps name no wrong answer: "even" gets a bare reask (12, 30, 46).
   - s3 step 1 "odd" gets the same (44).
