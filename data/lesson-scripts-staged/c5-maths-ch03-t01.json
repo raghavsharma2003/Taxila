@@ -84,7 +84,7 @@
    {"hi": "Chalo, shuru karte hain.", "en": "Okay, let's begin."}
   ],
   "afterPark": [
-   {"hi": "Ab yeh ghoomna poora karte hain.", "en": "Now let's finish these turns."},
+   {"hi": "Chalo, ab aage dekhte hain.", "en": "Okay, let's look further now."},
    {"hi": "Chalo, pehle yahan se aage badhte hain.", "en": "Come, first let's carry on from here."},
    {"hi": "Abhi apne kaam par wapas chalte hain.", "en": "For now, let's get back to our work."}
   ],
@@ -128,9 +128,9 @@
    {"hi": "Chalo, ab agli baat par chalte hain.", "en": "Okay, let's move to the next thing now."}
   ],
   "beforeWorked": [
-   {"hi": "Chalo, ab ek sawaal hum dono saath mein karte hain.", "en": "Come on, now the two of us do one problem together."},
-   {"hi": "Ab ek sawaal milkar, aaram se hal karte hain.", "en": "Now let's solve one problem together, calmly."},
-   {"hi": "Aao, agla sawaal main aur tum saath mein karenge.", "en": "Come, you and I will do the next problem together."}
+   {"hi": "Ab ek sawaal saath mein karte hain.", "en": "Now let's do one problem together."},
+   {"hi": "Chalo, ek sawaal milkar karte hain.", "en": "Come, let's work one problem together."},
+   {"hi": "Aao, agla sawaal saath mein karein.", "en": "Come, let's do the next one together."}
   ]
  },
  "skills": [
@@ -228,8 +228,8 @@
      ],
      "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 2, "whole": "circle"}},
      "point": {
-      "hi": "Ab 4 mein se 2 hisse bhare hain, yaani 2/4, aadha chakkar. Ek hissa ghoomkar tum bagal wali deewar dekhte ho; ab ek hissa aur ghoomo. Chaaron hisse ghoomo toh poora chakkar.",
-      "en": "Now 2 of the 4 parts are filled, that is 2/4, a half turn. One part turns you to a side wall; now turn one more part. All four parts make a full turn."
+      "hi": "Ab 4 mein se 2 hisse bhare hain, yaani 2/4, aadha chakkar. Ek hissa ghoomkar tum bagal wali deewar dekhte ho; ab ek hissa aur ghoomo.",
+      "en": "Now 2 of the 4 parts are filled, that is 2/4, a half turn. One part turns you to a side wall; now turn one more part."
      },
      "ask": {
       "prompt": {
@@ -366,7 +366,7 @@
        },
        "key": "the window",
        "accept": ["khidki", "khidki saamne", "khidki ki taraf", "window", "the window is in front"],
-       "right": {"hi": "Haan, khidki, kyunki aadha chakkar theek ulti taraf ghumata hai.", "en": "Yes, the window, because a half turn faces you the exact opposite way."},
+       "right": {"hi": "Haan, khidki: woh darwaze ke theek saamne wali deewar par hai.", "en": "Yes, the window: it is on the wall right opposite the door."},
        "noView": true
       },
       "told": {
@@ -398,8 +398,8 @@
      "targets": "c5-maths-ch03-t01-m-half-is-quarter",
      "wrongIfMis": "1/2 turn",
      "simpler": {
-      "hi": "Aadha chakkar 2 quarter turn hai, aur uske baad ek quarter turn aur liya. Ab saare quarter turn jodkar gino.",
-      "en": "A half turn is 2 quarter turns, and after that one more quarter turn was made. Now add up all the quarter turns."
+      "hi": "Aadha chakkar 2 quarter turn hai, aur uske baad ek quarter turn aur liya. Saare quarter milakar poore chakkar ka jitna hissa bana, utna hi Kavya kul ghoomi.",
+      "en": "A half turn is 2 quarter turns, and after it one more quarter turn was made. However much of a full turn all the quarters make together is how far Kavya turned in all."
      },
      "board": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 2, "whole": "circle"}},
      "answerBoard": {"template": "fraction-parts@1", "params": {"parts": 4, "shade": 3, "whole": "circle"}},
@@ -546,12 +546,12 @@
      "targets": "c5-maths-ch03-t01-m-half-is-quarter",
      "move": "a circle on the floor in 4 quarters, board in front, side walls, back wall; step through the quarters saying 'ek quarter, do quarter'; one quarter → side wall, two quarters → back wall; the half turn = 2 quarters",
      "say": {
-      "hi": "Farsh par ek gol socho, 4 barabar hisson mein. Ek quarter ghoomo toh bagal ki deewar dikhti hai. Aadha chakkar matlab 2 quarter, yaani 2/4.",
-      "en": "Picture a circle on the floor in 4 equal parts. Turn one quarter and you see the side wall. A half turn means 2 quarters, that is 2/4."
+      "hi": "Farsh par ek gol socho, 4 barabar hisson mein. Ek quarter ghoomo toh bagal ki deewar dikhti hai. Aadha chakkar mein ek quarter ke baad ek aur ghoomte hain.",
+      "en": "Picture a circle on the floor in 4 equal parts. Turn one quarter and you see the side wall. In a half turn you turn one quarter and then one more."
      },
      "simpler": {
-      "hi": "Farsh par gol ke 4 barabar hisse socho. Aadha chakkar matlab 2 quarter, yaani 2/4: pehle ek quarter, phir ek aur.",
-      "en": "Picture a floor circle in 4 equal parts. A half turn means 2 quarters, that is 2/4: first one quarter, then one more."
+      "hi": "Farsh par gol ke 4 barabar hisse socho. Aadha chakkar mein tum pehle ek quarter ghoomte ho, phir ek aur.",
+      "en": "Picture a floor circle in 4 equal parts. In a half turn you first turn one quarter, then one more."
      },
      "then": {
       "prompt": {
@@ -594,8 +594,8 @@
       }
      },
      "sayAlt": {
-      "hi": "Aadha chakkar ko do baar mein lo: pehle ek quarter turn, phir doosra quarter turn. Do quarter milkar poore chakkar ka aadha hain.",
-      "en": "Take a half turn in two steps: first one quarter turn, then a second quarter turn. Two quarters together are half of a full turn."
+      "hi": "Aadha chakkar ko tod kar lo: pehle ek quarter turn, phir doosra quarter turn. Dono milkar aadha chakkar banate hain.",
+      "en": "Break a half turn up: first one quarter turn, then a second quarter turn. Together they make a half turn."
      }
     },
     {
@@ -1252,7 +1252,7 @@
        "reask": {"hi": "12 se clockwise 9 tak ke raaste mein kitne quarter hain?", "en": "How many quarters are there on the way clockwise from 12 to 9?"},
        "key": "3",
        "accept": ["teen", "three", "3 quarter", "teen quarter"],
-       "right": {"hi": "Haan, teen quarter: 12 se 3, 3 se 6, aur 6 se 9.", "en": "Yes, three quarters: 12 to 3, 3 to 6, and 6 to 9."},
+       "right": {"hi": "Haan, teen quarter, aur har quarter ek right angle.", "en": "Yes, three quarters, and each quarter is one right angle."},
        "noView": true
       },
       "told": {
@@ -1323,8 +1323,8 @@
      },
      "key": "No",
      "why": {
-      "hi": "clockwise 5 se 8, 8 se 11, 11 se 2: yaani 3 right angle, 3/4 chakkar; ek right angle anticlockwise hota",
-      "en": "clockwise, 5 to 8, 8 to 11, 11 to 2 is 3 right angles, 3/4 of a turn; one is anticlockwise"
+      "hi": "clockwise 5 se 8, 8 se 11, 11 se 2: teen quarter, 3 right angle; teen number wala chhota raasta anticlockwise hai",
+      "en": "clockwise, 5 to 8, 8 to 11, 11 to 2 is three quarters, 3 right angles; the short three-number way is anticlockwise"
      },
      "accept": ["nahi", "nahin", "no", "nahi, 3 right angle", "no, 3 right angles"],
      "targets": "c5-maths-ch03-t01-m-cw-confuse",
@@ -1547,7 +1547,7 @@
  },
  "wrap": {
   "covered": {
-   "hi": "Aaj dekha ki ghoomna quarter turn, aadha chakkar aur poore chakkar mein naapte hain, aur angle ghoomne ki maatra hai. Phir clockwise aur anticlockwise ki disha dekhi, aur ki ek quarter turn ek right angle hai.",
+   "hi": "Aaj dekha ki ghoomna quarter turn, aadha chakkar aur poore chakkar mein naapte hain, aur angle ghoomne ki maatra hai. Phir clockwise aur anticlockwise ki disha dekhi, aur yeh ki ek quarter turn ek right angle hai.",
    "en": "Today we saw turning measured in quarter, half and full turns, and that an angle is an amount of turn. Then we saw the clockwise and anticlockwise directions, and that a quarter turn is a right angle."
   },
   "goodbye": {"hi": "Aaj ke liye itna hi, phir milte hain!", "en": "That's all for today, see you next time!"},
