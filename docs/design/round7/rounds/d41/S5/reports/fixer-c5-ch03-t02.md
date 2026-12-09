@@ -131,3 +131,13 @@ fd6ebee3, plus this report.
 - **Replies the grader marks wrong (the grader's, M16):** these fall to the model grader.
   - "paper corner jaise hi hain" at s1 e3;
   - method-phrased replies, e.g. "nahi, kyunki panne seedhi line mein hain" and "seedhi line obtuse nahi hoti" (s2 c1), "nahi, woh aadha chakkar hai" (s2 e3), "haan kyunki khulaav same hai" and "dono acute hi rahenge" (s3 c1), "B, kyunki wahan bhuja kinaare par hai" (s1 rem0.then).
+
+## Fourth pass (fourth read c64ee2ad)
+- **A1:** s3 c1 accepts "ek hi type ke rehte hain", "haan, ek hi type ke rehte hain", "haan, rehte hain" and "rehte hain" (drives s3c1_rehte and s3c1_reask: "Haan, bilkul theek"). "nahi rehte hain" goes to the model grader; "nahi hain" grades as the misconception.
+- **B1:** s1 e3's Hindi form now asks "…kya tile ke kone ab bhi pehle jitne hi khule hain, haan ya nahi?". Its answers "haan", "ab bhi" and "haan, ab bhi" are accepted ("haan, ab bhi" is new), and Learning 019 A.1 holds. In drive s1e3_hi2, "haan, ab bhi" gets "Sahi jawab". The reader's cure said "right angle" in the form, which the 019 English rule refuses.
+- **C4, "kya hain?" grades right:** the accept form "hain" lets it through, and without it bare "hain" grades incorrect. The grader reads containment, so any question that echoes an accepted form grades right ("kya ek hi type ke hain?", "kya rehte hain?"). This is the grader's reading, listed for the walk order. "hain" stays, as the third read and M16 ask.
+- **C1:** the pair's reason is now "Do kone chune, jabki doosri bhuja sirf ek hi kone mein theek kinaare tak pahunchi" (rem0_AC).
+- **C3:** "tika do" → "laga do".
+- **C2:** left (fine at offtopic 194).
+- **Checks:** the seven modes are as before, `--all` exits 0, and the gate shows only the two walk rows.
+- **Commit:** f78cbc5f.
