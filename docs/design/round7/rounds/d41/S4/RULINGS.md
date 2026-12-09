@@ -65,3 +65,10 @@ only from the card's key in a grounded form, and "a compare `add` is refused (it
 that a compare answer board does not write the told answer (c4-ch04-t01 B4, c4-ch03-t02's calendar cards) is therefore
 left, listed in the REPORT, not cured by bending the board; where a grounded mark exists (a place-value digit), it is
 used. What would reverse it: main lifting that refusal, or a template with a grounded answer slot.
+
+## Main's ruling M8 on Q3 (main session, 2026-12-09)
+(a) No PICTURE_NONE entries by S4: the 12 picture-less cards of c4-maths-ch04-t01 go in the REPORT, each with one line
+saying what every honest drawing on an existing template would show (the key, or its digits); main enters them at the
+merge, and one whose line does not convince goes back to a fixer. The topic is not held back by them. (b) A gated row
+that is a knock-on of an M4 row (steering 18 orderDisplaced after steering 16) goes under M4 with it, marked "knock-on of
+<row>", if the second reader finds no script cure; if it finds one, it is the script's and is fixed. S4-R5 stands.
