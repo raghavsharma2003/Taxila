@@ -119,3 +119,6 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch05-t01 | third reader | ad1fff0b9954af81c | | started on 08d5471c + 99244270; judges PICTURE_NONE and skillRemediation |
 | c5-ch01-t01 | seventh reader done | a60999eae5e6f065b | 26c325f3, 1a0249ca | READY: YES (no A/B); d35 0 |
 | c5-ch01-t01 | blind solver | a43149558570a4bc0 | | started: 23 questions, 3 worked examples (q.json from check.mjs --blind at 756f619b) |
+| c5-ch05-t01 | third reader done | ad1fff0b9954af81c | 20f77691 | no A, 1 B (B5 repeated rule); agrees 3 PICTURE_NONE; skillRemediation = predicate's (M4, reasons given) |
+| c5-ch05-t01 | fixer pass 4 | aeec24bdc3ab7b28c | | started: B5 + cheap Cs |
+| c5-ch01-t01 | blind solve done | a43149558570a4bc0, a4e85f3ec17c75d7c | fbd5a4a0 | 23/23 + teachback agree; 3/3 worked ok; s2/c2 flag = M7 (kept); teachback accept + "37,000", "37000" (S5) |
