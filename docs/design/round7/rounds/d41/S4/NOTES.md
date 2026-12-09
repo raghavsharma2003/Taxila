@@ -26,8 +26,8 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
 | c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a running | | | | | | |
-| c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 running (+ asked steps, M2) | | | | | | |
-| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 running | | | | | | |
+| c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a running | | | | | | |
+| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 running (+ M2, pictures) | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
 | c4-ch09-t01 | | | | | | | | |
@@ -57,3 +57,9 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
   clause false for the halving step; B1 to B6 (boards: s1 e2 answerBoard, s3 calendar cards, s3 e1 grid; s2 c2 caption;
   s3 rem[0] routing; s3 worked close's reason dropped). Steering 16 judged the walk's (agrees with author). Verdict no.
   Fixer = the author (ae69e67a170441865), with M2 asked steps as main's addition.
+- 2026-12-09: reader c4-ch04-t01 done 64b304f99: A1 three place-value cards say their own key aloud; B1 to B12 (lakh
+  readings, "teen wala shabd", "hazaar wala number", remediations speak undrawn pictures, no picture on any card, …);
+  steering 14 cured by a pictureBoard, steering 16 and offtopic 24 the walk's. Rulings S4-R3 (spec rule 9 on place-value
+  cards) and S4-R4 (pictures) 5a9394a01. Fixer = author ac5bca274518119b3 with M2 and pictures.
+- 2026-12-09: fixer c4-ch03-t02 done 532d81fae (A1, A2, B1-B6 fixed; B3 in words; asked steps keys 5, aadha, 7). Second
+  reader started a710285fc36f8004a. Q2 (walk rows) sent to main 436de370b.
