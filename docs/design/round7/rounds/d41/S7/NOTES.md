@@ -166,3 +166,4 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - 13:56 UTC main's M18: G4 wall on a scratch copy (STAGED = the four). G4 (048) passes for all four after removing
   "kahani A"/"story A" from ch02 s3 e2 accept (a bare "kahani" was read correct). W3 (050): three rows on the key-"A"
   card, the key itself with fillers (canon("A") empty) → Q7 to main. One-card fresh blind solve running.
+- Worker restarted; main's M20 (relabel letter options) → RULINGS S12; scan done; fixers for ch02 (author id) and ch05-t02 (author id) resumed in parallel.

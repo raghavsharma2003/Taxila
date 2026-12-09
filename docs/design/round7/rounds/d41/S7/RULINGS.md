@@ -83,3 +83,13 @@ main's M2 (the v2.4 fields are part of the standard) and M3 (the checker reads t
   ("crossing par dono taraf ke angle barabar hon, toh har ek 180° ka aadha, 90°"), ending on the card's question. (c) B3:
   s3 remediation[1].simpler counts the difference in millimetres (each 0.1 cm is 1 mm), ending on the card's question
   in cm. (d) C: the clock's Hindi form says 12 (R10). Nothing else changes.
+- **S12. Main's M20 (answer to Q7): relabel letter options.** A single letter is a bad option label in a voice lesson
+  (the grader drops "a" as an English article, `canon("A")` is empty; a spoken "A" is heard as "ye"/"eh"). Name the
+  options by something a child says aloud and the grader keeps (the stories' own names, or pehli/doosri), key and
+  accept forms rewritten to match, no accept form a wrong answer could be said with. Then for the changed cards only: a
+  reader who hears just those cards and their help and told-answer turns; blind re-solve; seven modes; the G4 and W3
+  walls on a scratch copy with the topic in STAGED; all clean. S7's scan of every key, accept and wrongIfMis
+  (empty canon or a single letter): c7-ch02-t01 s3 e2 (key A) and s3 c1 (key B); c7-ch05-t02 s1 remediation[0].then
+  (key "pair B", accept "B") and s2 remediation[0].then (key "crossing B", accept "B"); c7-ch03-t01 and c7-ch05-t01
+  none. In c7-ch02-t01 prefer the stories' own names over pehli/doosri: "pehla/doosra" already names the sums of s2
+  (cold read B3, one name for one thing).
