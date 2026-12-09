@@ -152,3 +152,10 @@ Probe: all grade misconception, and keys and accept forms still grade correct (d
 - G4 copy: 24/24, no rows from this script.
 - Seven modes: 0 each.
 - Walk w14: gate 0. All four children reach e3 (steady 14–22, stuck 16–30, offtopic 12–14, steering 34–36).
+
+## Seventh pass
+
+- **B1:** backTo[1] is now "wahi sawaal", backTo[2] "jo sawaal chhoda tha", afterKeyReturn[1] "chhode hue sawaal par wapas…". The script no longer has "pehle wala sawaal" in any line it says (it stays only as an accept form).
+- **B2:** the convey says "pehla/doosra".
+- **C2:** the Hindi form opens "Pehle angle…".
+- **Checks:** e3 probe unchanged (pehla correct, doosra misconception). G4: no rows. Seven modes 0. Walk w15: gate 0.
