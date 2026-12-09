@@ -325,3 +325,24 @@ The grader table above now holds only:
 - Six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
 - dry.sh: red only at steering 16 and 18.
 - The four tests: 58 pass.
+
+## Tenth pass (after tenth-c4-ch04-t01; M17, M18, S4-R10, S4-R11)
+
+| # | Status | What changed |
+|---|---|---|
+| A1 | fixed | rem[0].then no longer takes a bare "hai", "sach", or any "sach" form: "sach?" and "sach mein?" still read right while "bilkul sach" stood. All 20 of the reader's question forms ("kya hai?", "hai?", "sach mein?", "sach"…) now read wrong, plain and after Hindi. |
+| B1 | fixed | rem[0].then's Hindi form ends on its own choice: "…Board wali sankhya sahi hai ya nahi?". It invites "sahi hai" and "haan, sahi hai", both taken, and "sahi nahi hai", named wrong (9 of 9 driven as meant). A first rewording ("…sahi tarah likha?") was dropped: its invited "sahi tarah likha" read wrong, and the checker refuses that form in accept. |
+| Sample | fixed | Right forms taken: s1 c3 (7), rem[0].then (4), s2 c3 (4), s2 e2 "baayein wale ka zyada", the s2 asked step's "jagah dekhna hoga" kin (7), the s3 asked step's "sau mein shunya"/"zero", and s3 c2's "800060 nahi, 8060" (800060 is in its prompt). rem[0].then's wrong side named: "sahi nahi", "(nahi,) yeh sahi nahi hai", "(nahi,) yeh galat hai". The three "ke barabar" Hindi forms now ask "…ki keemat kitni hai?", so they no longer invite it. |
+
+**Drives:** the reader's `s/` (496) and `s2/` (27) were re-run. The only misses left are the 13 cold corrections (the grader's under S4-R11), and the "ke barabar" replies, which the reworded Hindi forms no longer invite.
+
+**G4 wall:** run on a scratch copy of `tests/r8-script-cards-hear.test.mjs` with c4-maths-ch04-t01 on its `STAGED` list. It passes 24 of 24: no right form reads wrong, and no near-wrong reads right.
+
+**Accept forms:**
+- This pass: +26 and −9 (the "sach" forms and the bare "hai"); +5 named wrong.
+- The tail (passes 7 to 10, from 89571d72d): +131 accept net; named wrong +31, −1.
+
+**Checks:**
+- Six modes exit 0; `--d32 --standard` fails only on the three M8a rows; `--all` exits 0.
+- dry.sh: red only at steering 16 and 18.
+- The four tests: 58 pass.
