@@ -105,3 +105,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | author | ac0d4ba39047f7e7e | | started (all seven modes from the start) |
 | c5-ch01-t01 | fixer pass 5 done | a5ce2e32fd319f286 | 43adff24, a7b101e8 | 5th read's A + 6 B fixed; d32 19 (PICTURE_NONE list), d35 2 (M10), rest 0; gate 0 |
 | c5-ch01-t01 | sixth reader | a39c43355d268c1da | | started on 43adff24 |
+| c5-ch03-t01 | third reader done | a29531e931cf6afd4 | 9704aa0a | 2nd read's rows cured (B6 by something worse); 2 A (s2 e2 simpler vs 12-part board; rem1.then hindi asks the path), 4 B; seven modes 0 |
+| c5-ch03-t01 | fixer pass 3 | a72f99bbb50a9acd5 | | started |
