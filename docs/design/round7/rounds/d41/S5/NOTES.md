@@ -71,3 +71,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 - 11:15 UTC: merged origin/claude/r8-d41-checker (SK's seven rules, final) at 5a3fb9b0 (main's order). New errors on our
   topics: c5-ch03-t01 rule 7 at s2/e2 (board writes 4, the asking never says it) → its fixer pass 2; c5-ch13-t01 rule 7
   at s2 c2, c3 → its author. ch01-t01, ch05-t01, ch03-t02, ch13-t02: none. Main: no smaller model; carry on.
+| c5-ch01-t01 | second reader done | a3c8a0b4463fb8237 | 80c90deb | 2 A (s3.e1 "doosra" refused; teach-back grades the international reading right: grader reads word keys by value), 2 B; ready: no → third read due |
+| c5-ch01-t01 | fixer pass 2 | a5ce2e32fd319f286 | | started; ruling: the script cures A2 (ask what the international reading cannot match); grader-by-value to the walk order |
