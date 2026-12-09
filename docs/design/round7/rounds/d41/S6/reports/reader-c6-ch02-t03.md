@@ -117,11 +117,9 @@ raha tha. Kya use 45° hi milega?", and keeps key nahi. The child then returns h
 name it, which is the step c3 tests. The same holds for s1 rem0 against c1, and s3 rem0's then-card needs another key or
 frame.
 
-**Q2. The maths is sound but it sits in the wrong place.** 360 ÷ 12 = 30 and 2 × 30 = 60 are right, and the example teaches
-"turns in degrees", half of the kit's skill. But s2's one worked example then practises e1's idea between e3 and two
-scale-reading cards, while the scale reading is left in s1 (B1). I suggest the JKL reading becomes s2's worked example and s1's
-example stops at placement. The clock can stay as an asked step or a pointAlt. Small B: steady 48 says the 360 twice in one
-turn ("Ghadi ka poora chakkar 360° hai… Poora chakkar 360° ka…").
+**Q2. Sound maths, wrong place.** 360 ÷ 12 = 30 and 2 × 30 = 60 hold, and it teaches "turns in degrees", half the kit's
+skill. But s2's one worked example then practises e1's idea between e3 and two scale-reading cards, while the scale reading
+sits in s1 (B1). Suggest: JKL becomes s2's example, s1's stops at placement. Small B: steady 48 says the 360 twice in one turn.
 
 ## For the walk order (R4)
 
