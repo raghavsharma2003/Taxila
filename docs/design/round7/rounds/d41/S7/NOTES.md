@@ -82,3 +82,7 @@ Files: changes/<short>.md, reports/{author,reader,fixer,reread,third,blind}-<sho
 - ch02 fixer pass 1 done (`a86008b81230fe328`; 26804597d, c317daece): 11 B + 9 M9 rows fixed; member 7 modes 0; gate
   steering 16/18 only. ch03 fixer2 started (author id; reread A1, A2, B1–B5 + M9 41 rows). Running: ch05-t02 reader,
   ch05-t01 fixer2, ch03 fixer2. Queue: ch02 second read.
+- ch05-t02 cold read (`ad4a6776420054e66`, 9f36f86d6): 2 A, 8 B, not ready; all stand. Its member-copy question is
+  answered by M9 (six lists is the bar; it had read AGENTS.md before the M9 update). ch05-t02 fixer started (author id,
+  + M9 40 rows), ahead of ch02 reread (critical path). Running: ch05-t01 fixer2, ch03 fixer2, ch05-t02 fixer. Queue:
+  ch02 second read.
