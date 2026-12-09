@@ -166,3 +166,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch13-t02 | fixer pass 2 | ac0d4ba39047f7e7e | | started |
 | c5-ch13-t02 | fixer pass 2 done | ac0d4ba39047f7e7e | e92cacb2 | A1, B1-B5 fixed; modes ok; gate 6 walk rows |
 | c5-ch13-t02 | third reader | a6fef572cf233ef77 | | started |
+| c5-ch03-t02 | third reader done | afc9babc9511998f0 | 24e831e0, d2204e82 | 2nd read's rows cured; 1 A (answers in the card's words graded wrong), 1 B (sayAlt repeats say); ready: no |
+| c5-ch03-t02 | fixer pass 3 | a454f819f58a5e1b2 | | started |
