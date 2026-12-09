@@ -126,3 +126,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch05-t01 | fixer pass 4 done | aeec24bdc3ab7b28c | 3a5d1ea0 | B5 + 3 C fixed |
 | c5-ch05-t01 | fourth reader | aee61e09b65b0fb55 | | started on 3a5d1ea0 |
 | c5-ch03-t01 | fourth reader | ad5dd7961e4c1e30f | | started on f9078366 |
+| c5-ch05-t01 | fourth reader done | aee61e09b65b0fb55 | 3fd3d439, 99405841 | READY: YES (no A/B; C2 "kuch secondon ka" left: accepting it trips 019 A.1) |
+| c5-ch05-t01 | blind solver | (agent below) | | started: 25 questions + teach-back, 3 worked examples |
