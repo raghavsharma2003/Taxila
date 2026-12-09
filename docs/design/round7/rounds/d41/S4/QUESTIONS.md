@@ -27,3 +27,14 @@
 - **What S4 would do:** list them for the walk order (the walk says the no-picture line and stays on the card, repeating
   its check-in; a picture at a point's check-in uses the next card's `pictureBoard`), and count these rows as the walk's
   in each topic's gate. S4 will not bend the scripts to hide them (R4).
+
+## Q3 (2026-12-09). c4-ch04-t01: cards with no honest picture, and a knock-on walk row
+- **What (a):** under S4-R4 the fixer gave 13 cards a `pictureBoard`; for these it found none that does not write the
+  key or its digits: s1 c1, c2, c3, rem[0].then, rem[1].then; s2 c2, rem[1].then; s3 c1, c2, rem[0].then, rem[1].then;
+  the teach-back. S4 adds no `PICTURE_NONE` entries (M4's instruction). The checker does not require them today (the
+  topic is not in `D32_PICTURES_READY`), so the topic passes; the walk says the no-picture line at those cards.
+- **What (b):** steering 18 `orderDisplaced`, which the fixer reports as a knock-on of steering 16 (M4 kind a). The second
+  reader judges it now.
+- **Where:** `reports/fixer-c4-ch04-t01.md` (fc4e99069, 3842f7910).
+- **What S4 would do:** (a) list the cards in the REPORT for main to enter in `PICTURE_NONE` if it agrees; (b) if the
+  second reader confirms no script cure, list steering 18 with steering 16 under M4.

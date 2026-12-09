@@ -25,9 +25,9 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 ## Stage per topic
 | short | author | reader | fixer | reread | fixer 2 | third | blind | ready |
 |---|---|---|---|---|---|---|---|---|
-| c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 running (+ M2) | | | | | | |
+| c4-ch03-t01 | 888701475, 1ab3c11bd (gate 4 on steering 16, judged the walk's) | a6a3798ac9a09611a 7af376bd1: no (A1, B1-B13) | a1cad44da3889eb71 984150b21, 037b162f6, 163ba96cc | a8268bb926bd9cfb7 running | | | | | | |
 | c4-ch03-t02 | 16fc8d43b (gate 2: steering 16, asked main) | a4eeaca67804adb5a 9eafad5e8/ec98c175f: no (A2, B6) | ae69e67a170441865 532d81fae | a710285fc36f8004a 3d66adc50: no (A1, A2, B1-B3) | ae69e67a170441865 925269a35, fcda0df32 | a2ce6a88995ca3cae running | | | | | | |
-| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 running (+ M2, pictures) | | | | | | |
+| c4-ch04-t01 | c5ccb8169 (gate 3, asked main) | a7eb0c7fae59744e6 64b304f99: no (A1, B1-B12) | ac5bca274518119b3 fc4e99069, 3842f7910 | a98310c9b425d5640 running | | | | | | |
 | c4-ch04-t02 | | | | | | | | |
 | c4-ch07-t01 | | | | | | | | |
 | c4-ch09-t01 | | | | | | | | |
@@ -85,3 +85,10 @@ B) → blind solve (after the last card change) → done when a reader says "Rea
 - 2026-12-09: fixer 2 c4-ch03-t02 done 925269a35 + fcda0df32: s1 worked on new numbers 9, 13, 17, 21 (+4); s3 step asks
   the Tuesday after the 2nd (key 9); B2, B3 fixed; checker 0/0/0 with SK's rules; gate red only at steering 16 (M4).
   Third reader started a2ce6a88995ca3cae.
+- 2026-12-09: merged origin/claude/r8-d41-tools (SK rules + ST boards) f4f76d71e; ST's report names no S4 topic.
+- 2026-12-09: fixer c4-ch03-t01 done 984150b21, 037b162f6, 163ba96cc (A1, B1-B13; asked steps; rule 6 cured; checker
+  0/0/0; gate red only at steering 16). Second reader started a8268bb926bd9cfb7.
+- 2026-12-09: fixer c4-ch04-t01 done fc4e99069, 3842f7910 (A1, 10 of 12 B; B8 partly; B4 left by S4-R5; 13 pictures;
+  asked steps; checker 0/0/0; gate red at steering 16, offtopic 24 (M4) and steering 18 orderDisplaced, a knock-on).
+  Second reader started a98310c9b425d5640. Ruling S4-R5 (compare add refused, main's earlier ruling). Q3 to main
+  (picture-none cards; steering 18).

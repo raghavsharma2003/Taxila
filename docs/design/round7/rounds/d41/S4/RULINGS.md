@@ -58,3 +58,10 @@ asks main.
   ready"): asked steps need membership first (plain mode), and the asked steps must be read in the loop, so S4 joins a
   topic once it passes as a member and sets the comment's verdict at the end. A committed member always passes all three
   modes; unfinished edits are never committed to a member's script (they go to `wip/` as patches).
+
+## S4-R5. A compare answer board does not `mark.add` its key (2026-12-09)
+`markGroundErrors` in `check.mjs` holds main's earlier ruling on the 361 ungrounded marks: an answer board's mark comes
+only from the card's key in a grounded form, and "a compare `add` is refused (its column is a guess)". A reader's finding
+that a compare answer board does not write the told answer (c4-ch04-t01 B4, c4-ch03-t02's calendar cards) is therefore
+left, listed in the REPORT, not cured by bending the board; where a grounded mark exists (a place-value digit), it is
+used. What would reverse it: main lifting that refusal, or a template with a grounded answer slot.
