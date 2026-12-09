@@ -71,3 +71,65 @@ Keys re-solved: none changed; the own step is still 15 (5 + 4 + 3 + 2 + 1).
 Checks: --standard 0; plain and --d36 only the 8 M1 rows; `--all` 0. Walk: matrix 0, check 1, only steering 14 (M2). Pending 16: pointNoFit 8, thenHelpOtherBoard 6, workedNoFit 1, and ownStepWorkedHelp 1 (steady 88: the steady child now says "17" twice; the second help is the worked problem's simpler, said at the own step — R4's listed walk item, `ownStepWorkedHelp`). Tests of the fixer brief: 58 pass, 0 fail. Steady: mean 45.8, over 45: 31, over 60: 6, longest 69.
 
 Rows a third reader should hear first: stuck 40 (railway), stuck 56-58 (c2 help then close), stuck 66-68 (s2 e1 reason then whyAlt), steady 72 and offtopic 62 (park then afterPark), steady 84-90 and the drive `own6` (own step and its wrong answers), offtopic 22-24.
+
+## Third pass (M9): the seven checker modes
+| mode (with --standard) | before | after |
+|---|---|---|
+| plain / --d36 | 8 / 8 (M1 quick rows) | 8 / 8 (M1 quick rows) |
+| --standard | 0 | 0 |
+| --d32 | 41 | 17 (16 rule-7 picture rows, the PICTURE list below; plus the --standard-alone 0 — the 17th is the summary count of 16 picture rows and the d32 total line) |
+| --d33 | 0 | 0 |
+| --d34 | 5 | 0 |
+| --d35 | 11 | 0 |
+`check.mjs --all` 0. Walk (`fixer-c6-ch02-t01/p3/walk2`): matrix 0, check 1: steering 14 `noPictureThenBoard` (M2) and stuck 52
+`returnInsideWorked` (below). Tests of the fixer brief: 58 pass, 0 fail.
+
+### Changed fields by card id (for the blind solve; no key changed)
+- s1/e1 (ask): `hindi` → "Ek kamre ke andar neeche wale kisi bhi kone ko dekho; use point maanoge ya line segment?"; `whyShort` new "us jagah ki lambai nahi, toh point".
+- s1/e2 (point and ask): `point` cut ("…chalti hai…; Kaagaz par bas uska hissa banta hai."), `mustSay` drops "naap nahi sakte"; `hindi` → "Line MN ko ek baar 5 cm tak kheencha aur ek baar 50 cm tak; kya 50 cm wali tasveer mein line MN badi ho gayi, haan ya nahi?"; `whyShort` new "dono ek hi line MN ke hisse"; `pictureBoard` compare@1 scale "copy par 5 cm | blackboard par 50 cm" + caption.
+- s1/e3 (point): cut by one word ("chalti hai").
+- s1/c1, s1/c2: `hindi` in other words (c1 asks without options; c2 offers line segment, line ya ray).
+- s1/workedExample: `board` right column "?" ×4 → "point", "line segment", "line ya ray" (the choices, no "?"); `viewCaption` new.
+- s2/e2: `hindi` → "Naam QP wali ray ka dot kis letter par lagega, P ya Q?"; `reask` new.
+- s2/e3: `hindi` → "Jo ray K se chali thi, use L par hi khatam kar diya; ab uska naam ray rahega ya line segment?".
+- s2/remediation[0].then: `reask` new. s2/remediation[1].then: `hindi` in other words (U, V, 2 cm, W kept).
+- s2/c1, s2/c2: `hindi` in other words (c2: "…kaunsi bindi galat jagah lagi hai, G ya H?").
+- s2/workedExample: `board` items "O se A" / "O se B" (O drawn); own step `answerBoard` likewise; own step `reask` new.
+- s3/e1: `reask` new; `pictureBoard` lines@1 cross (ends A, C, B, D at O: only the two across segments) + caption.
+- s3/e2: `point` cut ("A se 4 nayi jodiyan, B se 3, … phir C se 2 aur D se 1."); `pictureBoard` compare "A se: AB, AC, AD, AE | B se: BC, BD, BE" + caption.
+- s3/remediation[0].then: `hindi` in other words; `pictureBoard` compare "P se: PQ, PR, PS, PT | P ke bagal mein: Q, T" + caption.
+- s3/c1, s3/c2: `hindi` in other words; `pictureBoard` compare growth tables (jhande 2, 3, 4 | rassiyan 1, 3, 6; jhande 3, 4, 5 | rassiyan 3, 6, 10) + captions. None draws 7 or 28.
+- s3/workedExample: step B `resultBoard` compare "A se: 5 taar | B se: 4 nayi taar"; step B `ask.pictureBoard` compare "B se: BA, BC, BD, BE, BF | pehle gini: BA = AB"; own step `board` and `answerBoard` equal-groups sizes [5, 4, 3, 2, 1] (Learning 024 rule 1), `viewCaption` new, `why` "5 + 4 + 3 + 2 + 1 = 15, har jodi ki ek taar", `hindi` "5 aur 4 mein 3, 2 aur 1 bhi milao: bus stopon ke beech sab taarein kitni hui?"; `answer` "Har stop ki nayi taarein milakar 15 taarein yaani 15 line segment banenge". Drive `own6` walked again: the 6 hears its named reason, then 15.
+
+Every hindi form that offers options offers only the key, an accept form or the named wrong answer (P/Q, G/H, ray/line segment,
+point/line segment, line segment/line/ray, haan/nahi).
+
+### PICTURE list (M8: no PICTURE_NONE entry added; one line each on what an honest drawing would show)
+- s1/e3 (sunlight): any drawing of the light from the sun is a ray: the key.
+- s1/remediation[0].then (AB with arrows added): the drawing is a line with arrows: the key ("nahi").
+- s1/remediation[1].then (lighthouse light): the drawing shows its one endpoint: the key (1).
+- s1/c1 (dots vs arrows, 7 cm): no template draws dot or arrow ends; the drawing would set the stopping one beside the endless one, the key.
+- s1/c2 (dot one side, arrow the other): the drawing is a ray: the key.
+- s1/workedExample.steps[1].ask (laser): the drawing is a ray: the key.
+- s1/workedExample.yourStep (track with arrows): the drawing is a line: the key.
+- s1/e1 (room corner): an honest picture exists (a floor plan, shape@1 square with a corner marked) and was written; it breaks the walk at steering 16/18 (orderParts, partOnce, pictureDrawn, orderDisplaced), the M2 case already recorded, so it is left out and listed here.
+- s2/e1 (other name of segment MN): a drawn segment with M and N labelled reads NM from the other end: the key.
+- s2/e2 (ray QP starts where): the drawing puts the dot at Q: the key.
+- s2/e3 (ray KL stopped at L): the drawing is a segment KL: the key.
+- s2/remediation[0].then (torches E, D; ray ED): the drawing shows the light from E: the key.
+- s2/remediation[1].then (W past V on ray UV): the drawing shows W on the ray: the key.
+- s2/c1 (ray TS and TR): the drawing is one ray through S and R: the key.
+- s2/c2 (ray GH, which dot is not an endpoint): the drawing shows the arrow past H: the key.
+- s2/c3 (common part of rays MN and NM): the drawing shows the segment MN they share: the key.
+- s2/workedExample.yourStep (ray from O towards B): the drawing of that ray labels it OB: the key.
+
+### A gated row I judge the walk's (M2 evidence)
+Stuck 52, `returnInsideWorked` ("a return inside a worked example (back to worked)"): "Sixer ki baat tumne ki thi: tab
+tumhare saath kaun tha?". The stuck child's aside came inside s1's worked example (row 33, parked at row 34 with the script's
+asidePark form); the walk returns it at the check-in after the own step's remediation key (row 50-52), before going back to
+(d). No script field sets when a park is returned; the row appeared because this pass's text changes moved the reactive
+child's path (row 26: two misses at s1/e3 instead of one). Nothing tried in the script would place the return without
+writing around the walk.
+
+Rows a reader should hear first: steady and offtopic s3 e1-e2 (shorter points), s3 worked (result board, own step heaps,
+answer); stuck 26-54 (the new path, the return at 52); the picture turns on s3 cards; every hindi form above where asked.

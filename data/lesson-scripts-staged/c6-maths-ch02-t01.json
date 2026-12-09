@@ -411,8 +411,8 @@
               "en": "Is the spot where two walls and the floor meet in a room's corner a point or a line segment?"
             },
             "hindi": {
-              "hi": "Jis kone par do deewarein aur farsh aapas mein milte hain, us jagah ko point kahoge ya line segment?",
-              "en": "The corner where two walls and the floor meet: would you call that spot a point or a line segment?"
+              "hi": "Ek kamre ke andar neeche wale kisi bhi kone ko dekho; use point maanoge ya line segment?",
+              "en": "Look at any bottom corner inside a room; would you take it as a point or a line segment?"
             },
             "key": "point",
             "why": {
@@ -448,6 +448,10 @@
                   "side": "left"
                 }
               }
+            },
+            "whyShort": {
+              "hi": "us jagah ki lambai nahi, toh point",
+              "en": "that spot has no length at all, so a point"
             }
           },
           "simpler": {
@@ -474,10 +478,6 @@
             {
               "hi": "dono taraf arrows",
               "en": "arrows at both ends"
-            },
-            {
-              "hi": "naap nahi sakte",
-              "en": "cannot be measured"
             }
           ],
           "board": {
@@ -498,8 +498,8 @@
             }
           },
           "point": {
-            "hi": "Line segment rukta hai, par line ka koi endpoint nahi: woh dono taraf chalti rehti hai, isliye dono taraf arrows lagate hain. Kaagaz par bas uska hissa banta hai, use naap nahi sakte.",
-            "en": "A line segment stops, but a line has no endpoint: it goes on both ways, so we put arrows at both ends. Paper holds only a part of it, so it cannot be measured."
+            "hi": "Line segment rukta hai, par line ka koi endpoint nahi: woh dono taraf chalti hai, isliye dono taraf arrows lagate hain. Kaagaz par bas uska hissa banta hai.",
+            "en": "A line segment stops, but a line has no endpoint: it goes on both ways, so we put arrows at both ends. Paper holds only a part of it."
           },
           "ask": {
             "prompt": {
@@ -511,8 +511,8 @@
               "en": "5 cm in the notebook and 50 cm on the blackboard: is the blackboard's line MN longer, yes or no?"
             },
             "hindi": {
-              "hi": "Line MN ka 5 cm hissa copy mein bana aur 50 cm blackboard par; kya blackboard wali line MN lambi ho gayi, haan ya nahi?",
-              "en": "A 5 cm piece of line MN was drawn in the notebook and 50 cm on the blackboard; did the blackboard's line MN get longer, yes or no?"
+              "hi": "Line MN ko ek baar 5 cm tak kheencha aur ek baar 50 cm tak; kya 50 cm wali tasveer mein line MN badi ho gayi, haan ya nahi?",
+              "en": "Line MN was drawn once to 5 cm and once to 50 cm; did line MN get bigger in the 50 cm picture, yes or no?"
             },
             "key": "nahi",
             "why": {
@@ -549,6 +549,32 @@
                   ]
                 }
               }
+            },
+            "whyShort": {
+              "hi": "dono ek hi line MN ke hisse",
+              "en": "both pieces belong to one line MN"
+            },
+            "pictureBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "copy par",
+                  "items": [
+                    "5 cm"
+                  ]
+                },
+                "right": {
+                  "title": "blackboard par",
+                  "items": [
+                    "50 cm"
+                  ]
+                },
+                "scale": true
+              }
+            },
+            "pictureCaption": {
+              "hi": "Yahan copy aur blackboard par bane dono hisse apni lambai mein bane hain.",
+              "en": "Here the two drawn pieces, in the notebook and on the blackboard, are drawn to their lengths."
             }
           },
           "simpler": {
@@ -599,7 +625,7 @@
             }
           },
           "point": {
-            "hi": "Ray, yaani kiran, ek endpoint se shuru hoti hai, wahan dot lagate hain. Phir woh ek hi disha mein chalti rehti hai, isliye doosri taraf ek arrow hota hai, dono taraf nahi.",
+            "hi": "Ray, yaani kiran, ek endpoint se shuru hoti hai, wahan dot lagate hain. Phir woh ek hi disha mein chalti hai, isliye doosri taraf arrow hota hai, dono taraf nahi.",
             "en": "A ray starts at one endpoint, and we put a dot there. Then it goes on in one direction only, so the other side has an arrow, not both sides."
           },
           "ask": {
@@ -854,10 +880,9 @@
             "right": {
               "title": "batao",
               "items": [
-                "?",
-                "?",
-                "?",
-                "?"
+                "point",
+                "line segment",
+                "line ya ray"
               ]
             }
           }
@@ -867,8 +892,8 @@
           "en": "There are four things: a place P where two roads cross, a laser beam from a pointer, a door's edge from top to bottom, and a track that ends on neither side. We name each one by its endpoints."
         },
         "viewCaption": {
-          "hi": "Board par baayein chaaron cheezein likhi hain, aur daayein unke naam abhi khaali hain.",
-          "en": "The board lists the four things on the left, and their names on the right are still blank."
+          "hi": "Board par baayein chaaron cheezein likhi hain, aur daayein woh naam jinmein se chunna hai.",
+          "en": "The board lists the four things on the left, and on the right the names to choose from."
         }
       },
       "checks": [
@@ -939,8 +964,8 @@
             "en": "Of the two 7 cm drawings, one with dots at both ends and one with arrows at both ends, whose length is truly 7 cm?"
           },
           "hindi": {
-            "hi": "Dono drawing 7 cm ki dikhti hain, ek ke dono taraf dots aur doosri ke dono taraf arrows; asal mein 7 cm lambi kaunsi hai?",
-            "en": "Both drawings look 7 cm, one with dots at both ends and the other with arrows; which one is really 7 cm long?"
+            "hi": "7 cm ki un do tasveeron mein se kaun si sach mein naapi ja sakti hai?",
+            "en": "Of those two 7 cm pictures, which one can really be measured?"
           },
           "did": {
             "hi": "dots aur arrows wali drawings mein se naapne layak drawing chuni",
@@ -1020,8 +1045,8 @@
             "en": "A straight mark with a dot on one side and an arrow on the other: is it called a line segment, a line or a ray?"
           },
           "hindi": {
-            "hi": "Seedhi lakeer ke ek taraf dot bana hai aur doosri taraf arrow: use line segment kahenge, line ya ray?",
-            "en": "A straight mark has a dot on one side and an arrow on the other: do we call it a line segment, a line or a ray?"
+            "hi": "Shuruaat par bindi aur aage teer: aisi cheez ko kya naam doge, line segment, line ya ray?",
+            "en": "A dot at the start and an arrowhead ahead: what name would you give such a thing, line segment, line or ray?"
           },
           "did": {
             "hi": "dot aur arrow wali lakeer ko uske endpoint se naam diya",
@@ -1409,8 +1434,8 @@
               "en": "Which point does ray QP start from, P or Q?"
             },
             "hindi": {
-              "hi": "Ray QP kahan se chalna shuru karti hai, P se ya Q se?",
-              "en": "Where does ray QP set off from, P or Q?"
+              "hi": "Naam QP wali ray ka dot kis letter par lagega, P ya Q?",
+              "en": "On the ray named QP, on which letter does the dot go, P or Q?"
             },
             "key": "Q",
             "accept": [
@@ -1448,6 +1473,10 @@
                   ]
                 }
               }
+            },
+            "reask": {
+              "hi": "Naam QP wali ray kis point se shuru hoti hai, P se ya Q se?",
+              "en": "From which point does the ray named QP start, P or Q?"
             }
           },
           "simpler": {
@@ -1507,8 +1536,8 @@
               "en": "Ray KL, stopped at L: is it now called a ray or a line segment?"
             },
             "hindi": {
-              "hi": "Ray KL ko L par hi rok diya, aage nahi jaane diya: ab use ray kahoge ya line segment?",
-              "en": "Ray KL was stopped right at L and not let go further: would you call it a ray or a line segment now?"
+              "hi": "Jo ray K se chali thi, use L par hi khatam kar diya; ab uska naam ray rahega ya line segment?",
+              "en": "The ray that set off from K was ended right at L; is its name now ray or line segment?"
             },
             "key": "line segment",
             "accept": [
@@ -1639,19 +1668,23 @@
               "left": {
                 "title": "ray OA",
                 "items": [
-                  "A ki taraf"
+                  "O se A"
                 ]
               },
               "right": {
                 "title": "ray OB",
                 "items": [
-                  "B ki taraf"
+                  "O se B"
                 ]
               },
               "mark": {
                 "side": "right"
               }
             }
+          },
+          "reask": {
+            "hi": "O se shuru hokar B ki taraf jaane wali ray ka naam kya hai?",
+            "en": "What is the name of the ray that starts at O and goes towards B?"
           }
         },
         "answer": {
@@ -1668,13 +1701,13 @@
             "left": {
               "title": "ray OA",
               "items": [
-                "A ki taraf"
+                "O se A"
               ]
             },
             "right": {
               "title": "?",
               "items": [
-                "B ki taraf"
+                "O se B"
               ]
             }
           }
@@ -1752,8 +1785,8 @@
             "en": "For the ray that starts at T and passes S and R, are ray TS and ray TR the same, yes or no?"
           },
           "hindi": {
-            "hi": "T se chali ray pehle S se aur phir R se guzarti hai; ray TS aur ray TR ek hi ray hui, haan ya nahi?",
-            "en": "The ray from T passes S first and then R; are ray TS and ray TR one ray, yes or no?"
+            "hi": "Kaagaz par T se nikli ek ray raaste mein S ko bhi chhooti hai aur R ko bhi; naam TS likho ya TR, kya dono naam usi ek ray ke hain, haan ya nahi?",
+            "en": "On paper a ray from T touches S and then R on its way; write TS or TR, are both names of that one ray, yes or no?"
           },
           "did": {
             "hi": "do naamon wali ray ko uske endpoint aur disha se pehchaana",
@@ -1833,8 +1866,8 @@
             "en": "In ray GH, which of G and H is not an endpoint?"
           },
           "hindi": {
-            "hi": "Neha ki ray GH par G aur H dono jagah dot hain; inmein se kis point par ray khatam nahi hoti, G ya H?",
-            "en": "Neha's ray GH has dots at both G and H; at which of these points does the ray not end, G or H?"
+            "hi": "Neha ki ray GH par do bindiyan lagi hain; inmein se kaunsi bindi galat jagah lagi hai, G ya H?",
+            "en": "Neha's ray GH has two dots on it; which dot is in the wrong place, the one at G or the one at H?"
           },
           "did": {
             "hi": "ray GH ke do dots mein se asli endpoint pehchaana",
@@ -2036,6 +2069,10 @@
                   "side": "left"
                 }
               }
+            },
+            "reask": {
+              "hi": "E aur D ki aamne-saamne torch mein se ray ED kis torch ki roshni hai, E wali ya D wali?",
+              "en": "Of the facing torches at E and D, ray ED is the light of which, the one at E or at D?"
             }
           },
           "sayAlt": {
@@ -2064,8 +2101,8 @@
               "en": "Is point W, marked 2 cm past V on the straight way from U through V, on ray UV, yes or no?"
             },
             "hindi": {
-              "hi": "U se chal kar V tak aao aur usi seedh mein V se 2 cm aage W lagao; kya W ray UV par aata hai, haan ya nahi?",
-              "en": "Walk from U to V and put W 2 cm past V in the same straight way; does W fall on ray UV, yes or no?"
+              "hi": "Ek ray U se shuru hoti hai aur V se guzarti hai; usi raaste par V ke baad 2 cm door W rakha. Kya W bhi us ray ka hissa hai, haan ya nahi?",
+              "en": "A ray starts at U and passes V; on the same way, W is put 2 cm beyond V. Is W part of that ray too, yes or no?"
             },
             "key": "haan",
             "accept": [
@@ -2239,6 +2276,28 @@
                   "D"
                 ]
               }
+            },
+            "reask": {
+              "hi": "4 points A, B, C, D ki har jodi jodne par kul kitne line segment bante hain?",
+              "en": "Joining every pair of the 4 points A, B, C, D, how many line segments are there in all?"
+            },
+            "pictureBoard": {
+              "template": "lines@1",
+              "params": {
+                "kind": "cross",
+                "deg": 60,
+                "ends": [
+                  "A",
+                  "C",
+                  "B",
+                  "D"
+                ],
+                "point": "O"
+              }
+            },
+            "pictureCaption": {
+              "hi": "Yahan sirf beech wale do jode hain, A se C aur B se D, jo beech mein ek doosre ko kaat-te hain.",
+              "en": "Here are only the two pairs across the middle, A to C and B to D, crossing each other in the middle."
             }
           },
           "simpler": {
@@ -2281,8 +2340,8 @@
             }
           },
           "point": {
-            "hi": "Ab 5 point A se E tak hain. A se 4 nayi jodiyan banti hain, B se 3, kyunki BA toh AB hi hai; C se 2, D se 1 nayi jodi, aur E se koi nayi nahi.",
-            "en": "Now there are 5 points, A to E. A gives 4 new pairs, B gives 3, because BA is the same as AB; C gives 2, D gives 1 new pair, and E none."
+            "hi": "Ab 5 point A se E tak hain. A se 4 nayi jodiyan, B se 3, kyunki BA toh AB hi hai; phir C se 2 aur D se 1.",
+            "en": "Now there are 5 points, A to E. A gives 4 new pairs, B gives 3, because BA is the same as AB; then C gives 2 and D 1."
           },
           "ask": {
             "prompt": {
@@ -2323,6 +2382,27 @@
                 "shape": "pentagon",
                 "name": "10 line segment"
               }
+            },
+            "pictureBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "A se",
+                  "items": [
+                    "AB, AC, AD, AE"
+                  ]
+                },
+                "right": {
+                  "title": "B se",
+                  "items": [
+                    "BC, BD, BE"
+                  ]
+                }
+              }
+            },
+            "pictureCaption": {
+              "hi": "Yahan A ki aur B ki nayi jodiyan ek ke saamne ek likhi hain.",
+              "en": "Here the new pairs from A and from B are written side by side."
             }
           },
           "simpler": {
@@ -2425,6 +2505,44 @@
               "whyAlt": {
                 "hi": "B ki 5 taarein hain, par unmein se BA wahi AB hai jo A ke saath gini gayi; nayi bachi 5 mein se ek kam.",
                 "en": "B has 5 wires, but BA among them is the same AB counted with A; the new ones are one fewer than 5."
+              },
+              "pictureBoard": {
+                "template": "compare@1",
+                "params": {
+                  "left": {
+                    "title": "B se",
+                    "items": [
+                      "BA, BC, BD, BE, BF"
+                    ]
+                  },
+                  "right": {
+                    "title": "pehle gini",
+                    "items": [
+                      "BA = AB"
+                    ]
+                  }
+                }
+              },
+              "pictureCaption": {
+                "hi": "Yahan B se jaane wali saari taarein likhi hain, aur woh bhi jo pehle gin li.",
+                "en": "Here are all the wires from B, and the one already counted."
+              }
+            },
+            "resultBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "A se",
+                  "items": [
+                    "5 taar"
+                  ]
+                },
+                "right": {
+                  "title": "B se",
+                  "items": [
+                    "4 nayi taar"
+                  ]
+                }
               }
             }
           }
@@ -2439,8 +2557,8 @@
             "en": "5 new wires from A, 4 from B, 3 from C, 2 from D and 1 from E: how many wires in all?"
           },
           "hindi": {
-            "hi": "C se 3, D se 2, E se 1 nayi taar, F se koi nahi; A ki 5 aur B ki 4 ko milakar sab kitni taarein hui?",
-            "en": "3 new wires from C, 2 from D, 1 from E, none from F; together with A's 5 and B's 4, how many wires in all?"
+            "hi": "5 aur 4 mein 3, 2 aur 1 bhi milao: bus stopon ke beech sab taarein kitni hui?",
+            "en": "Put 3, 2 and 1 with 5 and 4: how many wires are there between the bus stops?"
           },
           "key": "15",
           "accept": [
@@ -2455,28 +2573,23 @@
             "en": "Add one at a time: first A's and B's wires, then add C's, then D's, then E's."
           },
           "why": {
-            "hi": "A se 5, baaki stop se 4 + 3 + 2 + 1: kul 15 taar",
-            "en": "5 from A, 4 + 3 + 2 + 1 from the other stops: 15 wires in all"
+            "hi": "5 + 4 + 3 + 2 + 1 = 15, har jodi ki ek taar",
+            "en": "5 + 4 + 3 + 2 + 1 = 15, one wire for each pair"
           },
           "whyAlt": {
             "hi": "Har stop baaki sab stop se juda hai, isliye taarein stop jitni nahi; har stop ki nayi taarein jodne par 15 aati hain.",
             "en": "Every stop is joined to all the others, so the wires are not as many as the stops; adding each stop's new wires gives 15."
           },
           "answerBoard": {
-            "template": "compare@1",
+            "template": "equal-groups@1",
             "params": {
-              "left": {
-                "title": "A se",
-                "items": [
-                  "5 taar"
-                ]
-              },
-              "right": {
-                "title": "baaki stop se",
-                "items": [
-                  "4 + 3 + 2 + 1"
-                ]
-              }
+              "sizes": [
+                5,
+                4,
+                3,
+                2,
+                1
+              ]
             }
           },
           "wrongAnswers": [
@@ -2493,11 +2606,27 @@
                 "en": "6 is the number of bus stops; there is a wire for every pair, so add each stop's new wires."
               }
             }
-          ]
+          ],
+          "board": {
+            "template": "equal-groups@1",
+            "params": {
+              "sizes": [
+                5,
+                4,
+                3,
+                2,
+                1
+              ]
+            }
+          },
+          "viewCaption": {
+            "hi": "Yahan har stop ki nayi taarein ek-ek dher mein bani hain.",
+            "en": "Here each stop's new wires make one heap each."
+          }
         },
         "answer": {
-          "hi": "6 bus stop ko jodne ke liye 15 taarein yaani 15 line segment banenge",
-          "en": "15 wires, that is 15 line segments, join the 6 bus stops"
+          "hi": "Har stop ki nayi taarein milakar 15 taarein yaani 15 line segment banenge",
+          "en": "Each stop's new wires add up to 15 wires, that is 15 line segments"
         },
         "why": {
           "hi": "har jodi ki ek hi taar hai, koi jodi do baar nahi gini, aur koi teen stop ek seedh mein nahi",
@@ -2575,8 +2704,8 @@
             "en": "One rope between every two flags, and 21 ropes in all: how many flags are there?"
           },
           "hindi": {
-            "hi": "Maidan mein har do jhandon ke beech ek seedhi rassi bandhi hai aur kul 21 rassiyan lagi hain; jhande kitne hain?",
-            "en": "On the ground a straight rope joins every two flags, and 21 ropes are up in all; how many flags are there?"
+            "hi": "Kisi bhi do jhandon ko jodne ke liye ek rassi lagi, aur saari milakar 21 hui; ginti karo, kitne jhande khade hain?",
+            "en": "One rope joined any two flags, and all of them came to 21; count, how many flags stood there?"
           },
           "did": {
             "hi": "21 rassiyon se ulta chal kar jhandon ki ginti nikali",
@@ -2589,6 +2718,31 @@
           "viewCaption": {
             "hi": "Board par likha hai ki har do jhandon ke beech ek rassi hai, aur kul rassiyon ki ginti.",
             "en": "The board says one rope goes between every two flags, and gives the count of all the ropes."
+          },
+          "pictureBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "jhande",
+                "items": [
+                  "2",
+                  "3",
+                  "4"
+                ]
+              },
+              "right": {
+                "title": "rassiyan",
+                "items": [
+                  "1",
+                  "3",
+                  "6"
+                ]
+              }
+            }
+          },
+          "pictureCaption": {
+            "hi": "Yahan thode jhandon ke liye rassiyon ki ginti likhi hai, jhande badhte jaate hain.",
+            "en": "Here the ropes are counted for a few flags, the flags growing one by one."
           }
         },
         {
@@ -2636,8 +2790,8 @@
             "en": "7 flags had 21 ropes, and one new flag went up: how many ropes in all now?"
           },
           "hindi": {
-            "hi": "7 jhandon mein 21 rassiyan bandhi thin; ek naya jhanda aaya jo kisi do ki seedh mein nahi, toh ab kitni rassiyan hongi?",
-            "en": "21 ropes were tied among 7 flags; a new flag came, in line with no two, so how many ropes will there be now?"
+            "hi": "Pehle 7 jhande aur 21 rassiyan thin; ek naya jhanda aaya jise har purane jhande se jodna hai. Ab sab milakar kitni rassiyan ho jaayengi?",
+            "en": "First there were 7 flags and 21 ropes; a new flag came that must be joined to every old flag. How many ropes will there be in all now?"
           },
           "did": {
             "hi": "naye jhande ki nayi rassiyan purani ginti mein jodi",
@@ -2650,6 +2804,31 @@
           "viewCaption": {
             "hi": "Board par baayein purane jhandon ki rassiyan likhi hain, aur daayein naya jhanda, jise har jhande se rassi chahiye.",
             "en": "The board writes the old flags' ropes on the left, and on the right the new flag, which needs a rope to every flag."
+          },
+          "pictureBoard": {
+            "template": "compare@1",
+            "params": {
+              "left": {
+                "title": "jhande",
+                "items": [
+                  "3",
+                  "4",
+                  "5"
+                ]
+              },
+              "right": {
+                "title": "rassiyan",
+                "items": [
+                  "3",
+                  "6",
+                  "10"
+                ]
+              }
+            }
+          },
+          "pictureCaption": {
+            "hi": "Yahan dekho, har naya jhanda aane par rassiyan kitni badhti hain.",
+            "en": "Here, see how much the ropes grow each time a new flag comes."
           }
         }
       ],
@@ -2689,8 +2868,8 @@
               "en": "In PQRST, of the segments from P to the other points, how many go across the middle?"
             },
             "hindi": {
-              "hi": "PQRST ke paanch points mein P ko baaki sab se jodne par kitne line segment andar se guzarte hain, kinaare se nahi?",
-              "en": "Joining P to all the others among PQRST's five points, how many segments pass inside, not along the edge?"
+              "hi": "Paanch kono wali PQRST shakal mein P se har doosre kone tak seedhi lakeer kheencho; inmein se kitni andar se hokar jaati hain?",
+              "en": "In the five-cornered figure PQRST draw a straight stroke from P to every other corner; how many of them pass through the inside?"
             },
             "key": "2",
             "accept": [
@@ -2743,6 +2922,31 @@
                   "T"
                 ]
               }
+            },
+            "pictureBoard": {
+              "template": "compare@1",
+              "params": {
+                "left": {
+                  "title": "P se",
+                  "items": [
+                    "PQ",
+                    "PR",
+                    "PS",
+                    "PT"
+                  ]
+                },
+                "right": {
+                  "title": "P ke bagal mein",
+                  "items": [
+                    "Q",
+                    "T"
+                  ]
+                }
+              }
+            },
+            "pictureCaption": {
+              "hi": "Yahan P se jaane wale saare jode likhe hain, aur saath mein P ke bagal wale points.",
+              "en": "Here every pair from P is written, and beside it the points next to P."
             }
           },
           "sayAlt": {
