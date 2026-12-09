@@ -144,3 +144,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t01 | blind solver | (agent) | | started: 22 + teach-back, 3 worked |
 | c5-ch03-t01 | blind solve + lists | a3ec0e214df2c3121 | (commit above) | 23/23, 3/3 worked, no flags; joined all six lists (no PICTURE_NONE); pinned test r8-learning-d32-lists #1 now red (count nine) |
 | c5-ch13-t02 | cold reader | abdffcacfbd65c36a | | started |
+| c5-ch03-t02 | fixer pass 1 done | a454f819f58a5e1b2 | fd6ebee3, 0bc8f9cc | all A/B fixed; modes clean but quick lines + 4 PICTURE_NONE; gate: steering 16 (agreed walk's) + stuck 52 returnInsideWorked (called walk's) |
+| c5-ch03-t02 | second reader | (agent) | | started |
