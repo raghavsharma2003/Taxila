@@ -233,3 +233,5 @@ The before-walk lives in scratch (lost on a container change): re-make it from b
 | c5-ch03-t01 | fixer pass 6 (M20) | a72f99bbb50a9acd5 | | started |
 | c5-ch01-t01 | fixer pass 8 (M20) done | a5ce2e32fd319f286 | 2072974cb, 686e520e7 | laal/neela; trains pehli/doosri/teesri; trucks pehla/doosra/teesra; G4 clean; modes ok |
 | c5-ch01-t01 | M20 read + small sample | (agent) | | started; blind re-solve of the changed cards after |
+| c5-ch03-t01 | fixer pass 6 (M20) done | a72f99bbb50a9acd5 | ab4c2ba83, d744a2b3d | s1 e3 pehla/doosra; G4 clean; modes 0; gate 0 → M20 read queued |
+| c5-ch13-t02 | fixer pass 7 (M20) | ac0d4ba39047f7e7e | | started |
