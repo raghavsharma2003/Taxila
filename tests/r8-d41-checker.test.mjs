@@ -178,12 +178,12 @@ test("d41 rule 7 (R10): c6-ch06-t01's four askings before the R10 rewrite (numbe
   b.point = { hi: "Parimap ke liye, is triangle ke ek kone se ungli har bhuja par chalao aur wapas usi kone par lao.", en: "x" };
   b.ask.prompt = { hi: "Ungli wapas aane tak kul kitne cm chali?", en: "x" };
   b.ask.why = { hi: "15 cm mein teeno bhujayein judi hain, 4 + 5 + 6; ungli ka yeh poora chakkar hi parimap hai", en: "x" };
-  // (5 is not asked of it: a mustSay of the skill defines "5 cm", a constant the rule leaves — a known under-reading, REPORT.md)
   const h = askingNumberHits(s);
-  assert.deepEqual(h.map((x) => [x.at, x.missing.sort()]), [["c6-maths-ch06-t01-s1/e1", ["4", "6"]]]);
+  assert.deepEqual(h.map((x) => [x.at, x.missing.sort()]), [["c6-maths-ch06-t01-s1/e1", ["4", "5", "6"]]]);
   // (a reason that names no side: the key is the sides' sum, so every side is needed — the khet, "29 m")
   b.ask.why = { hi: "15 cm, ungli ka poora chakkar hi parimap hai", en: "x" };
-  assert.deepEqual(askingNumberHits(s).map((x) => [x.at, x.missing.sort()]), [["c6-maths-ch06-t01-s1/e1", ["4", "6"]]]);
+  assert.deepEqual(askingNumberHits(s).map((x) => [x.at, x.missing.sort()]), [["c6-maths-ch06-t01-s1/e1", ["4", "5", "6"]]]);
+  // (s1 e2's mustSay "5 cm" names an example, no constant: the triangle's 5 is still asked of the card — cold review B2)
   assert.ok(d41Errors(s).some((e) => /s1\/e1: its measured@1 board writes .*every asking says the numbers its answer needs \(RULINGS R10\) \(round d41 rule 7\)$/.test(e)));
   // (said in the card, as today, it passes)
   b.ask.prompt = { hi: "Is triangle ki bhujayein 4, 5 aur 6 cm hain; ungli wapas aane tak kul kitne cm chali?", en: "x" };
@@ -195,4 +195,26 @@ test("d41 rule 7: a scale's ticks, a numeral to be read, a worked step's result 
   // (s2's worked board writes the 7 its first step works out: the problem states 56 and 3/8, not 7)
   assert.ok(s.skills[1].workedExample.steps.some((x) => /7/.test(`${x.do?.hi} ${x.result}`)));
   assert.deepEqual(askingNumberHits(s).filter((h) => h.at.endsWith("/workedExample")), []);
+});
+
+// ---- the cold review's rows (review-cold.md A1, B1, B3)
+test("d41 cold review A1: a listed row with a new value is held — the list skips only the values it was seen with", () => {
+  const s = script("c5-maths-ch02-t01");
+  assert.deepEqual(d41Errors(s), []);
+  s.skills[0].remediation[0].simpler.hi += " Aath gaps ho toh saat marks.";
+  assert.ok(d41Errors(s).some((e) => /c5-maths-ch02-t01-s1\/remediation\[0\]\.simpler: says .*8.* in words.*\(round d41 rule 6\)$/.test(e)), d41Errors(s).join("\n"));
+  const t = script("c6-maths-ch07-t03");
+  t.skills[1].explain[0].ask.answerBoard.params.bars[0].label = "6/8";
+  assert.ok(d41Errors(t).some((e) => /bars\[0\]\.label: "6\/8" names 6\/8 over 4 parts.*\(round d41 rule 3\)$/.test(e)));
+});
+test("d41 cold review B1: a named wrong answer's bare forms carry its unit — c6-ch07-t01 s1 e3's '5 cm' / '5' is not the step's '5 hisse'", () => {
+  const s = script("c6-maths-ch07-t01");
+  assert.deepEqual(s.skills[0].explain[2].ask.wrongAnswers[0].answer, "5 cm");
+  assert.ok(s.skills[0].explain[2].ask.wrongAnswers[0].accept.includes("5"));
+  assert.deepEqual(wrongIsNextKeyHits(s).filter((h) => h.at === "c6-maths-ch07-t01-s1/e3"), []);
+});
+test("d41 cold review B3: a label whose parts the drawn parts group into is drawn — '2/3' on 12 parts; '4/14' on 7 is not", () => {
+  const s = script("c6-maths-ch07-t03"), e3 = s.skills[1].explain[2].ask.answerBoard;
+  assert.deepEqual([e3.params.bars[0].label, e3.params.bars[0].parts], ["2/3", 12]);
+  assert.deepEqual(answerLabelHits(s).filter((h) => h.at.startsWith("skills[1].explain[2]")), []);
 });

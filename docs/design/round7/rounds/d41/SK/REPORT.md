@@ -6,8 +6,8 @@ Branch `claude/r8-d41-checker` from `claude/r8-d41-base` (186ddcdd). Order: `../
 All seven rules are in `scripts/lesson-scripts/check.mjs`, in the section "Round d41" above the CLI block. Each has a comment that
 names its source and the rows it was found on, and returns hits (`…Hits(s)`). `d41Errors(s)` turns rules 1–4, 6 and 7 into errors
 for every v2.3 script (it is the last entry of structureErrorsV2's v2.3 list). Rule 5 changes what `d30Errors` reads, so it has no
-gate of its own. The gate is row by row: `D41_SEEN` lists each row where a rule fires on a live script or a worked staged one. A
-listed row is skipped, and `--d41` prints it as an `N41` line. Every other row of every script is held. If a listed row stops firing,
+gate of its own. The gate is row by row: `D41_SEEN` lists each row where a rule fires on a live script or a worked staged one,
+with the values it was seen with. A listed row is skipped only for those values (a new value there is held), and `--d41` prints it as an `N41` line. Every other row of every script is held. If a listed row stops firing,
 that is an error ("take it off the list"). I changed no script.
 
 ## The rules as built
@@ -34,7 +34,7 @@ How rule 7 reads R10 (it fires on none of the six live scripts):
 - **Which numbers count:** those the asking's posing board writes (labels, side values, items) that its answer's computation uses. A number counts if:
   - its own reason says it (`why`/`whyShort`; for a worked problem, `why` and `answer`); or
   - the key is the sum of the board's numbers (the khet, where the reason says only "29 m").
-- **What it leaves out:** the key itself; a constant a `mustSay` defines; the unit facts (12, 60, 90, 100, 180, 360, 1000).
+- **What it leaves out:** the key itself; a constant a `mustSay` before the asking states in a relation; the unit facts (60, 90, 100, 180, 360, 1000).
 - **What counts as said in the turn:**
   - a card: with its beat's point;
   - a follow-up card: with its remediation's say;
@@ -55,11 +55,9 @@ Live and worked scripts: each row below is in `D41_SEEN` and was left unchanged,
 | 1 | c5-maths-ch02-t03 (live) | s3 rem[0].sayAlt | It names 1/4 and 2/8, s3 e1's two fractions, and says they are the same ("bas naam alag hain: 1/4 aur 2/8"). That answers e1. |
 | 2 | c4-maths-ch05-t01 (live) | s2 e1 | The wrong answer "2" is s2 e2's key (2 groups). |
 | 2 | c4-maths-ch05-t01 (live) | s3 e3 | The wrong answer "2 tukde" is the key of the s3 worked step 1 (2 tukde). |
-| 2 | c6-maths-ch07-t01 (live) | s1 e3 | The wrong answer "5" is an accept form ("5", "5 hisse") of the s1 worked step 1. |
 | 3 | c5-maths-ch02-t03 (live) | s2 yourStep.answerBoard | Titled "3/5 = 6/10 = 9/15" over one whole of 5 parts. |
 | 3 | c6-maths-ch07-t03 (worked) | s1 rem[1].then, s2 c1, s2 rem[0].then, s2 rem[1].then, s3 rem[1].then | Titles "4/7 = 8/14", "4/7 = 12/21", "2/9 = 6/27", "3/7 = 6/14" and "3/4 = 15/20" each sit over 7, 9 or 4 parts. |
 | 3 | c6-maths-ch07-t03 (worked) | s2 e1.answerBoard | Label "15/20" on a bar of 4 parts with 3 shaded. |
-| 3 | c6-maths-ch07-t03 (worked) | s2 e3.answerBoard bars[0], bars[1] | "2/3" and "3/4" on bars of 12 parts. 12 is a multiple of 3 and of 4, so the thirds and quarters can be read by grouping. The order's letter makes this an error, and the d39 readers did not raise it: **main to rule** whether a label whose parts the drawn parts group into is "what it draws". |
 | 4 | c5-maths-ch02-t03 (live) | s2 rem[0].say | "Patti ka har hissa 2 mein kaato…" is said over 1/3 and 2/6 bars and names neither. This is the same fault the order cites from c6-ch07-t03. |
 | 4 | c6-maths-ch07-t03 (worked) | s1 rem[1].say | "Aadhi rangeen patti ke har hisse ko chaar mein kaato…" is said over 1/2 and 4/8, and 4/8 is not named. |
 | 6 | c5-maths-ch02-t01 (live) | s1 rem[0].simpler | The source row ("do gaps … teen gaps … do marks"). The fixer kept the field. |
@@ -74,16 +72,16 @@ Batch scripts (for S4 to S7 at the merge; I changed none of them):
 |---|---|---|
 | 2 | c6-maths-ch07-t05 | s2 c1: the wrong answer "3/8 litre" is s2 c2's key "3/8 litre". |
 | 6 | c4-maths-ch07-t01 | s2 rem[1].simpler: "teen ₹100 ke notes" (3); the say has ₹300 and no 3. |
-| 7 | c5-maths-ch13-t01 | s2 c2: the board writes "4, 8, 12"; the reason uses 8; the card says only 4, 6 and 2. |
+| 7 | c5-maths-ch13-t01 | s2 c2: the board writes "4, 8, 12"; the reason uses 8 and 12; the card says only 4, 6 and 2. s2 c3: the same for 12. |
 | 7 | c7-maths-ch05-t02 | s1 rem[0].then: the board writes "doori 3 cm aur 4 cm" and "2 cm"; the card says "Board ke dono pair dekho". |
 
 Checker before and after:
 - live `--all`: the output is byte-identical to the baseline, and the exit code is 0.
 - The three worked staged scripts: identical output in plain, `--standard` and `--d36`, and each exits 0.
-- Batch: c4-ch07-t01 plain goes from ok to FAIL (rule 6). c6-ch07-t05 gains one error in each mode (rule 2). c5-ch13-t01 and c7-ch05-t02 each gain one rule 7 error per mode.
+- Batch: c4-ch07-t01 plain goes from ok to FAIL (rule 6). c6-ch07-t05 gains one error in each mode (rule 2). c5-ch13-t01 gains two rule 7 errors per mode, and c7-ch05-t02 one.
 
 ## What could not be made precise, and why
-- **Rule 7 under-reads by design.** The checker cannot see a key's computation, so it counts only the board numbers the card's own reason says, or all of them when the key is their sum. Some faults are missed: an asking whose reason recites nothing ("a reason need not recite a sum the board shows", R10) and whose key is not a plain sum. One example is the triangle's 5 at 4912d742, which a `mustSay` of the same skill defines as "5 cm". A broad reading (every number the board writes) fires 131 times on the 34 scripts. Most of those hits are scale ticks, place-value digits, numeral-reading cards whose numeral must stay on the board (`spokenKeyErrors`), the point's example strips under a card about another strip, and step results. None of these can be told from a given without the computation. So the rule leaves out:
+- **Rule 7 under-reads by design.** The checker cannot see a key's computation, so it counts only the board numbers the card's own reason says, or all of them when the key is their sum. Some faults are missed: an asking whose reason recites nothing ("a reason need not recite a sum the board shows", R10) and whose key is not a plain sum. A number a `mustSay` before the asking states in a relation ("1 m = 100 cm") is exempt as a constant, so a relation-stated number reused as a given would be missed too. A broad reading (every number the board writes) fires 131 times on the 34 scripts. Most of those hits are scale ticks, place-value digits, numeral-reading cards whose numeral must stay on the board (`spokenKeyErrors`), the point's example strips under a card about another strip, and step results. None of these can be told from a given without the computation. So the rule leaves out:
   - scales (number-line-scale@1, fraction-line@1, number-line-hop@1) and place-value@1;
   - cards whose prompt asks how a numeral is read, written or named;
   - asked steps (R10 names none).
@@ -105,3 +103,28 @@ Checker before and after:
 - `tests/r8-d41-checker.test.mjs`: 13/13.
 - The 58 test files that import `check.mjs` or `board-first.js`: see the end.
 - `npm run test:all` and `vite build` were not run: the order's gates are the three above, and the machine has four cores.
+
+## The cold review and what was done (`review-cold.md`)
+An agent that built none of this reviewed HEAD 9a949773 at high effort. Each rule caught its source row as the reader found it, and CI
+stayed green. Fixed at the next commit:
+- **A1.** A listed row hid any new fault on it, because rows were matched by topic, rule and location only. `D41_SEEN` rows now carry
+  `values`, and a hit there with any other value is an error. Tested: a new number word on the listed c5-t01 simpler, and a new label
+  on a listed c6-ch07-t03 bar.
+- **B1.** Rule 2: a named wrong answer's bare accept forms now carry its unit ("5 cm" with accept "5" is not the next step's "5
+  hisse"). The c6-ch07-t01 s1 e3 row was a false alarm and is off the list. Tested.
+- **B2.** Rule 7 had exempted any number in any mustSay of the skill. Now only a mustSay that states a relation (=, ×, per, har, …)
+  and comes before the asking counts, 12 is no longer a unit fact, and a fraction in the reason is read as the fraction. The source
+  row now fires on the triangle's 4, 5 and 6, as R10 names them. A bug went with it: every skill's fallback set had held the whole
+  script's mustSay. The test now asserts the full 4, 5 and 6.
+- **B3.** Rule 3 now fires only where d does not divide the drawn parts. "2/3" and "3/4" on 12 parts (c6-ch07-t03 s2 e3) are true
+  common-denominator labels and are off the list. Tested. Every source fault still fires.
+- **B4.** Superseded: rule 5 was rebuilt to main's ruling (Q1).
+- **C items done.** Rule 1's routing no longer counts asked steps (one reading with rule 2). 018 A.3 reads the same `captionViewOf`
+  as A.1 (no output changed). The `d41Errors` comment now names rule 7.
+- **C items left, as notes:**
+  - Rule 1 reads authored routing only (knows.js `remedyNow` picks by the classified mix-up at turn time).
+  - Rule 2 reads the authored order (runtime `checkOrder` can reorder).
+  - `numbersSaid` overlaps l018's `NUM_W` (a checker reading, not a walk rule).
+  - Rules 4 and 7 read the hi wording only.
+  - Rule 7 does not model REM_WHOLE (no row depends on it).
+  - The c4-ch07-t01 rule 6 row ("teen ₹100 ke notes" under "₹300") is true by the letter but derivable: S4's and main's to judge.

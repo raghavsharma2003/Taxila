@@ -1537,7 +1537,7 @@ export function answerCards(s) {
     for (const c of k.checks ?? []) out.push({ at: `skills[${i}].${c.id}`, skillId: k.skillId, card: c });
     (k.remediation ?? []).forEach((r, j) => { if (r.then) out.push({ at: `skills[${i}].remediation[${j}].then`, skillId: k.skillId, card: r.then }); });
   });
-  for (const x of out) x.view = x.card.answerBoard?.template ? viewOf(x.card.answerBoard, x.at) : null;
+  for (const x of out) x.view = x.card.answerBoard?.template ? captionViewOf(x.card.answerBoard, x.at) : null;
   return out;
 }
 export function d30Errors(s) {
@@ -3082,7 +3082,9 @@ export function walkCards(s) {
 export function routedCards(k, j) {
   const r = k?.remediation?.[j];
   if (!r?.targets) return [];
-  const own = [...(k.explain ?? []).map((b) => [b.id, b.ask]), ...(k.workedExample?.steps ?? []).map((x, i) => [`workedExample.steps[${i}].ask`, x.ask]),
+  // (an asked worked step is told on a miss, never remediated — to-brain 052 B3, as rule 2 reads it: it routes nowhere. The classifier's
+  // mix-up at turn time, knows.js remedyNow, can send a card to another remediation of the skill; that is not readable here)
+  const own = [...(k.explain ?? []).map((b) => [b.id, b.ask]),
     ["workedExample.yourStep", k.workedExample?.yourStep], ...(k.checks ?? []).map((c) => [c.id, c]),
     ...(k.remediation ?? []).map((x, i) => [`remediation[${i}].then`, x.then && { ...x.then, targets: x.then.targets ?? x.targets }])];
   return own.filter(([, c]) => c?.prompt && c.targets === r.targets).map(([id, c]) => ({ at: `${k.skillId}/${id}`, card: c }));
@@ -3161,11 +3163,13 @@ export function wrongIsNextKeyHits(s) {
     // names no option; it is still the next card of the card before it)
     if (!nx || c.kind === "asked step") return;
     // (numbers and fractions, keyValueOf: a two-way card's word options — "kam" / "zyada", "haan" / "nahi" — name no value of the next card)
-    const wrongs = [...wrongsOf(c.card), ...(Array.isArray(c.card.wrongAnswers) ? c.card.wrongAnswers.flatMap((w) => [w?.answer, ...(w?.accept ?? [])]) : [])];
+    // (a named wrong answer's bare forms carry its unit: wrongIfMis ["5 cm", "5"] is 5 cm twice, never the next card's "5 hisse")
+    const group = (fs) => { const u = fs.map(unitIn).find(Boolean) ?? null; return fs.map((f) => [f, unitIn(f) ?? u]); };
+    const wrongs = [...group(wrongsOf(c.card)), ...(Array.isArray(c.card.wrongAnswers) ? c.card.wrongAnswers.flatMap((w) => group([w?.answer, ...(w?.accept ?? [])].filter((x) => x != null).map(String))) : [])];
     // (another unit is another quantity: a wrong "5 cm" is not the next card's "5 hisse", nor "4 centimetre" its "4 ribbon"; a bare accept
     // form carries the unit of its key — "3/8" under the key "3/8 litre")
     const nu = unitIn(nx.card.key), unitOf = (f) => unitIn(f) ?? nu;
-    for (const f of wrongs) { const w = keyValueOf(f), u = unitIn(f);
+    for (const [f, u] of wrongs) { const w = keyValueOf(f);
       const same = [nx.card.key, ...(nx.card.accept ?? [])].filter((x) => keyValueOf(x) === w && (!u || unitOf(x) === u));
       if (w && same.length && !out.some((x) => x.at === c.at && x.wrong === w)) out.push({ at: c.at, wrong: w, form: String(f), next: nx.at, key: String(nx.card.key), as: String(same[0]) }); }
   });
@@ -3174,8 +3178,8 @@ export function wrongIsNextKeyHits(s) {
 
 // ---- d41 rule 3: an answer board's title or labels name only what it draws
 /** reread-c5-ch02-t03.md B1: s3 rem[1].then's answer board drew one whole of seven parts, two coloured, titled "2/7 = 4/14": the 14 parts
- *  the title names are not drawn. A fraction n/d written in a whole's title or a bar's label, on a whole or bar of d' parts, d' ≠ d, where
- *  no whole or bar of the board has d parts. → [{ at, label, parts }] */
+ *  the title names are not drawn. A fraction n/d written in a whole's title or a bar's label, on a whole or bar of d' parts that d does
+ *  not divide (d' parts group into d only when d divides d': "2/3" on 12 parts is drawn), where no whole or bar of the board has d parts. → [{ at, label, parts }] */
 export function answerLabelHits(s) {
   const out = [];
   const walk = (o, p) => {
@@ -3186,7 +3190,8 @@ export function answerLabelHits(s) {
       const list = (b.template === "wholes@1" ? b.params?.wholes : b.params?.bars) ?? [], field = b.template === "wholes@1" ? "title" : "label";
       const counts = new Set(list.map((y) => (Array.isArray(y?.parts) ? y.parts.length : Number(y?.parts))));
       list.forEach((y, i) => { const n = Array.isArray(y?.parts) ? y.parts.length : Number(y?.parts);
-        for (const f of d41Fracs(y?.[field])) { const d = Number(f.split("/")[1]); if (d !== n && !counts.has(d)) out.push({ at: `${p}.answerBoard.params.${b.template === "wholes@1" ? "wholes" : "bars"}[${i}].${field}`, label: String(y[field]), fraction: f, parts: n }); } });
+        // (a label whose parts the drawn parts group into — "2/3" on 12 parts, 8 shaded — is drawn: the common denominator of a comparison)
+        for (const f of d41Fracs(y?.[field])) { const d = Number(f.split("/")[1]); if (n % d !== 0 && !counts.has(d)) out.push({ at: `${p}.answerBoard.params.${b.template === "wholes@1" ? "wholes" : "bars"}[${i}].${field}`, label: String(y[field]), fraction: f, parts: n }); } });
     }
     for (const [k, v] of Object.entries(o)) if (k !== "answerBoard") walk(v, p ? `${p}.${k}` : k);
   };
@@ -3244,7 +3249,7 @@ export function remediationWordNumberHits(s) {
  *  The reading, made precise against the six live scripts (none fires): the numbers the asking's posing board WRITES (its labels, side
  *  values, items; a "?" is the question) that its answer's computation uses — the numbers its own reason (`why`, `whyShort`; for the worked
  *  problem `why` and `answer`) says, or every written number when the key is their sum (the khet's perimeter, a reason that says only
- *  "29 m") — less the key itself, a constant a mustSay of its skill or an earlier one defines, or a unit fact (100, 1000, 60, 90, 180, 360, 12), must be
+ *  "29 m") — less the key itself, a constant a mustSay before it defines (one stating a relation), or a unit fact (100, 1000, 60, 90, 180, 360), must be
  *  said, as digits or words (numbersSaid), in the turn that asks: a card with its beat's point; a follow-up card with its remediation's say;
  *  a check or the closing question alone; an own step with its worked problem and the steps told before it; the worked problem itself.
  *  Not read: a scale's tick labels (number-line-scale@1, fraction-line@1, number-line-hop@1 — reading the ruler is what such a card asks,
@@ -3255,7 +3260,7 @@ const R10_SCALES = /^(?:number-line-scale|fraction-line|number-line-hop|place-va
 // (a card that asks how a numeral on the board is read, written or named — "words mein kaise padhoge", "numbers mein likha … sahi hai?",
 // "kaunsa naam leta hai" — keeps it on the board only: spoken, it is the answer, spokenKeyErrors)
 const R10_READ = /(?<![\p{L}])(?:words|shabdon|padh\p{L}*|likh\p{L}*|read|write|written|naam\s+leta|naam\s+kya)(?![\p{L}])/iu;
-const R10_UNIT_FACTS = new Set(["12", "60", "90", "100", "180", "360", "1000"]);
+const R10_UNIT_FACTS = new Set(["60", "90", "100", "180", "360", "1000"]);
 /** The numbers a board writes (its text, labels and rows; "?" texts and the axis 0 and 1 aside), as strings ("6", "3/8"). */
 export function boardWrites(b) {
   if (!b?.template) return [];
@@ -3272,10 +3277,15 @@ export function boardWrites(b) {
 }
 export function askingNumberHits(s) {
   const out = [], hi = (o) => (o && typeof o === "object" ? String(o.hi ?? "") : String(o ?? ""));
-  // (a constant a mustSay defines — "1 m = 100 cm" — is recalled, not given: earlierKeyErrors' `defined`; a number some point uses as its
-  // own example is no such constant)
-  const TAUGHT = new Map(), acc = new Set();
-  for (const k of s?.skills ?? []) { for (const b of k.explain ?? []) for (const m of b.mustSay ?? []) for (const n of numbersSaid(d41Said(m))) acc.add(n); TAUGHT.set(k.skillId, new Set(acc)); }
+  // (a constant a mustSay defines — "1 m = 100 cm", "1 = 10 tenths" — is recalled, not given: earlierKeyErrors' `defined`, read only
+  // where the mustSay states a relation (=, ×, per, "mein … hote/hain") and only from the beats before the asking; a number a mustSay
+  // names as an example, "5 cm", is no constant)
+  const RELATION = /=|×|(?<![\p{L}])(?:per|har|mein\s+\d+|hote|hoti)(?![\p{L}])/iu, TAUGHT = new Map(), acc = new Set();
+  for (const k of s?.skills ?? []) {
+    for (const b of k.explain ?? []) { TAUGHT.set(`${k.skillId}/${b.id}`, new Set(acc));
+      for (const m of b.mustSay ?? []) if (RELATION.test(d41Said(m))) for (const n of numbersSaid(d41Said(m))) acc.add(n); }
+    TAUGHT.set(k.skillId, new Set(acc));   // (the worked example, checks and follow-ups come after every beat of their skill)
+  }
   const ask = (at, kind, board, turn, reason, key, skillId, derived = "") => {
     if (!board?.template || R10_SCALES.test(board.template) || (kind !== "worked problem" && R10_READ.test(turn.slice(-400)))) return;
     const w = boardWrites(board);
@@ -3283,7 +3293,8 @@ export function askingNumberHits(s) {
     // (numbers compared by value: a group "080" written and said is 80; a digit a said number writes — the 7 of "0.7" rewritten
     // "7 tenths" on the board — is said with it)
     const norm = (set) => new Set([...set].map((n) => (/^\d+$/.test(n) ? String(Number(n)) : n)));
-    const kv = keyValueOf(key), taught = TAUGHT.get(skillId) ?? new Set(), why = norm(numbersSaid(reason));
+    // (a fraction in the reason is the fraction: "2/4 chakkar" uses no 4 the board writes as its parts)
+    const kv = keyValueOf(key), taught = TAUGHT.get(at) ?? TAUGHT.get(skillId) ?? new Set(), why = norm(new Set([...d41Fracs(reason), ...numbersSaid(String(reason).replace(/\d+\s*\/\s*\d+/g, " "))]));
     const sum = /^\d+(?:\.\d+)?$/.test(kv ?? "") && w.length >= 2 && w.every((n) => /^\d+(?:\.\d+)?$/.test(n)) && Math.abs(w.reduce((a, n) => a + Number(n), 0) - Number(kv)) < 1e-9;
     const got = numbersSaid(derived);
     const need = w.filter((n) => (sum || why.has(n)) && n !== kv && !taught.has(n) && !R10_UNIT_FACTS.has(n) && !got.has(n));
@@ -3312,49 +3323,48 @@ export function askingNumberHits(s) {
 /** Rows where a d41 rule fires on a live script or on a worked staged one (c4-maths-ch01-t02, c4-maths-ch06-t01, c6-maths-ch07-t03),
  *  found when the rules were built (2026-12-09, docs/design/round7/rounds/d41/SK/REPORT.md): each a finding for main, the script left as
  *  it is. A listed row is skipped (printed with --d41 as an N41 line); every other row of every v2.3 script is held. A listed row the rule
- *  no longer fires on is an error: take it off. { topicId, rule, at, seen } — `at` as the rule's hit names it. */
+ *  no longer fires on is an error: take it off. { topicId, rule, at, values, seen } — `at` as the rule's hit names it; `values` the values
+ *  it was seen with (a fraction, a wrong answer, a number): a hit there with any other value is held (cold review A1: a listed row is the
+ *  likeliest to be edited next, and its new fault must not hide behind the old one). */
 export const D41_SEEN = [
   // rule 1
-  { topicId: "c4-maths-ch05-t01", rule: 1, at: "c4-maths-ch05-t01-s2/remediation[0].sayAlt", seen: "names 1/3, s2 c1's key (\"toh bhi uske laddoo 1/3 nahi ban jaate\")" },
-  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s2/remediation[0].sayAlt", seen: "names 1/3 (\"3 hisson mein se 1\"), s2 c1's own fraction (1/3 = ?/12)" },
-  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s2/remediation[0].board", seen: "draws 1/3 (3 parts, 1 shaded), s2 c1's own fraction" },
-  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s3/remediation[0].sayAlt", seen: "names 1/4 and 2/8, s3 e1's two fractions (\"bas naam alag hain: 1/4 aur 2/8\")" },
+  { topicId: "c4-maths-ch05-t01", rule: 1, at: "c4-maths-ch05-t01-s2/remediation[0].sayAlt", values: ["1/3"], seen: "names 1/3, s2 c1's key (\"toh bhi uske laddoo 1/3 nahi ban jaate\")" },
+  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s2/remediation[0].sayAlt", values: ["1/3"], seen: "names 1/3 (\"3 hisson mein se 1\"), s2 c1's own fraction (1/3 = ?/12)" },
+  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s2/remediation[0].board", values: ["1/3"], seen: "draws 1/3 (3 parts, 1 shaded), s2 c1's own fraction" },
+  { topicId: "c5-maths-ch02-t03", rule: 1, at: "c5-maths-ch02-t03-s3/remediation[0].sayAlt", values: ["1/4", "2/8"], seen: "names 1/4 and 2/8, s3 e1's two fractions (\"bas naam alag hain: 1/4 aur 2/8\")" },
   // rule 2
-  { topicId: "c4-maths-ch05-t01", rule: 2, at: "c4-maths-ch05-t01-s2/e1", seen: "wrong \"2\"; s2 e2's key is 2 (groups)" },
-  { topicId: "c4-maths-ch05-t01", rule: 2, at: "c4-maths-ch05-t01-s3/e3", seen: "wrong \"2 tukde\"; the s3 worked step 1's key is 2 (tukde)" },
-  { topicId: "c6-maths-ch07-t01", rule: 2, at: "c6-maths-ch07-t01-s1/e3", seen: "wrong \"5\"; the s1 worked step 1 accepts \"5\", \"5 hisse\"" },
+  { topicId: "c4-maths-ch05-t01", rule: 2, at: "c4-maths-ch05-t01-s2/e1", values: ["2"], seen: "wrong \"2\"; s2 e2's key is 2 (groups)" },
+  { topicId: "c4-maths-ch05-t01", rule: 2, at: "c4-maths-ch05-t01-s3/e3", values: ["2"], seen: "wrong \"2 tukde\"; the s3 worked step 1's key is 2 (tukde)" },
   // rule 3
-  { topicId: "c5-maths-ch02-t03", rule: 3, at: "skills[1].workedExample.yourStep.answerBoard.params.wholes[0].title", seen: "\"3/5 = 6/10 = 9/15\" over one whole of 5 parts" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[0].remediation[1].then.answerBoard.params.wholes[0].title", seen: "\"4/7 = 8/14\" over 7 parts" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].explain[0].ask.answerBoard.params.bars[0].label", seen: "\"15/20\" on a bar of 4 parts, 3 shaded" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].explain[2].ask.answerBoard.params.bars[0].label", seen: "\"2/3\" on a bar of 12 parts (12 is a multiple of 3: main to rule)" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].explain[2].ask.answerBoard.params.bars[1].label", seen: "\"3/4\" on a bar of 12 parts (12 is a multiple of 4: main to rule)" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].checks[0].answerBoard.params.wholes[0].title", seen: "\"4/7 = 12/21\" over 7 parts" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].remediation[0].then.answerBoard.params.wholes[0].title", seen: "\"2/9 = 6/27\" over 9 parts" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].remediation[1].then.answerBoard.params.wholes[0].title", seen: "\"3/7 = 6/14\" over 7 parts" },
-  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[2].remediation[1].then.answerBoard.params.wholes[1].title", seen: "\"3/4 = 15/20\" over 4 parts" },
+  { topicId: "c5-maths-ch02-t03", rule: 3, at: "skills[1].workedExample.yourStep.answerBoard.params.wholes[0].title", values: ["6/10", "9/15"], seen: "\"3/5 = 6/10 = 9/15\" over one whole of 5 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[0].remediation[1].then.answerBoard.params.wholes[0].title", values: ["8/14"], seen: "\"4/7 = 8/14\" over 7 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].explain[0].ask.answerBoard.params.bars[0].label", values: ["15/20"], seen: "\"15/20\" on a bar of 4 parts, 3 shaded" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].checks[0].answerBoard.params.wholes[0].title", values: ["12/21"], seen: "\"4/7 = 12/21\" over 7 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].remediation[0].then.answerBoard.params.wholes[0].title", values: ["6/27"], seen: "\"2/9 = 6/27\" over 9 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[1].remediation[1].then.answerBoard.params.wholes[0].title", values: ["6/14"], seen: "\"3/7 = 6/14\" over 7 parts" },
+  { topicId: "c6-maths-ch07-t03", rule: 3, at: "skills[2].remediation[1].then.answerBoard.params.wholes[1].title", values: ["15/20"], seen: "\"3/4 = 15/20\" over 4 parts" },
   // rule 4
-  { topicId: "c5-maths-ch02-t03", rule: 4, at: "c5-maths-ch02-t03-s2/remediation[0].say", seen: "\"Patti ka har hissa 2 mein kaato…\" over 1/3 and 2/6 bars: neither is named" },
-  { topicId: "c6-maths-ch07-t03", rule: 4, at: "c6-maths-ch07-t03-s1/remediation[1].say", seen: "\"Aadhi rangeen patti ke har hisse ko chaar mein kaato…\" over 1/2 and 4/8: 4/8 is not named" },
+  { topicId: "c5-maths-ch02-t03", rule: 4, at: "c5-maths-ch02-t03-s2/remediation[0].say", values: ["1/3", "2/6"], seen: "\"Patti ka har hissa 2 mein kaato…\" over 1/3 and 2/6 bars: neither is named" },
+  { topicId: "c6-maths-ch07-t03", rule: 4, at: "c6-maths-ch07-t03-s1/remediation[1].say", values: ["4/8"], seen: "\"Aadhi rangeen patti ke har hisse ko chaar mein kaato…\" over 1/2 and 4/8: 4/8 is not named" },
   // rule 6
-  { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s1/remediation[0].simpler", seen: "the source row: \"do gaps … teen gaps … do marks\" (the fixer kept the field, third pass)" },
-  { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s2/remediation[2].simpler", seen: "\"do number mein bolo … do jagah … do alag number\" (2; the say has none)" },
-  { topicId: "c6-maths-ch06-t01", rule: 6, at: "c6-maths-ch06-t01-s3/remediation[0].simpler", seen: "\"chaar bhujaon ko do jodiyon mein\" (4, and 2 in the en; the say has none)" },
+  { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s1/remediation[0].simpler", values: ["2", "3"], seen: "the source row: \"do gaps … teen gaps … do marks\" (the fixer kept the field, third pass)" },
+  { topicId: "c5-maths-ch02-t01", rule: 6, at: "c5-maths-ch02-t01-s2/remediation[2].simpler", values: ["2"], seen: "\"do number mein bolo … do jagah … do alag number\" (2; the say has none)" },
+  { topicId: "c6-maths-ch06-t01", rule: 6, at: "c6-maths-ch06-t01-s3/remediation[0].simpler", values: ["4", "2"], seen: "\"chaar bhujaon ko do jodiyon mein\" (4, and 2 in the en; the say has none)" },
 ];
 /** Every d41 hit as { rule, at, msg }. */
 export function d41Hits(s) {
   const r = (n) => ` (round d41 rule ${n})`;
   return [
-    ...remediationCardValueHits(s).map((h) => ({ rule: 1, at: h.at, msg: `${h.at}: ${h.how} ${h.value}, a fraction or key of ${h.from}, which routes to it: a remediation never draws or names a fraction of a card that routes to it, nor its follow-up card's key${r(1)}` })),
-    ...wrongIsNextKeyHits(s).map((h) => ({ rule: 2, at: h.at, msg: `${h.at}: its named wrong answer "${h.form}" is ${h.next}'s key (${h.key}, as "${h.as}"), the next card posed: a named wrong option is never the next card's key (RULINGS R7)${r(2)}` })),
-    ...answerLabelHits(s).map((h) => ({ rule: 3, at: h.at, msg: `${h.at}: "${h.label}" names ${h.fraction} over ${h.parts} parts, and no whole or bar of the board has ${h.fraction.split("/")[1]}: an answer board's title or label names only what it draws${r(3)}` })),
-    ...remediationBarsUnsaidHits(s).map((h) => ({ rule: 4, at: h.at, msg: `${h.at}: says nothing of ${h.missing.join(", ")}, drawn on its ${h.board} board: over bars or wholes the say names each drawing — its coloured parts of its parts, as the fraction or as the two counts${r(4)}` })),
-    ...askingNumberHits(s).map((h) => ({ rule: 7, at: h.at, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
-    ...remediationWordNumberHits(s).map((h) => ({ rule: 6, at: h.at, msg: `${h.at}${h.lang === "en" ? " (en)" : ""}: says ${h.numbers.join(", ")} in words, outside its givens (its say): a number word is a number${r(6)}` })),
+    ...remediationCardValueHits(s).map((h) => ({ rule: 1, at: h.at, vals: [h.value], msg: `${h.at}: ${h.how} ${h.value}, a fraction or key of ${h.from}, which routes to it: a remediation never draws or names a fraction of a card that routes to it, nor its follow-up card's key${r(1)}` })),
+    ...wrongIsNextKeyHits(s).map((h) => ({ rule: 2, at: h.at, vals: [h.wrong], msg: `${h.at}: its named wrong answer "${h.form}" is ${h.next}'s key (${h.key}, as "${h.as}"), the next card posed: a named wrong option is never the next card's key (RULINGS R7)${r(2)}` })),
+    ...answerLabelHits(s).map((h) => ({ rule: 3, at: h.at, vals: [h.fraction], msg: `${h.at}: "${h.label}" names ${h.fraction} over ${h.parts} parts, and no whole or bar of the board has ${h.fraction.split("/")[1]}: an answer board's title or label names only what it draws${r(3)}` })),
+    ...remediationBarsUnsaidHits(s).map((h) => ({ rule: 4, at: h.at, vals: h.missing, msg: `${h.at}: says nothing of ${h.missing.join(", ")}, drawn on its ${h.board} board: over bars or wholes the say names each drawing — its coloured parts of its parts, as the fraction or as the two counts${r(4)}` })),
+    ...askingNumberHits(s).map((h) => ({ rule: 7, at: h.at, vals: h.missing, msg: `${h.at}: its ${h.board} board writes ${h.missing.join(", ")}, which its answer uses, and the turn that asks never says ${h.missing.length > 1 ? "them" : "it"}: every asking says the numbers its answer needs (RULINGS R10)${r(7)}` })),
+    ...remediationWordNumberHits(s).map((h) => ({ rule: 6, at: h.at, vals: h.numbers, msg: `${h.at}${h.lang === "en" ? " (en)" : ""}: says ${h.numbers.join(", ")} in words, outside its givens (its say): a number word is a number${r(6)}` })),
   ];
 }
-const d41Listed = (s, h) => D41_SEEN.find((x) => x.topicId === s?.topicId && x.rule === h.rule && x.at === h.at) ?? null;
-/** Round d41's errors: rules 1-4 and 6 on every v2.3 script (structureErrorsV2), its D41_SEEN rows aside. Rule 5 is d30Errors' reading. */
+const d41Listed = (s, h) => D41_SEEN.find((x) => x.topicId === s?.topicId && x.rule === h.rule && x.at === h.at && (h.vals ?? []).every((v) => (x.values ?? []).includes(v))) ?? null;
+/** Round d41's errors: rules 1-4, 6 and 7 on every v2.3 script (structureErrorsV2), its D41_SEEN rows aside. Rule 5 is d30Errors' reading. */
 export function d41Errors(s) {
   const hits = d41Hits(s), e = hits.filter((h) => !d41Listed(s, h)).map((h) => h.msg);
   for (const x of D41_SEEN.filter((y) => y.topicId === s?.topicId)) if (!hits.some((h) => h.rule === x.rule && h.at === x.at)) e.push(`D41_SEEN ${x.at}: listed for rule ${x.rule}, but the rule no longer fires there: take it off the list (round d41)`);
