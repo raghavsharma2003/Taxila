@@ -82,3 +82,4 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
   Third reader ch07-t04 = ac0357ffcba89db1a. Running: fixer ch07-t05, fixer ch02-t01 pass 2, third ch07-t04.
 - Fixer ch07-t05 pass 1 done (a27e412fa337e3f69): 020216ca. 3/3 A, 13/13 B fixed; std 0, plain/d36 8 M1 rows, walk both rc 0,
   tests 58/58. Started second reader ch07-t05 (id on next line).
+  Second reader ch07-t05 = a63e2602962cbecdd. Running: fixer ch02-t01 pass 2, third ch07-t04, reread ch07-t05.
