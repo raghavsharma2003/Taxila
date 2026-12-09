@@ -203,3 +203,6 @@ and solved again by a fresh solver. Reports in `reports/` named `author-|reader-
 - c6-maths-ch07-t05 r7 read (a27d1b51459850e3f): **Ready: yes** (bb71a3c1). Packet at 01dff0af identical to blind 2 (24/24).
   **Joined all six lists** (STANDARD_STAGED, D32_READY, D32_PICTURES_READY, D33-35_READY). ch07-t05 DONE.
 - Started author ch05-t01 (opus, medium; all seven modes and this session's lessons in its brief). Running: r5 ch02-t01, third ch02-t02, author ch05-t01.
+- Third reader ch02-t02 done (af7012a0152155899): e1202dad. 1 A (teach-back W reason gives the key), 1 B (c3's "aadhe
+  chakkar ka aadha" invites "2"). Third pass sent (a752e4747e546bef3). Running: r5 ch02-t01, author ch05-t01, fixer
+  ch02-t02 p3.
