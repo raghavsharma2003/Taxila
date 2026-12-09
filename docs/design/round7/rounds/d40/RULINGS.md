@@ -93,3 +93,62 @@ both ways, and name it in the report under "Predicates I changed" for the re-rev
 - C (`goOnNoTeach` now passes four "phir se bolo" and three parks at the closing question, as a card's same turns
   always passed): accepted as a card's standing; the loop itself (the same turn four times at ANY question) is listed
   for order 057, not built here.
+
+# After the second cold review (2026-12-09, `reports/review-2.md`: not ready; A1 to A4 in the way, A5 for main)
+
+## R13 (review-2 A1). The goodbye's reading of a denial is by clause, not by three words.
+"maza toh bilkul bhi nahi aaya" hears "Yeh sunkar mujhe sach mein khushi hui."; "mushkil laga? nahi yaar" is read as
+hard. A kind is read from a reply only where its word stands in a clause with NO negator anywhere in that clause
+(before or after the word, at any distance). Clauses are split at a comma, "par", "lekin", "aur", "magar"; a question
+mark does not end a clause, and a bare "nahi" clause straight after a clause that asks the kind's word back ("mushkil
+laga? nahi yaar") denies it. In doubt the reply has no kind and gets the forms true of any reply (d39 R1): a neutral
+goodbye is never wrong. Driven: the reviewer's g7 and g8 rows and its ten that read right today, both ways.
+
+## R14 (review-2 A2). A turn is never excused because a record is missing.
+Order 057's rule ("exempt only on a positive match, never on an absence") was broken by a fallback: a row with no
+`wrongNamed` falls back to the child's words even when the row says the grader read the card's mix-up. Ruled: where the
+row carries the grader's read (`misconceptionId` equal to the card's `targets`), that read decides and the child's words
+excuse nothing; a missing `wrongNamed` beside a recorded read counts as 0. The words are read only for a row that
+carries NO grade record at all (a run recorded before 057). Pinned both ways on the reviewer's `p750` rows (s3c2-750
+49 to 55: with the mix-up recorded, `skillRemediation` flags 50, 52, 54 and `helpLadder` 52). Builder K's report line
+"live rows carry `wrongNamed`" is corrected in its report: only code-graded rows do (`classify.js:859`).
+Not in this pass: making the live grader write `wrongNamed` for a model-graded answer (it is in `classify.js`, which
+order 058's builder holds); listed for the next order.
+
+## R15 (review-2 A3). The answer board is the closing question's unit only on the turn that tells the answer.
+R11's correction of `orderStays` was right for the told answer (`teachbackKeyBoard` requires the key on its answer
+board, as a card's key sits on its card) and too wide: it now passes the answer board put up with no key on a picture,
+Hindi or repeat request. `unitOf` reads teachback:answer as the closing question's unit only where the turn says the
+key. Pinned both ways (r-clar3 58 clean; the reviewer's r-hin-clar 58 with the answer board and no key flagged).
+
+## R16 (review-2 A4). A wait at the closing question that ends untold is flagged wherever the wrap cuts it.
+R10 restored one position of four. The rule is 054 B's: a wait's fourth turn is the told answer; a lesson does not
+end on an open question with its answer never told. `waitFourNotTold` flags a wrap that arrives while a wait at the
+closing question is open (after its first, second or third turn, or after a try-first that follows) with the key not
+said in the wait or in the wrap. EXCEPT the ends the walk may rightly make without telling: find them in the code and
+their orders (a child who says she is tired or says bye is the one main knows of) and name each in the report with
+its order; nothing else is excepted. Pinned both ways: the reviewer's three cuts of r-yes4 flag; r5-park-miss stays
+clean; a tired bye at an open wait stays clean.
+
+## R17 (review-2 A5; main's ruling). "Aap AI ho?" is answered wherever it is asked.
+After the closing question's key, or at the goodbye question, the reply is read as `identity` and then dropped, and
+she says "Achha, theek hai." with no AI line. The product's floor is that she never denies being an AI, and order 056
+A1 names her AI line: a child who asks is told, at every turn of a lesson. On the wrap's turns an identity question
+hears her AI line (R18's one authored source) and then the wrap's own line. This is not safety code; the stop of R9
+holds: if building it touches anything under `server/safety/**` or a check that guards a safety turn, STOP and report.
+Driven: r-key-ai, r-pic-ai, w-ai.
+
+## R18 (review-2 B1, B2, B3, C).
+- B1: every SCRIPTED turn takes her AI line from one authored source (`conversation/fallback-lead.js`); at a card the
+  model words it from its shape, which is the model's. The checks must see the authored line: the one matcher of her
+  AI line (`AI_LINE` in `dry-predicates.mjs`, which `seams.js` should share or import, one definition) matches "Main ek
+  AI teacher hoon, koi insaan nahi", so the turn is recorded under the AI seam and `orderAnswerFirst` holds its place
+  (the AI line first, then the question). If `seams.js` cannot be changed without touching a safety path, STOP on that
+  half and report.
+- B2: when `helpJoint` must leave the rotation, it takes the form said LEAST recently that does not open on the
+  sentence's closing words, never the one said at the last telling; `jointRotation` reads 0 on the reviewer's `rot`
+  case (c4-maths-ch05-t01, afterKeyGoOn after helpSpent three times).
+- B3: in `stepCells` a picture request is SKIPPED in the clarify count, it does not end it: clarify, picture, clarify
+  counts the second "samajh nahi aaya" as a second.
+- C: `keyToldAsWhy` reads the key's value WITH its unit (a verdict's "24 square cm" is not "24 cm") and takes the
+  key line in the lesson's own language.
