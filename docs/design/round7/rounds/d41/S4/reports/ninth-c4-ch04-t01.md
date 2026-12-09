@@ -1,6 +1,6 @@
 # Ninth read: c4-ch04-t01 (staged), round d41 S4
 
-I heard e45cf0857..8e1abd6e0, the eighth pass. Scratch: `d41/r9-c4-ch04-t01/`.
+Heard e45cf0857..8e1abd6e0. Scratch: `d41/r9-c4-ch04-t01/`.
 - I drove 302 lessons on the script (`inv/`, `inv2/`).
 - I drove 292 on a scratch copy (`rig/`) with the forms below added. All 162 right replies read right, and every wrong reply got a verdict.
 
@@ -14,7 +14,6 @@ I heard e45cf0857..8e1abd6e0, the eighth pass. Scratch: `d41/r9-c4-ch04-t01/`.
   - "sach hai", "haan, sach hai", "yeh sach hai", "sach" and "bilkul sach" hear "Nahi, yeh theek nahi hai." This happens plain and after the Hindi form (inv r0-r0..r3, r11).
   - So does a bare "hai", given to the reask "…hi hai?".
   - "sach nahi hai" (wrong) gets no verdict.
-  - Cured by something worse.
 
 ## B
 - **B1. Grader rows that are the script's (M16 b).** On `rig/`, naming them left every right form right. So "holds a right form's words" does not hold: "nahi, theek nahi hai" is already named beside the accepted "theek hai".
