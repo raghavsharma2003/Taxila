@@ -103,6 +103,107 @@ c5-t02 counts will move; the baseline is the closing builder's.
 - s2 c2 and s3 c3 lost "dono mein ek hissa khaali/kam" (the trap set-up) to fit 45.
 - The three-word joints ("Ab aise dekho.", "Doosri tarah dekho.").
 
+## After the cold read (fixer of my own rewrite; `reader-c5-ch02-t02.md`)
+
+Script commits 79d62e6f9, 70e597d10, 252492bf9, 3863edc57 and the rule-6 fix below; drives `drives/c5-ch02-t02-fixer-1.json` (the reader's three picture
+paths and the three step misses). Checker plain, `--standard`, `--d36`, `--all` exit 0; walk exit 0, `check-run` 0 (gated all 0).
+Rows: "steady N" from my walk at 3863edc57, "drv" from the 87 driven lessons. No key or accept list changed.
+
+| B | Old → new (row) |
+|---|---|
+| s1 step 2 told named nothing on screen | "Neeche ke number dekho: …" → "1/8 aur 1/2 ke neeche dekho: Rahul ki chocolate 8 hisson mein, Sana ki 2 mein." (steady 22) |
+| s3 c3 pictures, colour flips, second shows less | card board one shaded pizza → both pizzas unshaded (`wholes@1` 7 and 9, R5); `pictureCaption` → "Rangeen hissa har pizza ka woh khaali hissa hai jo kha liya."; `viewCaption` → "Yahan dono pizza patti ban gaye hain, 7 aur 9 barabar hisson mein." (drv r-s3c3-pic 58 to 62: 41 to 44 words) |
+| s1 c1 second picture shows less | card board → both rotis unshaded (10 and 5); `viewCaption` → "Yahan dono roti patti ban gayi hain, 10 aur 5 barabar hisson mein." (drv r-s1c1-pic) |
+| One word for the empty part | "khaali" throughout (s2 rem2 `then.whyAlt`, `sayAlt`; s3 c3 prompt, why, whyAlt, simpler; s3 rem2); "bache" only for parts left; no "kami", "baaki", "bacha hissa" |
+| Notes clipped | s3 rem1 `say` "…8 wali ke chaar aate hain: 8 wala hissa chhota." (steady 100); s3 rem2 `say` "…ek-ek khaana khaali hai; 8 wale ka chhota hai, isliye woh bharne ke paas."; s3 e3 point "Board ke 3/5 aur 3/8 mein ginti barabar, par hisse ka size alag hai." (steady 92); s2 e2 card "Tarun kehta hai ki dono ke neeche 7 hai, isliye 2/7 aur 4/7 barabar hain. Bada kaun hai, ya barabar?" (steady 50); then-cards "Zyada kisne, pehli ya doosri?" (kept: the checker's 120-character cap), "…kise bharne mein kam juice lagega?", "…kaunsi poori rangne ke paas hai?"; `sayAlt` "…6 walon ko 3 walon ke hisse ka aadha milta hai"; s3 c2 why "Imran ne zyada liya: uske hisse Anjali walon ke do guna" (steady 110); teach-back "Do ek jaisi patti hain, …; dono se 7 hisse liye. Chhota kaun hai, …?" (steady 112) |
+| Told answers that do not say what was asked | s2 e2 why "4/7 bada hai: zero se 4 gap door, 2/7 sirf 2" (steady 58); s3 c3 why "8/9 mein khaali bas 1/9, 6/7 mein 1/7; isliye 8/9 poore ke zyada paas" (steady 112); also s2 c1 "Ben ke paas zyada hai: …", s3 c2 "Imran ne zyada liya: …", s2 e3 "…toh 3/5 aage" |
+| Asked steps name no wrong answer (R6) | `targets` and `wrongIfMis` on the three: "zyada hisson wali", "neeche wala", "ginti"; walked by hand: each miss now gets a miss verdict and the told step as its reason (drv st1-mis 10, st2-mis 30, st3-mis 50) |
+| s3 c3 `simpler` ended on a refused sub-answer (R3) | → "…use fraction mein socho; phir batao kaun poore ke zyada paas." |
+| What the numbers count | s1 e1 why "…neeche ka 8 hisse ginta hai, toh har hissa chhota" (steady 12); s2 e1 why "…upar ka number rangeen hisson ki ginti hai, toh ab 4/7" (steady 46); both before the step asks it (steady 68) |
+| s3 c3 lost the given | prompt "…dono mein ek-ek hissa khaali." (steady 110) |
+| Worked steps ask who decides before the question | problems "…dekhna hai kam kisne khaya." (steady 68), "…dekhna hai zyada kisne khaya." (steady 96) |
+| r-s3rem1-pic 58 words | then `viewCaption` → "Yahan dono sadak gol ban gayi hain, ek 4 barabar hisson mein, ek 12 mein." (drv r-s3rem1-pic: 33) |
+| One handle three times | s2 rem2 then-card: board side by side → bottle's last sip → cupboards → fill with colour; s3 rem2 then-card: "5 aur 6 mein bate glass ke hisse ek jitne nahi" → empty lengths on the board → the box; s1 e3: first gaps → one roti for 3 or 7 people → two ants; s2 rem1 then-card: length on the board → the half → toffees → how many small fit one big |
+| Answer less one step | s3 e2 `simpler` → "Socho, line ko kam logon mein baanto toh har ek ka hissa lamba; ab dono taraf ke chaar-chaar gap dekho."; s3 c2 `whyAlt` → "12 bada number hai, par woh batata hai ribbon kitne hisson mein kata; dono ko aadhe ribbon se milao."; s3 rem2 `then.simpler` → board lengths; s2 own step and problem `simpler`s → marks to find, sharing 5 and 3 of 8 |
+| Help after a one-fact point | s1 e2 `pointAlt`/`simpler` now end on "do hisse milkar kahan tak"; s3 e1 → "kul hisse neeche, rangeen upar"; s3 e4 `simpler` → the half; s2 e1 → "aise hi aage gino", "jitne hisse khaye, wahi upar" |
+| Rule as help again | s1 c2 `simpler` → "Board ke poore ke hisse dekho; socho wahi poora kam hisson mein kata ho…"; s1 rem0 `simpler` → "Board par dono dor ka ek-ek hissa saath rakh kar dekho…" |
+
+C fixed: the s3 rem1 `sayAlt` board caption is roti; s3 e2 caption names what is drawn; "Line ko ruler socho" once (s1 e3);
+"pehli X thi" once (s2 e1). `hindi` forms added on s1 c2, s1 c3, s2 c0 (the "Ab tum batao." with no question, R4's exception).
+
+**Kept over 45 (the content won; the checker's 49 for a say with its card holds both):** s3 rem1 with its card, 50 to 52 words
+(steady 100; drv s3c1-mis 54, s3ys-mis 52), whole sentence plus the conclusion and a then-card the checker keeps in the
+"4 barabar hisson mein se 3" form (W10 refuses "3 hisse bane"); s3 rem2 with its card, 48 (drv s3c3-mis 58); the s3 rem2 return
+to s3 c3, 47 (drv s3c3-mis 68: the c3 card with its given). Every other turn on every path is 45 or fewer; listed remediations 57 to 65.
+
+**Driven `check-run`** (87 lessons) fires 25 lines, none on a walk: `skillRemediation` 12 (a named wrong answer, e.g. s1 e2's
+"1/8", is read as the card's mix-up and wants the remediation; the walk gives the named reason by design: the walk's),
+`helpLadder` 2 (after a named answer the walk says `simpler` before `whyAlt`: the walk's), `capBeforeOwnReason`,
+`keyWithWordingUnsaid`, `giveUpNoKey`, `giveUpAnswered` (s2 c1 under five same misses or give-ups: the cap's order),
+`cardWholeAfterTryOrYes` 3, `requestAnswered` 2, `requestHelped` 1 (the drive answers the teach-back "haan" and its
+"samajh nahi aaya" is read as a miss: drive artefacts). Two were faults and are fixed: `ownKeyNoReason` (s3 worked answer "Isha
+ne, 2/3" inside its re-ask → "Isha ne zyada khaya, 2/3") and `teachbackKeyBoard` (teach-back help named 7/12).
+
+**Changed cards solved again:** s1 c1 1/5 (2/10 > 1/10); s2 e2 4/7 > 2/7; s2 rem2 then 9/10 (1/10 empty < 1/8); s3 c3 8/9
+(1/9 empty < 1/7); s3 rem1 then pehli (3/4 > 3/12); s3 rem2 then 5/6 (1/6 < 1/5); teach-back 7/12; steps: "kam hisson", "upar
+wala number", "hisse ka size".
+
+| Child | Turns | Median | Longest | >45 | >60 | >2 things | Check-ins | Beats / cards | Same clause | Reason openings |
+|---|---|---|---|---|---|---|---|---|---|---|
+| steady | 61 | 41 | 60 | 4 | 0 | 0 | 5 | 27/28 | 0 | all different (31) |
+| stuck | 42 | 37.5 | 60 | 1 | 0 | 0 | 3 | 13/13 | 0 | all different (12) |
+| offtopic | 35 | 39 | 60 | 1 | 0 | 0 | 3 | 13/13 | 0 | all different (14) |
+| steering | 26 | 40 | 45 | 0 | 0 | 1 | 2 | 8/8 | 0 | all different (9) |
+
+Steady's four over 45: three listed remediations (57, 60, 60) and s3 rem1 (51). Offtopic now reaches one more card (13/13).
+
+**Tests** (113 files that name the topic or read `data/lesson-scripts`, four at a time; `r7-dry-matrix.test.mjs` not run, as before): 1670 pass, 6 fail. One was a rule and is fixed in the script: `r8-learning-director34.test.mjs:161` (023 rule 6, the new s2 rem1 then-card help shared "# wali patti ke hisse bahut" with s2 e4's; re-run: 15 pass, 0 fail). The other five are the pins named above, unchanged in kind: `r8-d36-checker.test.mjs:114` (first turn 60 → 48), `r8-learning-director27.test.mjs:110` (`[30, 6]` → `[29, 7]`), `r8-picture-turn.test.mjs:99` (`wholes@1` 28 → 27), `r8-learning-director30.test.mjs:152` (s3 e3 point no longer starts "Ginti barabar ho"), `r8-director27-043.test.mjs:90` (no c5-t02 turn long enough to need the short why). No test edited.
+
+### Steady child, skill 2, as now heard (rows 38 to 80)
+- 38 (31): Haan, sahi hai, kyunki pehla mark 1/3 hai; 1/5 ka gap usse chhota, toh 1/5 pehle. Ab aise fraction dekhenge jinke hisse ek hi size ke hain. Yahan tak saaf hai?
+- 39 child: mujhe cricket pasand hai
+- 40 (35): Cricket ki baat bhi zaroor karenge, thodi der mein. Ab yeh kaam poora karte hain. Is patti ke 7 barabar hisse hain, har ek 1/7; 2 mein rang hai, toh 2/7. Ab tak samajh aaya?
+- 41 child: haan, samajh aaya
+- 42 (16): 7 barabar hisson wali doosri patti ke 4 hisson mein rang bharo, toh kaunsa fraction banega?
+- 43 child: 7/4
+- 44 (38): 7/4 sahi nahi hai. 7/4 ek poori patti se bhi zyada hota, par yahan rang ek hi patti ke andar rehta hai. 7 barabar hisson wali patti ke 4 hisson mein rang bharein, toh woh kaunsa fraction banega?
+- 45 child: chaar bata saat
+- 46 (30): Sahi jawab. Pehli 2/7 thi; upar ka number rangeen hisson ki ginti hai, toh ab 4/7. Jaisa kaha tha, ab cricket par aate hain, uski sabse achhi baat kya hai?
+- 47 child: chauka
+- 48 (25): Wah, chauka! Toh tumhara favourite yahi hai. Achha, ab padhai ki taraf mudte hain. Is line par har gap 1/7 hai. Yahan tak saaf hai?
+- 49 child: haan
+- 50 (20): Tarun kehta hai ki dono ke neeche 7 hai, isliye 2/7 aur 4/7 barabar hain. Bada kaun hai, ya barabar?
+- 51 child: barabar
+- 52 (60): Abhi yeh sahi nahi hai. Doosri tarah dekho. Do ek jaisi roti, dono 5 barabar hisson mein: ek se 2 hisse liye, doosri se 4. Hisse ek size ke hain, toh 4 hisse matlab zyada roti. Ek jaise do ribbon, 7 barabar hisson mein: Neha ne 3 liye, Gopi ne 6. Neha ka ribbon Gopi se kam hai ya zyada?
+- 53 child: barabar
+- 54 (43): Nahi, yeh theek nahi hai. Neha ke har hisse ke saamne Gopi ka ek hissa rakho; dekho Neha ka ribbon kam pada ya zyada. Neha ne ribbon ka 3/7 liya, Gopi ne waise hi ribbon ka 6/7: Neha ka kam hai ya zyada?
+- 55 child: less
+- 56 (43): Sahi jawab, kyunki Neha ke 3 hisse Gopi ke 6 se kam hain, aur har hissa 1/7. Ab wahi sawaal phir dekhte hain. Tarun kehta hai ki dono ke neeche 7 hai, isliye 2/7 aur 4/7 barabar hain. Bada kaun hai, ya barabar?
+- 57 child: 4/7 wala
+- 58 (41): Haan, sahi hai. 4/7 bada hai: zero se 4 gap door, 2/7 sirf 2. Is number line par 0 se 1 tak har gap 1/5 hai. Mona zero se 3/5 tak chalti hai, Sonu 1/5 tak: kaun aage, ya dono barabar?
+- 59 child: barabar
+- 60 (37): Nahi, yeh jawab nahi hai. Mona ke gap aur Sonu ke gap par ungli chalao, aur dekho kaun aage ruka. Mona zero se 3/5 tak gayi aur Sonu 1/5 tak, toh kaun aage pahuncha, ya dono barabar?
+- 61 child: Mona aage gayi
+- 62 (41): Bilkul sahi: mona teen gap chali, Sonu sirf ek, toh 3/5 aage. Ab ek patti 3 hisson mein kati, doosri 10 mein: yeh alag size ke hisse hain. Do ek jaisi patti ka 2/3 aur 3/10: bada kaun, 2/3 ya 3/10?
+- 63 child: 3/10
+- 64 (57): 3/10 sahi nahi hai. Chalo, aise dekhein. Board par 3 wali patti ka ek hissa, 9 wali ke teen hisson jitna lamba hai; toh 9 wali ke 2 hisse us ek se bhi chhote. Ek jaisi do patti: pehli ke 2 barabar hisson mein se 1 rango, doosri ke 6 mein se 2. Rang kis mein zyada?
+- 65 child: 2 hisson wali
+- 66 (39): Sahi jawab, kyunki 1/2 theek aadhi patti hai, jabki 2/6 aadhi patti tak nahi pahunchta. Ab pehle wale sawaal par lautte hain. Ek patti ka 2/3 aur usi size ki doosri ka 3/10: bada kaun hai, 2/3 ya 3/10?
+- 67 child: 2/3 hai na
+- 68 (44): Haan, sahi hai. 2/3 aadhe se aage, 3/10 peeche. Yeh sawaal saath mein sochte hain. Meena ne 5/8 cake khaya, Raju ne waise hi cake ka 3/8; dekhna hai kam kisne khaya. Hisse ek size ke; faisla upar wala number karega ya neeche wala?
+- 69 child: top
+- 70 (28): Haan, upar wala number: woh ginta hai kitne hisse khaye. Toh Meena ke 5/8 aur Raju ke 3/8 mein, kam cake kisne khaya, Meena ne ya Raju ne?
+- 71 child: Raju hai na
+- 72 (45): Bilkul sahi. Toh poora jawab: Raju ne, sirf 3/8, kyunki uske 3 hisse Meena ke 5 se kam. Ab ek sawaal tum akele karo. Ek jaise do cake, 6 barabar hisson mein: Pinky ne 1/6 khaya, bhai ne 4/6. Bhai ne kitne hisse zyada khaye?
+- 73 child: 3
+- 74 (44): Haan, bilkul theek. 4 mein se 1 hatao, 3 bachte; sab hisse 1/6 ke. Ben ka cake 5 barabar hisson mein kata, usne 3 liye; Zoya ka waisa hi cake 10 barabar hisson mein, usne 5 liye. Zyada cake kiske paas, Ben ya Zoya?
+- 75 child: Zoya
+- 76 (45): Abhi yeh sahi nahi hai. Zoya ke 5 hisse zyada hain, par chhote; Ben ka aur Zoya ka cake aadhe cake se milao, aur dekho kiska aadhe se aage. Ben ke paas cake ka 3/5 hai aur Zoya ke paas 5/10: zyada cake kiske paas?
+- 77 child: Ben has more
+- 78 (41): Sahi jawab, kyunki Ben ke paas zyada hai: uska 3/5 aadhe se aage, Zoya ka 5/10 bas aadha. Ek jaisi do patti, 3 aur 6 barabar hisson mein: pehli ke 2 rango, doosri ke 5. Rang kis mein zyada, ya barabar?
+- 79 child: 5/6 mein zyada
+- 80 (35): Haan, sahi hai. 5/6 ka khaali hissa bas 1/6 hai, 2/3 ka poora 1/3; khaali kam, toh rang zyada. Ab woh fraction aayenge jinmein liye hue hisson ki ginti barabar hai. Ab tak samajh aaya?
+
 ## Appendix: steady child, skill 1, before then after (rows 2 to 38; words in brackets)
 
 ### Before
